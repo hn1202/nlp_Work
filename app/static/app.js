@@ -1293,7 +1293,9 @@ $('sp-diff').onchange = renderSentencePatterns;
 $('sp-fav-only').onchange = renderSentencePatterns;
 $('sp-clear').onclick = spClearFilters;
 function renderTags() {
-  const groups = knowledge.expression_groups || [];
+  const allGroups = knowledge.expression_groups || [];
+  const q = ($('expr-search') && $('expr-search').value || '').trim().toLowerCase();
+  const groups = q ? allGroups.filter(g => (g.topic_zh || '').toLowerCase().includes(q)) : allGroups;
   // v1.9.0：按大作文 / 小作文 / 我的标签 三区展示；scope 由 expression_notes schema 3.0 提供
   const parts = { B: [], A: [], mine: [] };
   groups.forEach((g, i) => {
@@ -1331,6 +1333,7 @@ function openExprModal(g) {
     btn.textContent = hidden ? '背诵卡：显示英文' : '背诵卡：隐藏英文';
   };
 }
+$('expr-search').oninput = renderTags;
 $('expr-add-toggle').onclick = () => { $('expr-add-form').classList.toggle('hidden'); if (!$('expr-add-form').classList.contains('hidden')) $('expr-topic-input').focus(); };
 $('expr-add-cancel').onclick = () => { $('expr-add-form').classList.add('hidden'); $('expr-add-status').textContent = '由外部模型实时整理，结果标注来源；不会覆盖已有标签。'; };
 $('expr-add-confirm').onclick = async () => {
