@@ -64,7 +64,7 @@
   --dur-fast: .16s; --dur: .24s; --dur-slow: .5s;
 
   --fs-aux: 13px; --fs-body: 16px; --fs-sub: 15px; --fs-title: 17px;
-  --fs-editor: 17px; --fs-h1: 28px; --fs-hero: 40px; --fs-stat: 30px;
+  --fs-editor: 17px; --fs-h1: 30px; --fs-hero: 42px; --fs-stat: 30px;
   --fs-band: 36px; --fs-mono: 15px;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
@@ -140,29 +140,29 @@
 
 /* ---------- 冬季「雪境静谧」 ---------- */
 [data-season="winter"] {
-  --bg: #f4f7fb; --card: #ffffff; --surface: #ffffff; --surface-2: #e9eef5;
-  --ink: #232a35; --muted: #66707f; --line: #d0d9e4; --line-soft: #e1e8f0;
-  --primary: #4a6fa5; --primary-2: #3c5d8a; --primary-soft: #e5ecf5;
-  --accent: #6b7fa3; --accent-soft: #eaeff6;
-  --good: #2f7a63; --good-bg: #e2f1ec; --bad: #c44852; --bad-bg: #fbeaec;
-  --warn: #a37a22; --warn-bg: #f8f1e0; --info: #4a6fa5; --info-bg: #e5ecf5;
-  --lexis: #a37a22; --lexis-bg: #f8f1e0;
-  --syntax: #7557b0; --syntax-bg: #efebf8;
-  --cohesion: #4a6fa5; --cohesion-bg: #e5ecf5;
+  --bg: #f2f6fa; --card: #ffffff; --surface: #ffffff; --surface-2: #e9eff5;
+  --ink: #1d2836; --muted: #647184; --line: #cdd9e6; --line-soft: #dfe8f0;
+  --primary: #3d7ea6; --primary-2: #2e6489; --primary-soft: #e4eef7;
+  --accent: #2bb3a3; --accent-soft: #dff4f1;
+  --good: #2f8a6a; --good-bg: #e0f2ec; --bad: #c24853; --bad-bg: #fbeaec;
+  --warn: #a3781f; --warn-bg: #f8f1df; --info: #3d7ea6; --info-bg: #e4eef7;
+  --lexis: #a3781f; --lexis-bg: #f8f1df;
+  --syntax: #7a5bb5; --syntax-bg: #efeaf8;
+  --cohesion: #3d7ea6; --cohesion-bg: #e4eef7;
   --content: #17817c; --content-bg: #e0f4f2;
-  --primary-grad: linear-gradient(120deg, #4a6fa5, #7a9cc9);
-  --brand-grad: linear-gradient(135deg, #4a6fa5, #6b7fa3);
-  --hero-grad: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
-  --stat-grad: linear-gradient(120deg, var(--primary), #7a9cc9);
-  --cta-grad: linear-gradient(120deg, #4a6fa5, #6b7fa3);
-  --shadow: 0 14px 40px rgba(50, 70, 110, .12), 0 2px 10px rgba(50, 70, 110, .06);
-  --shadow-sm: 0 1px 2px rgba(50, 70, 110, .06), 0 4px 18px rgba(50, 70, 110, .06);
-  --hover-bg: #eaeff5; --ring: rgba(74, 111, 165, .22);
-  --glass: rgba(255, 255, 255, .78); --glass-line: rgba(208, 217, 228, .8);
-  --season-glow-1: rgba(74, 111, 165, .14);
-  --season-glow-2: rgba(107, 127, 163, .10);
-  --season-amb-bg: radial-gradient(1100px 560px at 88% -8%, rgba(122, 156, 201, .16), transparent 58%),
-                    radial-gradient(900px 520px at -8% 24%, rgba(74, 111, 165, .10), transparent 55%);
+  --primary-grad: linear-gradient(120deg, #3d7ea6, #6fb3e0);
+  --brand-grad: linear-gradient(135deg, #3d7ea6, #2bb3a3);
+  --hero-grad: linear-gradient(180deg, #ffffff 0%, #eef4f9 100%);
+  --stat-grad: linear-gradient(120deg, var(--primary), #2bb3a3);
+  --cta-grad: linear-gradient(120deg, #3d7ea6, #2bb3a3);
+  --shadow: 0 14px 40px rgba(45, 75, 110, .12), 0 2px 10px rgba(45, 75, 110, .06);
+  --shadow-sm: 0 1px 2px rgba(45, 75, 110, .06), 0 4px 18px rgba(45, 75, 110, .06);
+  --hover-bg: #e9eff5; --ring: rgba(61, 126, 166, .22);
+  --glass: rgba(255, 255, 255, .78); --glass-line: rgba(205, 217, 230, .8);
+  --season-glow-1: rgba(61, 126, 166, .14);
+  --season-glow-2: rgba(43, 179, 163, .10);
+  --season-amb-bg: radial-gradient(1100px 560px at 88% -8%, rgba(111, 179, 224, .16), transparent 58%),
+                    radial-gradient(900px 520px at -8% 24%, rgba(43, 179, 163, .10), transparent 55%);
 }
 
 /* ---------- ③ 暗色（中性暗底 + 各季节保留主色相） ---------- */
@@ -203,9 +203,13 @@
   --season-glow-1: rgba(217, 154, 78, .12); --season-glow-2: rgba(224, 160, 95, .08);
 }
 [data-theme="dark"][data-season="winter"] {
-  --primary: #7a9cc9; --primary-2: #93b1d8; --primary-soft: #1c2533;
-  --accent: #8ba5c4; --accent-soft: #1e2836;
-  --season-glow-1: rgba(122, 156, 201, .12); --season-glow-2: rgba(139, 165, 196, .08);
+  --bg: #0a1622; --card: #10202e; --surface: #10202e; --surface-2: #182a3a;
+  --line: #24384a; --line-soft: #1d2f3e;
+  --primary: #6fb3e0; --primary-2: #8cc6ec; --primary-soft: #16324a;
+  --accent: #4fd1c5; --accent-soft: #123a37;
+  --season-glow-1: rgba(111, 179, 224, .14); --season-glow-2: rgba(79, 209, 197, .10);
+  --season-amb-bg: radial-gradient(1100px 560px at 88% -8%, rgba(111, 179, 224, .14), transparent 58%),
+                    radial-gradient(900px 520px at -8% 24%, rgba(79, 209, 197, .10), transparent 55%);
 }
 
 /* ---------- ④ 字号分级 ---------- */
@@ -223,7 +227,7 @@
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 body {
   margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
-  font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.65; overflow-x: hidden;
+  font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.7; overflow-x: hidden;
   transition: background var(--dur-slow) var(--ease), color var(--dur-slow) var(--ease);
 }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
