@@ -1,6 +1,6 @@
 # CLAUDE.md — 考研英语写作工具加载入口
 
-本目录是 `PG1-WRITING-TOOL-SPEC v2.11.0` 的实现。
+本目录是 `PG1-WRITING-TOOL-SPEC v2.12.0` 的实现。
 
 ## 启动协议（每次会话首轮 MUST）
 
