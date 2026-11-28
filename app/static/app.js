@@ -802,6 +802,10 @@ function renderCompare(d) {
   const _sorted = Object.entries(_dim).sort((a, b) => b[1] - a[1]);
   const _gapDim = _sorted[0][1] > 0 ? _dimZh[_sorted[0][0]] : null;
   const _bestExpr = modelHi[0] || null;
+  const _myParas = (d.submission.essay_text || '').split(/\n\s*\n/).filter(s => s.trim()).length;
+  const _mdParas = (d.model_essay.essay_text || '').split(/\n\s*\n/).filter(s => s.trim()).length;
+  const _myWords = (d.submission.essay_text || '').split(/\s+/).filter(Boolean).length;
+  const _mdWords = (d.model_essay.essay_text || '').split(/\s+/).filter(Boolean).length;
   return `
     <div class="card"><div class="card-head"><h3>评分依据（先于对比展示）</h3><span class="badge">${d.band ?? '-'} 档</span></div>
       <div class="rubric">${esc(d.rubric_quote || '（该记录未通过合规校验，暂无档次判定）')}</div>
@@ -813,6 +817,7 @@ function renderCompare(d) {
       <div class="insight-body">
         <div class="insight-title">差距洞察</div>
         ${_gapDim ? `<div class="muted small">你的主要差距在「${_gapDim}」维度（${_sorted[0][1]} 处问题），优先对照范文该维度的写法。</div>` : '<div class="muted small">本次未发现明显维度差距。</div>'}
+        <div class="muted small">结构：你 ${_myParas} 段 / ${_myWords} 词，范文 ${_mdParas} 段 / ${_mdWords} 词</div>
         ${_bestExpr ? `<div class="insight-plan">最值得迁移的表达：${esc(_bestExpr.span)}</div>` : ''}
       </div>
     </div>
