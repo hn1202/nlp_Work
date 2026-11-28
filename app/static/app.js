@@ -1523,6 +1523,7 @@ function renderBuildStep(blocks) {
   const posMeta = {opening: '点题 · 表明立场', body: '论证 · 展开细节', closing: '总结 · 升华'};
   if (!group.length) {
     $('build-slots').innerHTML = `<div class="empty-state"><div class="e-icon">◌</div><p style="margin:0 0 6px;font-weight:650">${BUILD_POS[pos]}段暂无候选句</p><p class="muted small" style="margin:0">切换题型或段落再试。</p></div>`;
+    $('build-library').innerHTML = '';
     return;
   }
   const selectedId = buildState.selected[pos] || '';
@@ -1536,12 +1537,11 @@ function renderBuildStep(blocks) {
   $('build-slots').innerHTML = `<div class="build-slot" data-pos="${pos}" id="slot-${pos}">
     <div class="card-head" style="margin-bottom:8px"><h4><span class="slot-drag" title="段落步骤">⠿</span>${BUILD_POS[pos]}</h4><span class="badge info">${group.length} 种候选</span></div>
     <p class="muted small" style="margin:0 0 4px">${meta}</p><p class="muted small" style="margin:0 0 8px">${guide}</p>${detail}
-    <div class="builder-candidates">
-      <details class="build-library build-choice-panel" open><summary><span><b>选择${BUILD_POS[pos]}骨架</b><small>先确定段落结构，点击填入，可拖动排序</small></span><span class="badge info">${group.length} 种</span></summary><div class="tagrow" data-chipgroup="${pos}">${cands}</div></details>
-      ${expressions}
-    </div>
-    <textarea class="build-fill" data-pos="${pos}" rows="7" placeholder="点击上方候选句填入，或直接改写">${esc(buildState.slots[pos] || '')}</textarea>
+    <textarea class="build-fill" data-pos="${pos}" rows="12" placeholder="点击左侧候选句填入，或直接改写">${esc(buildState.slots[pos] || '')}</textarea>
   </div>`;
+  $('build-library').innerHTML = `<div class="build-library-head"><b>${BUILD_POS[pos]}组件</b><span class="muted small">${group.length} 种骨架</span></div>
+    <details class="build-library build-choice-panel" open><summary><span><b>选择${BUILD_POS[pos]}骨架</b><small>点击填入 · 拖动排序</small></span><span class="badge info">${group.length} 种</span></summary><div class="tagrow" data-chipgroup="${pos}">${cands}</div></details>
+    ${expressions}`;
   bindBuildChips();
   bindExpressionChoices();
   const ta = $('build-slots').querySelector('.build-fill');

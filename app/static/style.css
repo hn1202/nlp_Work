@@ -805,8 +805,12 @@ mark.g-highlight { background: var(--good-bg); color: var(--good); border: 1px s
 .builder-controls .step-nav { flex-direction: row; flex: 1 1 300px; gap: 8px; }
 .builder-controls .step-item { flex: 1; }
 .builder-controls .step-item .s-num { width: 20px; height: 20px; flex-basis: 20px; font-size: 11px; }
-.builder-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); gap: 24px; align-items: start; }
+.builder-grid { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(320px, 380px); gap: 20px; align-items: start; }
 .builder-main { min-width: 0; }
+.builder-library { background: var(--surface-2); border: 1px solid var(--line-soft); border-top: 3px solid var(--accent); border-radius: var(--r-lg); padding: 14px; box-shadow: var(--shadow-sm); }
+.builder-library-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.builder-library-head b { font-size: var(--fs-sub); color: var(--ink); }
+.builder-library .build-choice-panel { margin: 0 0 8px; }
 .builder-preview { position: sticky; top: 12px; background: var(--surface-2); border: 1px solid var(--line-soft); border-top: 3px solid var(--primary);
   border-radius: var(--r-lg); padding: 18px; box-shadow: var(--shadow-sm); }
 .builder-preview-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
@@ -815,10 +819,11 @@ mark.g-highlight { background: var(--good-bg); color: var(--good); border: 1px s
 .builder-candidates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 .builder-candidates .build-choice-panel { margin: 0; }
 @media (max-width: 1279px) {
-  .builder-grid { grid-template-columns: 1fr; }
-  .builder-preview { position: static; }
+  .builder-grid { grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); }
+  .builder-preview { position: static; grid-column: 1 / -1; }
 }
 @media (max-width: 900px) {
+  .builder-grid { grid-template-columns: 1fr; }
   .builder-candidates { grid-template-columns: 1fr; }
   .builder-controls .step-nav { flex: 1 1 100%; }
 }
