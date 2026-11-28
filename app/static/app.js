@@ -407,7 +407,10 @@ function renderInsight(d, weak) {
   const top = (d.top_errors && d.top_errors[0]) || null;
   const weakTop = (weak && weak.summary && weak.summary.top_weaknesses && weak.summary.top_weaknesses[0]) || null;
   const plan = (weak && weak.summary && weak.summary.next_week_plan_zh && weak.summary.next_week_plan_zh[0]) || null;
-  const pendingSkills = (weak && weak.skill_states || []).filter(s => s.status !== 'mastered' && s.status !== 'paused');
+  const states = weak && weak.skill_states || [];
+  const mastered = states.filter(s => s.status === 'mastered').length;
+  const reviewing = states.filter(s => s.status === 'reviewing').length;
+  const learning = states.filter(s => s.status === 'learning').length;
   if (!top && !weakTop) {
     el.innerHTML = '<div class="empty-state"><div class="e-icon">🌱</div>还没有批改记录，完成第一篇作文后这里会给出你的专属洞察。</div>';
     return;
@@ -421,7 +424,11 @@ function renderInsight(d, weak) {
       <div class="insight-title">${main}</div>
       ${why ? `<div class="muted small">${why}</div>` : ''}
       ${how ? `<div class="insight-plan">本周行动：${how}</div>` : ''}
-      ${pendingSkills.length ? `<div class="insight-plan">待复练 ${pendingSkills.length} 项：${pendingSkills.slice(0, 3).map(s => esc(etypeZh(s.skill_id))).join('、')}</div>` : ''}
+      ${states.length ? `<div class="insight-plan">能力概览：
+        <span class="badge ok">已掌握 ${mastered}</span>
+        <span class="badge warn">复练中 ${reviewing}</span>
+        <span class="badge info">学习中 ${learning}</span>
+      </div>` : ''}
     </div>
     <button class="btn ghost small" data-nav="weakness">去复练 →</button>
   </div>`;
