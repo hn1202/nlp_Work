@@ -1121,7 +1121,8 @@ $('quiz-submit').onclick = async () => {
       f = d.feedback;
     }
     const refs = (f.references && f.references.length) ? f.references : (quizCurrent && quizCurrent.reference_en ? [quizCurrent.reference_en] : []);
-    $('quiz-result').innerHTML = `<div class="result-box"><b>${f.verdict === 'ok' ? '通过' : '需要改写'}</b> <span class="badge">${esc(f.engine || 'local-rule')} · 不打分</span>
+    const verdictOk = f.verdict === 'ok';
+    $('quiz-result').innerHTML = `<div class="result-box" style="border-left-color:${verdictOk ? 'var(--good)' : 'var(--warn)'}"><b style="color:${verdictOk ? 'var(--good)' : 'var(--warn)'}">${verdictOk ? '通过' : '需要改写'}</b> <span class="badge">${esc(f.engine || 'local-rule')} · 不打分</span>
       ${(f.issues || []).length ? '<div class="section-title">发现的问题</div><ul>' + f.issues.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : ''}
       <p>${esc(f.suggestions_zh || '')}</p>
       ${f.improved_en ? `<div class="section-title">参考改法</div><div class="prompt-box">${esc(f.improved_en)}</div>` : ''}
