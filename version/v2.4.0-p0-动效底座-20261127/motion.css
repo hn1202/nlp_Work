@@ -1,0 +1,83 @@
+/* ============================================================
+   动效层 motion.css · v2.4.0 P0
+   职责单一：动效令牌 + 关键帧 + 编排类 + 降级规则
+   与 style.css 的关系：style.css 定义颜色/布局/组件；本文件只定义"如何动"
+   约束：零依赖 / 仅 transform+opacity（除必要 box-shadow、background-position）
+         reduced-motion 下全部冻结；不阻塞任何输入与关键操作
+   ============================================================ */
+
+/* ---------- ① 动效令牌（增量，不覆盖 style.css 已有令牌） ---------- */
+:root {
+  --dur-1: 120ms;                       /* 微反馈：hover/focus/按钮按压 */
+  --dur-2: 240ms;                       /* 常规过渡：展开/切换/转场 */
+  --dur-3: 520ms;                       /* 编排入场：阶段揭示/列表 stagger */
+  --ease-out: cubic-bezier(.22, .9, .3, 1);
+  --ease-in-out: cubic-bezier(.45, .05, .55, .95);
+
+  --stagger-1: 0ms;  --stagger-2: 60ms;  --stagger-3: 120ms;
+  --stagger-4: 180ms; --stagger-5: 240ms;
+
+  --font-editorial: Georgia, "Times New Roman", serif;  /* 仅英文/数字 */
+  --grid-unit: 8px;                     /* 稿纸对齐基线 */
+  --rule-color: var(--line-soft);       /* 稿纸横线色 */
+
+  --z-rail: 5; --z-sidebar: 20; --z-modal: 100; --z-toast: 200;
+}
+
+/* ---------- ② 关键帧（自 style.css 迁入，集中一处） ---------- */
+@keyframes ambienceDrift { from { opacity: .35; } to { opacity: .6; } }
+@keyframes ambFallSpring { 0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; } 6% { opacity: .72; } 92% { opacity: .5; } 100% { transform: translate3d(var(--sway, 40px), 112vh, 0) rotate(360deg); opacity: 0; } }
+@keyframes ambFallAutumn { 0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; } 6% { opacity: .78; } 92% { opacity: .55; } 100% { transform: translate3d(var(--sway, -50px), 112vh, 0) rotate(300deg); opacity: 0; } }
+@keyframes ambFallWinter { 0% { transform: translate3d(0, -8vh, 0); opacity: 0; } 6% { opacity: .85; } 92% { opacity: .6; } 100% { transform: translate3d(var(--sway, 20px), 112vh, 0); opacity: 0; } }
+@keyframes ambGlow { 0%, 100% { opacity: 0; transform: scale(.5); } 50% { opacity: .48; transform: scale(1.1); } }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(47, 133, 90, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 133, 90, 0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes float1 { 50% { transform: rotate(-4deg) translateY(-9px); } }
+@keyframes float2 { 50% { transform: rotate(8deg) translateY(8px); } }
+@keyframes chipFloat { 50% { transform: translateY(-7px); } }
+@keyframes grow { from { width: 0 !important; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* 新增：任务节点动画（P1—P3 使用，先定义后接线） */
+@keyframes navInFwd { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes navInBack { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, -64px) scale(.94); } 70% { transform: translate(-50%, 8px) scale(1.02); } 100% { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes rippleOut { from { opacity: .55; transform: scale(0); } to { opacity: 0; transform: scale(2.6); } }
+@keyframes inkDrop { 0% { background: var(--primary-soft); box-shadow: 0 0 0 3px var(--primary-soft); } 100% { background: transparent; box-shadow: 0 0 0 3px transparent; } }
+@keyframes spotFocus { 0% { box-shadow: 0 0 0 0 transparent; } 35% { box-shadow: 0 0 0 3px var(--primary-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes underlineGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes countPulse { 0%, 100% { transform: none; } 40% { transform: translateY(-2px); } }
+@keyframes stageReveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- ③ 编排类（统一入口，组件只加类不写 animation） ---------- */
+.motion-enter { animation: fadeUp var(--dur-3) var(--ease-out) both; }
+.motion-stagger > * { animation: stageReveal var(--dur-3) var(--ease-out) both; }
+.motion-stagger > *:nth-child(1) { animation-delay: var(--stagger-1); }
+.motion-stagger > *:nth-child(2) { animation-delay: var(--stagger-2); }
+.motion-stagger > *:nth-child(3) { animation-delay: var(--stagger-3); }
+.motion-stagger > *:nth-child(4) { animation-delay: var(--stagger-4); }
+.motion-stagger > *:nth-child(n+5) { animation-delay: var(--stagger-5); }
+.motion-nav-fwd > .page { animation: navInFwd var(--dur-2) var(--ease-out) both; }
+.motion-nav-back > .page { animation: navInBack var(--dur-2) var(--ease-out) both; }
+.motion-count { font-variant-numeric: tabular-nums; }
+.motion-count.tick { animation: countPulse var(--dur-2) var(--ease-out); }
+.motion-rail { position: relative; z-index: var(--z-rail); }
+.motion-ripple { position: relative; overflow: hidden; }
+.motion-ripple > .ripple-dot {
+  position: absolute; width: 12px; height: 12px; border-radius: 50%;
+  background: currentColor; pointer-events: none; animation: rippleOut var(--dur-3) var(--ease-out) forwards;
+}
+.motion-spot { animation: spotFocus 900ms var(--ease-out); }
+.motion-ink { animation: inkDrop 700ms var(--ease-out); }
+.motion-diff u, .motion-diff ins { text-decoration-thickness: 2px; text-underline-offset: 3px; animation: underlineGrow var(--dur-2) var(--ease-out) both; transform-origin: left; }
+
+/* ---------- ④ 降级：reduced-motion 下全部冻结且保证内容可见 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .motion-enter, .motion-stagger > *, .motion-nav-fwd > .page,
+  .motion-nav-back > .page, .motion-count.tick, .motion-spot,
+  .motion-ink, .motion-diff u, .motion-diff ins, .motion-ripple > .ripple-dot {
+    animation: none !important; transform: none !important; opacity: 1 !important;
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "R-07",
+  "case": "F3C-T1",
+  "request": {
+    "feature": "F3",
+    "stage": "STAGE_C",
+    "payload": {
+      "band": 3,
+      "score_range": "5-6",
+      "within_band": "low",
+      "rubric_quote": "虽漏掉一些内容，但包含多数内容要点；应用的语法结构和词汇能满足任务的需求；有一些语法及词汇错误，但不影响理解；采用了简单的衔接手法，内容较连贯，层次较清晰；格式和语域基本合理。",
+      "evidence": [
+        {"span": "Dear Professor Smith, I am writing to ask for your advice.", "supports": "format"},
+        {"span": "I would appreciate your reply at your earliest convenience.", "supports": "register"}
+      ],
+      "rationale_trace": [
+        {"claim": "格式与语域基本合理", "evidence_span": "Dear Professor Smith, I am writing to ask for your advice.", "rubric_ref": "format"}
+      ],
+      "upgrade_paths": [
+        {"target_error_id": "E001", "action_zh": "补全第二个信息点", "expected_effect": "避免内容要点遗漏"},
+        {"target_error_id": "E002", "action_zh": "把 very good 替换为 satisfactory", "expected_effect": "提升词汇准确度"}
+      ],
+      "cross_check": {"errors_used_only_from_stage_b": true}
+    },
+    "context": {
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "essay_text": "Dear Professor Smith, I am writing to ask for your advice. My draft is very good and I need your suggestion. I would appreciate your reply at your earliest convenience. Yours sincerely, Li Ming",
+      "error_list": [
+        {"id": "E001", "span": "I am writing to ask for your advice.", "dimension": "content", "error_type": "content_point_missing", "severity": "error", "correction": "补充具体请求事项", "reason_zh": "缺少具体咨询内容。", "tier_before": null, "tier_after": null, "collocation_natural": null, "replace_verdict": null, "attempted_complexity": null},
+        {"id": "E002", "span": "very good", "dimension": "lexis", "error_type": "collocation", "severity": "suggestion", "correction": "satisfactory", "reason_zh": "表达偏口语。", "tier_before": "T2", "tier_after": "T3", "collocation_natural": true, "replace_verdict": "replace", "attempted_complexity": null}
+      ]
+    }
+  },
+  "expected": "PASS"
+}

@@ -1,0 +1,1610 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-23",
+  "notes": [
+    "A/B节各50个主题；前24条按历年真题主题归纳，后26条结合近年热点归纳，均非真题原题。",
+    "主题仅用于练习，不绑定档次评分。"
+  ],
+  "topics": [
+    {
+      "id": "TA01",
+      "section": "A",
+      "title_zh": "辞职信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：先致歉再说明辞职原因，最后表达感谢与交接意愿。可用表达：resignation / apology / reason。",
+      "keywords_en": [
+        "resignation",
+        "apology",
+        "reason"
+      ]
+    },
+    {
+      "id": "TA02",
+      "section": "A",
+      "title_zh": "资助贫困儿童",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：说明资助动机、希望帮助的对象类型与具体执行计划。可用表达：financial aid / remote area / candidate。",
+      "keywords_en": [
+        "financial aid",
+        "remote area",
+        "candidate"
+      ]
+    },
+    {
+      "id": "TA03",
+      "section": "A",
+      "title_zh": "图书馆服务建议",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：先肯定再提两条可操作建议，如延长开放时间与更新藏书。可用表达：library service / suggestions / improve。",
+      "keywords_en": [
+        "library service",
+        "suggestions",
+        "improve"
+      ]
+    },
+    {
+      "id": "TA04",
+      "section": "A",
+      "title_zh": "归还物品道歉信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：承认疏忽、说明发现过程、给出归还或赔偿方案。可用表达：apology / return / solution。",
+      "keywords_en": [
+        "apology",
+        "return",
+        "solution"
+      ]
+    },
+    {
+      "id": "TA05",
+      "section": "A",
+      "title_zh": "白色污染建议信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：简述问题、给两到三条限制与替代建议。可用表达：plastic bags / white pollution / suggestion。",
+      "keywords_en": [
+        "plastic bags",
+        "white pollution",
+        "suggestion"
+      ]
+    },
+    {
+      "id": "TA06",
+      "section": "A",
+      "title_zh": "招募志愿者通知",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：写清会议背景、申请条件与报名方式，落款用组织名。可用表达：volunteer recruitment / qualification / notice。",
+      "keywords_en": [
+        "volunteer recruitment",
+        "qualification",
+        "notice"
+      ]
+    },
+    {
+      "id": "TA07",
+      "section": "A",
+      "title_zh": "推荐电影信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：推荐一部影片并从情节与价值两方面给理由。可用表达：recommend a movie / reasons / friend。",
+      "keywords_en": [
+        "recommend a movie",
+        "reasons",
+        "friend"
+      ]
+    },
+    {
+      "id": "TA08",
+      "section": "A",
+      "title_zh": "邀请参加活动",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：写明活动时间地点、参加理由与回复期限。可用表达：invitation / schedule / participation。",
+      "keywords_en": [
+        "invitation",
+        "schedule",
+        "participation"
+      ]
+    },
+    {
+      "id": "TA09",
+      "section": "A",
+      "title_zh": "慰问信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：表达关心、肯定对方处境、提供实际帮助。可用表达：sympathy / comfort / offer help。",
+      "keywords_en": [
+        "sympathy",
+        "comfort",
+        "offer help"
+      ]
+    },
+    {
+      "id": "TA10",
+      "section": "A",
+      "title_zh": "申请信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：开门见山提出申请，用经历与能力支撑。可用表达：application / qualification / request。",
+      "keywords_en": [
+        "application",
+        "qualification",
+        "request"
+      ]
+    },
+    {
+      "id": "TA11",
+      "section": "A",
+      "title_zh": "祝贺信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：点明具体成就、表达真诚祝贺与后续期待。可用表达：congratulation / achievement / admiration。",
+      "keywords_en": [
+        "congratulation",
+        "achievement",
+        "admiration"
+      ]
+    },
+    {
+      "id": "TA12",
+      "section": "A",
+      "title_zh": "感谢信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：说明感谢事由、具体帮助与对自己的影响。可用表达：gratitude / assistance / meaningful。",
+      "keywords_en": [
+        "gratitude",
+        "assistance",
+        "meaningful"
+      ]
+    },
+    {
+      "id": "TA13",
+      "section": "A",
+      "title_zh": "商品质量投诉信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：描述问题、附证据、提出退换或赔偿诉求，语气克制。可用表达：complaint / defective product / refund。",
+      "keywords_en": [
+        "complaint",
+        "defective product",
+        "refund"
+      ]
+    },
+    {
+      "id": "TA14",
+      "section": "A",
+      "title_zh": "课程信息询问信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：列出想了解的三点信息并说明用途。可用表达：inquiry / course / information。",
+      "keywords_en": [
+        "inquiry",
+        "course",
+        "information"
+      ]
+    },
+    {
+      "id": "TA15",
+      "section": "A",
+      "title_zh": "备考建议信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：给出复习节奏、错题整理与作息三条建议。可用表达：preparation / advice / schedule。",
+      "keywords_en": [
+        "preparation",
+        "advice",
+        "schedule"
+      ]
+    },
+    {
+      "id": "TA16",
+      "section": "A",
+      "title_zh": "讲座通知",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：写清主题、主讲人、时间地点与参加要求。可用表达：notice / lecture / attendance。",
+      "keywords_en": [
+        "notice",
+        "lecture",
+        "attendance"
+      ]
+    },
+    {
+      "id": "TA17",
+      "section": "A",
+      "title_zh": "推荐同学求职",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：说明推荐人与申请岗位匹配的具体经历。可用表达：recommendation / candidate / experience。",
+      "keywords_en": [
+        "recommendation",
+        "candidate",
+        "experience"
+      ]
+    },
+    {
+      "id": "TA18",
+      "section": "A",
+      "title_zh": "求职信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：针对岗位写两点核心优势并表达面试意愿。可用表达：job application / position / strengths。",
+      "keywords_en": [
+        "job application",
+        "position",
+        "strengths"
+      ]
+    },
+    {
+      "id": "TA19",
+      "section": "A",
+      "title_zh": "求学信",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：说明学术背景、申请项目与未来规划。可用表达：further study / program / background。",
+      "keywords_en": [
+        "further study",
+        "program",
+        "background"
+      ]
+    },
+    {
+      "id": "TA20",
+      "section": "A",
+      "title_zh": "员工培训备忘录",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：写清培训必要性、对象分组与课程安排。可用表达：memo / training / proposal。",
+      "keywords_en": [
+        "memo",
+        "training",
+        "proposal"
+      ]
+    },
+    {
+      "id": "TA21",
+      "section": "A",
+      "title_zh": "调研报告",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：概述调研目的、主要发现与一条建议。可用表达：report / survey / findings。",
+      "keywords_en": [
+        "report",
+        "survey",
+        "findings"
+      ]
+    },
+    {
+      "id": "TA22",
+      "section": "A",
+      "title_zh": "交换生欢迎邮件",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：表达欢迎并提供抵达后的初步安排。可用表达：exchange student / welcome / arrangement。",
+      "keywords_en": [
+        "exchange student",
+        "welcome",
+        "arrangement"
+      ]
+    },
+    {
+      "id": "TA23",
+      "section": "A",
+      "title_zh": "古代科学家报告建议",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：推荐一位科学家并给出资料搜集与结构设计建议。可用表达：oral report / ancient scientist / advice。",
+      "keywords_en": [
+        "oral report",
+        "ancient scientist",
+        "advice"
+      ]
+    },
+    {
+      "id": "TA24",
+      "section": "A",
+      "title_zh": "招募研究助理通知",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：列明职责、申请条件、投递方式与截止日期。可用表达：research assistant / duties / requirements。",
+      "keywords_en": [
+        "research assistant",
+        "duties",
+        "requirements"
+      ]
+    },
+    {
+      "id": "TA25",
+      "section": "A",
+      "title_zh": "在华求职建议邮件",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：从语言、平台、签证三方面给可操作建议。可用表达：job hunting in China / suggestions / visa。",
+      "keywords_en": [
+        "job hunting in China",
+        "suggestions",
+        "visa"
+      ]
+    },
+    {
+      "id": "TA26",
+      "section": "A",
+      "title_zh": "推荐书籍信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：说明书籍内容、推荐理由与阅读收获。可用表达：recommend a book / value / reading。",
+      "keywords_en": [
+        "recommend a book",
+        "value",
+        "reading"
+      ]
+    },
+    {
+      "id": "TA27",
+      "section": "A",
+      "title_zh": "改期见面信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：说明冲突、提出两个备选时间并致歉。可用表达：reschedule / apology / alternative。",
+      "keywords_en": [
+        "reschedule",
+        "apology",
+        "alternative"
+      ]
+    },
+    {
+      "id": "TA28",
+      "section": "A",
+      "title_zh": "请假条",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：写明请假时间、原因与工作交接安排。可用表达：leave / reason / arrangement。",
+      "keywords_en": [
+        "leave",
+        "reason",
+        "arrangement"
+      ]
+    },
+    {
+      "id": "TA29",
+      "section": "A",
+      "title_zh": "借物归还说明",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：说明归还物品、保管情况与感谢。可用表达：return / borrowed item / thanks。",
+      "keywords_en": [
+        "return",
+        "borrowed item",
+        "thanks"
+      ]
+    },
+    {
+      "id": "TA30",
+      "section": "A",
+      "title_zh": "招待感谢信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：感谢接待、回忆细节并邀请对方回访。可用表达：hospitality / gratitude / return visit。",
+      "keywords_en": [
+        "hospitality",
+        "gratitude",
+        "return visit"
+      ]
+    },
+    {
+      "id": "TA31",
+      "section": "A",
+      "title_zh": "失约道歉信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：承认失约、解释原因、主动提出补救。可用表达：missed appointment / apology / make up。",
+      "keywords_en": [
+        "missed appointment",
+        "apology",
+        "make up"
+      ]
+    },
+    {
+      "id": "TA32",
+      "section": "A",
+      "title_zh": "旅游路线建议",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：按天数给出路线并提示交通与预算。可用表达：travel route / itinerary / suggestion。",
+      "keywords_en": [
+        "travel route",
+        "itinerary",
+        "suggestion"
+      ]
+    },
+    {
+      "id": "TA33",
+      "section": "A",
+      "title_zh": "聚会邀请信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：写清时间地点、参与人和需准备事项。可用表达：get-together / invitation / details。",
+      "keywords_en": [
+        "get-together",
+        "invitation",
+        "details"
+      ]
+    },
+    {
+      "id": "TA34",
+      "section": "A",
+      "title_zh": "延期申请信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：说明困难与已完成进度，提出合理延期。可用表达：extension / deadline / reason。",
+      "keywords_en": [
+        "extension",
+        "deadline",
+        "reason"
+      ]
+    },
+    {
+      "id": "TA35",
+      "section": "A",
+      "title_zh": "停课通知",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：写清停课原因、补课安排与联系人。可用表达：notice / class cancellation / arrangement。",
+      "keywords_en": [
+        "notice",
+        "class cancellation",
+        "arrangement"
+      ]
+    },
+    {
+      "id": "TA36",
+      "section": "A",
+      "title_zh": "欢迎辞",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：表达欢迎、介绍集体并给出期待。可用表达：welcome speech / new members / expectation。",
+      "keywords_en": [
+        "welcome speech",
+        "new members",
+        "expectation"
+      ]
+    },
+    {
+      "id": "TA37",
+      "section": "A",
+      "title_zh": "欢送辞",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：回顾共同经历、肯定贡献并送上祝福。可用表达：farewell / memory / wish。",
+      "keywords_en": [
+        "farewell",
+        "memory",
+        "wish"
+      ]
+    },
+    {
+      "id": "TA38",
+      "section": "A",
+      "title_zh": "校园设施介绍",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：按功能介绍图书馆、实验室与体育设施。可用表达：campus facilities / introduction / guide。",
+      "keywords_en": [
+        "campus facilities",
+        "introduction",
+        "guide"
+      ]
+    },
+    {
+      "id": "TA39",
+      "section": "A",
+      "title_zh": "宿舍噪音投诉",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：描述影响、提出具体改善请求，避免指责。可用表达：complaint / noise / solution。",
+      "keywords_en": [
+        "complaint",
+        "noise",
+        "solution"
+      ]
+    },
+    {
+      "id": "TA40",
+      "section": "A",
+      "title_zh": "住宿咨询信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：询问房型、费用与入住条件。可用表达：accommodation / inquiry / options。",
+      "keywords_en": [
+        "accommodation",
+        "inquiry",
+        "options"
+      ]
+    },
+    {
+      "id": "TA41",
+      "section": "A",
+      "title_zh": "导师感谢信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：感谢指导并具体说明帮助与影响。可用表达：supervisor / guidance / gratitude。",
+      "keywords_en": [
+        "supervisor",
+        "guidance",
+        "gratitude"
+      ]
+    },
+    {
+      "id": "TA42",
+      "section": "A",
+      "title_zh": "获奖祝贺信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：点明奖项与努力，表达敬佩。可用表达：award / congratulation / encouragement。",
+      "keywords_en": [
+        "award",
+        "congratulation",
+        "encouragement"
+      ]
+    },
+    {
+      "id": "TA43",
+      "section": "A",
+      "title_zh": "健康生活方式建议",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：从作息、运动、饮食三方面给建议。可用表达：healthy lifestyle / advice / routine。",
+      "keywords_en": [
+        "healthy lifestyle",
+        "advice",
+        "routine"
+      ]
+    },
+    {
+      "id": "TA44",
+      "section": "A",
+      "title_zh": "社区志愿者招募",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：写清服务内容、时间投入与报名渠道。可用表达：community volunteer / notice / sign up。",
+      "keywords_en": [
+        "community volunteer",
+        "notice",
+        "sign up"
+      ]
+    },
+    {
+      "id": "TA45",
+      "section": "A",
+      "title_zh": "回复朋友来信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：回应来信、分享近况并提出问题。可用表达：reply / update / concern。",
+      "keywords_en": [
+        "reply",
+        "update",
+        "concern"
+      ]
+    },
+    {
+      "id": "TA46",
+      "section": "A",
+      "title_zh": "奖学金申请",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：说明成绩、需求与资金用途。可用表达：scholarship / application / merit。",
+      "keywords_en": [
+        "scholarship",
+        "application",
+        "merit"
+      ]
+    },
+    {
+      "id": "TA47",
+      "section": "A",
+      "title_zh": "餐厅推荐信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：从菜品、环境与服务三方面推荐。可用表达：recommend restaurant / specialty / reason。",
+      "keywords_en": [
+        "recommend restaurant",
+        "specialty",
+        "reason"
+      ]
+    },
+    {
+      "id": "TA48",
+      "section": "A",
+      "title_zh": "邮件误发道歉",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：说明误发原因、已采取措施并保证不再发生。可用表达：wrong email / apology / confidentiality。",
+      "keywords_en": [
+        "wrong email",
+        "apology",
+        "confidentiality"
+      ]
+    },
+    {
+      "id": "TA49",
+      "section": "A",
+      "title_zh": "网站改进建议",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：指出问题并给导航与移动端两点建议。可用表达：website / suggestion / user experience。",
+      "keywords_en": [
+        "website",
+        "suggestion",
+        "user experience"
+      ]
+    },
+    {
+      "id": "TA50",
+      "section": "A",
+      "title_zh": "读书会通知",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "A"
+      ],
+      "content_zh": "可写角度：写清书目、讨论时间与参与方式。可用表达：reading club / notice / schedule。",
+      "keywords_en": [
+        "reading club",
+        "notice",
+        "schedule"
+      ]
+    },
+    {
+      "id": "TB01",
+      "section": "B",
+      "title_zh": "文明礼貌",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从公共场合细节切入，论述礼貌对社会信任的作用。可用表达：courtesy / public behavior / respect。",
+      "keywords_en": [
+        "courtesy",
+        "public behavior",
+        "respect"
+      ]
+    },
+    {
+      "id": "TB02",
+      "section": "B",
+      "title_zh": "团队合作",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：用运动或科研案例说明协作如何放大个人能力。可用表达：teamwork / cooperation / shared goal。",
+      "keywords_en": [
+        "teamwork",
+        "cooperation",
+        "shared goal"
+      ]
+    },
+    {
+      "id": "TB03",
+      "section": "B",
+      "title_zh": "乐观心态",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论证乐观不是回避困难而是选择行动方式。可用表达：optimism / adversity / mindset。",
+      "keywords_en": [
+        "optimism",
+        "adversity",
+        "mindset"
+      ]
+    },
+    {
+      "id": "TB04",
+      "section": "B",
+      "title_zh": "坚持与成功",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：以失败后改进为例说明持续努力的价值。可用表达：perseverance / persistence / goal。",
+      "keywords_en": [
+        "perseverance",
+        "persistence",
+        "goal"
+      ]
+    },
+    {
+      "id": "TB05",
+      "section": "B",
+      "title_zh": "赡养父母",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从家庭责任延伸到社会养老体系建设。可用表达：filial piety / elderly care / responsibility。",
+      "keywords_en": [
+        "filial piety",
+        "elderly care",
+        "responsibility"
+      ]
+    },
+    {
+      "id": "TB06",
+      "section": "B",
+      "title_zh": "偶像崇拜",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：区分盲目模仿与以榜样为动力的理性追随。可用表达：idol worship / role model / rational。",
+      "keywords_en": [
+        "idol worship",
+        "role model",
+        "rational"
+      ]
+    },
+    {
+      "id": "TB07",
+      "section": "B",
+      "title_zh": "网络的近与远",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：讨论技术拉近信息距离却可能拉远情感距离。可用表达：internet / connection / distance。",
+      "keywords_en": [
+        "internet",
+        "connection",
+        "distance"
+      ]
+    },
+    {
+      "id": "TB08",
+      "section": "B",
+      "title_zh": "文化融合",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：以火锅意象说明多元文化共处与互鉴。可用表达：cultural integration / diversity / exchange。",
+      "keywords_en": [
+        "cultural integration",
+        "diversity",
+        "exchange"
+      ]
+    },
+    {
+      "id": "TB09",
+      "section": "B",
+      "title_zh": "旅途之余",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论述过程价值与人生目标的平衡。可用表达：journey / destination / process。",
+      "keywords_en": [
+        "journey",
+        "destination",
+        "process"
+      ]
+    },
+    {
+      "id": "TB10",
+      "section": "B",
+      "title_zh": "选择与取舍",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：说明在信息过载时确立标准比选择本身更重要。可用表达：choice / priority / decision。",
+      "keywords_en": [
+        "choice",
+        "priority",
+        "decision"
+      ]
+    },
+    {
+      "id": "TB11",
+      "section": "B",
+      "title_zh": "关爱老人",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从代际关系谈制度与温情的结合。可用表达：respect the elderly / community / care。",
+      "keywords_en": [
+        "respect the elderly",
+        "community",
+        "care"
+      ]
+    },
+    {
+      "id": "TB12",
+      "section": "B",
+      "title_zh": "手机聚合",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：讨论碎片化信息对深度思考的侵蚀。可用表达：smartphone / information / attention。",
+      "keywords_en": [
+        "smartphone",
+        "information",
+        "attention"
+      ]
+    },
+    {
+      "id": "TB13",
+      "section": "B",
+      "title_zh": "榜样的力量",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论证言传身教比说教更有效。可用表达：role model / influence / example。",
+      "keywords_en": [
+        "role model",
+        "influence",
+        "example"
+      ]
+    },
+    {
+      "id": "TB14",
+      "section": "B",
+      "title_zh": "奋斗与考研",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：把备考视为自我管理能力的训练。可用表达：struggle / preparation / growth。",
+      "keywords_en": [
+        "struggle",
+        "preparation",
+        "growth"
+      ]
+    },
+    {
+      "id": "TB15",
+      "section": "B",
+      "title_zh": "传统文化传承",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：主张用当代表达让传统进入日常生活。可用表达：cultural heritage / inheritance / youth。",
+      "keywords_en": [
+        "cultural heritage",
+        "inheritance",
+        "youth"
+      ]
+    },
+    {
+      "id": "TB16",
+      "section": "B",
+      "title_zh": "社区凝聚力",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：以龙舟队为例说明共同参与塑造认同。可用表达：community / participation / belonging。",
+      "keywords_en": [
+        "community",
+        "participation",
+        "belonging"
+      ]
+    },
+    {
+      "id": "TB17",
+      "section": "B",
+      "title_zh": "公共健身空间",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从设施可及性谈健康生活方式的形成。可用表达：fitness facilities / accessibility / health。",
+      "keywords_en": [
+        "fitness facilities",
+        "accessibility",
+        "health"
+      ]
+    },
+    {
+      "id": "TB18",
+      "section": "B",
+      "title_zh": "人工智能与就业",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：讨论技术替代与技能升级的并行关系。可用表达：artificial intelligence / automation / reskilling。",
+      "keywords_en": [
+        "artificial intelligence",
+        "automation",
+        "reskilling"
+      ]
+    },
+    {
+      "id": "TB19",
+      "section": "B",
+      "title_zh": "低碳生活",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从小事累积谈个人行动与制度引导。可用表达：low-carbon / emission reduction / habit。",
+      "keywords_en": [
+        "low-carbon",
+        "emission reduction",
+        "habit"
+      ]
+    },
+    {
+      "id": "TB20",
+      "section": "B",
+      "title_zh": "数字鸿沟",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：强调技术普及中的平等与适老化改造。可用表达：digital divide / elderly / inclusion。",
+      "keywords_en": [
+        "digital divide",
+        "elderly",
+        "inclusion"
+      ]
+    },
+    {
+      "id": "TB21",
+      "section": "B",
+      "title_zh": "终身学习",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论证持续学习是应对不确定性的方式。可用表达：lifelong learning / upskilling / curiosity。",
+      "keywords_en": [
+        "lifelong learning",
+        "upskilling",
+        "curiosity"
+      ]
+    },
+    {
+      "id": "TB22",
+      "section": "B",
+      "title_zh": "心理健康",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从学业压力谈求助与自我调适的重要性。可用表达：mental health / stress / support。",
+      "keywords_en": [
+        "mental health",
+        "stress",
+        "support"
+      ]
+    },
+    {
+      "id": "TB23",
+      "section": "B",
+      "title_zh": "乡村振兴",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：讨论人才回流与产业创新的关系。可用表达：rural revitalization / youth / opportunity。",
+      "keywords_en": [
+        "rural revitalization",
+        "youth",
+        "opportunity"
+      ]
+    },
+    {
+      "id": "TB24",
+      "section": "B",
+      "title_zh": "国潮兴起",
+      "source": "真题归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：以国产品牌说明文化自信的表达方式。可用表达：guochao / cultural confidence / design。",
+      "keywords_en": [
+        "guochao",
+        "cultural confidence",
+        "design"
+      ]
+    },
+    {
+      "id": "TB25",
+      "section": "B",
+      "title_zh": "志愿服务",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论证服务他人也是自我成长。可用表达：volunteering / responsibility / empathy。",
+      "keywords_en": [
+        "volunteering",
+        "responsibility",
+        "empathy"
+      ]
+    },
+    {
+      "id": "TB26",
+      "section": "B",
+      "title_zh": "体育精神",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从赛场延伸到规则意识与抗挫能力。可用表达：sportsmanship / fairness / persistence。",
+      "keywords_en": [
+        "sportsmanship",
+        "fairness",
+        "persistence"
+      ]
+    },
+    {
+      "id": "TB27",
+      "section": "B",
+      "title_zh": "网络暴力",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：强调言论边界与平台责任。可用表达：cyberbullying / responsibility / empathy。",
+      "keywords_en": [
+        "cyberbullying",
+        "responsibility",
+        "empathy"
+      ]
+    },
+    {
+      "id": "TB28",
+      "section": "B",
+      "title_zh": "隐私保护",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：讨论便利与个人信息保护的平衡。可用表达：privacy / data security / regulation。",
+      "keywords_en": [
+        "privacy",
+        "data security",
+        "regulation"
+      ]
+    },
+    {
+      "id": "TB29",
+      "section": "B",
+      "title_zh": "延迟退休",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从人口结构变化谈渐进式安排。可用表达：retirement / workforce / policy。",
+      "keywords_en": [
+        "retirement",
+        "workforce",
+        "policy"
+      ]
+    },
+    {
+      "id": "TB30",
+      "section": "B",
+      "title_zh": "新能源汽车",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从产业升级谈绿色交通。可用表达：new energy vehicle / sustainability / innovation。",
+      "keywords_en": [
+        "new energy vehicle",
+        "sustainability",
+        "innovation"
+      ]
+    },
+    {
+      "id": "TB31",
+      "section": "B",
+      "title_zh": "共享经济",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：讨论闲置资源利用与信用体系。可用表达：sharing economy / resource efficiency / trust。",
+      "keywords_en": [
+        "sharing economy",
+        "resource efficiency",
+        "trust"
+      ]
+    },
+    {
+      "id": "TB32",
+      "section": "B",
+      "title_zh": "打破刻板印象",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：以跨文化交流说明尊重差异。可用表达：stereotype / diversity / understanding。",
+      "keywords_en": [
+        "stereotype",
+        "diversity",
+        "understanding"
+      ]
+    },
+    {
+      "id": "TB33",
+      "section": "B",
+      "title_zh": "熬夜与作息",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论证规律作息对效率与健康的双重价值。可用表达：stay-up late / health / discipline。",
+      "keywords_en": [
+        "stay-up late",
+        "health",
+        "discipline"
+      ]
+    },
+    {
+      "id": "TB34",
+      "section": "B",
+      "title_zh": "独居青年",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：讨论独立生活与支持系统的平衡。可用表达：living alone / independence / community。",
+      "keywords_en": [
+        "living alone",
+        "independence",
+        "community"
+      ]
+    },
+    {
+      "id": "TB35",
+      "section": "B",
+      "title_zh": "短视频与注意力",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：分析碎片内容对专注力的影响。可用表达：short video / attention span / deep work。",
+      "keywords_en": [
+        "short video",
+        "attention span",
+        "deep work"
+      ]
+    },
+    {
+      "id": "TB36",
+      "section": "B",
+      "title_zh": "在线教育",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：讨论教育资源公平与质量保障。可用表达：online education / access / quality。",
+      "keywords_en": [
+        "online education",
+        "access",
+        "quality"
+      ]
+    },
+    {
+      "id": "TB37",
+      "section": "B",
+      "title_zh": "垃圾分类",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从小习惯谈城市治理与环保意识。可用表达：waste sorting / habit / environment。",
+      "keywords_en": [
+        "waste sorting",
+        "habit",
+        "environment"
+      ]
+    },
+    {
+      "id": "TB38",
+      "section": "B",
+      "title_zh": "智慧城市建设",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论证技术应服务于人的日常体验。可用表达：smart city / technology / governance。",
+      "keywords_en": [
+        "smart city",
+        "technology",
+        "governance"
+      ]
+    },
+    {
+      "id": "TB39",
+      "section": "B",
+      "title_zh": "老年数字生活",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：呼吁家庭与社会帮助老人跨越技术门槛。可用表达：digital inclusion / elderly / patience。",
+      "keywords_en": [
+        "digital inclusion",
+        "elderly",
+        "patience"
+      ]
+    },
+    {
+      "id": "TB40",
+      "section": "B",
+      "title_zh": "青年就业压力",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从能力提升与期望管理两方面给出建议。可用表达：employment / competition / mindset。",
+      "keywords_en": [
+        "employment",
+        "competition",
+        "mindset"
+      ]
+    },
+    {
+      "id": "TB41",
+      "section": "B",
+      "title_zh": "创新创业",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：讨论试错精神与准备的重要性。可用表达：entrepreneurship / innovation / risk。",
+      "keywords_en": [
+        "entrepreneurship",
+        "innovation",
+        "risk"
+      ]
+    },
+    {
+      "id": "TB42",
+      "section": "B",
+      "title_zh": "工匠精神",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论证专注与长期打磨的价值。可用表达：craftsmanship / precision / dedication。",
+      "keywords_en": [
+        "craftsmanship",
+        "precision",
+        "dedication"
+      ]
+    },
+    {
+      "id": "TB43",
+      "section": "B",
+      "title_zh": "科学家精神",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：强调求真与坚持在科研中的作用。可用表达：scientific spirit / curiosity / integrity。",
+      "keywords_en": [
+        "scientific spirit",
+        "curiosity",
+        "integrity"
+      ]
+    },
+    {
+      "id": "TB44",
+      "section": "B",
+      "title_zh": "阅读习惯",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论证深度阅读对抗信息碎片化。可用表达：reading / knowledge / thinking。",
+      "keywords_en": [
+        "reading",
+        "knowledge",
+        "thinking"
+      ]
+    },
+    {
+      "id": "TB45",
+      "section": "B",
+      "title_zh": "时间管理",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：用四象限法说明要事优先。可用表达：time management / priority / efficiency。",
+      "keywords_en": [
+        "time management",
+        "priority",
+        "efficiency"
+      ]
+    },
+    {
+      "id": "TB46",
+      "section": "B",
+      "title_zh": "逆境成长",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：说明挫折如何转化为能力。可用表达：adversity / resilience / growth。",
+      "keywords_en": [
+        "adversity",
+        "resilience",
+        "growth"
+      ]
+    },
+    {
+      "id": "TB47",
+      "section": "B",
+      "title_zh": "好奇心",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论证提问比答案更能驱动进步。可用表达：curiosity / exploration / learning。",
+      "keywords_en": [
+        "curiosity",
+        "exploration",
+        "learning"
+      ]
+    },
+    {
+      "id": "TB48",
+      "section": "B",
+      "title_zh": "责任意识",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：从个人角色谈对公共事务的担当。可用表达：responsibility / duty / society。",
+      "keywords_en": [
+        "responsibility",
+        "duty",
+        "society"
+      ]
+    },
+    {
+      "id": "TB49",
+      "section": "B",
+      "title_zh": "诚信",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：论证诚信是合作与声誉的基础。可用表达：honesty / trust / long-term。",
+      "keywords_en": [
+        "honesty",
+        "trust",
+        "long-term"
+      ]
+    },
+    {
+      "id": "TB50",
+      "section": "B",
+      "title_zh": "宽容",
+      "source": "热点归纳",
+      "tags": [
+        "写作主题",
+        "B"
+      ],
+      "content_zh": "可写角度：讨论多元观点下的共处方式。可用表达：tolerance / disagreement / respect。",
+      "keywords_en": [
+        "tolerance",
+        "disagreement",
+        "respect"
+      ]
+    }
+  ]
+}

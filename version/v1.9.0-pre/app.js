@@ -1,0 +1,1562 @@
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function api(path, options = {}) {
+  const res = await fetch(path, options);
+  const data = await res.json().catch(() => ({error: '返回不是合法 JSON'}));
+  if (!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+  return data;
+}
+const post = (path, body) => api(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function openModal(title, html) {
+  $('modal-title').textContent = title;
+  $('modal-body').innerHTML = html;
+  $('modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function setModal(html) { $('modal-body').innerHTML = html; }
+function closeModal() {
+  $('modal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+/** 对所有匹配片段标注，避免只标首次出现；规则 [{span, cls}] */
+function highlightAll(text, rules) {
+  const src = String(text || '');
+  const marks = new Array(src.length).fill(null);
+  for (const r of (rules || [])) {
+    const span = String(r.span || '');
+    if (!span) continue;
+    let from = 0;
+    while (true) {
+      const idx = src.indexOf(span, from);
+      if (idx < 0) break;
+      for (let k = idx; k < idx + span.length; k++) if (!marks[k]) marks[k] = r.cls;
+      from = idx + span.length;
+    }
+  }
+  let out = '', buf = '', cur = null;
+  for (let i = 0; i < src.length; i++) {
+    const c = marks[i] || null;
+    if (c !== cur) {
+      if (buf) out += cur ? `<mark class="${cur}">${esc(buf)}</mark>` : esc(buf);
+      buf = ''; cur = c;
+    }
+    buf += src[i];
+  }
+  if (buf) out += cur ? `<mark class="${cur}">${esc(buf)}</mark>` : esc(buf);
+  return out;
+}
+
+/* ---------- 标注颜色：与 prompts/review.txt §2 一致 ---------- */
+const DIM_CLS = {grammar: 'g-grammar', lexis: 'g-lexis', syntax: 'g-syntax', cohesion: 'g-cohesion', content: 'g-content'};
+const DIM_ZH = {grammar: '语法', lexis: '词汇', syntax: '句法', cohesion: '衔接', content: '内容'};
+const DIM_ORDER = ['grammar', 'syntax', 'lexis', 'cohesion', 'content'];
+function errorCls(e) {
+  if (!e) return 'bad';
+  if (e.severity === 'suggestion') return 'warn';
+  return DIM_CLS[e.dimension] || 'bad';
+}
+function dimTag(e) {
+  const dim = e && e.dimension ? e.dimension : 'grammar';
+  const cls = e && e.severity === 'suggestion' ? 'warn' : (DIM_CLS[dim] || 'bad');
+  return `<span class="tag ${cls}">${esc(DIM_ZH[dim] || dim)}${e && e.severity === 'suggestion' ? '·建议' : ''}</span>`;
+}
+function legendHtml() {
+  const items = [
+    ['d-grammar', '语法错误·红'], ['d-lexis', '词汇问题·橙'], ['d-syntax', '句法问题·紫'],
+    ['d-cohesion', '衔接问题·蓝'], ['d-content', '内容问题·青'],
+    ['d-suggestion', '优化建议·黄'], ['d-highlight', '最高档亮点·绿'],
+  ];
+  return `<div class="legend">${items.map(([c, t]) => `<span class="legend-item"><i class="legend-dot ${c}"></i>${esc(t)}</span>`).join('')}</div>`;
+}
+function highlightRules(errors) {
+  return (errors || []).map(e => ({span: e.span, cls: errorCls(e)}));
+}
+function highlightRulesGood(features) {
+  return (features || []).map(f => ({span: f.span, cls: 'g-highlight'}));
+}
+
+const TITLES = {
+  overview: ['总览', '一切从真题开始，所有记录留在本地'],
+  guide: ['使用指引', '每个功能一页讲清 · 首次使用建议先读'],
+  questions: ['真题题库', '2005—2026 · 大小作文各 22 题 · 每题 2 篇可溯源范文'],
+  correction: ['作文批改', '合规校验 → 多维批改 → 档次与升档路径'],
+  compare: ['范文对比', '评分原文与证据优先，左右并排标注好坏'],
+  weakness: ['弱项归纳', '从历史批改中定位高频错误'],
+  'mock-review': ['模考复盘', '用时与纠结环节的下一轮决策'],
+  practice: ['写作练习', '模板句补全 · 100 个主题随机练习 · 功能句构建'],
+  knowledge: ['模版库', '常见高级表达 · 模版构建 · 表达自测'],
+  settings: ['设置', '接入 DeepSeek 或兼容 OpenAI 的模型 API'],
+};
+Object.keys(TITLES).filter(k => k !== 'guide').forEach(k => { TITLES['guide-' + k] = ['使用指引 · ' + TITLES[k][0], '分步操作说明与注意边界']; });
+
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  const target = $('page-' + page);
+  if (!target) return;
+  target.classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  const navKey = page.startsWith('guide-') ? 'guide' : page;
+  const navBtn = document.querySelector(`.nav-item[data-page="${navKey}"]`);
+  if (navBtn) navBtn.classList.add('active');
+  const t = TITLES[page] || [page, ''];
+  $('page-title').textContent = t[0];
+  $('page-sub').textContent = t[1];
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (page === 'guide') renderGuideHub();
+  if (page.startsWith('guide-')) renderGuide(page.slice(6));
+  if (page === 'overview') loadDashboard();
+  if (page === 'questions') { loadQuestions(); loadTrends(); }
+  if (page === 'correction') loadQuestionOptions();
+  if (page === 'compare') loadSubmissionOptions();
+  if (page === 'weakness') { loadWeakness(); loadErrorBook(); loadDrill(); }
+  if (page === 'mock-review') loadMockReview();
+  if (page === 'practice') { loadTemplate(); loadRandomTopic(); }
+  if (page === 'knowledge') loadKnowledge();
+  if (page === 'settings') loadSettings();
+}
+
+document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.page)));
+$('hero-guide').onclick = () => navigate('guide');
+$('hero-questions').onclick = () => navigate('questions');
+$('modal-close').onclick = closeModal;
+$('modal-mask').onclick = closeModal;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
+
+// ---------- 使用指引 ----------
+const GCOLORS = [
+  ['#5757cf', '#eef0ff'], ['#0e9c96', '#e5f8f6'],
+  ['#c26b2c', '#fff1e4'], ['#3b82c4', '#e8f3ff'], ['#a05bbd', '#f7ebff'],
+  ['#b57a1c', '#fff7e5'], ['#19877a', '#e5f8f6'], ['#65718c', '#eef1f7'],
+];
+const GUIDES = {
+  overview: {
+    icon: '◈', title: '总览', tagline: '看清项目全貌与数据规模',
+    lead: '总览页展示题库、范文、主题与本地记录的实时数量，并提供所有功能的分步指引入口。',
+    steps: [
+      {t: '看统计卡片', d: '确认真题 44 题、范文 88 篇、主题 100 个等资产已加载；数字来自本地数据库。'},
+      {t: '点功能导航', d: '下方八个卡片分别对应一个独立指引页，点开后按步骤操作即可。'},
+      {t: '检查模型状态', d: '右上角显示「模型已就绪」或「本地规则」。未配置时仍可使用全部功能，只是分析较简单。'},
+      {t: '注意数据边界', d: '所有提交原文只写入本机 SQLite；范文来源页未标官方档次，只能作对照参考。'},
+    ],
+    tips: ['第一次使用按顺序读：真题题库 → 作文批改 → 范文对比 → 模版库。', '顶栏标题下方的副标题会随页面变化，可随时确认所在模块。'],
+    cta: {label: '进入真题题库', page: 'questions'},
+  },
+  questions: {
+    icon: '▤', title: '真题题库', tagline: '选题、审题、看范文与命题规律',
+    lead: '题库覆盖 2005—2026 年英语一大/小作文共 44 题，每题 2 篇有来源链接的公开范文；命题规律整合在本页第二个标签。',
+    steps: [
+      {t: '筛选并选题', d: '用节次、年份、关键词筛选；点左侧题目，右侧显示核心信息、必写要点、偏题陷阱与 Directions 原文。'},
+      {t: '查看公开范文', d: '在「公开范文」列表中点「查看并对比」，弹出窗口显示全文、来源链接与「来源未标档次」说明。'},
+      {t: '在弹窗里对比自己的作文', d: '切到「与我的作文对比」：选择该题的一次批改记录（显示为「19大作文 · 时间」），先看评分档次原文与证据句，再并排查看——你的问题按类型分色（语法红/词汇橙/句法紫/衔接蓝/内容青/建议黄），范文预评测亮点框选标绿。'},
+      {t: '把题目带去批改', d: '点「用这道题批改我的作文」自动跳转到作文批改页并填入 Directions 与题型。'},
+      {t: '看命题规律', d: '切到「命题规律」标签，查看 2005—2026 主题聚类、逐年主题表与既往对话中的趋势记录。'},
+    ],
+    tips: ['未批改过该题时，对比弹窗会提示先去提交作文。', '范文全文只在弹窗中只读展示，不作为可背诵答案。'],
+    cta: {label: '开始选题', page: 'questions'},
+  },
+  correction: {
+    icon: '✎', title: '作文批改', tagline: '三阶段严格串行，分数可回溯',
+    lead: '提交题目与作文后，依次执行 STAGE A 合规校验、STAGE B 多维批改、STAGE C 档次判定；A 不合规立即停止。批改口径统一由 prompts/review.txt 规定，以最高档评分为唯一标尺。',
+    steps: [
+      {t: '选择或粘贴题目', d: '可先在真题题库选题自动填入，也可直接粘贴 Directions 原文并选择题型；选定真题后记录会自动命名为「19大作文」这类可读名称。'},
+      {t: '粘贴作文并补充信息', d: '填写作文全文；可选填大作文用时与纠结环节，供模考决策与弱项归纳使用。'},
+      {t: '运行批改', d: '点「开始三阶段批改」。配置模型时三阶段分别调用，需等待；未配置时使用本地规则引擎。'},
+      {t: '读结果顺序', d: '先看 A 的词数/相关性/照搬片段，再看 B 按段落分组的错误与建议与本篇亮点，最后看 C 的 rubric 原文、证据句、档次与升档路径。'},
+      {t: '看分色标注', d: '原文按问题类型分色：语法红、词汇橙、句法紫、衔接蓝、内容青、优化建议黄、本篇亮点绿；有错必改，可平替的给建议，不为凑数挑错。'},
+      {t: '进入对比', d: '点结果末尾的「在弹窗中对比范文」或「去和范文对比」，把问题句与范文亮点并排核对。'},
+    ],
+    tips: ['C 阶段只能引用 B 阶段的错误 ID，校验器会拦截越权新错误。', '作文原文与批改结果都保存在本地，可在弱项归纳与错题本中复用。', '批改记录按「批改对象 + 时间」命名，例如「19大作文 · 2026-11-26 13:45」，可直接在对比页锁定同一篇。'],
+    cta: {label: '提交一篇作文', page: 'correction'},
+  },
+  compare: {
+    icon: '◫', title: '范文对比', tagline: '独立对比页，也集成在真题弹窗中',
+    lead: '对比页按「评分依据 → 我的作文 → 公开范文」顺序展示：先引用档次原文与证据句，再左右并排标注。范文亮点来自提前做好的本地预评测结果。',
+    steps: [
+      {t: '选择记录与范文', d: '左侧选一次批改记录（显示为「19大作文 · 时间」），右侧自动列出该题关联的公开范文；点「生成对比」。'},
+      {t: '核对评分依据', d: '先读 rubric 原文与证据句，确认分数能回溯到原文与评分标准。'},
+      {t: '看标注', d: '左栏按问题类型分色（语法红/词汇橙/句法紫/衔接蓝/内容青/建议黄），并列出我方作文的亮点；右栏：范文的预评测亮点框选标绿，并附结构点评与可迁移写法。'},
+      {t: '回到题目', d: '也可在真题题库的题目详情弹窗里完成同样对比，无需离开题目页。'},
+    ],
+    tips: ['没有批改记录时先去作文批改页提交一篇。', '标注是按项目规则与模型反馈生成的阅读辅助，不等于官方阅卷意见。'],
+    cta: {label: '打开对比页', page: 'compare'},
+  },
+  weakness: {
+    icon: '◉', title: '弱项归纳', tagline: '从历史批改中找高频问题',
+    lead: '弱项归纳读取所有已保存的 STAGE_B 错误，统计错误类型频次，并给出中文归纳与下周计划。',
+    steps: [
+      {t: '先积累记录', d: '至少批改 1—2 篇作文后，本页才有频次数据。'},
+      {t: '读频次条形图', d: '左侧按出现次数排序，点击条目标题可定位错误类型名称。'},
+      {t: '读归纳建议', d: '右侧显示高频弱项与下周计划；配置模型时为实时归纳，否则为本地规则摘要。'},
+      {t: '看错题本', d: '本页下方「错题本定位」列出你被批改暴露的每条错误句、所在完整句与推荐改法。'},
+    ],
+    tips: ['频次来自真实批改记录，清空数据后需重新积累。', '模型归纳只基于错误统计，不重新评价作文质量。'],
+    cta: {label: '查看弱项', page: 'weakness'},
+  },
+  'mock-review': {
+    icon: '⏱', title: '模考复盘', tagline: '用时与纠结环节的下一轮决策',
+    lead: '在作文批改页提交时填写「大作文用时 / 纠结环节」，本页即可针对该次模考给出复盘：用时是否在建议区间、纠结是否值得、下一轮的一条硬规则。',
+    steps: [
+      {t: '先完成一次批改', d: '在「作文批改」页粘贴作文，并填写大作文用时（分钟）与纠结环节（如「首段词汇」），再开始三阶段批改。'},
+      {t: '打开模考复盘', d: '从左侧导航进入本页，看到所有带用时/纠结信息的批改记录。'},
+      {t: '选中一条生成复盘', d: '点击记录，右侧生成用时分配评估（对照大作文 35–40 分钟、小作文 15–18 分钟）与纠结代价分析。'},
+      {t: '记下硬规则', d: '复盘会给出一条带数字阈值的下轮规则，例如「大作文控制在 40 分钟内」；下一轮照此执行。'},
+    ],
+    tips: ['复盘只基于已完成批改的错误与填写的时间，不重新评价作文。', '纠结环节对应的错误 ID 只能来自该次批改的 STAGE_B。'],
+    cta: {label: '去提交一篇作文', page: 'correction'},
+  },
+  practice: {
+    icon: '◇', title: '写作练习', tagline: '模板补全与主题随机练习',
+    lead: '两个练习：①给句式与话题，你补全一个完整句子并得到点评；②随机抽取 A/B 节主题写作，提交后查看内容切入角度与历史输入。',
+    steps: [
+      {t: '模板句补全', d: '点「换一句」抽取句式，阅读功能与话题提示，把 ___ 替换为你的内容后提交点评。'},
+      {t: '主题随机练习', d: '选择 A 节或 B 节，点「换一个」抽题；直接写你的版本，提交后查看该主题内容建议。'},
+      {t: '回看历史', d: '同一主题再次抽到时，提交后下方会列出你过往的输入，方便对比改进。'},
+      {t: '理解不打分', d: '主题练习不批改打分，只给切入角度；避免把它当作模拟考评分。'},
+    ],
+    tips: ['模板句示例仅供理解结构，不要整句照抄。', '所有练习输入都会写入本地 content_store 留痕。'],
+    cta: {label: '去练习', page: 'practice'},
+  },
+  knowledge: {
+    icon: '❖', title: '模版库', tagline: '常见高级表达 · 模版构建 · 表达自测 · 模板逻辑',
+    lead: '四个子功能：① 常见高级表达按标签查看并可用模型新增标签；② 模版构建把大小作文按「开头/主体/结尾」点选拼装成骨架；③ 表达自测按最高档行文抽取关键描述练一句；④ 模板逻辑收录「作文/」素材归纳出的写作骨架与主题词库。',
+    steps: [
+      {t: '常见高级表达', d: '每个标签一张卡片，点开弹窗查看 3—6 条 T4 级表达与搭配说明；可「背诵卡」隐藏英文回忆，也可输入新标签让模型整理并新建。'},
+      {t: '模版构建', d: '选择小作文或大作文，逐块点选开头/主体/结尾的句型骨架，把 ___ 槽位填成你的话题内容，拼成一篇完整骨架并可复制。'},
+      {t: '表达自测', d: '系统按最高档行文从 2005—2026 真题抽取开头/主体/结尾关键描述，你写出一句英文提交，模型反馈并自动留痕。'},
+      {t: '模板逻辑', d: '大作文：图画四类画面、图表两类趋势、满分/简化/速通三档骨架与槽位说明；小作文：三分归元法与审题六问；主题词库：七类核心价值观的英文名词短语。'},
+    ],
+    tips: ['新增标签来自模型整理，来源标注为 llm_generated，使用前请核对搭配。', '模版构建产出的是可改写骨架，不是整段背诵答案。', '模板逻辑只保留可迁移的写作逻辑与句式骨架，不复制整段范文。'],
+    cta: {label: '打开模版库', page: 'knowledge'},
+  },
+  settings: {
+    icon: '⚙', title: '设置', tagline: '可选接入你自己的模型 API',
+    lead: '填写 OpenAI 兼容的 Base URL、Key 与模型名，即可启用实时批改、归纳、标签生成与翻译自测；留空则使用本地规则引擎。',
+    steps: [
+      {t: '填入预设或自定义', d: '用 DeepSeek 预设自动填 Base 与 Model；其他服务按兼容格式填写。'},
+      {t: '填写并保存 Key', d: 'Key 输入框留空表示不修改已保存的密钥；保存后右上角显示「模型已就绪」。'},
+      {t: '确认脱敏', d: '前端只显示密钥尾号；写入 content_store 的留痕会把 api_key 替换为 ***redacted***。'},
+      {t: '离线可用', d: '不配置 API 也能使用题库、规则批改、练习与错题本；只是分析较简单。'},
+    ],
+    tips: ['密钥只保存在本机 SQLite，项目不会上传数据。', '模型返回若违反项目不变量，系统会自动回退本地规则引擎。'],
+    cta: {label: '前往设置', page: 'settings'},
+  },
+};
+const GUIDE_KEYS = Object.keys(GUIDES);
+
+function renderGuideHub() {
+  $('guide-hub').innerHTML = GUIDE_KEYS.map((k, i) => {
+    const g = GUIDES[k], c = GCOLORS[i % GCOLORS.length];
+    return `<div class="guide-hub-card" data-guide="${k}"><div class="g-icon" style="background:${c[1]};color:${c[0]}">${g.icon}</div>
+      <h3>${esc(g.title)}</h3><p>${esc(g.tagline)}</p></div>`;
+  }).join('');
+  document.querySelectorAll('#guide-hub .guide-hub-card').forEach(el => el.onclick = () => navigate('guide-' + el.dataset.guide));
+}
+function renderGuide(key) {
+  const g = GUIDES[key];
+  if (!g) return;
+  const sec = $('page-guide-' + key);
+  const i = GUIDE_KEYS.indexOf(key), c = GCOLORS[i % GCOLORS.length];
+  sec.querySelector('[data-guide-hero]').innerHTML = `<span class="hero-kicker">FUNCTION GUIDE ${String(i + 1).padStart(2, '0')} / 08</span>
+    <h2>${g.icon} ${esc(g.title)}</h2><p>${esc(g.lead)}</p>`;
+  sec.querySelector('[data-guide-hero]').style.background = `linear-gradient(120deg, ${c[0]}, ${c[0]}cc 65%, ${c[0]}99)`;
+  sec.querySelector('[data-guide-content]').innerHTML = `
+    <div class="guide-steps">${g.steps.map((s, n) => `<div class="guide-step"><div class="num">${n + 1}</div>
+      <div><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></div></div>`).join('')}</div>
+    <div class="guide-side">
+      <div class="guide-tip"><h4>边界与提醒</h4><ul>${g.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div class="guide-cta"><p>按上面的步骤操作即可。需要现在就试一下吗？</p>
+        <button class="btn soft" data-go="${g.cta.page}">${esc(g.cta.label)} →</button></div>
+    </div>`;
+  const prev = GUIDE_KEYS[i - 1], next = GUIDE_KEYS[i + 1];
+  sec.querySelector('[data-guide-foot]').innerHTML = `
+    ${prev ? `<button class="btn ghost" data-go="guide-${prev}">← 上一功能：${esc(GUIDES[prev].title)}</button>` : ''}
+    <button class="btn ghost" data-go="guide">返回指引目录</button>
+    ${next ? `<button class="btn primary" data-go="guide-${next}">下一功能：${esc(GUIDES[next].title)} →</button>` : ''}`;
+  sec.querySelectorAll('[data-go]').forEach(b => b.onclick = () => navigate(b.dataset.go));
+}
+
+// ---------- 总览 ----------
+async function loadMeta() {
+  const d = await api('/api/meta');
+  $('stats').innerHTML = [
+    ['真题', d.questions, '2005—2026 每年 A/B 各一题'],
+    ['公开范文', d.essays, '每题 2 篇 · 附来源链接'],
+    ['练习主题', d.topics, 'A/B 节各 50 个'],
+    ['模板句', d.templates, '含对话导入句式'],
+    ['表达标签', d.expression_tags, '每标签 3—6 条 T4 级'],
+    ['已批改作文', d.submissions, '错题本与弱项来源'],
+  ].map(([k, v, s]) => `<div class="stat"><b>${v}</b><span>${k} · ${esc(s)}</span></div>`).join('');
+  $('guide-cards').innerHTML = GUIDE_KEYS.map((k, i) => {
+    const g = GUIDES[k], c = GCOLORS[i % GCOLORS.length];
+    return `<button class="guide-mini" data-guide="${k}"><span class="g-icon" style="background:${c[1]};color:${c[0]}">${g.icon}</span><b>${esc(g.title)}</b></button>`;
+  }).join('');
+  document.querySelectorAll('#guide-cards .guide-mini').forEach(el => el.onclick = () => navigate('guide-' + el.dataset.guide));
+}
+async function loadEngineBadge() {
+  try {
+    const d = await api('/api/settings');
+    $('engine-badge').innerHTML = `<span class="badge ${d.settings.configured ? 'ok' : 'warn'}">${d.settings.configured ? '模型已就绪' : '本地规则引擎'}</span>`;
+  } catch (e) { $('engine-badge').textContent = ''; }
+}
+async function loadDashboard() {
+  const d = await api('/api/dashboard');
+  ThemeManager.renderWeather();
+  ThemeManager.renderConsole();
+  // 学习仪表盘（正文）
+  const topErrs = (d.top_errors || []).map(e => `${esc(e.error_type)} ×${e.count}`).join(' · ') || '暂无';
+  const recentSubs = (d.recent_submissions || []).map(s => `<div class="list-item" style="cursor:pointer" data-nav="correction">
+      <div class="title">${esc(s.label || ('#' + s.id))}</div>
+      <div class="meta">${esc((s.created_at || '').slice(0, 16))} · ${s.word_count} 词 · ${s.status === 'completed' ? '已批改' : '待处理'}</div></div>`).join('')
+    || '<div class="empty-state"><div class="e-icon">✍️</div>还没有提交过作文，去「作文批改」写下第一篇。</div>';
+  const recentAct = (d.recent_activity || []).map(a => `<div class="list-item" style="cursor:pointer" data-nav="weakness">
+      <div class="title">${esc(a.kind === 'drill' ? '微练习' : a.kind === 'self-test' ? '表达自测' : (a.kind || '练习'))}</div>
+      <div class="meta">${esc((a.created_at || '').slice(0, 16))}</div></div>`).join('');
+  $('dashboard-body').innerHTML = `
+    <div class="stats" style="margin:0;grid-template-columns:repeat(4,1fr)">
+      <div class="stat"><b>${d.trained}</b><span>训练篇数</span></div>
+      <div class="stat"><b>${d.completion_rate}%</b><span>完成率（${d.completed}/${d.trained}）</span></div>
+      <div class="stat"><b>${d.drill_pending}</b><span>待复习练习</span></div>
+      <div class="stat"><b>${d.drill_mastered}</b><span>已掌握练习</span></div>
+    </div>
+    <div class="section-title">最近作文</div><div>${recentSubs}</div>
+    ${recentAct ? `<div class="section-title">最近练习</div><div>${recentAct}</div>` : ''}
+    <div class="section-title">常见错误</div><p class="muted small">${topErrs}</p>`;
+  document.querySelectorAll('#dashboard-body [data-nav]').forEach(el => el.onclick = () => navigate(el.dataset.nav));
+
+  // 今日训练目标 + 推荐训练 + 当前弱项
+  renderGoalCard(d);
+  const weak = await api('/api/weakness').catch(() => null);
+  renderRecommend(d, weak);
+  renderConsoleWeak(weak);
+}
+function renderGoalCard(d) {
+  const el = $('goal-card'); if (!el) return;
+  const cDone = todayCount('corrections'), dDone = todayCount('drills');
+  const steps = [
+    {n: 1, b: '批改一篇作文', s: cDone > 0 ? `今日已完成 ${cDone} 篇` : '约 15 分钟 · 走三阶段批改', done: cDone > 0, go: 'correction'},
+    {n: 2, b: '做一次微练习', s: (d.drill_pending > 0) ? `还有 ${d.drill_pending} 题待复习` : '从真实错误复练', done: dDone > 0, go: 'weakness'},
+    {n: 3, b: '复习当前弱项', s: '对照高频错误自检一遍', done: false, go: 'weakness'},
+  ];
+  const doneCount = [cDone > 0, dDone > 0, false].filter(Boolean).length;
+  el.innerHTML = `<div class="goal-card">
+    <div class="console-head"><div><h3>今日训练目标</h3><p>${todayStamp()} · 每天 1 篇批改 + 1 次微练习，稳步升档</p></div>
+    <span class="badge" style="background:rgba(255,255,255,.22);color:#fff">${doneCount} / 3 步</span></div>
+    <div class="goal-track">${steps.map(s => `<div class="goal-step ${s.done ? 'done' : ''}" data-go="${s.go}" style="cursor:pointer">
+      <div class="g-dot">${s.done ? '✓' : s.n}</div><div><b>${esc(s.b)}</b><span>${esc(s.s)}</span></div></div>`).join('')}</div>
+  </div>`;
+  el.querySelectorAll('[data-go]').forEach(x => x.onclick = () => navigate(x.dataset.go));
+}
+function renderRecommend(d, weak) {
+  const el = $('console-recommend'); if (!el) return;
+  const recs = [];
+  if ((d.recent_submissions || []).length < 1) recs.push({t: '提交第一篇作文', s: '还没有批改记录，从一篇作文建立基线', go: 'correction', icon: '✎', c: ['var(--primary)', 'var(--primary-soft)']});
+  if (d.drill_pending > 0) recs.push({t: '清空待复习练习', s: `有 ${d.drill_pending} 道微练习等待复习`, go: 'weakness', icon: '◉', c: ['var(--warn)', 'var(--warn-bg)']});
+  if (d.completion_rate < 100) recs.push({t: '继续完成批改', s: `当前完成率 ${d.completion_rate}%`, go: 'correction', icon: '◫', c: ['var(--info)', 'var(--info-bg)']});
+  const top = (weak && weak.frequency_ranking && weak.frequency_ranking[0]);
+  if (top) recs.push({t: '攻克高频弱项', s: `「${esc(top.error_type)}」出现 ${top.count} 次`, go: 'weakness', icon: '◉', c: ['var(--bad)', 'var(--bad-bg)']});
+  recs.push({t: '练一个模板骨架', s: '把常用句型拼成可复用骨架', go: 'knowledge', icon: '❖', c: ['var(--good)', 'var(--good-bg)']});
+  el.innerHTML = recs.slice(0, 4).map(r => `<div class="list-item" data-go="${r.go}">
+      <div class="title"><span class="g-icon" style="display:inline-grid;width:24px;height:24px;border-radius:8px;place-items:center;font-size:13px;background:${r.c[1]};color:${r.c[0]};margin-right:8px">${r.icon}</span>${esc(r.t)}</div>
+      <div class="meta">${esc(r.s)}</div></div>`).join('') || '<p class="muted">暂无推荐。</p>';
+  el.querySelectorAll('[data-go]').forEach(x => x.onclick = () => navigate(x.dataset.go));
+}
+function renderConsoleWeak(weak) {
+  const el = $('console-weak'); if (!el) return;
+  if (!weak || !(weak.frequency_ranking || []).length) { el.innerHTML = '<div class="empty-state"><div class="e-icon">🌱</div>还没有批改记录，弱项会在批改后自动归纳。</div>'; return; }
+  const max = Math.max(1, ...weak.frequency_ranking.map(r => r.count));
+  el.innerHTML = weak.frequency_ranking.slice(0, 4).map(r => `<div class="list-item" style="cursor:default"><div class="title">${esc(r.error_type)}</div><div class="bar"><i style="width:${r.count / max * 100}%"></i></div><div class="meta">${r.count} 次</div></div>`).join('');
+  if (weak.summary && weak.summary.summary_zh) el.innerHTML += `<p class="muted small" style="margin-top:10px">${esc(weak.summary.summary_zh.slice(0, 80))}…</p>`;
+}
+
+// ---------- 真题 ----------
+let currentQuestion = null;
+document.querySelectorAll('#page-questions .page-tabs .tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('#page-questions .page-tabs .tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  const bank = t.dataset.qtab === 'bank';
+  $('qtab-bank').classList.toggle('hidden', !bank);
+  $('qtab-trend').classList.toggle('hidden', bank);
+  if (bank) loadQuestions(); else loadTrends();
+});
+async function loadQuestions() {
+  const section = $('q-section').value, year = $('q-year').value, q = $('q-search').value.trim();
+  const d = await api(`/api/questions?section=${section}&year=${year}&q=${encodeURIComponent(q)}`);
+  $('q-count').textContent = d.questions.length + ' 题';
+  $('q-list').innerHTML = d.questions.map(x => `
+    <div class="list-item" data-id="${x.id}">
+      <div class="title">${x.year} · ${x.section === 'A' ? '小作文' : '大作文'} · ${esc(x.topic_zh || '')}</div>
+      <div class="meta">${esc(x.id)} · ${x.essay_count} 篇范文 · ${x.verified ? '来源已核实' : '来源待核'}</div>
+    </div>`).join('') || '<p class="muted">没有匹配的题目。</p>';
+  document.querySelectorAll('#q-list .list-item').forEach(el => el.addEventListener('click', () => showQuestion(el.dataset.id)));
+}
+async function showQuestion(id) {
+  document.querySelectorAll('#q-list .list-item').forEach(e => e.classList.toggle('active', e.dataset.id === id));
+  const d = await api('/api/questions/' + encodeURIComponent(id));
+  currentQuestion = d;
+  const q = d.question;
+  $('q-detail').innerHTML = `
+    <div class="tagrow"><span class="tag">${q.year}</span><span class="tag">${q.section === 'A' ? 'A节 小作文' : 'B节 大作文'}</span><span class="tag">${esc(q.task_type)}</span>${d.submissions.length ? `<span class="badge ok">你的 ${d.submissions.length} 篇作文</span>` : ''}</div>
+    <div class="section-title">核心信息</div><div class="prose"><p>${esc(d.f1.core_message_zh)}</p></div>
+    <div class="section-title">必写要点</div><ul>${d.f1.required_points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    <div class="section-title">偏题陷阱</div><ul>${d.f1.deviation_traps.map(t => `<li><b>${esc(t.direction)}</b>：${esc(t.reason)}</li>`).join('')}</ul>
+    <div class="section-title">Directions 原文</div><div class="prompt-box">${esc(q.prompt_text || '（来源未给出完整原文）')}</div>
+    <p class="small"><a href="${esc(q.prompt_source_url || '#')}" target="_blank" rel="noreferrer">查看题目来源 ↗</a>${q.note ? ' · ' + esc(q.note) : ''}</p>
+    <div class="section-title">公开范文（${d.essays.length} 篇）</div>
+    ${d.essays.map(e => `<div class="list-item essay-item" data-essay="${e.id}" style="cursor:default">
+      <div class="title">${esc(e.source_name)} <span class="badge">${esc(e.band_claim)}</span></div>
+      <div class="meta">${esc(e.essay_text.slice(0, 110))}…</div>
+      <div class="toolbar" style="margin:8px 0 0"><button class="btn small primary" data-essay-view="${e.id}">查看并对比</button>
+      <a class="btn small ghost" href="${esc(e.source_url)}" target="_blank" rel="noreferrer">来源 ↗</a></div></div>`).join('')}
+    <div class="toolbar"><button class="btn ghost" id="q-to-correct">用这道题批改我的作文</button></div>`;
+  $('q-to-correct').onclick = async () => {
+    navigate('correction');
+    await loadQuestionOptions();
+    $('c-question').value = id;
+    await fillPrompt();
+  };
+  document.querySelectorAll('[data-essay-view]').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); openEssayModal(b.dataset.essayView); });
+}
+async function openEssayModalById(qid, essayId) {
+  const d = await api('/api/questions/' + encodeURIComponent(qid));
+  currentQuestion = d;
+  openEssayModal(essayId || (d.essays[0] && d.essays[0].id));
+}
+function openEssayModal(essayId) {
+  if (!currentQuestion) { toast('请先选择一道题目'); return; }
+  const essay = currentQuestion.essays.find(e => e.id === essayId);
+  if (!essay) { toast('未找到该范文'); return; }
+  const subs = currentQuestion.submissions || [];
+  const header = `<div class="tagrow"><span class="tag">${currentQuestion.question.year} 年</span><span class="tag">${esc(essay.source_name)}</span>
+    <span class="badge warn">${esc(essay.band_claim)}</span>
+    <a class="btn small ghost" href="${esc(essay.source_url)}" target="_blank" rel="noreferrer">来源 ↗</a></div>
+    <div class="modal-tabs"><button class="tab active" data-mtab="full">范文全文</button><button class="tab" data-mtab="compare">与我的作文对比${subs.length ? `（${subs.length}）` : ''}</button></div>`;
+  openModal('公开范文 · 阅读与对比', header + '<div id="modal-tab-body"></div>');
+  const showFull = () => {
+    setModal(header + `<div id="modal-tab-body"><div class="pane"><h4>范文全文（只读对照）</h4>
+      <div class="body">${esc(essay.essay_text)}</div>
+      <p class="muted small">该范文来自公开网页，来源未标注官方档次；仅用于对照，不作为可背诵答案。</p></div></div>`);
+    bindModalTabs();
+  };
+  const showCompare = () => {
+    if (!subs.length) {
+      setModal(header + `<div id="modal-tab-body"><div class="notice">这道题还没有你的批改记录。先提交一篇作文，就能在这里并排对比。</div>
+        <button class="btn primary" id="modal-go-correct">去提交我的作文</button></div>`);
+      $('modal-go-correct').onclick = async () => {
+        closeModal(); navigate('correction'); await loadQuestionOptions();
+        $('c-question').value = currentQuestion.question.id; await fillPrompt();
+      };
+      bindModalTabs();
+      return;
+    }
+    setModal(header + `<div id="modal-tab-body"><div class="toolbar">
+      <select id="modal-sub-select">${subs.map(s => `<option value="${s.id}">${esc(s.label || ('#' + s.id))}${s.band ? ' · ' + s.band + '档' : ''}</option>`).join('')}</select>
+      <button class="btn primary" id="modal-compare-run">生成对比</button></div><div id="modal-compare-result"><p class="muted">选择记录后点「生成对比」。</p></div></div>`);
+    $('modal-compare-run').onclick = () => renderModalCompare($('modal-sub-select').value, essay.id, header);
+    bindModalTabs();
+  };
+  function bindModalTabs() {
+    document.querySelectorAll('#modal .modal-tabs .tab').forEach(t => t.onclick = () => {
+      document.querySelectorAll('#modal .modal-tabs .tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      if (t.dataset.mtab === 'full') showFull(); else showCompare();
+    });
+  }
+  showFull();
+}
+async function renderModalCompare(sid, eid, header) {
+  $('modal-compare-result').innerHTML = '<p class="muted">对比生成中…</p>';
+  try {
+    const d = await api(`/api/compare?submission_id=${sid}&essay_id=${eid}`);
+    setModal(header + `<div id="modal-tab-body">${renderCompare(d)}</div>`);
+    document.querySelectorAll('#modal .modal-tabs .tab').forEach(t => t.onclick = () => {
+      document.querySelectorAll('#modal .modal-tabs .tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      if (t.dataset.mtab === 'full') openEssayModal(eid); else renderModalCompare(sid, eid, header);
+    });
+  } catch (e) { $('modal-compare-result').innerHTML = '<div class="notice">对比失败：' + esc(e.message) + '</div>'; }
+}
+async function loadTrends() {
+  const d = await api('/api/trends');
+  const max = Math.max(1, ...d.clusters.map(c => c.count));
+  $('trend-box').innerHTML = `
+    <div class="section-title">高频主题聚类（基于 40 道已核真题）</div>
+    ${d.clusters.map(c => `<div class="list-item" style="cursor:default"><div class="title">${esc(c.name)} · ${c.count} 次</div>
+      <div class="bar"><i style="width:${c.count / max * 100}%"></i></div><div class="meta">年份：${c.years.join('、')}</div></div>`).join('')}
+    <div class="section-title">逐年主题</div><div class="list" style="max-height:320px">${d.bank_by_year.map(y => `<div class="list-item" style="cursor:default"><div class="title">${y.year}</div>
+      <div class="meta">A：${esc(y.A || '-')} ｜ B：${esc(y.B || '-')}</div></div>`).join('')}</div>
+    <div class="section-title">既往对话中的趋势记录</div><div class="list" style="max-height:260px">${d.dialogue_trend.map(t => `<div class="list-item" style="cursor:default"><div class="title">${t.year} · ${esc(t.topic_zh)}</div>
+      <div class="meta">${esc(t.source_name)} · ${t.in_verified_bank ? '题库已覆盖' : '仅趋势参考'}</div></div>`).join('')}</div>
+    <div class="notice">${esc(d.note_zh)}</div>`;
+}
+
+// ---------- 批改 ----------
+async function loadQuestionOptions() {
+  const d = await api('/api/questions');
+  $('c-question').innerHTML = '<option value="">选择真题（可自动填入题目）</option>' + d.questions.map(q =>
+    `<option value="${q.id}">${q.year} · ${q.section === 'A' ? '小' : '大'} · ${esc(q.topic_zh || q.id)}</option>`).join('');
+  $('c-question').onchange = fillPrompt;
+}
+async function fillPrompt() {
+  const id = $('c-question').value;
+  if (!id) return;
+  const d = await api('/api/questions/' + encodeURIComponent(id));
+  $('c-prompt').value = d.question.prompt_text || '';
+  $('c-type').value = d.question.task_type;
+}
+$('c-fill').onclick = fillPrompt;
+$('c-clear').onclick = () => { ['c-prompt','c-essay','c-time-s','c-time-b','c-struggle'].forEach(i => $(i).value = ''); $('c-status').textContent = ''; $('c-results').innerHTML = '<div class="empty-state"><div class="e-icon">✍️</div><p style="margin:0 0 6px;font-weight:650">还没有批改结果</p><p class="muted small" style="margin:0">提交作文后，这里依次显示 STAGE A 合规校验 → STAGE B 多维批改 → STAGE C 档次与升档路径。</p></div>'; localStorage.removeItem('wb_draft_essay'); const wcEl = $('c-wordcount'); if (wcEl) wcEl.textContent = ''; };
+$('c-run').onclick = async () => {
+  const essay = $('c-essay').value.trim(), prompt = $('c-prompt').value.trim();
+  if (!essay || !prompt) { $('c-status').textContent = '请先填入题目与作文。'; return; }
+  $('c-status').textContent = '批改中…（配置 API 时三阶段分别调用，稍候）';
+  $('c-results').innerHTML = '';
+  try {
+    const qid = $('c-question').value || null;
+    const d = await post('/api/analyze', {
+      essay_text: essay, prompt_text: prompt, task_type: $('c-type').value, question_id: qid,
+      meta: {time_small_essay_min: Number($('c-time-s').value) || null,
+             time_large_essay_min: Number($('c-time-b').value) || null,
+             struggle_point_zh: $('c-struggle').value || null},
+    });
+    const r = d.result, s = r.stages;
+    let html = `<div class="card"><div class="card-head"><h3>批改结果</h3><span class="badge">${esc(r.engine)} · 记录 ${esc(d.label || ('#' + d.submission_id))}</span></div>`;
+    html += `<div class="stage ${s.A.compliant ? '' : 'halt'}"><h4>STAGE A · 合规校验 ${s.A.compliant ? '✓ 通过' : '✕ 未通过'}</h4>
+      <p>${esc(s.A.reason_zh)}</p><p class="muted small">词数 ${s.A.word_count} · 相关性 ${esc(s.A.relevance)} · 照搬片段 ${s.A.copied_spans.length} 处</p>
+      ${s.A.issues.length ? '<ul>' + s.A.issues.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : ''}</div>`;
+    if (!r.halted) {
+      const errs = s.B.error_list, grouped = {};
+      errs.forEach(e => { const k = e.paragraph_index || 1; (grouped[k] = grouped[k] || []).push(e); });
+      const hi = s.B.highlights || [];
+      html += `<div class="stage"><h4>STAGE B · 多维批改（${errs.length} 条错误/建议 · ${hi.length} 处亮点）</h4>
+        <div class="section-title">原文标注（按问题类型分色）</div>
+        ${legendHtml()}
+        <div class="compare-grid">
+          <div class="pane"><h4>我的作文 · 模型评价处已着色</h4>
+            <div class="body" id="c-annotated">${highlightAll(essay, [...highlightRules(errs), ...highlightRulesGood(hi)])}</div></div>
+          <div class="pane"><h4>错题本式建议（点击可定位原文）</h4>
+            ${errs.map(e => `<div class="err" data-locate="${esc(e.span)}" role="button" tabindex="0" title="点击定位到原文">
+              <span class="span">${esc(e.span)}</span>
+              ${dimTag(e)}
+              <span class="tag">${esc(e.error_type)}</span>
+              <div>建议：${esc(e.correction)}</div><div class="reason">${esc(e.reason_zh)}</div></div>`).join('') || '<p class="muted small">本次未发现需要修改的错误。</p>'}
+          </div>
+        </div>
+        ${hi.length ? `<div class="section-title">本篇亮点（已达最高档水准）</div>
+          ${hi.map(h => `<div class="err"><span class="span" style="background:var(--good-bg);color:var(--good)">${esc(h.span)}</span>
+            <span class="tag">${esc(h.label)}</span><div class="reason">${esc(h.reason_zh)}</div></div>`).join('')}` : ''}
+        <div class="section-title">按段落分组</div>`;
+      for (const [p, list] of Object.entries(grouped)) {
+        html += `<div class="section-title">第 ${p} 段</div>` + list.map(e => `
+          <div class="err"><span class="span">${esc(e.span)}</span> ${dimTag(e)}
+          <span class="tag">${esc(e.error_type)}</span>
+          <div>建议：${esc(e.correction)}</div><div class="reason">${esc(e.reason_zh)}</div></div>`).join('');
+      }
+      html += `</div><div class="stage"><h4>STAGE C · 档次判定</h4>
+        <div class="section-title">评分档次原文（先引用）</div><div class="rubric">${esc(s.C.rubric_quote)}</div>
+        <div class="section-title">作文证据句（可回溯）</div><ul>${s.C.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('')}</ul>
+        <div class="band">${s.C.band} 档 <span class="muted small">${esc(s.C.score_range)} · ${esc(s.C.within_band)}</span></div>
+        <div class="section-title">升档路径</div><ul>${s.C.upgrade_paths.map(u => `<li>${esc(u.action_zh)} → ${esc(u.expected_effect)}</li>`).join('')}</ul>
+        <p class="muted small">错误仅来自 STAGE B：${s.C.cross_check.errors_used_only_from_stage_b ? '是' : '否'}${r.fallback_reason ? ' · 回退原因：' + esc(r.fallback_reason) : ''}</p>
+        <div class="toolbar"><button class="btn ghost" id="to-compare">去独立对比页</button>
+        <button class="btn ghost" onclick="window.print()">打印/导出标注页</button>
+        ${qid ? '<button class="btn primary" id="modal-compare">在弹窗中对比范文</button>' : ''}</div></div>`;
+    }
+    html += '</div>';
+    $('c-results').innerHTML = html;
+    $('c-status').textContent = '完成';
+    bumpToday('corrections');
+    document.querySelectorAll('#c-results [data-locate]').forEach(el => {
+      const go = () => locateSpan(el.dataset.locate);
+      el.onclick = go;
+      el.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } };
+    });
+    const btn = $('to-compare');
+    if (btn) btn.onclick = () => { navigate('compare'); loadSubmissionOptions(d.submission_id); };
+    const mb = $('modal-compare');
+    if (mb) mb.onclick = () => { navigate('questions'); showQuestion(qid).then(() => {
+      const first = currentQuestion.essays[0]; if (first) openEssayModal(first.id); else toast('该题暂无范文');
+    }); };
+  } catch (e) { $('c-status').textContent = '失败：' + e.message; }
+};
+
+// ---------- 独立对比页 ----------
+async function loadSubmissionOptions(prefer) {
+  const d = await api('/api/submissions');
+  $('cmp-submission').innerHTML = '<option value="">选择一次批改记录</option>' + d.submissions.map(s =>
+    `<option value="${s.id}" ${String(s.id) === String(prefer) ? 'selected' : ''}>${esc(s.label || ('#' + s.id))} · ${s.word_count}词 · ${esc(s.status)}</option>`).join('');
+  $('cmp-submission').onchange = () => loadEssayOptions();
+  if (prefer) await loadEssayOptions();
+}
+async function loadEssayOptions() {
+  const sid = $('cmp-submission').value;
+  if (!sid) { $('cmp-essay').innerHTML = '<option value="">选择范文</option>'; return; }
+  const d = await api('/api/submissions/' + sid);
+  const qid = d.submission.question_id;
+  if (!qid) { $('cmp-essay').innerHTML = '<option value="">该记录未关联真题</option>'; return; }
+  const q = await api('/api/questions/' + qid);
+  $('cmp-essay').innerHTML = q.essays.map(e => `<option value="${e.id}">${esc(e.source_name)} · ${esc(e.band_claim)}</option>`).join('');
+}
+$('cmp-run').onclick = async () => {
+  const sid = $('cmp-submission').value, eid = $('cmp-essay').value;
+  if (!sid || !eid) { $('cmp-result').innerHTML = '<div class="card muted">请选择批改记录与范文。</div>'; return; }
+  const d = await api(`/api/compare?submission_id=${sid}&essay_id=${eid}`);
+  renderCompareView(d);
+};
+let lastCompare = null, compareMode = 'full';
+function renderCompareView(d) {
+  lastCompare = d;
+  $('cmp-result').innerHTML = compareMode === 'para' ? renderComparePara(d) : renderCompare(d);
+}
+function setCompareMode(m) {
+  compareMode = m;
+  $('cmp-mode-full').classList.toggle('active', m === 'full');
+  $('cmp-mode-para').classList.toggle('active', m === 'para');
+  if (lastCompare) renderCompareView(lastCompare);
+}
+function renderComparePara(d) {
+  const myHi = d.my_highlights || [];
+  const modelHi = d.model_highlights || [];
+  const myParas = (d.submission.essay_text || '').split(/\n\s*\n/).filter(s => s.trim());
+  const mdParas = (d.model_essay.essay_text || '').split(/\n\s*\n/).filter(s => s.trim());
+  const n = Math.max(myParas.length, mdParas.length);
+  const review = d.model_review || {};
+  return `
+    <div class="card"><div class="card-head"><h3>评分依据（先于对比展示）</h3><span class="badge">${d.band ?? '-'} 档</span></div>
+      <div class="rubric">${esc(d.rubric_quote || '（该记录未通过合规校验，暂无档次判定）')}</div>
+      ${d.evidence.length ? '<div class="section-title">证据句</div><ul>' + d.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('') + '</ul>' : ''}
+    </div>
+    ${legendHtml()}
+    <div class="card"><div class="card-head"><h3>段落对照</h3><span class="muted small">按空行分段 · 左我方 / 右范文</span></div>
+      ${Array.from({length: n}, (_, i) => `
+        <div class="para-row">
+          <div><div class="para-label">我的 · 第 ${i + 1} 段</div><div class="para-cell">${myParas[i] ? highlightAll(myParas[i], [...highlightRules(d.errors), ...highlightRulesGood(myHi)]) : '<span class="muted small">—</span>'}</div></div>
+          <div><div class="para-label">范文 · 第 ${i + 1} 段</div><div class="para-cell">${mdParas[i] ? highlightAll(mdParas[i], highlightRulesGood(modelHi)) : '<span class="muted small">—</span>'}</div></div>
+        </div>`).join('')}
+      ${review.structure_zh ? `<div class="section-title">范文结构点评</div><p class="muted small">${esc(review.structure_zh)}</p>` : ''}
+      ${review.learnable_zh ? `<div class="section-title">可迁移写法</div><p class="muted small">${esc(review.learnable_zh)}</p>` : ''}
+    </div>`;
+}
+function renderCompare(d) {
+  const myHi = d.my_highlights || [];
+  const modelHi = d.model_highlights || [];
+  const review = d.model_review || {};
+  return `
+    <div class="card"><div class="card-head"><h3>评分依据（先于对比展示）</h3><span class="badge">${d.band ?? '-'} 档</span></div>
+      <div class="rubric">${esc(d.rubric_quote || '（该记录未通过合规校验，暂无档次判定）')}</div>
+      ${d.evidence.length ? '<div class="section-title">证据句</div><ul>' + d.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('') + '</ul>' : ''}
+      ${(d.submission && d.submission.fallback_reason) ? `<div class="notice">该记录由本地规则引擎生成（模型结果未通过校验）：${esc(d.submission.fallback_reason)}</div>` : ''}
+    </div>
+    ${legendHtml()}
+    <div class="compare-grid">
+      <div class="pane"><h4>我的作文 <span class="badge warn">按问题类型分色</span></h4>
+        <div class="body">${highlightAll(d.submission.essay_text, [...highlightRules(d.errors), ...highlightRulesGood(myHi)])}</div>
+        <div class="section-title">问题清单</div>${(d.errors || []).map(e => `<div class="err"><span class="span">${esc(e.span)}</span> ${dimTag(e)}
+          <div>建议：${esc(e.correction)}</div><div class="reason">${esc(e.reason_zh)}</div></div>`).join('') || '<p class="muted small">未发现需要修改的问题。</p>'}
+        ${myHi.length ? `<div class="section-title">我的亮点</div>${myHi.map(h => `<div class="err"><span class="span" style="background:var(--good-bg);color:var(--good)">${esc(h.span)}</span>
+          <span class="tag">${esc(h.label)}</span><div class="reason">${esc(h.reason_zh)}</div></div>`).join('')}` : ''}
+      </div>
+      <div class="pane"><h4>公开范文 <span class="badge ok">亮点框选标绿</span></h4>
+        <p class="muted small">${esc(d.model_essay.source_name)} · ${esc(d.model_essay.band_claim)} · <a href="${esc(d.model_essay.source_url)}" target="_blank" rel="noreferrer">来源 ↗</a></p>
+        <div class="body">${highlightAll(d.model_essay.essay_text, highlightRulesGood(modelHi))}</div>
+        <div class="section-title">亮点清单（范文预评测）</div>${modelHi.map(f => `<div class="err"><span class="span" style="background:var(--good-bg);color:var(--good)">${esc(f.span)}</span> ${esc(f.label)}：${esc(f.reason_zh)}</div>`).join('') || '<p class="muted small">该范文尚未预评测，当前显示本地规则匹配到的亮点。</p>'}
+        ${review.structure_zh ? `<div class="section-title">范文结构点评</div><p class="muted small">${esc(review.structure_zh)}</p>` : ''}
+        ${review.learnable_zh ? `<div class="section-title">可迁移写法</div><p class="muted small">${esc(review.learnable_zh)}</p>` : ''}
+        ${review.note_zh ? `<p class="muted small">${esc(review.note_zh)}</p>` : ''}
+      </div>
+    </div>`;
+}
+$('cmp-deconstruct').onclick = async () => {
+  const eid = $('cmp-essay').value;
+  if (!eid) { toast('请先选择一篇范文'); return; }
+  const d = await api(`/api/essays/${encodeURIComponent(eid)}/deconstruct`);
+  const roleZh = {opening: '开头', body: '主体', closing: '结尾'};
+  openModal('范文拆解 · ' + esc(d.essay_id), d.paragraphs.map(p => `
+    <div class="section-title">第 ${p.index} 段 · ${roleZh[p.role] || p.role}</div>
+    ${p.sentences.map(s => `<div class="err">
+      <div>${esc(s.text)}</div>
+      <div class="reason">${s.features.length ? '功能：' + s.features.map(esc).join(' · ') : ''}${s.cohesive.length ? ' ｜ 衔接：' + s.cohesive.map(esc).join(' · ') : ''}</div>
+    </div>`).join('')}`).join('') + '<div class="notice">范文仅供拆解学习，不可整篇套用。</div>');
+};
+
+// ---------- 弱项 ----------
+async function loadWeakness() {
+  const d = await api('/api/weakness');
+  $('weak-engine').textContent = d.summary.engine === 'llm' ? '外部模型' : '本地规则';
+  const max = Math.max(1, ...d.frequency_ranking.map(r => r.count));
+  $('weak-ranking').innerHTML = d.frequency_ranking.map(r => `
+    <div class="list-item" style="cursor:default"><div class="title">${esc(r.error_type)} · ${r.count}</div><div class="bar"><i style="width:${r.count / max * 100}%"></i></div></div>`).join('') || '<p class="muted">暂无批改记录，先去作文批改提交一篇。</p>';
+  $('weak-summary').innerHTML = `<p>${esc(d.summary.summary_zh)}</p>
+    <div class="section-title">高频弱项</div><ul>${(d.summary.top_weaknesses || []).map(w => `<li><b>${esc(w.error_type)}</b>：${esc(w.advice_zh)}</li>`).join('')}</ul>
+    <div class="section-title">下周计划</div><ul>${(d.summary.next_week_plan_zh || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    ${d.llm_configured ? '' : '<div class="notice">未配置外部 API，当前为本地规则摘要。可在设置页接入自己的模型。</div>'}`;
+}
+
+// ---------- 练习 ----------
+let currentTemplate = null, currentTopic = null;
+let focusSeconds = 0, focusTimer = null;
+function renderFocus() {
+  const m = String(Math.floor(focusSeconds / 60)).padStart(2, '0');
+  const s = String(focusSeconds % 60).padStart(2, '0');
+  $('focus-timer').textContent = m + ':' + s;
+}
+$('focus-toggle').onclick = () => {
+  if (focusTimer) { clearInterval(focusTimer); focusTimer = null; $('focus-toggle').textContent = '继续'; }
+  else { focusTimer = setInterval(() => { focusSeconds++; renderFocus(); }, 1000); $('focus-toggle').textContent = '暂停'; }
+};
+$('focus-reset').onclick = () => { clearInterval(focusTimer); focusTimer = null; focusSeconds = 0; renderFocus(); $('focus-toggle').textContent = '开始'; };
+document.querySelectorAll('#practice-tabs .tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('#practice-tabs .tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('tab-template').classList.toggle('hidden', t.dataset.tab !== 'template');
+  $('tab-topic').classList.toggle('hidden', t.dataset.tab !== 'topic');
+  $('tab-f2').classList.toggle('hidden', t.dataset.tab !== 'f2');
+});
+async function loadTemplate() {
+  const d = await api('/api/templates');
+  currentTemplate = d.templates[Math.floor(Math.random() * d.templates.length)];
+  $('tpl-box').innerHTML = `<div class="pattern">${esc(currentTemplate.pattern)}</div>
+    <p class="muted small">功能：${esc(currentTemplate.function_en)} · 话题：${esc(currentTemplate.topic_hint)} · 层级：${esc(currentTemplate.tier)}${currentTemplate.source ? ' · 来源：' + esc(currentTemplate.source) : ''}</p>
+    <p>${esc(currentTemplate.usage_zh)}</p><p class="muted small">示例（仅参考，不要照抄）：${esc(currentTemplate.example)}</p>`;
+}
+$('tpl-next').onclick = loadTemplate;
+$('tpl-submit').onclick = async () => {
+  const text = $('tpl-input').value.trim();
+  if (!text) { toast('请先补全句子'); return; }
+  const d = await post('/api/practice/template', {template: currentTemplate, user_text: text, topic_zh: currentTemplate.topic_hint});
+  $('tpl-feedback').innerHTML = `<div class="result-box"><b>${d.feedback.verdict === 'ok' ? '通过' : '需要改写'}</b> <span class="badge">${esc(d.feedback.engine)}</span>
+    <p>${esc(d.feedback.suggestions_zh)}</p>${d.feedback.improved_en ? `<p class="muted small">参考改写：${esc(d.feedback.improved_en)}</p>` : ''}</div>`;
+};
+async function loadRandomTopic() {
+  const d = await api('/api/topics/random?section=' + $('topic-section').value);
+  currentTopic = d.topic;
+  $('topic-box').innerHTML = `<div class="pattern">${esc(currentTopic.title_zh)}</div>
+    <p class="muted small">来源：${esc(currentTopic.source)} · ${esc((currentTopic.keywords_en || []).join(' / '))}</p>`;
+  $('topic-result').innerHTML = '';
+}
+$('topic-next').onclick = loadRandomTopic;
+$('topic-section').onchange = loadRandomTopic;
+$('topic-submit').onclick = async () => {
+  const text = $('topic-input').value.trim();
+  if (!text) { toast('请先写你的练习'); return; }
+  const d = await post('/api/practice/topic', {topic_id: currentTopic.id, user_text: text});
+  $('topic-result').innerHTML = `<div class="result-box"><b>该主题内容建议</b> <span class="badge">${esc(d.engine || 'local-rule')} · 不打分</span>
+    <p>${esc(d.content_zh)}</p>
+    ${(d.bullets || []).length ? '<div class="section-title">内容切入角度</div><ul>' + d.bullets.map(b => `<li>${esc(b)}</li>`).join('') + '</ul>' : ''}
+    ${d.note_zh ? `<p class="muted small">${esc(d.note_zh)}</p>` : ''}
+    <p class="muted small">本练习不批改打分。${d.history.length} 条历史输入已保存。</p>
+    <div class="section-title">你过往的输入</div>${d.history.map(h => `<div class="list-item" style="cursor:default"><div class="meta">${esc(h.created_at.slice(0,16))}</div><div>${esc(h.user_text.slice(0, 200))}</div></div>`).join('')}</div>`;
+};
+
+// ---------- F2 功能句构建 ----------
+$('f2-submit').onclick = async () => {
+  const topic_core = $('f2-topic').value.trim();
+  const functional_sentence = $('f2-sentence').value.trim();
+  const paragraph_function = $('f2-func').value;
+  if (!functional_sentence) { toast('请先填写功能句'); return; }
+  $('f2-submit').textContent = '构建中…';
+  try {
+    const d = await post('/api/f2', {topic_core, functional_sentence, paragraph_function});
+    const r = d.result;
+    const badge = r.match === 'match' ? '<span class="badge ok">match</span>'
+      : (r.match === 'mismatch' ? '<span class="badge warn">mismatch</span>' : '<span class="badge info">marginal</span>');
+    $('f2-result').innerHTML = `<div class="result-box"><b>匹配度</b> ${badge} <span class="badge">${esc(r.engine)}</span>
+      <p class="muted small">${esc(r.match_reason_zh)}</p>
+      ${(r.detail_directions || []).map(d => `<div class="list-item" style="cursor:default"><div class="title">${esc(d.direction_type)} · ${esc(d.usage_flag)}</div>
+        <div class="muted small">${esc(d.direction_desc_zh)}</div>
+        <div class="pattern small">${esc(d.min_risk_en)}</div>
+        ${d.upgrade_en ? `<div class="pattern small">▲ ${esc(d.upgrade_en)}</div>` : ''}
+        <div class="muted small">${esc(d.collocation_check_zh)}</div></div>`).join('')}</div>`;
+  } catch (e) { toast(e.message); }
+  finally { $('f2-submit').textContent = '构建细节方向'; }
+};
+
+// ---------- F6 模考复盘 ----------
+async function loadMockReview() {
+  const el = $('mock-list');
+  el.innerHTML = '<p class="muted">加载中…</p>';
+  try {
+    const d = await api('/api/mock-review');
+    const subs = d.submissions || [];
+    if (!subs.length) { el.innerHTML = '<p class="muted">暂无记录：请先在「作文批改」页填写大作文用时或纠结环节并提交。</p>'; return; }
+    el.innerHTML = subs.map(s => {
+      const has = s.f6 && s.f6.time_allocation;
+      return `<div class="list-item" data-sid="${s.id}" style="cursor:pointer"><div class="title">${esc(s.label || s.title || ('记录#' + s.id))}</div>
+        <div class="meta">用时 ${s.meta.time_large_essay_min != null ? s.meta.time_large_essay_min + ' 分' : '未填'} · 纠结 ${esc(s.meta.struggle_point_zh || '未填')} ${has ? '· 已复盘' : ''}</div></div>`;
+    }).join('');
+    el.querySelectorAll('.list-item').forEach(li => li.onclick = () => analyzeMock(li.dataset.sid));
+  } catch (e) { el.innerHTML = '<p class="muted">' + esc(e.message) + '</p>'; }
+}
+async function analyzeMock(sid) {
+  $('mock-result').innerHTML = '<p class="muted">生成复盘中…</p>';
+  $('mock-next').innerHTML = '<p class="muted">生成复盘中…</p>';
+  try {
+    const d = await post('/api/mock-review', {submission_id: Number(sid)});
+    const f = d.f6;
+    $('mock-engine').textContent = f.engine === 'llm' ? '外部模型' : '本地规则';
+    $('mock-result').innerHTML = `
+      <div class="stage"><h4>用时分配</h4>
+        <p class="muted small">${esc(f.time_allocation.note_zh)}</p>
+        <p><span class="badge ${f.time_allocation.within_range ? 'ok' : 'warn'}">${f.time_allocation.within_range ? '在建议区间内' : '超时 / 偏快'}</span></p></div>
+      <div class="stage"><h4>纠结代价</h4>
+        <p class="muted small">${esc(f.struggle_cost.reason_zh)}（${f.struggle_cost.worth_it ? '值得投入' : '性价比存疑'}）</p>
+        ${(f.struggle_cost.trade_off_error_ids || []).length ? `<p class="muted small">关联错误：${f.struggle_cost.trade_off_error_ids.map(esc).join('、')}</p>` : ''}</div>
+      <div class="stage"><h4>下轮硬规则</h4><p><b>${esc(f.hard_rule_next_round)}</b></p></div>`;
+    $('mock-next').innerHTML = `
+      <p class="muted small">${esc(f.hard_rule_next_round)}</p>
+      <div class="toolbar" style="margin-top:12px">
+        <button class="btn primary" data-go="weakness">去做微练习</button>
+        <button class="btn ghost" data-go="correction">再写一篇</button>
+      </div>`;
+    document.querySelectorAll('#mock-next [data-go]').forEach(b => b.onclick = () => navigate(b.dataset.go));
+  } catch (e) { $('mock-result').innerHTML = '<p class="muted">' + esc(e.message) + '</p>'; $('mock-next').innerHTML = ''; }
+}
+
+// ---------- 表达框架 ----------
+let knowledge = null, currentChallenge = null;
+const TAG_COLORS = [
+  ['var(--primary)', 'var(--primary-soft)'], ['var(--accent)', 'var(--accent-soft)'],
+  ['#c26b2c', '#fff1e4'], ['#3b82c4', '#e8f3ff'], ['#a05bbd', '#f7ebff'],
+  ['#19877a', '#e5f8f6'], ['#b57a1c', '#fff7e5'], ['#65718c', '#eef1f7'],
+];
+async function loadKnowledge() {
+  if (!knowledge) {
+    knowledge = await api('/api/knowledge');
+    renderTags();
+    $('knowledge-source').textContent = `${knowledge.source.title} · 导入于 ${knowledge.imported_at} · ${knowledge.source.url}`;
+    $('knowledge-official').textContent = knowledge.official_note_zh || '';
+  }
+  if (!sentenceBank) { sentenceBank = await api('/api/sentence-bank'); renderSentencePatterns(); }
+}
+function renderSentencePatterns() {
+  const patterns = (sentenceBank && sentenceBank.sentence_patterns) || [];
+  const filter = $('sp-filter').value;
+  const kw = ($('sp-search').value || '').trim().toLowerCase();
+  let list = filter ? patterns.filter(p => p.section === filter) : patterns;
+  if (kw) list = list.filter(p => [p.pattern, p.function_zh, p.scene_zh, p.fill_guide_zh, p.example].some(v => (v || '').toLowerCase().includes(kw)));
+  const LIMIT = 10;
+  const shown = list.slice(0, LIMIT);
+  const row = (p) => `
+    <div class="list-item" style="cursor:pointer" title="点击复制句型">
+      <div class="meta">${esc(p.section)} · ${esc(p.function_zh)} · ${esc(p.source || '')}</div>
+      <div class="title sp-pattern" data-pat="${esc(p.pattern)}">${esc(p.pattern)}</div>
+      ${p.example ? `<div class="muted small">例：${esc(p.example)}</div>` : ''}
+      ${p.fill_guide_zh ? `<div class="muted small">填充：${esc(p.fill_guide_zh)}</div>` : ''}
+      ${p.scene_zh ? `<div class="muted small">场景：${esc(p.scene_zh)}</div>` : ''}
+    </div>`;
+  $('sentence-patterns').innerHTML = (shown.length ? shown.map(row).join('') : '<p class="muted">没有匹配的句型。</p>')
+    + (list.length > LIMIT
+      ? `<button class="btn ghost small" id="sp-more" style="margin-top:4px">展开全部 ${list.length} 条</button>
+         <span class="muted small" style="margin-left:8px">已显示 ${shown.length} 条</span>`
+      : (list.length ? `<p class="muted small">共 ${list.length} 条</p>` : ''));
+  const more = $('sp-more');
+  if (more) more.onclick = () => { $('sentence-patterns').innerHTML = list.map(row).join(''); bindSpPattern(); };
+  bindSpPattern();
+}
+function bindSpPattern() {
+  document.querySelectorAll('.sp-pattern').forEach(el => el.onclick = () => {
+    const txt = el.dataset.pat;
+    navigator.clipboard.writeText(txt).then(() => toast('已复制句型')).catch(() => toast('复制失败'));
+  });
+}
+$('sp-filter').onchange = renderSentencePatterns;
+$('sp-search').oninput = renderSentencePatterns;
+function renderTags() {
+  const groups = knowledge.expression_groups || [];
+  $('expr-tags').innerHTML = groups.map((g, i) => {
+    const c = TAG_COLORS[i % TAG_COLORS.length];
+    return `<button class="expr-tag" data-group="${i}" style="--tag-color:${c[0]};--tag-soft:${c[1]}">
+      <b>${esc(g.topic_zh)}</b><small>${g.llm_generated ? '模型整理' : '对话沉淀'}</small><br>
+      <span class="expr-count">${(g.items || []).length} 条 · T4</span></button>`;
+  }).join('') || '<p class="muted">暂无标签，可点「添加标签」由模型整理。</p>';
+  document.querySelectorAll('#expr-tags .expr-tag').forEach(el => el.onclick = () => openExprModal(groups[Number(el.dataset.group)]));
+}
+function openExprModal(g) {
+  if (!g) return;
+  openModal('高级表达 · ' + g.topic_zh, `<div class="tagrow"><span class="tag">${(g.items || []).length} 条</span><span class="tag">${esc(g.source || (g.llm_generated ? 'llm_generated' : '项目标签库'))}</span><button class="btn ghost small" id="expr-recite-toggle">背诵卡：隐藏英文</button></div>
+    ${g.note_zh ? `<div class="notice">${esc(g.note_zh)}</div>` : ''}
+    ${(g.items || []).map(x => `<div class="expr-row"><div class="expr-en">${esc(x.en)}</div>
+      <div class="expr-meta"><span class="tag">${esc(x.level || 'T4')}</span><span class="tag">${esc(x.register || '书面')}</span>${x.recommended ? '<span class="badge ok">推荐</span>' : ''}</div>
+      <div class="muted small">${esc(x.zh)} · ${esc(x.note)}</div></div>`).join('')}
+    <div class="notice">仅作表达参考，不要整段背诵；搭配自然度须结合具体语境判断。</div>`);
+  const btn = $('expr-recite-toggle');
+  let hidden = false;
+  if (btn) btn.onclick = () => {
+    hidden = !hidden;
+    document.querySelectorAll('#modal-body .expr-en').forEach(el => el.classList.toggle('recite-hidden', hidden));
+    btn.textContent = hidden ? '背诵卡：显示英文' : '背诵卡：隐藏英文';
+  };
+}
+$('expr-add-toggle').onclick = () => { $('expr-add-form').classList.toggle('hidden'); if (!$('expr-add-form').classList.contains('hidden')) $('expr-topic-input').focus(); };
+$('expr-add-cancel').onclick = () => { $('expr-add-form').classList.add('hidden'); $('expr-add-status').textContent = '由外部模型实时整理，结果标注来源；不会覆盖已有标签。'; };
+$('expr-add-confirm').onclick = async () => {
+  const topic = $('expr-topic-input').value.trim();
+  if (!topic) { $('expr-add-status').textContent = '请先输入标签名。'; return; }
+  $('expr-add-status').textContent = '正在调用模型整理…';
+  try {
+    const d = await post('/api/expressions/generate', {topic_zh: topic});
+    knowledge = null;
+    await loadKnowledge();
+    $('expr-add-form').classList.add('hidden');
+    $('expr-topic-input').value = '';
+    toast('已添加标签：' + d.group.topic_zh);
+    openExprModal(d.group);
+  } catch (e) { $('expr-add-status').textContent = '添加失败：' + e.message; }
+};
+async function loadErrorBook() {
+  const d = await api('/api/error-book');
+  $('static-corr-list').innerHTML = (d.static_corrections || []).map(c => `
+    <div class="list-item" style="cursor:default"><div class="title">${esc(c.original)} <span class="badge warn">${esc(c.verdict)}</span></div>
+    <ul>${(c.issues || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+    <div class="muted small">推荐：${(c.corrected || []).map(esc).join(' ｜ ')}</div>
+    <div class="muted small">${esc(c.note_zh)}</div></div>`).join('');
+  const max = Math.max(1, ...d.ranking.map(r => r.count));
+  $('errorbook-summary').innerHTML = `<div class="section-title">我的错误类型分布（${d.items.length} 条）</div>
+    ${d.ranking.map(r => `<div class="list-item" style="cursor:default"><div class="title">${esc(r.error_type)} · ${r.count}</div><div class="bar"><i style="width:${r.count / max * 100}%"></i></div></div>`).join('') || '<div class="notice">还没有批改记录，先去作文批改提交一篇。</div>'}`;
+  const grouped = {};
+  d.items.forEach(i => { (grouped[i.error_type] = grouped[i.error_type] || []).push(i); });
+  $('errorbook-list').innerHTML = Object.entries(grouped).map(([type, items]) => `
+    <details class="guide-tip" open><summary><b>${esc(type)}</b> · ${items.length} 条</summary>
+      ${items.slice(0, 12).map(i => `<div class="err"><div class="muted small">${esc(i.label || ('记录 #' + i.submission_id))}</div>
+        <div>${highlightAll(i.sentence || i.span, [{span: i.span, cls: 'bad'}])}</div>
+        <div class="reason">建议：${esc(i.correction)} ｜ ${esc(i.reason_zh)}</div></div>`).join('')}
+      ${items.length > 12 ? `<p class="muted small">仅展示最近 12 条。</p>` : ''}
+    </details>`).join('');
+}
+let currentDrill = null;
+async function loadDrill() {
+  const d = await api('/api/drill');
+  currentDrill = d.drill;
+  $('drill-input').value = '';
+  $('drill-result').innerHTML = '';
+  $('drill-box').innerHTML = `<div class="tagrow"><span class="badge">${currentDrill.kind === 'connector' ? '连接词选择' : '改错'}</span><span class="tag">${esc(currentDrill.error_type || '')}</span></div>
+    <p style="white-space:pre-wrap;margin:8px 0 4px">${esc(currentDrill.prompt_zh)}</p>
+    ${currentDrill.options ? '<div class="tagrow">' + currentDrill.options.map(o => `<span class="tag">${esc(o)}</span>`).join('') + '</div>' : ''}
+    <p class="muted small">真实错误样本 ${currentDrill.sample_count || 0} 条；不足时以连接词题兜底，不虚构能力分。</p>`;
+  await loadDrillHistory();
+}
+async function loadDrillHistory() {
+  const d = await api('/api/drill/history');
+  $('drill-history').innerHTML = d.history.length ? d.history.map(h => `
+    <div class="list-item" style="cursor:default"><div class="meta">${esc(h.created_at.slice(0,16))} · ${esc(h.topic_id || '')}</div>
+      <div>作答：${esc(h.user_text)}</div>
+      <div class="reason">${esc(h.feedback.suggestions_zh || '')} ｜ <span class="badge ${h.feedback.mastery === '掌握' ? 'ok' : 'warn'}">${esc(h.feedback.mastery)}</span></div></div>`).join('')
+    : '<p class="muted small">暂无记录。提交一次后会出现在这里。</p>';
+}
+$('drill-next').onclick = () => loadDrill().catch(e => toast('抽题失败：' + e.message));
+$('drill-submit').onclick = async () => {
+  const answer = $('drill-input').value.trim();
+  if (!answer) { toast('请先作答'); return; }
+  if (!currentDrill) { toast('请先点「换一题」'); return; }
+  $('drill-result').innerHTML = '<p class="muted">批改中…</p>';
+  try {
+    const d = await post('/api/drill/submit', {drill_id: currentDrill.id, answer});
+    const f = d.feedback;
+    $('drill-result').innerHTML = `<div class="result-box"><b>${f.verdict === 'ok' ? '回答正确' : '需要复习'}</b> <span class="badge ${f.mastery === '掌握' ? 'ok' : 'warn'}">${esc(f.mastery)}</span>
+      ${f.improved_en ? `<div class="section-title">参考答案</div><div class="prompt-box">${esc(f.improved_en)}</div>` : ''}
+      <p>${esc(f.suggestions_zh)}</p></div>`;
+    bumpToday('drills');
+    await loadDrillHistory();
+  } catch (e) { $('drill-result').innerHTML = '<div class="notice">提交失败：' + esc(e.message) + '</div>'; }
+};
+
+let sentenceBank = null, buildCurrentId = null;
+const BUILD_POS = {opening: '开头', body: '主体', closing: '结尾'};
+const BUILD_VARIANTS = {
+  A: [['', '通用书信'], ['Letter', '书信'], ['Notice', '通知/告示']],
+  B: [['', '通用'], ['Cartoon', '图画作文'], ['Chart', '图表作文']]
+};
+function buildVariantOptions() {
+  const section = $('build-section').value;
+  $('build-variant').innerHTML = (BUILD_VARIANTS[section] || []).map(v => `<option value="${v[0]}">${v[1]}</option>`).join('');
+}
+async function loadBuild() {
+  if (!sentenceBank) sentenceBank = await api('/api/sentence-bank');
+  buildVariantOptions();
+  await loadBuildList();
+  renderBuild();
+}
+async function loadBuildList() {
+  const d = await api('/api/templates/custom');
+  $('build-versions').innerHTML = '<option value="">我的模板…</option>' + d.templates.map(t =>
+    `<option value="${t.id}">${esc(t.name)} · ${esc(t.section)}${t.variant ? '/' + esc(t.variant) : ''}</option>`).join('');
+}
+function buildBlocks() {
+  const section = $('build-section').value;
+  return (sentenceBank.build_blocks || []).filter(b => b.section === section);
+}
+function renderBuild() {
+  const blocks = buildBlocks();
+  if (!blocks.length) { $('build-slots').innerHTML = '<div class="notice">句型库尚未就绪，请稍后重试。</div>'; return; }
+  const posMeta = {opening: '点题 · 表明立场', body: '论证 · 展开细节', closing: '总结 · 升华'};
+  $('build-slots').innerHTML = Object.keys(BUILD_POS).map(pos => {
+    const group = blocks.filter(b => b.position === pos);
+    if (!group.length) return '';
+    const shared = pos !== 'body';
+    const first = group[0];
+    const cands = group.map((b, i) => `<button class="cand-chip${i === 0 ? ' selected' : ''}" draggable="true" data-pos="${pos}" data-idx="${i}" data-tpl="${esc(b.template)}" title="点击填入 · 拖动排序">${esc(b.function_zh)}</button>`).join('');
+    return `<div class="build-slot" data-pos="${pos}" id="slot-${pos}">
+      <div class="card-head" style="margin-bottom:8px"><h4><span class="slot-drag" title="段落步骤">⠿</span>${BUILD_POS[pos]}</h4><span class="badge ${shared ? 'info' : 'warn'}">${shared ? '共用位' : '专属位'}</span></div>
+      <p class="muted small" style="margin:0 0 4px">${posMeta[pos]} · 适用：${esc(first.scene_zh)}</p>
+      <p class="muted small" style="margin:0 0 8px">填充：${esc(first.fill_guide_zh)}</p>
+      <div class="tagrow" style="margin-bottom:8px" data-chipgroup="${pos}">${cands}</div>
+      <textarea class="build-fill" data-pos="${pos}" rows="3">${esc(first.template)}</textarea>
+    </div>`;
+  }).join('');
+  bindBuildChips();
+  document.querySelectorAll('.build-fill').forEach(ta => ta.oninput = refreshBuildPreview);
+  refreshBuildPreview();
+  // 步骤导航：点击滚动定位并高亮
+  document.querySelectorAll('#build-steps .step-item').forEach(st => st.onclick = () => {
+    const slot = $('slot-' + st.dataset.step);
+    if (slot) slot.scrollIntoView({behavior: 'smooth', block: 'center'});
+    document.querySelectorAll('#build-steps .step-item').forEach(x => x.classList.remove('active'));
+    st.classList.add('active');
+  });
+}
+function bindBuildChips() {
+  document.querySelectorAll('.cand-chip').forEach(ch => {
+    ch.onclick = () => {
+      const ta = $('build-slots').querySelector(`.build-fill[data-pos="${ch.dataset.pos}"]`);
+      if (ta) { ta.value = ch.dataset.tpl; refreshBuildPreview(); }
+      document.querySelectorAll(`.cand-chip[data-pos="${ch.dataset.pos}"]`).forEach(c => c.classList.remove('selected'));
+      ch.classList.add('selected');
+    };
+    ch.addEventListener('dragstart', e => { e.dataTransfer.effectAllowed = 'move'; ch.classList.add('dragging'); });
+    ch.addEventListener('dragend', () => ch.classList.remove('dragging'));
+    ch.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
+    ch.addEventListener('drop', e => {
+      e.preventDefault();
+      const src = document.querySelector('.cand-chip.dragging');
+      const group = ch.parentElement;
+      if (!src || src === ch || src.dataset.pos !== ch.dataset.pos) return;
+      const rect = ch.getBoundingClientRect();
+      group.insertBefore(src, (e.clientX > rect.left + rect.width / 2) ? ch.nextSibling : ch);
+      [...group.children].forEach((c, i) => c.dataset.idx = i);
+    });
+  });
+}
+function buildSlotsText() {
+  const out = {};
+  Object.keys(BUILD_POS).forEach(pos => {
+    const ta = $('build-slots').querySelector(`.build-fill[data-pos="${pos}"]`);
+    out[pos] = ta ? ta.value.trim() : '';
+  });
+  return out;
+}
+function refreshBuildPreview() {
+  const slots = buildSlotsText();
+  const text = ['opening', 'body', 'closing'].map(pos => slots[pos]).filter(Boolean).join('\n\n');
+  $('build-preview').textContent = text || '（先选择并填充各段句型）';
+  const wc = text ? text.split(/\s+/).filter(Boolean).length : 0;
+  const checks = [];
+  ['opening', 'body', 'closing'].forEach(pos => { if (!slots[pos]) checks.push({level: 'error', msg: BUILD_POS[pos] + '段为空'}); });
+  if (text && text.includes('___')) checks.push({level: 'warning', msg: '仍存在未填充槽位 ___'});
+  if (slots.body && !/(Moreover|Furthermore|Besides|However|Therefore|In addition|What'?s more|Meanwhile)/i.test(slots.body)) {
+    checks.push({level: 'suggestion', msg: '主体段建议加入衔接/递进表达'});
+  }
+  $('build-check').innerHTML = `<div class="muted small">词数 ${wc}</div>` + (checks.length ? checks.map(c =>
+    `<div class="notice" style="margin:6px 0;border-left-color:${c.level === 'error' ? 'var(--bad)' : c.level === 'warning' ? 'var(--warn)' : 'var(--accent)'}">${c.level === 'error' ? '错误' : c.level === 'warning' ? '提醒' : '建议'}：${esc(c.msg)}</div>`).join('')
+    : '<div class="muted small">体检通过：无空槽、无未填充占位符。</div>');
+}
+function resetExclusiveSlots() {
+  const group = buildBlocks().filter(b => b.position === 'body');
+  if (group.length) {
+    const ta = $('build-slots').querySelector('.build-fill[data-pos="body"]');
+    if (ta) ta.value = group[0].template;
+  }
+  refreshBuildPreview();
+}
+async function saveBuildTemplate() {
+  const name = $('build-name').value.trim();
+  if (!name) { toast('请先填写模板名'); return; }
+  const d = await post('/api/templates/custom', {
+    id: buildCurrentId, name, section: $('build-section').value, variant: $('build-variant').value, slots: buildSlotsText(),
+  });
+  buildCurrentId = d.id;
+  toast('已保存模板 ' + d.name + (d.new_version ? '（生成新版本）' : ''));
+  await loadBuildList();
+  $('build-versions').value = d.id;
+}
+async function loadBuildTemplate() {
+  const id = $('build-versions').value;
+  if (!id) { toast('请先选择一个模板'); return; }
+  if (!sentenceBank) sentenceBank = await api('/api/sentence-bank');
+  const t = await api('/api/templates/custom/' + encodeURIComponent(id));
+  buildCurrentId = t.id;
+  $('build-name').value = t.name || '';
+  $('build-section').value = t.section || 'B';
+  buildVariantOptions();
+  $('build-variant').value = t.variant || '';
+  renderBuild();
+  const slots = t.slots || {};
+  Object.keys(BUILD_POS).forEach(pos => {
+    const ta = $('build-slots').querySelector(`.build-fill[data-pos="${pos}"]`);
+    if (ta && slots[pos]) ta.value = slots[pos];
+  });
+  refreshBuildPreview();
+  if (t.versions && t.versions.length) toast('该模板有 ' + t.versions.length + ' 个历史版本，当前载入最新');
+}
+$('build-section').onchange = () => { buildVariantOptions(); if (sentenceBank) { renderBuild(); loadBuildList(); } };
+$('build-variant').onchange = () => { if (sentenceBank) resetExclusiveSlots(); };
+$('build-reset').onclick = () => { if (sentenceBank) renderBuild(); };
+$('build-save').onclick = saveBuildTemplate;
+$('build-restore').onclick = loadBuildTemplate;
+$('build-new').onclick = () => { buildCurrentId = null; $('build-name').value = ''; if (sentenceBank) renderBuild(); };
+$('build-copy').onclick = () => {
+  const text = $('build-preview').textContent;
+  if (!text || text.startsWith('（')) { toast('请先拼装出内容'); return; }
+  navigator.clipboard.writeText(text).then(() => toast('已复制拼装结果')).catch(() => toast('复制失败，请手动选择复制'));
+};
+async function loadSelfTestChallenge() {
+  const d = await api('/api/self-test/challenge');
+  currentChallenge = d.challenge;
+  $('st-input').value = '';
+  $('st-result').innerHTML = '';
+  const roleZh = {opening: '开头点题', body: '主体描述', closing: '结尾升华'}[currentChallenge.role] || '关键描述';
+  $('st-challenge').innerHTML = `<div class="tagrow"><span class="badge">最高档行文关键描述</span><span class="tag">${esc(roleZh)}</span><span class="tag">${esc(currentChallenge.hint)}</span></div>
+    <h3 style="margin:10px 0 4px">${esc(currentChallenge.prompt_zh)}</h3>
+    <p class="muted small">题目编号 ${esc(currentChallenge.id)} · 参考句只用于对照，写出你自己的一句即可</p>`;
+  await loadSelfTestHistory();
+}
+async function loadSelfTestHistory() {
+  const d = await api('/api/self-test/history');
+  $('st-history').innerHTML = d.history.length ? d.history.map(h => `
+    <div class="list-item"><div class="meta">${esc(h.created_at.slice(0,16))} · ${esc(h.description_id || '')}</div>
+      <div class="title">${esc(h.prompt_zh || '关键描述练习')}</div>
+      <div>我的句子：${esc(h.user_text)}</div>
+      <div class="reason">${h.feedback && h.feedback.improved_en ? '建议：' + esc(h.feedback.improved_en) : esc((h.feedback && h.feedback.suggestions_zh) || '')}</div>
+    </div>`).join('') : '<p class="muted small">暂无记录。提交一次检测后会自动出现在这里。</p>';
+}
+$('st-next').onclick = async () => { try { await loadSelfTestChallenge(); } catch (e) { toast('抽题失败：' + e.message); } };
+$('st-submit').onclick = async () => {
+  const text = $('st-input').value.trim();
+  if (!text) { toast('请先写出你的翻译'); return; }
+  if (!currentChallenge) { toast('请先点「换一题」抽取题目'); return; }
+  $('st-result').innerHTML = '<p class="muted">检测中…</p>';
+  try {
+    const d = await post('/api/self-test/submit', {challenge_id: currentChallenge.id, user_text: text});
+    const f = d.feedback;
+    $('st-result').innerHTML = `<div class="result-box"><b>${f.verdict === 'ok' ? '表达通过' : '需要改写'}</b> <span class="badge">${esc(f.engine || 'local-rule')} · 不打分</span>
+      ${(f.issues || []).length ? '<div class="section-title">发现的问题</div><ul>' + f.issues.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : ''}
+      ${f.improved_en ? `<div class="section-title">参考改法</div><div class="prompt-box">${esc(f.improved_en)}</div>` : ''}
+      <p>${esc(f.suggestions_zh)}</p>
+      ${(f.notes || []).length ? `<p class="muted small">说明：${f.notes.map(esc).join('；')}</p>` : ''}
+      ${(f.references || []).length ? `<div class="section-title">本题参考表达</div><ul>${f.references.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+      ${f.fallback_reason ? `<p class="muted small">回退原因：${esc(f.fallback_reason)}</p>` : ''}</div>`;
+    await loadSelfTestHistory();
+  } catch (e) { $('st-result').innerHTML = '<div class="notice">检测失败：' + esc(e.message) + '</div>'; }
+};
+document.querySelectorAll('#k-tabs .tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('#k-tabs .tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  document.querySelectorAll('.ktabpane').forEach(p => p.classList.add('hidden'));
+  $('ktab-' + t.dataset.ktab).classList.remove('hidden');
+  if (t.dataset.ktab === 'build') loadBuild().catch(e => toast(e.message));
+  if (t.dataset.ktab === 'selftest') (currentChallenge ? loadSelfTestHistory() : loadSelfTestChallenge()).catch(e => toast(e.message));
+  if (t.dataset.ktab === 'playbook') loadPlaybook().catch(e => toast(e.message));
+});
+
+// ---------- 模板逻辑库（来自「作文/」目录的模板素材整理） ----------
+let playbook = null;
+async function loadPlaybook() {
+  if (!playbook) {
+    playbook = await api('/api/template-playbook');
+    $('pb-source').textContent = (playbook.source && playbook.source.title) || '';
+  }
+  renderPlaybook();
+}
+function pbList(items, cls) {
+  return `<ul class="${cls || ''}">${(items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+}
+function pbEnList(arr) {
+  return `<ul class="en-list">${(arr || []).map(x => `<li><code>${esc(x)}</code></li>`).join('')}</ul>`;
+}
+// 分区子导航 + 可折叠区块：把超长的「模板逻辑」收敛为可点选的分区，避免一直往下翻
+function pbSubnav(blocks) {
+  return `<nav class="subnav" aria-label="分区导航">${blocks.map((b, i) =>
+    `<a data-pb="${esc(b.id)}"${i === 0 ? ' class="active"' : ''}>${esc(b.label)}</a>`).join('')}</nav>`;
+}
+function pbBlock(id, label, html, open) {
+  return `<details class="playbook-block" id="${esc(id)}"${open ? ' open' : ''}>
+    <summary><span>${esc(label)}</span><span class="caret">›</span></summary>
+    <div class="pb-body">${html}</div></details>`;
+}
+function attachPbSubnav() {
+  document.querySelectorAll('#playbook-box .subnav a').forEach(a => {
+    a.onclick = () => {
+      const b = document.getElementById(a.dataset.pb);
+      if (!b) return;
+      b.open = true;
+      b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('#playbook-box .subnav a').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+    };
+  });
+}
+// 第二段原因分析七方案 / 六大方面 / 三段公式 / 图表描述 / 文字作文（来自 1.27 大作文模板素材）
+// 返回分区数组 [{id, label, html}]，由 renderPlaybook 统一渲染为可折叠区块。
+function renderBig27(big) {
+  const plans = (big.sentence_plans && big.sentence_plans.plans) || [];
+  const aspects = (big.six_aspects && big.six_aspects.aspects) || [];
+  const pf = big.paragraph_frame || {};
+  const cd = big.chart_desc || {};
+  const pd = big.picture_desc || {};
+  const ed = big.essay_desc || {};
+  const blocks = [];
+  if (plans.length) {
+    blocks.push({ id: 'pb-plans', label: '七方案', html: `
+      <p class="muted small">${esc((big.sentence_plans && big.sentence_plans.note_zh) || '')}</p>
+      ${plans.map(p => `<details class="guide-tip"><summary><b>${esc(p.name_zh)}</b></summary>
+        ${p.formula_zh ? `<p class="muted small">公式：${esc(p.formula_zh)}</p>` : ''}
+        ${p.pattern_en ? `<p class="muted small"><code>${esc(p.pattern_en)}</code></p>` : ''}
+        ${(p.steps_zh || []).length ? `<p class="muted small">组装步骤</p>${pbList(p.steps_zh)}` : ''}
+        ${(p.connectors_en || []).length ? `<p class="muted small">连接词组</p>${pbEnList(p.connectors_en)}` : ''}
+        ${(p.candidates_en || []).length ? `<p class="muted small">待选句</p>${pbEnList(p.candidates_en)}` : ''}
+        ${(p.variants_en || []).length ? `<p class="muted small">变体</p>${pbEnList(p.variants_en)}` : ''}
+        ${(p.variants_zh || []).length ? `<p class="muted small">变体</p>${pbList(p.variants_zh)}` : ''}
+        ${(p.substitutions_zh || []).length ? `<p class="muted small">可替换词</p>${pbList(p.substitutions_zh)}` : ''}
+        ${(p.phrase_bank_zh || []).length ? `<p class="muted small">搭配库</p>${pbList(p.phrase_bank_zh)}` : ''}
+        ${p.relation_zh ? `<p class="muted small">${esc(p.relation_zh)}</p>` : ''}
+        ${p.example_en ? `<p class="muted small">例：<code>${esc(p.example_en)}</code></p>` : ''}
+        ${p.note_zh ? `<p class="muted small">${esc(p.note_zh)}</p>` : ''}
+      </details>`).join('')}` });
+  }
+  if (aspects.length) {
+    blocks.push({ id: 'pb-aspects', label: '六大方面', html: `
+      <p class="muted small">${esc((big.six_aspects && big.six_aspects.note_zh) || '')}</p>
+      ${aspects.map(a => `<details class="guide-tip"><summary><b>${esc(a.name_zh)}</b> <span class="muted small">核心：${esc(a.core_zh || '')}</span></summary>
+        <p class="muted small">目标</p>${pbList(a.goals_zh)}
+        <p class="muted small">方式</p>${pbList(a.ways_zh)}
+        <p class="muted small">主题词</p>${pbList(a.topics_zh)}
+      </details>`).join('')}` });
+  }
+  blocks.push({ id: 'pb-formula', label: '三段公式', html: `
+    <p class="muted small">${esc(pf.second_zh || '')}</p>
+    <p class="muted small">过渡句待选</p>${pbEnList(pf.transition_candidates_en)}
+    <p class="muted small">${esc(pf.third_zh || '')}</p>${pbList(pf.third_formulas_zh)}
+    <p class="muted small">${esc(pf.chart_third_zh || '')}</p>${pbList(pf.chart_third_formulas_zh)}
+    ${pf.third_note_zh ? `<p class="muted small">${esc(pf.third_note_zh)}</p>` : ''}` });
+  blocks.push({ id: 'pb-chartdesc', label: '图表描述', html: `
+    <p class="muted small">${esc(cd.overall_zh || '')}</p>
+    ${(cd.scenes_zh || []).map(s => `<details class="guide-tip"><summary><b>${esc(s.name_zh)}</b> <span class="muted small">${esc(s.example_zh || '')}</span></summary>
+      ${pbEnList(s.candidates_en)}${s.note_zh ? `<p class="muted small">${esc(s.note_zh)}</p>` : ''}</details>`).join('')}
+    <p class="muted small">${esc(cd.detail_zh || '')}</p>${pbList(cd.detail_formulas_zh)}
+    ${cd.detail_note_zh ? `<p class="muted small">${esc(cd.detail_note_zh)}</p>` : ''}
+    <p class="muted small">数据动词/副词口径</p>${pbList(cd.data_lexicon_zh)}` });
+  blocks.push({ id: 'pb-picturedesc', label: '图画描述', html: `
+    <p class="muted small">${esc(pd.method_zh || '')}</p>
+    <p class="muted small">${esc(pd.formula_zh || '')}</p>
+    <p class="muted small">${esc(pd.dialogue_zh || '')}</p>${pbList(pd.caption_formulas_en)}
+    <p class="muted small">${esc(pd.center_thought_zh || '')}</p>${pbList(pd.center_thought_formulas_en)}
+    <p class="muted small">历年中心思想汇总</p>${pbList(pd.topics_zh)}` });
+  blocks.push({ id: 'pb-essaydesc', label: '文字作文', html: `
+    <p class="muted small">${esc(ed.rewrite_zh || '')}</p>${pbList(ed.rewrite_opinion_en)}${pbList(ed.attitude_en)}
+    <p class="muted small">引出主题待选</p>${pbList(ed.intro_en)}
+    ${ed.note_zh_2 ? `<p class="muted small">${esc(ed.note_zh_2)}</p>` : ''}` });
+  if ((playbook.study_plan || []).length) {
+    blocks.push({ id: 'pb-study', label: '练习节奏', html: pbList(playbook.study_plan) });
+  }
+  return blocks;
+}
+function renderPlaybook() {
+  const kind = $('pb-section').value;
+  const box = $('playbook-box');
+  if (!playbook) { box.innerHTML = '<p class="muted">加载中…</p>'; return; }
+  if (kind === 'big') {
+    const big = playbook.big_essay || {};
+    const pic = big.picture || {}, chart = big.chart || {}, sk = big.skeleton || {};
+    const blocks = [
+      { id: 'pb-picture', label: '图画作文', html: `
+        ${pbList((pic.categories || []).map(c => `${c.name_zh}：${c.examples_zh}`))}
+        <div class="section-title">影响对象与主旨口径</div>${pbList([...(pic.impact_zh || []), ...(pic.logic_zh || [])])}
+        <div class="section-title">英文框架（开头 / 主体 / 结尾）</div>
+        <div class="prose">${Object.entries(pic.framework_en || {}).map(([k, v]) =>
+          `<p><b>${esc({opening: '开头', body: '主体', closing: '结尾'}[k] || k)}</b></p>${pbList(v)}`).join('')}</div>
+        <div class="section-title">审题四步（主题词怎么定）</div>${pbList(pic.theme_steps_zh)}` },
+      { id: 'pb-chart', label: '图表作文', html: `
+        ${pbList((chart.types || []).map(t => `${t.name_zh}（${t.logic_zh}）：${t.examples_zh}`))}${pbList(chart.logic_zh || [])}
+        <div class="section-title">图表英文框架</div>
+        <div class="prose">${Object.entries(chart.framework_en || {}).map(([k, v]) =>
+          `<p><b>${esc({opening: '开头', body: '主体', closing: '结尾'}[k] || k)}</b></p>${pbList(v)}`).join('')}</div>
+        <div class="section-title">图表数据表述口径</div>${pbList(chart.data_wording_zh)}` },
+      { id: 'pb-skeleton', label: '三档骨架', html: `
+        ${(sk.levels || []).map(l => `<div class="card" style="box-shadow:none;margin-bottom:10px"><div class="card-head"><h4>${esc(l.name_zh)}</h4></div>
+          <p class="muted small">${esc(l.desc_zh || '')}</p>
+          ${l.opening_en ? `<p class="muted small">开头：${esc(l.opening_en)}</p>` : ''}
+          ${l.body_en ? `<p class="muted small">主体：${esc(l.body_en)}</p>` : ''}
+          ${l.closing_en ? `<p class="muted small">结尾：${esc(l.closing_en)}</p>` : ''}
+          ${(l.steps_en || []).length ? pbList(l.steps_en) : ''}</div>`).join('')}
+        <div class="section-title">槽位说明（骨架里的 ______ 该填什么）</div>${pbList((sk.slots_zh || []).map(s => `${s.key}：${s.desc_zh}`))}` },
+    ];
+    blocks.push(...renderBig27(big));
+    box.innerHTML = pbSubnav(blocks)
+      + blocks.map((b, i) => pbBlock(b.id, b.label, b.html, i === 0)).join('')
+      + `<div class="notice">${esc((playbook.usage_zh || []).join('　'))}</div>`;
+    attachPbSubnav();
+    return;
+  }
+  if (kind === 'small') {
+    const s = playbook.small_essay || {};
+    const blocks = [
+      { id: 'pb-3parts', label: '三分归元法', html: pbList(s.logic_zh) },
+      { id: 'pb-salutation', label: '称呼', html: pbList((s.salutation || []).map(x => `${x.case_zh} → ${x.en}`)) },
+      { id: 'pb-opening', label: '首段', html: `${pbList(s.opening && s.opening.minor_purpose_en || [])}${pbList(s.opening && s.opening.main_purpose_en || [])}${pbList(s.opening && s.opening.active_vs_passive_zh || [])}${pbList(s.opening && s.opening.self_intro_en || [])}` },
+      { id: 'pb-body', label: '主体段', html: `${pbList(s.body && s.body.transition_en || [])}${pbList((s.body && s.body.triad_zh || []).map(t => `${t.name_zh}：${t.en}`))}${pbList(s.body && s.body.detail_sentences_en || [])}` },
+      { id: 'pb-ending', label: '尾段', html: pbList((s.ending || []).map(e => `${e.case_zh} → ${e.en}`)) },
+      { id: 'pb-6q', label: '审题六问', html: pbList(s.review_questions_zh) },
+    ];
+    box.innerHTML = pbSubnav(blocks) + blocks.map((b, i) => pbBlock(b.id, b.label, b.html, i === 0)).join('');
+    attachPbSubnav();
+    return;
+  }
+  const tw = playbook.theme_words || {};
+  box.innerHTML = `
+    <div class="section-title">${esc(tw.name_zh || '主题词库')}</div>
+    <p class="muted small">${esc(tw.note_zh || '')}</p>
+    <p class="muted small">槽位顺序：${esc((tw.slots_zh || []).join(' → '))}</p>
+    ${(tw.values || []).map(v => `<details class="guide-tip"><summary><b>${esc(v.name_zh)}</b> <span class="muted small">${esc(v.name_en || '')} · ${(v.phrases || []).length} 条</span></summary>
+      <p class="muted small">${esc(v.note_zh || '')}</p>
+      ${(v.phrases || []).map(p => `<div class="err"><div class="span" style="background:var(--primary-soft);color:var(--primary)">${esc(p.en)}</div>
+        <div class="reason">${esc(p.zh)}</div></div>`).join('')}</details>`).join('')}`;
+}
+$('pb-section').onchange = renderPlaybook;
+
+// ---------- 设置 ----------
+async function loadSettings() {
+  const d = await api('/api/settings');
+  $('set-base').value = d.settings.api_base || '';
+  $('set-key').value = '';
+  $('set-key').placeholder = d.settings.api_key ? '已保存：' + d.settings.api_key + '（留空不修改）' : '输入 API Key';
+  $('set-model').value = d.settings.model || '';
+  $('set-configured').textContent = d.settings.configured ? '模型已就绪' : '未配置（本地规则）';
+  loadEngineBadge();
+}
+$('preset-deepseek').onclick = () => {
+  $('set-base').value = 'https://api.deepseek.com';
+  $('set-model').value = 'deepseek-chat';
+  $('set-status').textContent = '已填入 DeepSeek 预设，填写 Key 后保存即可。';
+};
+$('preset-generic').onclick = () => {
+  $('set-base').value = '';
+  $('set-model').value = '';
+  $('set-status').textContent = '已清空，按你的兼容服务填写。';
+};
+$('set-save').onclick = async () => {
+  const body = {api_base: $('set-base').value.trim(), model: $('set-model').value.trim()};
+  if ($('set-key').value.trim()) body.api_key = $('set-key').value.trim();
+  await post('/api/settings', body);
+  $('set-status').textContent = '已保存（仅本机）';
+  loadSettings();
+};
+
+$('archive-export').onclick = async () => {
+  try {
+    const d = await api('/api/export');
+    const blob = new Blob([JSON.stringify(d, null, 2)], {type: 'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '考研写作工具-存档-' + new Date().toISOString().slice(0,10) + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    $('archive-status').textContent = '已导出（API Key 已脱敏）';
+  } catch (e) { $('archive-status').textContent = '导出失败：' + e.message; }
+};
+$('archive-file').onchange = async (ev) => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  $('archive-status').textContent = '正在导入…';
+  try {
+    const data = JSON.parse(await file.text());
+    const d = await post('/api/import', {data});
+    $('archive-status').textContent = '导入完成：' + JSON.stringify(d.imported);
+    loadSettings();
+  } catch (e) { $('archive-status').textContent = '导入失败：' + e.message; }
+  ev.target.value = '';
+};
+
+// ---------- 主题管理器（ThemeManager）：深浅 + 字号 + 四季主题（auto/manual，持久化） ----------
+const SEASONS = {
+  spring: {zh: '春 · 花间清晨', desc: '清新轻盈，嫩绿与柔粉'},
+  summer: {zh: '夏 · 海岸日光', desc: '明亮清爽，海蓝与青绿'},
+  autumn: {zh: '秋 · 暖金书页', desc: '沉静温暖，琥珀与米色'},
+  winter: {zh: '冬 · 雪境静谧', desc: '纯净安静，冰蓝与银灰'},
+};
+function currentSeasonByDate(d = new Date()) {
+  const m = d.getMonth() + 1; // 1—12
+  if (m >= 3 && m <= 5) return 'spring';
+  if (m >= 6 && m <= 8) return 'summer';
+  if (m >= 9 && m <= 11) return 'autumn';
+  return 'winter'; // 12 / 1 / 2
+}
+const ThemeManager = {
+  mode: () => localStorage.getItem('wb_season_mode') || 'auto',
+  manual: () => localStorage.getItem('wb_season'),
+  resolved() {
+    const q = new URLSearchParams(location.search).get('season'); // 会话级预览 ?season=spring
+    if (q && SEASONS[q]) return q;
+    return (this.mode() === 'manual' && this.manual()) ? this.manual() : currentSeasonByDate();
+  },
+  apply() {
+    const root = document.documentElement;
+    let theme = localStorage.getItem('wb_theme');
+    if (!theme) theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    root.dataset.theme = theme;
+    const font = localStorage.getItem('wb_font') || 'medium';
+    root.dataset.font = font;
+    root.dataset.season = this.resolved();
+    document.querySelectorAll('[data-font]').forEach(b => b.classList.toggle('active', b.dataset.font === font));
+    $('theme-toggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+    this.refreshPicker();
+  },
+  setMode(mode) { localStorage.setItem('wb_season_mode', mode); this.apply(); this.renderConsole(); this.renderWeather(); },
+  setSeason(season) { localStorage.setItem('wb_season_mode', 'manual'); localStorage.setItem('wb_season', season); this.apply(); this.renderConsole(); this.renderWeather(); },
+  refreshPicker() {
+    const active = this.mode() === 'manual' ? (this.manual() || 'auto') : 'auto';
+    document.querySelectorAll('#season-picker .season-dot').forEach(b => b.classList.toggle('active', b.dataset.season === active));
+    const badge = $('season-mode-badge');
+    if (badge) badge.textContent = this.mode() === 'manual' ? ('手动 · ' + (SEASONS[this.manual()] || {}).zh) : ('自动 · ' + SEASONS[this.resolved()].zh);
+  },
+  renderConsole() {
+    const el = $('season-console'); if (!el) return;
+    const dots = {auto: '#8a8f98,#c3c7cf', spring: '#79bd7f,#d98aa0', summer: '#3fb6cf,#1fa89a', autumn: '#d99a4e,#b0592a', winter: '#7a9cc9,#4a6fa5'};
+    const opts = [{key: 'auto', zh: '自动跟随', desc: '按北半球日历季节自动切换'}, ...Object.entries(SEASONS).map(([k, v]) => ({key: k, zh: v.zh, desc: v.desc}))];
+    const cur = this.resolved();
+    const activeKey = this.mode() === 'manual' ? (this.manual() || 'auto') : 'auto';
+    el.innerHTML = `<div class="quick-grid">` + opts.map(o => {
+      const [c1, c2] = dots[o.key].split(',');
+      const autoMark = (o.key === cur && this.mode() === 'auto' && o.key !== 'auto') ? ' · 当前' : '';
+      return `<button class="quick-card season-opt" data-season="${o.key}" style="${o.key === activeKey ? 'border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)' : ''}">
+        <span class="g-icon" style="background:radial-gradient(circle at 35% 30%, ${c1}, ${c2})"></span>
+        <span><b>${esc(o.zh)}${autoMark}</b><span>${esc(o.desc)}</span></span></button>`;
+    }).join('') + `</div>`;
+    el.querySelectorAll('.season-opt').forEach(b => b.onclick = () => { if (b.dataset.season === 'auto') this.setMode('auto'); else this.setSeason(b.dataset.season); });
+  },
+  renderWeather() {
+    const el = $('hero-weather'); if (!el) return;
+    const cur = this.resolved();
+    const icons = {spring: '🌸', summer: '☀️', autumn: '🍂', winter: '❄️'};
+    const words = {spring: '适合轻盈起步', summer: '保持专注节奏', autumn: '沉下心慢慢写', winter: '安静写一篇'};
+    el.innerHTML = `<span class="sw">${icons[cur]}</span>今日 · ${esc(SEASONS[cur].zh)} · ${esc(words[cur])}（${this.mode() === 'auto' ? '自动' : '手动'}）`;
+  },
+};
+document.querySelectorAll('#season-picker .season-dot').forEach(b => b.onclick = () => { if (b.dataset.season === 'auto') ThemeManager.setMode('auto'); else ThemeManager.setSeason(b.dataset.season); });
+$('theme-toggle').onclick = () => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = next; localStorage.setItem('wb_theme', next);
+  $('theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+};
+document.querySelectorAll('[data-font]').forEach(b => b.onclick = () => {
+  document.documentElement.dataset.font = b.dataset.font; localStorage.setItem('wb_font', b.dataset.font);
+  document.querySelectorAll('[data-font]').forEach(x => x.classList.toggle('active', x === b));
+});
+
+// ---------- 今日进度追踪（localStorage，供首页「今日训练目标」） ----------
+function todayStamp() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function bumpToday(key) {
+  const s = todayStamp();
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem('wb_today') || '{}'); } catch (e) {}
+  if (d.date !== s) d = {date: s, corrections: 0, drills: 0};
+  d[key] = (d[key] || 0) + 1;
+  localStorage.setItem('wb_today', JSON.stringify(d));
+}
+function todayCount(key) {
+  const s = todayStamp();
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem('wb_today') || '{}'); } catch (e) {}
+  return d.date === s ? (d[key] || 0) : 0;
+}
+
+// ---------- 左右分屏与草稿自动保存（阶段2） ----------
+function initSplit(id) {
+  const el = document.getElementById(id); if (!el) return;
+  const handle = el.querySelector('.split-handle'); if (!handle) return;
+  let dragging = false;
+  handle.addEventListener('mousedown', e => { dragging = true; handle.classList.add('dragging'); e.preventDefault(); });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const rect = el.getBoundingClientRect();
+    let pct = ((e.clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(20, Math.min(65, pct));
+    el.style.setProperty('--split-left', pct + '%');
+  });
+  window.addEventListener('mouseup', () => { dragging = false; handle.classList.remove('dragging'); });
+  handle.addEventListener('touchstart', e => { dragging = true; }, {passive: false});
+  handle.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    const rect = el.getBoundingClientRect();
+    let pct = ((e.touches[0].clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(20, Math.min(65, pct));
+    el.style.setProperty('--split-left', pct + '%');
+  }, {passive: false});
+  handle.addEventListener('touchend', () => { dragging = false; });
+}
+function locateSpan(span) {
+  const body = document.getElementById('c-annotated'); if (!body || !span) return;
+  let target = null;
+  for (const m of body.querySelectorAll('mark')) { if (m.textContent && m.textContent.includes(span)) { target = m; break; } }
+  if (!target) target = body;
+  target.scrollIntoView({behavior: 'smooth', block: 'center'});
+  target.style.outline = '2px solid var(--primary)';
+  setTimeout(() => { target.style.outline = ''; }, 1600);
+}
+let cEssayDraftTimer = null;
+function cEssaySaveState() {
+  const essay = $('c-essay').value.trim();
+  const wc = essay ? essay.split(/\s+/).filter(Boolean).length : 0;
+  const wcEl = $('c-wordcount'); if (wcEl) wcEl.textContent = wc ? wc + ' 词' : '';
+  clearTimeout(cEssayDraftTimer);
+  cEssayDraftTimer = setTimeout(() => {
+    localStorage.setItem('wb_draft_essay', essay);
+    $('c-status').textContent = '草稿已自动保存';
+  }, 650);
+}
+function cEssayRestore() {
+  const draft = localStorage.getItem('wb_draft_essay');
+  if (draft) { $('c-essay').value = draft; cEssaySaveState(); }
+}
+
+// ---------- 滚动显现（Apple 式克制动效：进入视口轻量渐入） ----------
+function initScrollReveal() {
+  const targets = document.querySelectorAll('.card, .stat, .guide-hub-card, .hero-card, .guide-hero, .goal-card, .wb-pane, .season-picker');
+  if (!('IntersectionObserver' in window)) return; // 不支持则保持可见，不隐藏任何内容
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+}
+
+// ---------- 初始化 ----------
+ThemeManager.apply();
+(function initYears() {
+  const sel = $('q-year');
+  for (let y = 2026; y >= 2005; y--) sel.insertAdjacentHTML('beforeend', `<option value="${y}">${y} 年</option>`);
+})();
+$('q-search-btn').onclick = loadQuestions;
+$('q-section').onchange = loadQuestions;
+$('q-year').onchange = loadQuestions;
+initSplit('correction-split');
+initSplit('build-split');
+$('c-essay').oninput = cEssaySaveState;
+cEssayRestore();
+const cwg = $('console-weak-go'); if (cwg) cwg.onclick = () => navigate('weakness');
+$('cmp-mode-full').onclick = () => setCompareMode('full');
+$('cmp-mode-para').onclick = () => setCompareMode('para');
+renderGuideHub();
+loadMeta().catch(e => console.error(e));
+initScrollReveal();
+loadEngineBadge().catch(e => console.error(e));
+loadDashboard().catch(e => console.error(e));

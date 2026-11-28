@@ -1,0 +1,1328 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-11-26",
+  "source": {
+    "title": "27 考研作文模板素材（南萧极简考研 · Monkey 考研英语 · AI 归来）",
+    "files": [
+      "27考研作文模板入门讲义.pdf",
+      "大作文一页纸（模版部分）.pdf",
+      "大作文一页纸（语料库部分）.pdf",
+      "2.27考研英语小作文模板（英一英二通用）.pdf",
+      "1.27考研英语大作文模板（英一英二通用）.pdf"
+    ],
+    "note_zh": "本库只保留可迁移的写作逻辑与句式骨架，不复制整段范文；原素材声明允许转载与二创，注明来源即可。",
+    "license_note_zh": "原素材作者声明：允许转载与二创，注明来源「b站 up主 南萧时刻自信冷静」即可。"
+  },
+  "usage_zh": [
+    "先定「主题词」再套骨架：所有题材都可套同一骨架，真正要准备的是主题词与语料。",
+    "立意过高要往下走：写 2020/2021 类题目时强行套宏大价值观容易偏题，改写自律、时间管理、脚踏实地的个人努力更贴题。",
+    "骨架只给结构，句子必须自己写：槽位里的图画描述与数据要按题目重写，禁止整段照搬。",
+    "英语一要同时掌握图画与图表两种模板（23 大纲起英语一不再只考图画）。"
+  ],
+  "big_essay": {
+    "picture": {
+      "name_zh": "图画作文（英语一重点）",
+      "categories": [
+        {
+          "name_zh": "优秀品质",
+          "examples_zh": "19 坚持不懈 / 21 文化自信（坚持做自己）/ 23 龙舟赛越来越热闹"
+        },
+        {
+          "name_zh": "不良问题",
+          "examples_zh": "15 聚会沉迷手机 / 11 乱扔垃圾 / 10 文化火锅"
+        },
+        {
+          "name_zh": "鲜明对比",
+          "examples_zh": "12 乐观与悲观 / 14 母女相伴 / 16 家长以身作则 / 17 读书应脚踏实地 / 20 拖延症 / 22 是否要听非本专业校园讲座"
+        },
+        {
+          "name_zh": "选择平衡",
+          "examples_zh": "13 毕业选择 / 18 硬课与水课"
+        }
+      ],
+      "impact_zh": [
+        "个人成长",
+        "社会发展"
+      ],
+      "logic_zh": [
+        "结构主线：描述图片 → 初步解读主旨 → 展开论证主旨 → 总结升华主旨。",
+        "共性主旨：对个人成长或社会发展有影响的优秀品质、良好意识。",
+        "不良问题要正话反说转成优秀品质；鲜明对比要落到优秀品质；选择平衡类落到「选择/平衡的能力」。",
+        "描图为主旨服务：细节不要多，否则自己为难。"
+      ],
+      "framework_en": {
+        "opening": [
+          "As is vividly/ironically depicted in the cartoon, doing/done sth, A is doing/done/adj ..., while B is doing/done/adj ...",
+          "The symbolic meaning behind the picture is rather explicit: the virtue/awareness/issue of xx deserves our due attention."
+        ],
+        "body": [
+          "First and foremost, it is a truth widely acknowledged that all other factors being equal, xx could be the decisive difference between academic/professional/social success or not.",
+          "In addition, since young people always play a vanguard role in promoting social progress, and xx exerts remarkable influence on the development of their characters, it will inevitably shape multiple aspects of China in the foreseeable future.",
+          "We are living in a world with common interest, and since xx exerts remarkable influence on our shared community, its impact will inevitably extend to each and every single one of us.",
+          "Consequently, the lack of xx will hinder us from making substantial progress and eventually cost us dearly."
+        ],
+        "closing": [
+          "In brief, xx is of true significance and relevant measures must be taken promptly.",
+          "To be specific, governments should implement proper policies and launch mass media campaigns; education institutions should provide necessary guidance to infuse such an indispensable virtue/awareness into everyone.",
+          "The more rapidly concrete efforts are made, the more effectively this virtue/awareness will benefit us in the upcoming future."
+        ]
+      },
+      "theme_steps_zh": [
+        "第 1 步：看图解读主旨，转化为优秀品质，并做个人 / 社会分类。",
+        "第 2 步：确定英文主题词——全部处理成名词；只会写形容词时加 being；实在不会时正话反说。",
+        "第 3 步：确定与主旨有关的主要信息：次要信息交代必要背景，主要信息是体现主旨的关键动作（谁做了什么），对照组信息是形成对比的另一动作。",
+        "第 4 步：构思描图句 doing/done sth, A is doing sth, while B is doing sth。"
+      ]
+    },
+    "chart": {
+      "name_zh": "图表作文（英语一与英语二都要能写）",
+      "types": [
+        {
+          "name_zh": "时代变了",
+          "logic_zh": "多个时间点，柱状图/折线图居多",
+          "examples_zh": "2010 手机数量 / 2011 轿车品牌占有率 / 2014 城乡人口变化 / 2017 博物馆数量与参观人数 / 2019 毕业后选择"
+        },
+        {
+          "name_zh": "当前趋势特点",
+          "logic_zh": "饼状图居多",
+          "examples_zh": "2012 员工满意度 / 2013 各年级兼职率 / 2015 春节花销 / 2016 旅游目的 / 2018 选餐厅关注因素 / 2020 手机阅读目的"
+        }
+      ],
+      "logic_zh": [
+        "结构主线：描述图表数据 → 点出趋势（正能量居多）→ 成因解读 → 总结升华。",
+        "共性主旨：当前社会的趋势或潮流。"
+      ],
+      "framework_en": {
+        "opening": [
+          "As is illustrated in the statistics (among sb about sth), the number/percentage of sth/those who xx is xx/increased/decreased from 数字1 to 数字2 in the xx years between 年份1 and 年份2.",
+          "From my perspective, the above figures reveal a currently prevailing tendency among contemporary society."
+        ],
+        "body": [
+          "First and foremost, just as Karl Marx once said, the economic basis determines the superstructure. Given the shifting economic atmosphere and the state of affairs, it is not surprising for us to witness the above-mentioned tendency.",
+          "What's more, the phenomenon under discussion could be attributed to the diversity/shift of relevant population's preferences/interests/values.",
+          "In addition, social media platforms substantially facilitate the flow and intensification of certain awareness, thus accelerating the transition from an emerging phenomenon into the new reality."
+        ],
+        "closing": [
+          "In conclusion, this tendency is of profound inevitability, and will continue to exist in the foreseeable future.",
+          "Correspondingly, as the vanguard and successor of our society, we should grasp the pulse of this trend, surf the wave of this era, and actively meet whatever challenges and opportunities it may bring forth."
+        ]
+      },
+      "data_wording_zh": [
+        "数字还是百分比：数字用 number，百分比用 percentage。",
+        "对象是人且复杂用 those who...，是事物用 sth。",
+        "有年份变化用 increased/decreased from 数字1 to 数字2 in the xx years between 年份1 and 年份2；没有则用 is xx。",
+        "特殊图表先自己解读主旨，再选对主旨有论证作用的关键数据。"
+      ]
+    },
+    "skeleton": {
+      "name_zh": "大作文三段骨架（三档难度）",
+      "levels": [
+        {
+          "name_zh": "满分版本",
+          "desc_zh": "点题句 + 现象解读 + 主体论证（现象→原因→意义）+ 总结升华，适合冲最高档。",
+          "opening_en": "Though deceptively simple, this scene conveys a meaningful message: 【图画描述】. It serves as a compelling testament to the significance of 【主题词】.",
+          "body_en": "【主题词】 has attracted attention, not least because of its far-reaching implications. At the individual level, it is reflected in the way people 【具体行为】, ultimately contributing to 【可见成果】. National policies on 【相关领域】 likewise focus on empowering individuals to 【个人能力/行为】. Beyond personal advancement, this principle can strengthen communities by 【社会效果】, laying the groundwork for sustainable progress. This is in line with national strategies for 【相关战略】: as this principle takes root, 【社会变化】.",
+          "closing_en": "In conclusion, a rational consensus has emerged that both individuals and communities benefit immeasurably when 【主题词】 guides action. Promoting this principle is therefore not merely advisable but essential for holistic development."
+        },
+        {
+          "name_zh": "简化版本",
+          "desc_zh": "只保留点题 + 意义 + 结论三块，需背诵填写的语料最少。",
+          "opening_en": "Though deceptively simple, this scene conveys a meaningful message: 【图画描述】. It serves as a compelling testament to the significance of 【主题词】.",
+          "body_en": "【主题词】 has attracted attention, not least because of its far-reaching implications. At the individual level, it is reflected in the way people 【具体行为】, ultimately contributing to personal development and well-being. National policies on 【相关领域】 likewise focus on empowering individuals to achieve their full potential. Beyond personal advancement, this principle can strengthen communities by 【社会效果】, laying the groundwork for sustainable progress.",
+          "closing_en": "In conclusion, a rational consensus has emerged that both individuals and communities benefit immeasurably when 【主题词】 guides action."
+        },
+        {
+          "name_zh": "速通版本",
+          "desc_zh": "五步推进式（经验→常规→社会条件→国家战略→研究佐证），考场保底可写。",
+          "steps_en": [
+            "To begin with, experience suggests that 【主题词】 finds direct expression in phenomena exemplified by the way people 【具体行为】.〔1〕",
+            "This is hardly surprising, as people tend to favour behaviour they believe will have desirable consequences.〔2〕",
+            "However, we should recognise that social conditions fundamentally shape the choices available to individuals.〔3〕",
+            "From this perspective, a shared commitment to 【相关战略】 can create the conditions for communities and nations to flourish in harmony, laying the groundwork for sustainable progress.〔4〕",
+            "A study published by 【权威机构/期刊】 lends support to the view that societies placing greater emphasis on 【主题词】 enjoy higher levels of vitality and prosperity.〔5〕"
+          ]
+        }
+      ],
+      "slots_zh": [
+        {
+          "key": "图画描述",
+          "desc_zh": "谁在做什么、状态如何，一到两句，动作为主。"
+        },
+        {
+          "key": "主题词",
+          "desc_zh": "英文名词短语，见「主题词库」七类核心价值观。"
+        },
+        {
+          "key": "具体行为",
+          "desc_zh": "人们因该主题词表现出的具体动作。"
+        },
+        {
+          "key": "可见成果",
+          "desc_zh": "个人层面由此得到的看得见的收获。"
+        },
+        {
+          "key": "相关领域",
+          "desc_zh": "政策所涉领域，如教育、就业、生态。"
+        },
+        {
+          "key": "个人能力/行为",
+          "desc_zh": "政策鼓励个人具备的能力或行为。"
+        },
+        {
+          "key": "社会效果",
+          "desc_zh": "社区与社会层面的改善。"
+        },
+        {
+          "key": "相关战略",
+          "desc_zh": "国家战略或政策名词，可直接作主题词。"
+        },
+        {
+          "key": "社会变化",
+          "desc_zh": "理念扎根后带来的社会变化。"
+        }
+      ]
+    },
+    "sentence_plans": {
+      "name_zh": "原因分析七方案（第二段核心）",
+      "note_zh": "七方案中至少掌握五个，方案一、三、五必须掌握；第二段只写三点原因，七选三后套用。",
+      "plans": [
+        {
+          "key": "plan1_example",
+          "name_zh": "方案一 · 举例论证（个人路线）",
+          "formula_zh": "过渡句 + For instance 例子 + 例子带来的结果/好处",
+          "pattern_en": "For instance, {subject example}, which {helps/enables/provides} {benefit}.",
+          "steps_zh": [
+            "第 1 步：用短语写简单句描述现状（一般现在时）",
+            "第 2 步：加逗号 + which 引导非限定性定语从句表示结果",
+            "第 3 步：另起一句描述主语心态 / 他人看法 / 导致的结果",
+            "第 4 步（可选）：During this period, ... 收束（可换 Consequently / As a result / Gradually）"
+          ],
+          "example_en": "For instance, my roommate, Kevin, is passionate about reading, which brings him exceptional writing skills.",
+          "note_zh": "例子取自生活/经历/社会，不背名人轶事（适用面窄、套用概率低）；英语一写 3 点原因、英语二写 2~3 点。",
+          "connectors_en": [
+            "First and foremost, ... / Furthermore, ... / Last but not least, ...",
+            "For one thing, ... / For another, ...",
+            "To begin with, ... / More importantly, ... / Most importantly, ...",
+            "Firstly, ... / Secondly, ... / Thirdly, ..."
+          ],
+          "phrase_bank_zh": [
+            "积极投入类：be engaged in 从事 / be occupied with 忙于 / dedicate oneself to 致力于 / be committed to 致力于",
+            "重视热爱类：value ... highly 重视 / be enthusiastic about 热衷于 / place a high value on 重视 / be passionate about 有激情 / attach importance to 重视 / be interested in 感兴趣 / place a high priority on 重视",
+            "负面倦怠类：be indifferent to 漠不关心 / be bored with 厌烦 / be tired of 厌烦 / be addicted to 沉迷于"
+          ]
+        },
+        {
+          "key": "plan2_object_relative",
+          "name_zh": "方案二 · 宾语从句 + 定语从句（群众路线）",
+          "formula_zh": "The majority of people believe that {主题词} will {do sth}, which {结果/好处}.",
+          "pattern_en": "The majority of people believe that {主题词} will {bring/provide/create} {机会/平台}, which {may put them in a beneficial position in the future}.",
+          "variants_zh": [
+            "变体一：which is likely to secure a competitive edge in the future（个人发展）",
+            "变体二：which may relieve the pressure of {主题词} on families and society（社会层面）",
+            "变体三：which is likely to ensure a safer and more comfortable life for them（民生层面）",
+            "变体四：which may contribute to {社会进步}（行业/社会层面）"
+          ],
+          "note_zh": "which 从句的逻辑必须与主题匹配；主题词与好处为可变部分，其余可固定不变。"
+        },
+        {
+          "key": "plan3_clause",
+          "name_zh": "方案三 · 主语从句 / 宾语从句 / 同位语从句",
+          "formula_zh": "There is no doubt that {主题词} plays a crucial role in {某方面}.",
+          "pattern_en": "Definitely no one can deny the fact that {主题词} plays a crucial role in {某方面}.",
+          "candidates_en": [
+            "There is no doubt that ... / Nobody can deny that ...",
+            "We cannot ignore the fact that ...",
+            "We must acknowledge the fact that ...",
+            "An increasing number of people are beginning to realize that ...",
+            "Arising number of individuals are coming to the realization that ...",
+            "It has been widely accepted / reported that ...",
+            "It is well / commonly / universally known that ...",
+            "It is generally agreed that ...",
+            "It is widely believed that ..."
+          ],
+          "relation_zh": "主语从句（it 作形式主语放句首防头重脚轻）/ 宾语从句（作宾语）/ 同位语从句（解释前面的名词）——三者作用都是拉长句子，任选三个待选句记住即可，不必纠结语法。"
+        },
+        {
+          "key": "plan4_inversion",
+          "name_zh": "方案四 · not only ... but also ... 倒装",
+          "formula_zh": "Not only does {主题词} increase {某方面}, but it also enables them to {某方面}.",
+          "pattern_en": "Not only does {主题词} increase {某方面}, but it also enables them to {某方面}.",
+          "substitutions_zh": [
+            "increase 可替换为 improve / enhance / promote / boost",
+            "enable 可替换为 help / allow / encourage / deepen / cultivate / facilitate / indicate / demonstrate",
+            "主题词为单数用 does 引导；复数主题词改用 do，but also 后用 their"
+          ],
+          "note_zh": "适用于意志品质类主题（如 the spirit of perseverance / never giving up）。"
+        },
+        {
+          "key": "plan5_scare",
+          "name_zh": "方案五 · 虚拟语气恐吓法（扣帽子、上高度）",
+          "formula_zh": "If {主题词} were not {…}, our society would face a serious problem.",
+          "pattern_en": "We should be aware that without {主题词}, {某方面} would be seriously undermined.",
+          "note_zh": "拿不准扣帽子上高度时应急使用；段尾给出警醒，适用性强。但 2025 英一（家用电器）不适用——家电很难扣帽子上高度。"
+        },
+        {
+          "key": "plan6_contrast",
+          "name_zh": "方案六 · 对比论证",
+          "formula_zh": "Compared with {B}, {A} can {小方面}, so as to {大方面}.",
+          "pattern_en": "Compared with {B}, {A} can {小方面}, so as to {大方面}.",
+          "alternative_en": "In contrast to {B}, the advantage of {A} lies in {某方面}.",
+          "note_zh": "A 是主要内容、B 是次要内容；「方面」仍取自六大方面。图表作文没有现成对比时可创造对比（如「与室内活动相比，户外活动……」）。"
+        },
+        {
+          "key": "plan7_metaphor",
+          "name_zh": "方案七 · 比喻句",
+          "formula_zh": "主题词是 {基石 / 桥梁 / 引擎 / 钥匙}, {…}.",
+          "pattern_en": "{主题词} is the foundation upon which we build a sustainable future.",
+          "variants_en": [
+            "{主题词} is the bridge between goals and accomplishments.",
+            "{主题词} is the engine that propels personal growth and social progress.",
+            "{主题词} is the key that unlocks the door to success.",
+            "{主题词} is as essential as a compass, helping us navigate through life's challenges.",
+            "{主题词} is as important as a lighthouse, providing guidance in difficult times."
+          ],
+          "note_zh": "明喻/暗喻更高级；写不出别硬套，建议背诵仿写两句。可用插入语拉长句子（插在主谓之间）。"
+        }
+      ]
+    },
+    "six_aspects": {
+      "name_zh": "六大方面主题词库",
+      "note_zh": "第二段「某方面」的素材来源；一个主题词配一个方面，方面要与主题逻辑匹配。",
+      "aspects": [
+        {
+          "key": "society",
+          "name_zh": "社会方面",
+          "core_zh": "社会进步 / 社会发展",
+          "goals_zh": [
+            "共同富裕 common prosperity",
+            "社会公正 social justice",
+            "人民幸福 happiness of the people",
+            "国家富强 prosperity of the country",
+            "社会和谐 social harmony",
+            "社会凝聚力 social cohesion",
+            "公德心 a sense of public morality",
+            "教育公平 education equity"
+          ],
+          "ways_zh": [
+            "政策推动 policy-driven",
+            "基础设施建设 infrastructure development",
+            "公共服务 public services",
+            "民生 people's livelihood",
+            "经济发展方式 economic development mode",
+            "消费促进 promote consumption",
+            "市场开拓 expand the market",
+            "就业促进 employment promotion",
+            "可支配收入 disposable income",
+            "快速经济增长 rapid economic growth",
+            "高质量发展 high-quality development"
+          ],
+          "topics_zh": [
+            "基本医疗保险 basic medical insurance",
+            "养老服务 elderly care services",
+            "社保体系 social security system",
+            "公共卫生安全 public health security",
+            "绿色经济 green economy",
+            "农村振兴 rural revitalization",
+            "经济繁荣 economic prosperity",
+            "持续健康发展 sustained and healthy growth",
+            "社会进步 social progress",
+            "可持续发展 sustainable development",
+            "智慧城市建设 smart city construction",
+            "高端制造 high-end manufacturing"
+          ]
+        },
+        {
+          "key": "culture",
+          "name_zh": "文化方面",
+          "core_zh": "传承 inheritance",
+          "goals_zh": [
+            "文化繁荣 cultural prosperity",
+            "文化软实力 cultural soft power",
+            "文化认同 cultural identity",
+            "文化自信 cultural confidence"
+          ],
+          "ways_zh": [
+            "文化交流 cultural exchange",
+            "数字化保护 digital preservation",
+            "文化保护 cultural protection",
+            "交流方式 means of exchange",
+            "网红营销 influencer marketing",
+            "短视频平台 short video platforms",
+            "人文交流 people-to-people exchange"
+          ],
+          "topics_zh": [
+            "学习/了解/尊重历史 study / understand / respect history",
+            "享受和学习历史古迹",
+            "组织文化交流展览",
+            "继承和发扬传统文化 inherit and develop traditional culture",
+            "促进文化多样性 promotion of cultural diversity",
+            "拥抱文化多样性 embrace cultural diversity",
+            "尊重不同的风俗 respect different customs",
+            "宽容与相互欣赏 tolerance and mutual appreciation",
+            "开放和包容的态度 open and inclusive attitude",
+            "多元化与包容性 diversity and inclusion"
+          ]
+        },
+        {
+          "key": "nature",
+          "name_zh": "自然方面",
+          "core_zh": "持续 sustainability",
+          "goals_zh": [
+            "和谐 harmony",
+            "优美自然环境 beautiful natural environment"
+          ],
+          "ways_zh": [
+            "保护 protection",
+            "可持续 sustainable development",
+            "绿色转型 green transformation"
+          ],
+          "topics_zh": [
+            "户外休闲 outdoor recreation",
+            "生态平衡 ecological balance",
+            "宜居环境 liveable environment",
+            "人与自然的联结 connection with nature",
+            "人与自然和谐共生 harmony between humanity and nature",
+            "预防污染 prevent pollution",
+            "改善生态环境 improve ecological environment",
+            "垃圾分类与回收 waste classification and recycling",
+            "绿色出行 green transportation",
+            "碳减排 carbon emissions reduction",
+            "环保意识 environmental awareness",
+            "自然资源保护 natural resource conservation",
+            "维持自然生态平衡 maintain natural ecological balance"
+          ]
+        },
+        {
+          "key": "self",
+          "name_zh": "个人方面",
+          "core_zh": "成长 growth",
+          "goals_zh": [
+            "全面成长 all-round development",
+            "自我实现 self-realization",
+            "个人福祉 individual well-being"
+          ],
+          "ways_zh": [
+            "学习 learning",
+            "健康 health",
+            "提升 improvement"
+          ],
+          "topics_zh": [
+            "动手能力 hands-on ability",
+            "实践技能 practical skills",
+            "观察力 observational skills",
+            "知识/技巧/能力 knowledge / skill / ability",
+            "终身教育和学习 lifelong education and learning",
+            "培养积极有活力的心态 foster a positive and dynamic mindset",
+            "保持思维敏锐 keep one's mind sharp",
+            "缓解困难 alleviate difficulties",
+            "缓解压力 relieve stress",
+            "工作与生活平衡 work-life balance",
+            "自我保护意识 self-protection awareness",
+            "心理素质 psychological resilience",
+            "生活质量 quality of life",
+            "健康生活方式 healthy lifestyle",
+            "身体和心理健康 physical and mental health",
+            "自我提升 self-improvement",
+            "全面发展 all-round development",
+            "青年发展 youth development",
+            "个人成长 personal growth"
+          ]
+        },
+        {
+          "key": "communication",
+          "name_zh": "交流方面",
+          "core_zh": "沟通 communication",
+          "goals_zh": [
+            "和谐 harmony",
+            "理解 understanding"
+          ],
+          "ways_zh": [
+            "连接 connection",
+            "交流方式 means of communication"
+          ],
+          "topics_zh": [
+            "弥合沟通鸿沟 bridge communication gaps",
+            "隐私保护 privacy protection",
+            "信息安全 information security",
+            "提高交流效率 promote the efficiency of communication",
+            "促进有效沟通 facilitate effective communication",
+            "交流效率 the efficiency of communication",
+            "有效沟通 effective communication",
+            "减少误解与偏见 reduce misunderstanding and prejudice",
+            "推动社会进步 drive social progress",
+            "增进友谊/亲情 deepen friendship / kinship",
+            "合作共赢 collaborate for win-win outcomes",
+            "建立共识 build consensus",
+            "增进相互理解 enhance mutual understanding",
+            "促进信息共享 facilitate information sharing",
+            "缩短距离 narrow / shorten the distance",
+            "搜集信息 collect / gather information",
+            "建立沟通桥梁 establish communication bridges",
+            "加强人际联系 strengthen interpersonal ties"
+          ]
+        },
+        {
+          "key": "technology",
+          "name_zh": "科技方面",
+          "core_zh": "创新 innovation",
+          "goals_zh": [
+            "赋能 empowerment",
+            "创新 innovation"
+          ],
+          "ways_zh": [
+            "转型 transformation",
+            "产业升级 industrial upgrading",
+            "优化产业结构 optimize the industrial structure",
+            "能源转型 energy transition"
+          ],
+          "topics_zh": [
+            "智能设备 intelligent / smart devices",
+            "人工智能 artificial intelligence",
+            "新质生产力 new quality productive forces",
+            "数字化转型 digital transformation",
+            "提升创造力与创新能力 enhance creativity and innovation",
+            "创新驱动发展 innovation-driven development",
+            "科技创新 technological innovation"
+          ]
+        }
+      ]
+    },
+    "paragraph_frame": {
+      "second_zh": "通用的第二段：过渡句 + 原因分析（三点原因）",
+      "transition_candidates_en": [
+        "Three key reasons, from my perspective, account for this phenomenon.",
+        "From my perspective, the causes of {主题词} can be summarized as three main aspects.",
+        "Several factors contribute to this phenomenon.",
+        "A variety of reasons can be cited to account for this phenomenon.",
+        "A combination of factors has contributed to the tendency reflected in this chart."
+      ],
+      "transition_zh": "图画、图表、文字作文的本质都是议论文，第二段围绕「某事为什么重要 / 带来什么好处 / 为什么发生 / 意味着什么」展开。",
+      "third_zh": "通用的第三段：总结全文 + 具体措施 + 畅想未来",
+      "third_formulas_zh": [
+        "方案一（从句）：It is not difficult to draw the conclusion that enough attention must be paid to {主题词} by ourselves and our universities.",
+        "方案一（续）：We should bear in mind that {主题词} is of great importance to {某方面}.",
+        "方案二（否定词倒装）：The importance of {主题词} cannot be overstated by {某人}.",
+        "方案三：The discussion leads us to the realization that {主题词} is not an option, but a necessity.",
+        "方案四：We are faced with the undeniable fact that {主题词} has become {…}."
+      ],
+      "third_note_zh": "第三段四套方案任选其一；措施句的「某人」通常是政府、机构、个人或民众。",
+      "chart_third_zh": "图表作文第三段可简化为：总结全文 + 趋势预测（应急使用，深度不及建议措施）。",
+      "chart_third_formulas_zh": [
+        "Based on the above reasons, we can predict that {…}, and this trend is likely to continue in the near future.",
+        "Overall, as society keeps moving forward, {主题词} is likely to gain even greater significance in the days to come.",
+        "In conclusion, the phenomenon reflected in the chart is bound to continue, and it will keep exerting a positive influence on {某方面}."
+      ]
+    },
+    "chart_desc": {
+      "overall_zh": "总体描述＝一句话概括图表四要素：标题、图例、数据、时间。",
+      "scenes_zh": [
+        {
+          "name_zh": "动态·单方向",
+          "example_zh": "2023 英二 居民健康素养（8.8%→25.4%）",
+          "candidates_en": [
+            "The line chart above illustrates the changes in {主题词} from {年份} to {年份}, during which it rose steadily.",
+            "The period from {年份} to {年份} witnessed a steady rise in {主题词}, as illustrated in the chart.",
+            "According to the data given in the chart, the number of {主题词} climbed steadily from {年份} to {年份}."
+          ]
+        },
+        {
+          "name_zh": "动态·多方向",
+          "example_zh": "2019 英二 毕业生选择（就业降 / 深造升 / 创业微升）",
+          "candidates_en": [
+            "The bar chart above illustrates the changes in {主题词} from {年份} to {年份}, among which the rise in {单项} was the most striking.",
+            "{主题词} experienced divergent trends from {年份} to {年份}, with {单项} rising most sharply.",
+            "As reflected in the chart, {主题词} moved in opposite directions from {年份} to {年份}, with {单项} rising while {另一项} falling."
+          ]
+        },
+        {
+          "name_zh": "静态图（占比 / 格局）",
+          "example_zh": "2024 英二 劳动实践课收获（91.3% 等四项）",
+          "candidates_en": [
+            "The bar chart above presents the distribution of {主题词} in {年份}, with {单项} accounting for the largest share.",
+            "The chart above highlights the dominance of {单项} in {主题词}, with it overshadowing all other components.",
+            "The chart above reveals a striking disparity in {主题词}, with the proportions ranging from {最低值} to {最高值}."
+          ],
+          "note_zh": "记忆 3D：distribution 分布 / dominance 主导 / disparity 差距。仅当第一项远高于其他项时才用 dominance。"
+        },
+        {
+          "name_zh": "双图表",
+          "example_zh": "2026 英一 养老机器人（饼图接受度 + 柱状图关注点）",
+          "candidates_en": [
+            "The chart on the left illustrates {左图主题}, while the chart on the right presents {右图主题}.",
+            "The two charts present {总主题}: the pie chart shows {图1内容}, while the bar chart on the right lists {图2内容}.",
+            "As for the chart on the right, it shows {右图主题}."
+          ]
+        },
+        {
+          "name_zh": "万能场景",
+          "example_zh": "看不懂 / 时间紧 / 没把握时使用",
+          "candidates_en": [
+            "The chart above shows the changes in {主题词} from {年份} to {年份}.",
+            "Some remarkable changes in {主题词} have taken place in the past few years.",
+            "The chart above presents {主题词}, offering a clear picture of the overall situation."
+          ]
+        }
+      ],
+      "detail_zh": "细节描述＝具体到数据变化或占比；动态图与静态图各一套公式。",
+      "detail_formulas_zh": [
+        "动态图公式 1：{Sth1}. 增长或减少（快速或缓慢地）from {数量} to {数量}.",
+        "动态图公式 2：{Sth1}. was {数量} in {年份}, compared with {数量} in {年份}, showing an increase of {数量}（记得带单位 / percentage points）.",
+        "动态图公式 3：The number / proportion of {Sth1}. in {年份} was X times that in {年份}.",
+        "静态图公式 1：The percentages / proportions of {主题词1}, {主题词2}, {主题词3} account for {X}%, {X}% and {X}% respectively.",
+        "静态图公式 2：{主题词} tops the list, at {X}%, followed by {次多主题词} at {X}%."
+      ],
+      "detail_note_zh": "静态图只写两项排名，否则篇幅过大、头重脚轻；主语是 percentages/proportions 时谓语用复数 account。",
+      "data_lexicon_zh": [
+        "缓慢地 slightly / gradually / steadily / modestly；迅速地 sharply / markedly / notably / remarkably / significantly / dramatically",
+        "上升 increase / rise / climb / grow；下降 decrease / decline / diminish / shrink / drop / fall",
+        "波动 vary / rise and fall / fluctuate；持平 remain flat / stay at / stand at / stabilize",
+        "占比 proportion / percentage / share / ratio；对比 ratio（The ratio of A to B was roughly 1 to 2.）",
+        "峰值 peak at / reach a peak of / hit a record high；谷值 bottom out at / hit a trough / fall to a low",
+        "约数 approximately / roughly / nearly / just over / just under",
+        "倍数 A doubled / tripled；A is X times as high as B；A outnumbered B by a large margin",
+        "百分点 an increase of X percentage points（区别于 percent）"
+      ]
+    },
+    "picture_desc": {
+      "method_zh": "分类、拆分、组合法：先拆出「环境 + 基本动作 + 主体 + 主要动作 + 细节」，再按公式组合。",
+      "formula_zh": "环境 + 基本动作(do) + 主体，主要动作(doing)，with 细节。",
+      "dialogue_zh": "对话型图画：A 说的话 + 关联词 + B 说的话；直接翻译显得低级，优先转述。",
+      "caption_zh": "图中或下方出现的一句话 / 标题，大概率就是主题词。",
+      "caption_formulas_en": [
+        "A profound statement is placed below the picture: {翻译}.",
+        "The caption beneath the drawing reads: {翻译}.",
+        "Below the drawing, there is a caption which reads: {翻译}."
+      ],
+      "center_thought_zh": "主题阐述法：中心思想用「五个字」高度概括（如「传统文化很重要」），再套引出句。",
+      "center_thought_formulas_en": [
+        "The drawing, undoubtedly, emphasizes the core idea that {主题词} deserves greater attention.",
+        "The purpose of the drawing is to remind {某人} that {主题词} is so indispensable that the subject deserves the highest level of attention and consideration.",
+        "Simple as the drawing is, it conveys a truth that {某人} should give the highest priority to {主题词}.",
+        "It is {主题词} that deserves greater attention.",
+        "At no times should we underestimate the significance of {主题词}."
+      ],
+      "topic_aggregate_zh": "历年图画作文中心思想汇总：某事很重要。",
+      "topics_zh": [
+        "树立榜样很重要",
+        "行动很重要",
+        "孝顺（陪伴）很重要",
+        "拒绝沉溺手机很重要",
+        "乐观（良好的心态）很重要",
+        "选择很重要",
+        "文化交流很重要",
+        "保护环境很重要",
+        "坚持不懈很重要",
+        "文化自信（坚持做自己）很重要"
+      ]
+    },
+    "essay_desc": {
+      "note_zh": "大纲样题尚未考过；文字作文首段无字数限制，比图画/图表更简单。",
+      "rewrite_zh": "题干要求两点：表明态度 + 论证观点。第一句改写原文现象，第二句表明作者观点。",
+      "rewrite_opinion_en": [
+        "The author holds that {作者观点}.",
+        "The author believes that {作者观点}.",
+        "Therefore, the author holds that {作者观点}.",
+        "According to the author, {作者观点}.",
+        "In the opinion of the author, {作者观点}."
+      ],
+      "attitude_en": [
+        "I fully agree with the author's viewpoint.",
+        "I share the author's view to a large extent, but I also believe that ...",
+        "I strongly disagree with the author's opinion."
+      ],
+      "intro_en": [
+        "It cannot be denied that {主题词} plays a key role in people's work and life.",
+        "It is widely accepted that {主题词}, a strong and positive life attitude, is the key element for individuals to achieve success.",
+        "Nowadays, it is well-known that the problem / phenomenon of {主题词} has caused wide concern.",
+        "With the rapid advancement of society and technology, {主题词} has become a common phenomenon / problem in our daily lives.",
+        "Currently, whether to {选项1} or {选项2} has become a hot topic among people, especially among the young, and heated discussions are on the way."
+      ],
+      "note_zh_2": "若改写不出，用上面「引出主题」句式直接起头；题干明确要求同意与否，所以态度句必须有。"
+    }
+  },
+  "small_essay": {
+    "name_zh": "小作文三分归元法（英语一英语二通用）",
+    "logic_zh": [
+      "首段 = 次要目的（客套礼节）+ 主要目的（题干重点要求的部分）。",
+      "主体段 = 过渡句 + 分点阐述（三元：是什么 / 为什么 / 怎么办）。",
+      "尾段 = 对读信人的期望；按是否需要对方回信分两种写法。",
+      "不要按信件类型背十几套模板：弱化题型区分、强化功能表达，第二段可与大作文模板合用。"
+    ],
+    "salutation": [
+      {
+        "case_zh": "只知道姓",
+        "en": "Dear Mr. Lee / Dear Ms. Lee"
+      },
+      {
+        "case_zh": "只知道名",
+        "en": "Dear Paul / Dear John"
+      },
+      {
+        "case_zh": "只知道职位",
+        "en": "Dear Manager / Dear President / Dear Editor / Dear Professor"
+      },
+      {
+        "case_zh": "完全不知道",
+        "en": "Dear Sir or Madam / Dear Friends"
+      }
+    ],
+    "opening": {
+      "minor_purpose_en": [
+        "thank you for ... / congratulate you on ... / apologize for ... "
+      ],
+      "main_purpose_en": [
+        "I am writing this letter to ... / This notice is to ...",
+        "offer you some suggestions/information about sth / how to do sth",
+        "extend you an invitation to do sth",
+        "recommend you sth"
+      ],
+      "active_vs_passive_zh": [
+        "被动写信（回复信、答复信）：收件人认识你，首段不需要自我介绍，直接写来信意图。",
+        "主动写信（邀请、投诉、建议）：收件人不认识你，首段先自我介绍（默认是学生），再写意图。"
+      ],
+      "self_intro_en": [
+        "I am a student from the department of Art at a university.",
+        "As a student in the Art Department, I am writing to ..."
+      ]
+    },
+    "body": {
+      "transition_en": [
+        "Regarding ..., there are several points I would like to mention.",
+        "First of all, ... What's more, ... In addition, ...",
+        "The reasons for my ... are outlined below.",
+        "As for the questions you raised, here are my answers."
+      ],
+      "triad_zh": [
+        {
+          "name_zh": "是什么（说明介绍）",
+          "en": "it will be held / it is located in ... / our staff will be there to provide you necessary orientation / it is highly recommended to be properly dressed for the occasion"
+        },
+        {
+          "name_zh": "为什么（分析利弊）",
+          "en": "have an official award/recognition from the authority / enjoy a widespread reputation among ... / I personally find it attractive to do sth"
+        },
+        {
+          "name_zh": "怎么办（建议意见）",
+          "en": "it is advisable to put things into perspective / a practical and reasonable plan should be promptly carried out"
+        }
+      ],
+      "detail_sentences_en": [
+        "The meeting will be held in 地点 at 8:00 a.m. on Sunday, December 19th.",
+        "The subject/theme of the conference is 某事. / The purpose of the conference is to discuss 某事.",
+        "The event is anticipated to attract wide participation from both students and faculty members.",
+        "Interesting activities such as singing contests and debate competitions will be held to arouse students' enthusiasm for ...",
+        "To encourage more students to join, the top three winners will receive trophies and certificates.",
+        "I would highly recommend 推荐对象 for its exceptional 特点1 and remarkable 特点2.",
+        "I am extremely grateful to you for your unselfish assistance during the period of ...",
+        "We are badly in need of ..., which can help us ...",
+        "It is advisable to ..., which can really help us ...",
+        "I would appreciate it if you could take my complaint / application / resignation / recommendation into serious consideration."
+      ]
+    },
+    "ending": [
+      {
+        "case_zh": "不需要回信（公告、招募、问询）→ 创造需求",
+        "en": "I would be glad if you found the information/suggestions mentioned above helpful. Should you have any further questions, please feel free to contact me. Yours truly, Li Ming"
+      },
+      {
+        "case_zh": "需要回信（建议、介绍、推荐、感谢、道歉、邀请、投诉、申请）→ 期待回复",
+        "en": "I would appreciate it if you could take my ... into serious consideration. And I would be much obliged to you for an early and positive reply. Yours truly, Li Ming"
+      }
+    ],
+    "review_questions_zh": [
+      "对方是谁？",
+      "是不是 notice？",
+      "次要目的是什么？",
+      "主要目的是什么？",
+      "主要目的涉及「是什么 / 为什么 / 怎么办」中的哪些元素？",
+      "是否必须需要对方回信？"
+    ]
+  },
+  "theme_words": {
+    "name_zh": "主题词库（七类核心价值观 · 大作文立意）",
+    "note_zh": "主题词一律写成英文名词短语；同一价值范畴下若立意过高，顺藤摸瓜往下找更贴近题面的表述。",
+    "slots_zh": [
+      "具体行为",
+      "可见成果",
+      "相关领域",
+      "个人能力/行为",
+      "社会效果",
+      "相关战略",
+      "社会变化"
+    ],
+    "values": [
+      {
+        "name_zh": "和谐",
+        "name_en": "Harmony",
+        "note_zh": "个人与社区的平衡、可持续与互助，适合环境、关系、健康、社区类图画。",
+        "phrases": [
+          {
+            "en": "conserve resources and protect the environment",
+            "zh": "节约资源并保护环境"
+          },
+          {
+            "en": "inner peace and overall well-being",
+            "zh": "内心平静与整体福祉"
+          },
+          {
+            "en": "stable relationships and reduced stress",
+            "zh": "稳定的关系和减轻的压力"
+          },
+          {
+            "en": "a fulfilling life and personal satisfaction",
+            "zh": "充实的生活与个人满足感"
+          },
+          {
+            "en": "livable city development",
+            "zh": "宜居城市建设"
+          },
+          {
+            "en": "public health and well-being",
+            "zh": "公共健康与福祉"
+          },
+          {
+            "en": "sustainable urban development",
+            "zh": "城市可持续发展"
+          },
+          {
+            "en": "balance work and life while maintaining harmonious relationships",
+            "zh": "在保持良好人际关系的同时平衡"
+          },
+          {
+            "en": "access improved public services and recreational facilities",
+            "zh": "获得更完善的公共服务和娱乐设施"
+          },
+          {
+            "en": "pursue healthy lifestyles in well-designed environments",
+            "zh": "在精心设计的环境中追求健康的生活方式"
+          },
+          {
+            "en": "make informed decisions about their health",
+            "zh": "依据充分信息作出健康决策"
+          },
+          {
+            "en": "reducing conflicts and fostering cooperation",
+            "zh": "减少冲突并促进合作"
+          },
+          {
+            "en": "creating livable environments and improving quality of life",
+            "zh": "创造宜居环境并提升生活质量"
+          },
+          {
+            "en": "fostering neighborhood ties and mutual support",
+            "zh": "加强邻里间的联系与相互支持"
+          },
+          {
+            "en": "public facilities multiply and community spaces become more accessible",
+            "zh": "公共设施数量增多，社区空间也变得更加便捷易达"
+          },
+          {
+            "en": "green areas expand and fitness facilities become more accessible",
+            "zh": "绿色空间扩大，健身设施更加便捷易达"
+          },
+          {
+            "en": "conflicts decrease and mutual care becomes commonplace",
+            "zh": "冲突减少，相互关爱变得司空见惯"
+          },
+          {
+            "en": "access improved public services and infrastructure",
+            "zh": "获得更完善的公共服务和基础设施条件"
+          }
+        ]
+      },
+      {
+        "name_zh": "富强",
+        "name_en": "Prosperity",
+        "note_zh": "发展、设施与机会，适合图表类「时代变了」与民生改善题材。",
+        "phrases": [
+          {
+            "en": "make use of economic opportunities and improved facilities",
+            "zh": "利用经济发展带来的机遇和改善后的设施"
+          },
+          {
+            "en": "pursue opportunities enabled by national development",
+            "zh": "抓住国家发展所带来的机遇"
+          },
+          {
+            "en": "apply technology to solve practical problems",
+            "zh": "运用技术解决实际问题"
+          },
+          {
+            "en": "enhanced quality of life and expanded opportunities",
+            "zh": "生活质量的提升以及更多元化的机遇"
+          },
+          {
+            "en": "improved health, education, and living standards",
+            "zh": "健康水平，教育水平以及生活质量的提高"
+          },
+          {
+            "en": "greater convenience and personal fulfillment",
+            "zh": "更大的便利性和个人成就感"
+          },
+          {
+            "en": "infrastructure development",
+            "zh": "基础设施建设"
+          },
+          {
+            "en": "public service improvement",
+            "zh": "公共服务改进"
+          },
+          {
+            "en": "urban-rural integration",
+            "zh": "城乡融合"
+          },
+          {
+            "en": "economic development",
+            "zh": "经济发展"
+          },
+          {
+            "en": "scientific and technological innovation",
+            "zh": "科技创新"
+          },
+          {
+            "en": "access better services and convenient public facilities",
+            "zh": "获得更好的服务并使用便捷的公共设施"
+          },
+          {
+            "en": "benefit from infrastructure upgrades and technological progress",
+            "zh": "受益于基础设施的升级以及技术"
+          },
+          {
+            "en": "pursue healthier lifestyles in well-equipped environments",
+            "zh": "在设施完善的环境中追求更健康的生活方式"
+          },
+          {
+            "en": "upgrading infrastructure and expanding public services",
+            "zh": "升级基础设施并扩大公共服务范围"
+          },
+          {
+            "en": "narrowing regional gaps and raising living standards",
+            "zh": "缩小地区差距并提高生活水平"
+          },
+          {
+            "en": "creating accessible facilities and livable environments",
+            "zh": "创建无障碍设施和适宜居住的环境"
+          },
+          {
+            "en": "improving productivity and service quality",
+            "zh": "提高生产效率与服务质量"
+          },
+          {
+            "en": "public facilities multiply citywide and service quality rises",
+            "zh": "全市范围内的公共设施数量大幅增加，服务质量和水平也有所提升"
+          },
+          {
+            "en": "infrastructure gaps narrow and living conditions improve",
+            "zh": "基础设施差距缩小，生活条件得到改善"
+          },
+          {
+            "en": "technology makes daily life more convenient",
+            "zh": "科技让日常生活更加便利"
+          }
+        ]
+      },
+      {
+        "name_zh": "文明",
+        "name_en": "Civilization",
+        "note_zh": "文化传承、教育与终身学习，适合读书、文化遗产类图画。",
+        "phrases": [
+          {
+            "en": "appreciate cultural heritage and cultivate refined tastes",
+            "zh": "欣赏文化遗产并培养高雅品味"
+          },
+          {
+            "en": "read consistently and study classic works",
+            "zh": "持续阅读并研读经典著作"
+          },
+          {
+            "en": "pursue knowledge actively and think critically",
+            "zh": "积极追求知识并进行批判性思考"
+          },
+          {
+            "en": "learn through observation and hands-on practice",
+            "zh": "通过观察与动手实践学习"
+          },
+          {
+            "en": "deeper cultural identity and broader worldviews",
+            "zh": "更深厚的文化认同感和更广阔的世界观"
+          },
+          {
+            "en": "enhanced intellectual capacity and cultural confidence",
+            "zh": "增强的智力水平和文化自信"
+          },
+          {
+            "en": "refined judgment and meaningful self-expression",
+            "zh": "成熟的判断力和富有意义的自我表达"
+          },
+          {
+            "en": "cultural heritage preservation",
+            "zh": "文化遗产保护"
+          },
+          {
+            "en": "quality education",
+            "zh": "素质教育"
+          },
+          {
+            "en": "cultural-ethical development",
+            "zh": "精神文明建设"
+          },
+          {
+            "en": "appreciate traditional wisdom and integrate it with modern life",
+            "zh": "尊重传统智慧，并将其与现代生活相结合"
+          },
+          {
+            "en": "pursue lifelong learning and develop cultural literacy",
+            "zh": "追求终身学习，培养文化素养"
+          },
+          {
+            "en": "cultivate aesthetic appreciation and critical thinking",
+            "zh": "培养审美鉴赏力和批判性思维"
+          },
+          {
+            "en": "reviving traditions and elevating public discourse",
+            "zh": "复兴传统并提升公众舆论水平"
+          },
+          {
+            "en": "enriching cultural life and strengthening shared identity",
+            "zh": "丰富文化生活并增强共同认同感"
+          },
+          {
+            "en": "fostering creative expression and cultural vitality",
+            "zh": "促进创新表达和文化活力"
+          },
+          {
+            "en": "developing practical skills and a cooperative spirit",
+            "zh": "培养实践能力与合作精神"
+          },
+          {
+            "en": "traditional arts gain modern audiences and creative industries flourish",
+            "zh": "传统艺术吸引了现代观众，创意产业也蓬勃发展起来"
+          },
+          {
+            "en": "cultural activities proliferate and public libraries thrive",
+            "zh": "文化活动日益增多，公共图书馆也蓬勃发展起来"
+          },
+          {
+            "en": "cultural heritage receives better protection and wider appreciation",
+            "zh": "文化遗产得到了更好的保护，并获得了更广泛的重视"
+          },
+          {
+            "en": "more people participate in lifelong learning",
+            "zh": "更多人参与终身学习"
+          }
+        ]
+      },
+      {
+        "name_zh": "敬业",
+        "name_en": "Dedication",
+        "note_zh": "专业能力、实干与知行合一，适合坚持、选择、专业类图画。",
+        "phrases": [
+          {
+            "en": "professional competence and career fulfillment",
+            "zh": "专业能力和职业成就"
+          },
+          {
+            "en": "tangible achievements and growing capabilities",
+            "zh": "切实的成果和不断增强的能力"
+          },
+          {
+            "en": "expertise and sustained progress",
+            "zh": "专业造诣与持续进步"
+          },
+          {
+            "en": "talent development",
+            "zh": "人才培养"
+          },
+          {
+            "en": "vocational training and skill enhancement",
+            "zh": "职业培训与技能提升"
+          },
+          {
+            "en": "innovation-driven development",
+            "zh": "创新驱动发展"
+          },
+          {
+            "en": "fulfill duties and consistently pursue excellence",
+            "zh": "履行职责并始终追求卓越"
+          },
+          {
+            "en": "bridge the gap between knowing and doing",
+            "zh": "缩小认知与行动之间的差距"
+          },
+          {
+            "en": "develop expertise through deliberate practice and learning",
+            "zh": "通过刻意练习和学习来培养专业技能"
+          },
+          {
+            "en": "raising professional standards and driving innovation",
+            "zh": "提高专业标准并推动创新"
+          },
+          {
+            "en": "increasing productivity and accelerating breakthroughs",
+            "zh": "提高生产力和加快突破进程"
+          },
+          {
+            "en": "building a culture of excellence and accountability",
+            "zh": "建立一种追求卓越和注重责任的文化"
+          },
+          {
+            "en": "productivity increases and technological breakthroughs accelerate",
+            "zh": "生产效率提高，技术突破不断加速"
+          },
+          {
+            "en": "craftsmanship improves and innovation becomes widespread",
+            "zh": "工艺水平得以提升，创新也得以广泛推广"
+          },
+          {
+            "en": "professional standards rise across industries",
+            "zh": "各行业的职业标准普遍提高"
+          },
+          {
+            "en": "fulfill their duties and pursue excellence",
+            "zh": "履行职责并追求卓越"
+          },
+          {
+            "en": "turn plans into action and replace excuses with effort",
+            "zh": "将计划化为行动，以努力代替借口"
+          },
+          {
+            "en": "persist through obstacles and refine their skills consistently",
+            "zh": "坚持不懈地克服困难，并持续提升自己的技能"
+          }
+        ]
+      },
+      {
+        "name_zh": "友善",
+        "name_en": "Kindness",
+        "note_zh": "同理心、志愿服务与互助，适合助人、孤独、群体关怀类图画。",
+        "phrases": [
+          {
+            "en": "mutual assistance becomes commonplace and social isolation declines",
+            "zh": "互助行为变得屡见不鲜，而社会孤立现象则有所减少"
+          },
+          {
+            "en": "vulnerable groups receive better care and community support strengthens",
+            "zh": "弱势群体得到了更好的照顾，社区的支持也更加有力了"
+          },
+          {
+            "en": "volunteering flourishes and helping becomes natural",
+            "zh": "志愿服务蓬勃发展，助人行为也变得自然而然起来"
+          },
+          {
+            "en": "show empathy and build warm relationships",
+            "zh": "体谅他人并建立温暖的人际关系"
+          },
+          {
+            "en": "offer help proactively and care for those in need",
+            "zh": "主动提供帮助并关心有需要的人"
+          },
+          {
+            "en": "treat others with genuine respect and consideration",
+            "zh": "以真诚的尊重和关怀对待他人"
+          },
+          {
+            "en": "supportive networks and meaningful relationships",
+            "zh": "支持性的网络和有意义的人际关系"
+          },
+          {
+            "en": "emotional fulfillment and strong social bonds",
+            "zh": "情感上的满足以及牢固的社会关系"
+          },
+          {
+            "en": "trust from others and reciprocal care",
+            "zh": "来自他人的信任以及相互之间的关爱"
+          },
+          {
+            "en": "community governance",
+            "zh": "社区管治"
+          },
+          {
+            "en": "social harmony",
+            "zh": "社会和谐"
+          },
+          {
+            "en": "volunteer service development",
+            "zh": "志愿服务发展"
+          },
+          {
+            "en": "show empathy and build warm connections across differences",
+            "zh": "展现同理心，并跨越差异建立深厚联系"
+          },
+          {
+            "en": "volunteer and help vulnerable groups",
+            "zh": "参与志愿服务并帮助弱势群体"
+          },
+          {
+            "en": "practice compassion and contribute to community welfare",
+            "zh": "培养慈悲之心，并为社区福祉做出贡献"
+          },
+          {
+            "en": "reducing isolation and encouraging mutual assistance",
+            "zh": "减少孤立状态，鼓励相互帮助"
+          },
+          {
+            "en": "creating inclusive communities where everyone feels valued",
+            "zh": "创建包容性的社区，让每个人都能感到受到尊重"
+          },
+          {
+            "en": "strengthening the social fabric and neighborhood cohesion",
+            "zh": "加强社会联系与邻里凝聚力"
+          }
+        ]
+      },
+      {
+        "name_zh": "爱国",
+        "name_en": "Patriotism",
+        "note_zh": "家国情怀、文化认同与责任，适合传统节日、国家形象类图画。",
+        "phrases": [
+          {
+            "en": "develop cultural identity and connect with national heritage",
+            "zh": "培养文化认同感，并与国家文化遗产"
+          },
+          {
+            "en": "take pride in traditions and contribute to collective goals",
+            "zh": "以传统为荣，并为共同目标做出贡献"
+          },
+          {
+            "en": "participate in cultural practices and preserve shared customs",
+            "zh": "参与文化活动并传承共同的习俗"
+          },
+          {
+            "en": "a stronger sense of belonging and purpose beyond personal gain",
+            "zh": "更强的归属感和超越个人利益的使命感"
+          },
+          {
+            "en": "cultural confidence and national pride",
+            "zh": "文化自信与民族自豪感"
+          },
+          {
+            "en": "meaningful connections to history and community",
+            "zh": "与历史和社区之间有意义的联系"
+          },
+          {
+            "en": "balance personal aspirations with national needs",
+            "zh": "在个人抱负与国家需求之间取得平衡"
+          },
+          {
+            "en": "embrace cultural heritage and develop national consciousness",
+            "zh": "传承文化遗产并增强民族意识"
+          },
+          {
+            "en": "contribute to nation-building and collective progress",
+            "zh": "为国家建设与集体进步作出贡献"
+          },
+          {
+            "en": "uniting diverse groups and mobilizing collective will",
+            "zh": "团结不同的群体并凝聚集体意志"
+          },
+          {
+            "en": "reviving traditions and strengthening national identity",
+            "zh": "复兴传统并强化民族认同感"
+          },
+          {
+            "en": "fostering cultural continuity and social cohesion",
+            "zh": "促进文化传承与社会团结"
+          },
+          {
+            "en": "cultural traditions revive and patriotic sentiment strengthens",
+            "zh": "文化传统得以复兴，爱国情感也愈发强烈"
+          },
+          {
+            "en": "national pride translates into concrete civic action",
+            "zh": "民族自豪感会转化为具体的公民行动"
+          },
+          {
+            "en": "younger generations embrace heritage with fresh enthusiasm",
+            "zh": "年轻一代以全新的热情来传承传统"
+          }
+        ]
+      },
+      {
+        "name_zh": "诚信",
+        "name_en": "Integrity",
+        "note_zh": "守信、透明与制度信任，适合交易、契约、信誉类主题。",
+        "phrases": [
+          {
+            "en": "deal honestly and consistently honor commitments",
+            "zh": "诚实交往并始终履行承诺"
+          },
+          {
+            "en": "keep promises even when inconvenient and admit mistakes openly",
+            "zh": "即使在困难的情况下也要信守"
+          },
+          {
+            "en": "act transparently and maintain ethical standards",
+            "zh": "公开透明地行事并坚守道德标准"
+          },
+          {
+            "en": "trustworthy reputations and stable relationships",
+            "zh": "值得信赖的声誉和稳定的关系"
+          },
+          {
+            "en": "respect from others and lasting partnerships",
+            "zh": "来自他人的尊重以及长久的伙伴关系"
+          },
+          {
+            "en": "credibility that creates opportunities",
+            "zh": "能够带来机会的信誉"
+          },
+          {
+            "en": "social credit system development",
+            "zh": "社会信用体系建设"
+          },
+          {
+            "en": "market integrity",
+            "zh": "市场诚信"
+          },
+          {
+            "en": "business ethics",
+            "zh": "商业道德"
+          },
+          {
+            "en": "uphold honesty in transactions and honor commitments reliably",
+            "zh": "在交易中保持诚实，切实履行承诺"
+          },
+          {
+            "en": "maintain ethical standards and build trustworthy reputations",
+            "zh": "保持道德标准并树立值得信赖的声誉"
+          },
+          {
+            "en": "practice transparency and resist dishonest temptations",
+            "zh": "保持透明度，抵制不诚实的诱惑"
+          },
+          {
+            "en": "lowering transaction costs and facilitating cooperation",
+            "zh": "降低交易成本并促进顺畅合作"
+          },
+          {
+            "en": "building trust-based relationships and reliable systems",
+            "zh": "建立基于信任的关系以及可靠的系统"
+          },
+          {
+            "en": "reducing fraud and strengthening market confidence",
+            "zh": "减少欺诈行为并增强市场信心"
+          },
+          {
+            "en": "transaction costs decline and business cooperation flows smoothly",
+            "zh": "交易成本降低，商业合作得以顺利进行"
+          },
+          {
+            "en": "market fraud decreases and consumer confidence strengthens",
+            "zh": "市场欺诈行为减少，消费者信心增强"
+          },
+          {
+            "en": "contracts are honored and promises are kept",
+            "zh": "合同得到履行，承诺得到兑现"
+          }
+        ]
+      }
+    ]
+  },
+  "study_plan": [
+    "用一到两周时间，对照视频学习消化例句并仿写。",
+    "对照资料套用真题作文，3~5 篇即可发现偏好；建议按「单图画 → 双图画 → 图画+图表 → 静态图 → 动态图 → 双图表 → 文字作文大纲样题」的顺序练习。",
+    "把偏好的单词、句型、方案抄写到一张纸上，形成自己独有的大作文模板。",
+    "每周练习套用 1~2 次，考前 20 天每天套用一次；考场 20 分钟完成大小作文。",
+    "只背模板却不练习等于没掌握；考场默写 10 句左右即可，不必全会拼写。"
+  ]
+}

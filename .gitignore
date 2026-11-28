@@ -1,0 +1,25 @@
+# ===== 运行期生成物（含用户数据 / API Key / 日志）=====
+app/data/
+**/app.db
+**/server.log
+**/server.pid
+
+# ===== Python 缓存 =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ===== 临时文件 =====
+.tmp/
+
+# ===== 工作日志（会话记录，可能含敏感）=====
+.workbuddy/
+
+# ===== 会话状态（用户数据）=====
+memory/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini

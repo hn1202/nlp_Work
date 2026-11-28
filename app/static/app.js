@@ -1,0 +1,2145 @@
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function api(path, options = {}) {
+  const res = await fetch(path, options);
+  const data = await res.json().catch(() => ({error: '返回不是合法 JSON'}));
+  if (!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+  return data;
+}
+const post = (path, body) => api(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function openModal(title, html) {
+  $('modal-title').textContent = title;
+  $('modal-body').innerHTML = html;
+  $('modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function setModal(html) { $('modal-body').innerHTML = html; }
+function closeModal() {
+  $('modal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+/** 对所有匹配片段标注，避免只标首次出现；规则 [{span, cls}] */
+function highlightAll(text, rules) {
+  const src = String(text || '');
+  const marks = new Array(src.length).fill(null);
+  for (const r of (rules || [])) {
+    const span = String(r.span || '');
+    if (!span) continue;
+    const tag = { cls: r.cls || '', eid: r.eid || null };
+    let from = 0;
+    while (true) {
+      const idx = src.indexOf(span, from);
+      if (idx < 0) break;
+      for (let k = idx; k < idx + span.length; k++) if (!marks[k]) marks[k] = tag;
+      from = idx + span.length;
+    }
+  }
+  let out = '', buf = '', cur = null;
+  const flush = () => {
+    if (!buf) return;
+    if (cur) out += '<mark class="' + cur.cls + '"' + (cur.eid ? ' data-eid="' + esc(cur.eid) + '"' : '') + '>' + esc(buf) + '</mark>';
+    else out += esc(buf);
+    buf = '';
+  };
+  for (let i = 0; i < src.length; i++) {
+    const c = marks[i] || null;
+    if (c !== cur) { flush(); cur = c; }
+    buf += src[i];
+  }
+  flush();
+  return out;
+}
+
+/* ---------- 标注颜色：与 prompts/review.txt §2 一致 ---------- */
+const DIM_CLS = {grammar: 'g-grammar', lexis: 'g-lexis', syntax: 'g-syntax', cohesion: 'g-cohesion', content: 'g-content'};
+const DIM_ZH = {grammar: '语法', lexis: '词汇', syntax: '句法', cohesion: '衔接', content: '内容'};
+const DIM_ORDER = ['grammar', 'syntax', 'lexis', 'cohesion', 'content'];
+// 错误类型 → 中文（覆盖本地规则 + 模型常见输出）
+const ETYPE_ZH = {
+  subject_verb_agreement: '主谓一致', spelling: '拼写', spelling_variant: '拼写变体', article: '冠词', tense: '时态',
+  preposition: '介词', preposition_collocation: '介词搭配', verb_form: '动词形式', noun_number: '名词单复数',
+  pronoun: '代词', punctuation: '标点', run_on: '连写句', fragment: '残缺句', structure_mix: '结构混杂',
+  with_complex_structure: 'with 复合结构', as_clause_structure: 'as 从句结构', voice: '语态',
+  relative_clause: '定语从句', relative_clause_ambiguity: '定语从句歧义', dangling_participle: '悬垂分词',
+  concessive_clause: '让步从句', inverted_concession_clause: '倒装让步从句', existential_there_be: 'there be 句型',
+  collocation: '搭配不当', basic_repetition: '表达重复', word_class: '词性/可数性', chinglish: '中式表达',
+  register: '语体不当', register_spelling: '语体/拼写', connective_register: '连接词语体', word_choice: '用词不当',
+  vague_word: '用词模糊', redundancy: '冗余表达',
+  structure_monotony: '结构单调', sentence_pattern: '句式单一', parallel: '平行结构', parallelism: '平行结构',
+  parallel_structure: '平行结构', comparison_parallelism: '比较平行结构',
+  transition_missing: '衔接缺失', transition_misuse: '衔接误用', cohesion: '衔接问题',
+  off_topic: '偏题/跑题', relevance: '相关性', logic: '逻辑问题', content_missing: '要点缺失',
+  task_response: '任务回应', task_requirement_mismatch: '任务要求不符',
+  suggestion: '改进建议',
+};
+function etypeZh(t) {
+  const s = String(t || '');
+  return ETYPE_ZH[s] || (s ? s.replace(/_/g, ' ') : '');
+}
+function errorCls(e) {
+  if (!e) return 'bad';
+  if (e.severity === 'suggestion') return 'warn';
+  return DIM_CLS[e.dimension] || 'bad';
+}
+function dimTag(e) {
+  const dim = e && e.dimension ? e.dimension : 'grammar';
+  const cls = e && e.severity === 'suggestion' ? 'warn' : (DIM_CLS[dim] || 'bad');
+  return `<span class="tag ${cls}">${esc(DIM_ZH[dim] || dim)}${e && e.severity === 'suggestion' ? '·建议' : ''}</span>`;
+}
+function legendHtml() {
+  const items = [
+    ['d-grammar', '语法错误·红'], ['d-lexis', '词汇问题·橙'], ['d-syntax', '句法问题·紫'],
+    ['d-cohesion', '衔接问题·蓝'], ['d-content', '内容问题·青'],
+    ['d-suggestion', '优化建议·黄'], ['d-highlight', '最高档亮点·绿'],
+  ];
+  return `<div class="legend">${items.map(([c, t]) => `<span class="legend-item"><i class="legend-dot ${c}"></i>${esc(t)}</span>`).join('')}</div>`;
+}
+function highlightRules(errors) {
+  return (errors || []).map(e => ({span: e.span, cls: errorCls(e), eid: e.id || null}));
+}
+function highlightRulesGood(features) {
+  return (features || []).map((f, i) => ({span: f.span, cls: 'g-highlight', eid: f.span || ('hi-' + i)}));
+}
+
+const TITLES = {
+  overview: ['总览', '一切从真题开始，所有记录留在本地'],
+  guide: ['使用指引', '每个功能一页讲清 · 首次使用建议先读'],
+  questions: ['真题题库', '2005—2026 · 大小作文各 22 题 · 每题 2 篇可溯源范文'],
+  correction: ['作文批改', '合规校验 → 多维批改 → 档次与升档路径'],
+  compare: ['范文对比', '评分原文与证据优先，左右并排标注好坏'],
+  weakness: ['弱项归纳', '从历史批改中定位高频错误'],
+  practice: ['写作练习', '模版库出题 · 单句写作练习'],
+  builder: ['模版构建', '题型 → 骨架 → 表达 → 成稿体检'],
+  knowledge: ['模版库', '常见高级表达 · 模板逻辑'],
+  settings: ['设置', '接入 DeepSeek 或兼容 OpenAI 的模型 API'],
+};
+Object.keys(TITLES).filter(k => k !== 'guide').forEach(k => { TITLES['guide-' + k] = ['使用指引 · ' + TITLES[k][0], '分步操作说明与注意边界']; });
+
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  const target = $('page-' + page);
+  if (!target) return;
+  target.classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  const navKey = page.startsWith('guide-') ? 'guide' : page;
+  const navBtn = document.querySelector(`.nav-item[data-page="${navKey}"]`);
+  if (navBtn) navBtn.classList.add('active');
+  const t = TITLES[page] || [page, ''];
+  $('page-title').textContent = t[0];
+  $('page-sub').textContent = t[1];
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (page === 'guide') renderGuideHub();
+  if (page.startsWith('guide-')) renderGuide(page.slice(6));
+  if (page === 'overview') loadDashboard();
+  if (page === 'questions') { loadQuestions(); loadTrends(); }
+  if (page === 'correction') loadQuestionOptions();
+  if (page === 'compare') loadSubmissionOptions();
+  if (page === 'weakness') { loadWeakness(); loadErrorBook(); loadDrill(); }
+  if (page === 'practice') { loadQuiz(); }
+  if (page === 'builder') loadBuildPage();
+  if (page === 'knowledge') loadKnowledge();
+  if (page === 'settings') loadSettings();
+}
+
+document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.page)));
+$('hero-guide').onclick = () => navigate('guide');
+$('hero-questions').onclick = () => navigate('questions');
+$('modal-close').onclick = closeModal;
+$('modal-mask').onclick = closeModal;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
+
+// ---------- 使用指引 ----------
+const GCOLORS = [
+  ['#5757cf', '#eef0ff'], ['#0e9c96', '#e5f8f6'],
+  ['#c26b2c', '#fff1e4'], ['#3b82c4', '#e8f3ff'], ['#a05bbd', '#f7ebff'],
+  ['#b57a1c', '#fff7e5'], ['#19877a', '#e5f8f6'], ['#65718c', '#eef1f7'],
+];
+const GUIDES = {
+  overview: {
+    icon: '◈', title: '总览', tagline: '看清项目全貌与数据规模',
+    lead: '总览页展示题库、范文、主题与本地记录的实时数量，并提供所有功能的分步指引入口。',
+    steps: [
+      {t: '看统计卡片', d: '确认真题 44 题、范文 88 篇、主题 100 个等资产已加载；数字来自本地数据库。'},
+      {t: '点功能导航', d: '下方八个卡片分别对应一个独立指引页，点开后按步骤操作即可。'},
+      {t: '检查模型状态', d: '右上角显示「模型已就绪」或「本地规则」。未配置时仍可使用全部功能，只是分析较简单。'},
+      {t: '注意数据边界', d: '所有提交原文只写入本机 SQLite；范文来源页未标官方档次，只能作对照参考。'},
+    ],
+    tips: ['第一次使用按顺序读：真题题库 → 作文批改 → 范文对比 → 模版库。', '顶栏标题下方的副标题会随页面变化，可随时确认所在模块。'],
+    cta: {label: '进入真题题库', page: 'questions'},
+  },
+  questions: {
+    icon: '▤', title: '真题题库', tagline: '选题、审题、看范文与命题规律',
+    lead: '题库覆盖 2005—2026 年英语一大/小作文共 44 题，每题 2 篇有来源链接的公开范文；命题规律整合在本页第二个标签。',
+    steps: [
+      {t: '筛选并选题', d: '用节次、年份、关键词筛选；点左侧题目，右侧显示核心信息、必写要点、偏题陷阱与 Directions 原文。'},
+      {t: '查看公开范文', d: '在「公开范文」列表中点「查看并对比」，弹出窗口显示全文、来源链接与「来源未标档次」说明。'},
+      {t: '在弹窗里对比自己的作文', d: '切到「与我的作文对比」：选择该题的一次批改记录（显示为「19大作文 · 时间」），先看评分档次原文与证据句，再并排查看——你的问题按类型分色（语法红/词汇橙/句法紫/衔接蓝/内容青/建议黄），范文预评测亮点框选标绿。'},
+      {t: '把题目带去批改', d: '点「用这道题批改我的作文」自动跳转到作文批改页并填入 Directions 与题型。'},
+      {t: '看命题规律', d: '切到「命题规律」标签，查看 2005—2026 主题聚类、逐年主题表与既往对话中的趋势记录。'},
+    ],
+    tips: ['未批改过该题时，对比弹窗会提示先去提交作文。', '范文全文只在弹窗中只读展示，不作为可背诵答案。'],
+    cta: {label: '开始选题', page: 'questions'},
+  },
+  correction: {
+    icon: '✎', title: '作文批改', tagline: '三阶段严格串行，分数可回溯',
+    lead: '提交题目与作文后，依次执行 STAGE A 合规校验、STAGE B 多维批改、STAGE C 档次判定；A 不合规立即停止。批改口径统一由 prompts/review.txt 规定，以最高档评分为唯一标尺。',
+    steps: [
+      {t: '选择或粘贴题目', d: '可先在真题题库选题自动填入，也可直接粘贴 Directions 原文并选择题型；选定真题后记录会自动命名为「19大作文」这类可读名称。'},
+      {t: '粘贴作文并补充信息', d: '填写作文全文；草稿会自动保存，提交后原文写入本地数据库留痕。'},
+      {t: '运行批改', d: '点「开始三阶段批改」。配置模型时三阶段分别调用，需等待；未配置时使用本地规则引擎。'},
+      {t: '读结果顺序', d: '先看 A 的词数/相关性/照搬片段，再看 B 按段落分组的错误与建议与本篇亮点，最后看 C 的 rubric 原文、证据句、档次与升档路径。'},
+      {t: '看分色标注', d: '原文按问题类型分色：语法红、词汇橙、句法紫、衔接蓝、内容青、优化建议黄、本篇亮点绿；有错必改，可平替的给建议，不为凑数挑错。'},
+      {t: '进入对比', d: '点结果末尾的「在弹窗中对比范文」或「去和范文对比」，把问题句与范文亮点并排核对。'},
+    ],
+    tips: ['C 阶段只能引用 B 阶段的错误 ID，校验器会拦截越权新错误。', '作文原文与批改结果都保存在本地，可在弱项归纳与错题本中复用。', '批改记录按「批改对象 + 时间」命名，例如「19大作文 · 2026-11-26 13:45」，可直接在对比页锁定同一篇。'],
+    cta: {label: '提交一篇作文', page: 'correction'},
+  },
+  compare: {
+    icon: '◫', title: '范文对比', tagline: '独立对比页，也集成在真题弹窗中',
+    lead: '对比页按「评分依据 → 我的作文 → 公开范文」顺序展示：先引用档次原文与证据句，再左右并排标注。范文亮点来自提前做好的本地预评测结果。',
+    steps: [
+      {t: '选择记录与范文', d: '左侧选一次批改记录（显示为「19大作文 · 时间」），右侧自动列出该题关联的公开范文；点「生成对比」。'},
+      {t: '核对评分依据', d: '先读 rubric 原文与证据句，确认分数能回溯到原文与评分标准。'},
+      {t: '看标注', d: '左栏按问题类型分色（语法红/词汇橙/句法紫/衔接蓝/内容青/建议黄），并列出我方作文的亮点；右栏：范文的预评测亮点框选标绿，并附结构点评与可迁移写法。'},
+      {t: '回到题目', d: '也可在真题题库的题目详情弹窗里完成同样对比，无需离开题目页。'},
+    ],
+    tips: ['没有批改记录时先去作文批改页提交一篇。', '标注是按项目规则与模型反馈生成的阅读辅助，不等于官方阅卷意见。'],
+    cta: {label: '打开对比页', page: 'compare'},
+  },
+  weakness: {
+    icon: 'weakness', title: '弱项归纳', tagline: '从历史批改中找高频问题',
+    lead: '弱项归纳读取所有已保存的 STAGE_B 错误，统计错误类型频次，并给出中文归纳与下周计划。',
+    steps: [
+      {t: '先积累记录', d: '至少批改 1—2 篇作文后，本页才有频次数据。'},
+      {t: '读频次条形图', d: '左侧按出现次数排序，点击条目标题可定位错误类型名称。'},
+      {t: '读归纳建议', d: '右侧显示高频弱项与下周计划；配置模型时为实时归纳，否则为本地规则摘要。'},
+      {t: '看错题本', d: '本页下方「错题本定位」列出你被批改暴露的每条错误句、所在完整句与推荐改法。'},
+    ],
+    tips: ['频次来自真实批改记录，清空数据后需重新积累。', '模型归纳只基于错误统计，不重新评价作文质量。'],
+    cta: {label: '查看弱项', page: 'weakness'},
+  },
+  practice: {
+    icon: '◇', title: '写作练习', tagline: '模版库出题 · 句子补全 / 段落骨架 / 高级表达 / 主题词 / 真题关键描述',
+    lead: '以模版库内容为出题库的单句写作练习：从模板句库/句型库/构建块/高级表达/主题词库/真题关键描述中按题型、分类、难度抽题，写出一句并得到点评（不打分、不生成整段）。',
+    steps: [
+      {t: '选择题型', d: '左侧选择题型：句子补全 / 段落骨架 / 高级表达 / 主题词填空 / 真题关键描述，可再按分类、节次、难度筛选。'},
+      {t: '抽题作答', d: '点「换一题」抽题，把 ___ 槽位补全或按提示写出一句英文后提交。'},
+      {t: '看点评与历史', d: '提交后查看问题、参考改法与本题参考表达；历次记录自动保存在下方。'},
+    ],
+    tips: ['模版库出题只评单句、不打分、不生成整段。', '所有练习输入都会写入本地 content_store 留痕。'],
+    cta: {label: '去练习', page: 'practice'},
+  },
+  knowledge: {
+    icon: '❖', title: '模版库', tagline: '常见高级表达 · 模版构建 · 模板逻辑',
+    lead: '三个子功能：① 常见高级表达按标签查看并可用模型新增标签；② 模版构建把大小作文按「开头/主体/结尾」点选拼装成骨架；③ 模板逻辑收录「作文/」素材归纳出的写作骨架与主题词库。',
+    steps: [
+      {t: '常见高级表达', d: '每个标签一张卡片，点开弹窗查看 8 条 T4 级表达与搭配说明；可「背诵卡」隐藏英文回忆，也可输入新标签让模型整理并新建。'},
+      {t: '模版构建', d: '选择小作文或大作文，逐块点选开头/主体/结尾的句型骨架，把 ___ 槽位填成你的话题内容，拼成一篇完整骨架并可复制。'},
+      {t: '模板逻辑', d: '大作文：图画四类画面、图表两类趋势、满分/简化/速通三档骨架与槽位说明；小作文：三分归元法与审题六问；主题词库：七类核心价值观的英文名词短语。'},
+    ],
+    tips: ['新增标签来自模型整理，来源标注为 llm_generated，使用前请核对搭配。', '模版构建产出的是可改写骨架，不是整段背诵答案。', '模板逻辑只保留可迁移的写作逻辑与句式骨架，不复制整段范文。'],
+    cta: {label: '打开模版库', page: 'knowledge'},
+  },
+  settings: {
+    icon: '⚙', title: '设置', tagline: '可选接入你自己的模型 API',
+    lead: '填写 OpenAI 兼容的 Base URL、Key 与模型名，即可启用实时批改、归纳、标签生成与翻译自测；留空则使用本地规则引擎。',
+    steps: [
+      {t: '填入预设或自定义', d: '用 DeepSeek 预设自动填 Base 与 Model；其他服务按兼容格式填写。'},
+      {t: '填写并保存 Key', d: 'Key 输入框留空表示不修改已保存的密钥；保存后右上角显示「模型已就绪」。'},
+      {t: '确认脱敏', d: '前端只显示密钥尾号；写入 content_store 的留痕会把 api_key 替换为 ***redacted***。'},
+      {t: '离线可用', d: '不配置 API 也能使用题库、规则批改、练习与错题本；只是分析较简单。'},
+    ],
+    tips: ['密钥只保存在本机 SQLite，项目不会上传数据。', '模型返回若违反项目不变量，系统会自动回退本地规则引擎。'],
+    cta: {label: '前往设置', page: 'settings'},
+  },
+};
+const GUIDE_KEYS = Object.keys(GUIDES);
+
+function renderGuideHub() {
+  $('guide-hub').innerHTML = GUIDE_KEYS.map((k, i) => {
+    const g = GUIDES[k], c = GCOLORS[i % GCOLORS.length];
+    return `<div class="guide-hub-card" data-guide="${k}"><div class="g-icon" style="background:${c[1]};color:${c[0]}">${g.icon}</div>
+      <h3>${esc(g.title)}</h3><p>${esc(g.tagline)}</p></div>`;
+  }).join('');
+  document.querySelectorAll('#guide-hub .guide-hub-card').forEach(el => el.onclick = () => navigate('guide-' + el.dataset.guide));
+}
+function renderGuide(key) {
+  const g = GUIDES[key];
+  if (!g) return;
+  const sec = $('page-guide-' + key);
+  const i = GUIDE_KEYS.indexOf(key), c = GCOLORS[i % GCOLORS.length];
+  sec.querySelector('[data-guide-hero]').innerHTML = `<span class="hero-kicker">FUNCTION GUIDE ${String(i + 1).padStart(2, '0')} / 08</span>
+    <h2>${g.icon} ${esc(g.title)}</h2><p>${esc(g.lead)}</p>`;
+  sec.querySelector('[data-guide-hero]').style.background = `linear-gradient(120deg, ${c[0]}, ${c[0]}cc 65%, ${c[0]}99)`;
+  sec.querySelector('[data-guide-content]').innerHTML = `
+    <div class="guide-steps">${g.steps.map((s, n) => `<div class="guide-step"><div class="num">${n + 1}</div>
+      <div><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></div></div>`).join('')}</div>
+    <div class="guide-side">
+      <div class="guide-tip"><h4>边界与提醒</h4><ul>${g.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div class="guide-cta"><p>按上面的步骤操作即可。需要现在就试一下吗？</p>
+        <button class="btn soft" data-go="${g.cta.page}">${esc(g.cta.label)} →</button></div>
+    </div>`;
+  const prev = GUIDE_KEYS[i - 1], next = GUIDE_KEYS[i + 1];
+  sec.querySelector('[data-guide-foot]').innerHTML = `
+    ${prev ? `<button class="btn ghost" data-go="guide-${prev}">← 上一功能：${esc(GUIDES[prev].title)}</button>` : ''}
+    <button class="btn ghost" data-go="guide">返回指引目录</button>
+    ${next ? `<button class="btn primary" data-go="guide-${next}">下一功能：${esc(GUIDES[next].title)} →</button>` : ''}`;
+  sec.querySelectorAll('[data-go]').forEach(b => b.onclick = () => navigate(b.dataset.go));
+}
+
+// ---------- 总览 ----------
+async function loadMeta() {
+  const d = await api('/api/meta');
+  $('stats').innerHTML = [
+    ['真题', d.questions, '2005—2026 每年 A/B 各一题'],
+    ['公开范文', d.essays, '每题 2 篇 · 附来源链接'],
+    ['练习主题', d.topics, 'A/B 节各 50 个'],
+    ['模板句', d.templates, '含对话导入句式'],
+    ['表达标签', d.expression_tags, '每标签 3—6 条 T4 级'],
+    ['已批改作文', d.submissions, '错题本与弱项来源'],
+  ].map(([k, v, s]) => `<div class="stat"><b>${v}</b><span>${k} · ${esc(s)}</span></div>`).join('');
+  $('guide-cards').innerHTML = GUIDE_KEYS.map((k, i) => {
+    const g = GUIDES[k], c = GCOLORS[i % GCOLORS.length];
+    return `<button class="guide-mini" data-guide="${k}"><span class="g-icon" style="background:${c[1]};color:${c[0]}">${g.icon}</span><b>${esc(g.title)}</b></button>`;
+  }).join('');
+  document.querySelectorAll('#guide-cards .guide-mini').forEach(el => el.onclick = () => navigate('guide-' + el.dataset.guide));
+}
+async function loadEngineBadge() {
+  try {
+    const d = await api('/api/settings');
+    $('engine-badge').innerHTML = `<span class="badge ${d.settings.configured ? 'ok' : 'warn'}">${d.settings.configured ? '模型已就绪' : '本地规则引擎'}</span>`;
+  } catch (e) { $('engine-badge').textContent = ''; }
+}
+async function loadDashboard() {
+  const d = await api('/api/dashboard');
+  ThemeManager.renderWeather();
+  ThemeManager.renderConsole();
+  // 学习仪表盘（正文）
+  const topErrs = (d.top_errors || []).map(e => `${esc(etypeZh(e.error_type))} ×${e.count}`).join(' · ') || '暂无';
+  const recentSubs = (d.recent_submissions || []).map(s => `<div class="list-item" style="cursor:pointer" data-nav="correction">
+      <div class="title">${esc(s.label || ('#' + s.id))}</div>
+      <div class="meta">${esc((s.created_at || '').slice(0, 16))} · ${s.word_count} 词 · ${s.status === 'completed' ? '已批改' : '待处理'}</div></div>`).join('')
+    || '<div class="empty-state"><div class="e-icon">✍️</div>还没有提交过作文，去「作文批改」写下第一篇。</div>';
+  const KIND_ZH = {drill: '微练习', self_test: '真题关键描述', sentence_completion: '句子补全', paragraph_skeleton: '段落骨架', expression_practice: '高级表达', theme_word_fill: '主题词填空'};
+  const recentAct = (d.recent_activity || []).map(a => `<div class="list-item" style="cursor:pointer" data-nav="weakness">
+      <div class="title">${esc(KIND_ZH[a.kind] || (a.kind || '练习'))}</div>
+      <div class="meta">${esc((a.created_at || '').slice(0, 16))}</div></div>`).join('');
+  $('dashboard-body').innerHTML = `
+    <div class="stats" style="margin:0;grid-template-columns:repeat(4,1fr)">
+      <div class="stat"><b>${d.trained}</b><span>训练篇数</span></div>
+      <div class="stat" style="display:flex;align-items:center;gap:10px">${donut([{value: d.completion_rate, color: 'var(--primary)'}, {value: Math.max(0, 100 - d.completion_rate), color: 'var(--line)'}], {size: 42, stroke: 6})}<div><b style="font-size:var(--fs-sub)">${d.completion_rate}%</b><span>完成率（${d.completed}/${d.trained}）</span></div></div>
+      <div class="stat"><b>${d.drill_pending}</b><span>待复习练习</span></div>
+      <div class="stat"><b>${d.drill_mastered}</b><span>已掌握练习</span></div>
+    </div>
+    <div class="section-title">最近作文</div><div>${recentSubs}</div>
+    ${recentAct ? `<div class="section-title">最近练习</div><div>${recentAct}</div>` : ''}
+    <div class="section-title">常见错误</div><p class="muted small">${topErrs}</p>`;
+  document.querySelectorAll('#dashboard-body [data-nav]').forEach(el => el.onclick = () => navigate(el.dataset.nav));
+
+  // 今日训练目标 + 推荐训练 + 当前弱项
+  renderGoalCard(d);
+  const weak = await api('/api/weakness').catch(() => null);
+  const heroWeak = (weak && weak.summary && weak.summary.top_weaknesses && weak.summary.top_weaknesses[0]);
+  if (heroWeak) {
+    const ht = $('hero-title');
+    if (ht) ht.textContent = `今天，攻克「${etypeZh(heroWeak.error_type)}」`;
+  }
+  renderInsight(d, weak);
+  renderRecommend(d, weak);
+  renderConsoleWeak(weak);
+}
+function renderGoalCard(d) {
+  const el = $('goal-card'); if (!el) return;
+  const cDone = todayCount('corrections'), dDone = todayCount('drills');
+  const steps = [
+    {n: 1, b: '批改一篇作文', s: cDone > 0 ? `今日已完成 ${cDone} 篇` : '约 15 分钟 · 走三阶段批改', done: cDone > 0, go: 'correction'},
+    {n: 2, b: '做一次微练习', s: (d.drill_pending > 0) ? `还有 ${d.drill_pending} 题待复习` : '从真实错误复练', done: dDone > 0, go: 'weakness'},
+    {n: 3, b: '复习当前弱项', s: '对照高频错误自检一遍', done: false, go: 'weakness'},
+  ];
+  const doneCount = [cDone > 0, dDone > 0, false].filter(Boolean).length;
+  el.innerHTML = `<div class="goal-card">
+    <div class="console-head"><div><h3>今日训练目标</h3><p>${todayStamp()} · 每天 1 篇批改 + 1 次微练习，稳步升档</p></div>
+    <span class="badge" style="background:rgba(255,255,255,.22);color:#fff">${doneCount} / 3 步</span></div>
+    <div class="goal-track">${steps.map(s => `<div class="goal-step ${s.done ? 'done' : ''}" data-go="${s.go}" style="cursor:pointer">
+      <div class="g-dot">${s.done ? '✓' : s.n}</div><div><b>${esc(s.b)}</b><span>${esc(s.s)}</span></div></div>`).join('')}</div>
+  </div>`;
+  el.querySelectorAll('[data-go]').forEach(x => x.onclick = () => navigate(x.dataset.go));
+}
+function renderRecommend(d, weak) {
+  const el = $('console-recommend'); if (!el) return;
+  const recs = [];
+  if ((d.recent_submissions || []).length < 1) recs.push({t: '提交第一篇作文', s: '还没有批改记录，从一篇作文建立基线', go: 'correction', icon: 'edit', c: ['var(--primary)', 'var(--primary-soft)']});
+  if (d.drill_pending > 0) recs.push({t: '清空待复习练习', s: `有 ${d.drill_pending} 道微练习等待复习`, go: 'weakness', icon: 'weakness', c: ['var(--warn)', 'var(--warn-bg)']});
+  if (d.completion_rate < 100) recs.push({t: '继续完成批改', s: `当前完成率 ${d.completion_rate}%`, go: 'correction', icon: 'compare', c: ['var(--info)', 'var(--info-bg)']});
+  const top = (weak && weak.frequency_ranking && weak.frequency_ranking[0]);
+  if (top) recs.push({t: '攻克高频弱项', s: `「${esc(etypeZh(top.error_type))}」出现 ${top.count} 次`, go: 'weakness', icon: 'weakness', c: ['var(--bad)', 'var(--bad-bg)']});
+  recs.push({t: '练一个模板骨架', s: '把常用句型拼成可复用骨架', go: 'knowledge', icon: 'knowledge', c: ['var(--good)', 'var(--good-bg)']});
+  el.innerHTML = recs.slice(0, 4).map(r => `<div class="list-item" data-go="${r.go}">
+      <div class="title"><span class="g-icon" style="display:inline-grid;width:24px;height:24px;border-radius:8px;place-items:center;font-size:13px;background:${r.c[1]};color:${r.c[0]};margin-right:8px">${icon(r.icon, 16)}</span>${esc(r.t)}</div>
+      <div class="meta">${esc(r.s)}</div></div>`).join('') || '<p class="muted">暂无推荐。</p>';
+  el.querySelectorAll('[data-go]').forEach(x => x.onclick = () => navigate(x.dataset.go));
+}
+function renderConsoleWeak(weak) {
+  const el = $('console-weak'); if (!el) return;
+  if (!weak || !(weak.frequency_ranking || []).length) { el.innerHTML = '<div class="empty-state"><div class="e-icon">🌱</div>还没有批改记录，弱项会在批改后自动归纳。</div>'; return; }
+  const items = weak.frequency_ranking.slice(0, 5).map(r => ({label: etypeZh(r.error_type), value: r.count}));
+  el.innerHTML = hBars(items, {width: 300, labelW: 96, rowH: 30});
+  if (weak.summary && weak.summary.summary_zh) el.innerHTML += `<p class="muted small" style="margin-top:10px">${esc(weak.summary.summary_zh.slice(0, 80))}…</p>`;
+}
+
+function renderInsight(d, weak) {
+  const el = $('console-insight'); if (!el) return;
+  const top = (d.top_errors && d.top_errors[0]) || null;
+  const weakTop = (weak && weak.summary && weak.summary.top_weaknesses && weak.summary.top_weaknesses[0]) || null;
+  const plan = (weak && weak.summary && weak.summary.next_week_plan_zh && weak.summary.next_week_plan_zh[0]) || null;
+  const pendingSkills = (weak && weak.skill_states || []).filter(s => s.status !== 'mastered' && s.status !== 'paused');
+  if (!top && !weakTop) {
+    el.innerHTML = '<div class="empty-state"><div class="e-icon">🌱</div>还没有批改记录，完成第一篇作文后这里会给出你的专属洞察。</div>';
+    return;
+  }
+  const main = weakTop ? `你最该改进「${esc(etypeZh(weakTop.error_type))}」` : `你最常犯「${esc(etypeZh(top.error_type))}」（${top.count} 次）`;
+  const why = weakTop ? esc(weakTop.advice_zh) : '';
+  const how = plan ? esc(plan) : '';
+  el.innerHTML = `<div class="insight-card">
+    <div class="insight-icon">${icon('target', 24)}</div>
+    <div class="insight-body">
+      <div class="insight-title">${main}</div>
+      ${why ? `<div class="muted small">${why}</div>` : ''}
+      ${how ? `<div class="insight-plan">本周行动：${how}</div>` : ''}
+      ${pendingSkills.length ? `<div class="insight-plan">待复练 ${pendingSkills.length} 项：${pendingSkills.slice(0, 3).map(s => esc(etypeZh(s.skill_id))).join('、')}</div>` : ''}
+    </div>
+    <button class="btn ghost small" data-nav="weakness">去复练 →</button>
+  </div>`;
+  const btn = el.querySelector('[data-nav]');
+  if (btn) btn.onclick = () => navigate('weakness');
+}
+
+// ---------- 真题 ----------
+let currentQuestion = null;
+document.querySelectorAll('#page-questions .page-tabs .tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('#page-questions .page-tabs .tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  const bank = t.dataset.qtab === 'bank';
+  $('qtab-bank').classList.toggle('hidden', !bank);
+  $('qtab-trend').classList.toggle('hidden', bank);
+  if (bank) loadQuestions(); else loadTrends();
+});
+async function loadQuestions() {
+  const section = $('q-section').value, year = $('q-year').value, q = $('q-search').value.trim();
+  const d = await api(`/api/questions?section=${section}&year=${year}&q=${encodeURIComponent(q)}`);
+  $('q-count').textContent = d.questions.length + ' 题';
+  $('q-list').innerHTML = d.questions.map(x => `
+    <div class="list-item" data-id="${x.id}">
+      <div class="title">${x.year} · ${x.section === 'A' ? '小作文' : '大作文'} · ${esc(x.topic_zh || '')}</div>
+      <div class="meta">${esc(x.id)} · ${x.essay_count} 篇范文 · ${x.verified ? '来源已核实' : '来源待核'}</div>
+    </div>`).join('') || '<p class="muted">没有匹配的题目。</p>';
+  document.querySelectorAll('#q-list .list-item').forEach(el => el.addEventListener('click', () => showQuestion(el.dataset.id)));
+}
+async function showQuestion(id) {
+  document.querySelectorAll('#q-list .list-item').forEach(e => e.classList.toggle('active', e.dataset.id === id));
+  const d = await api('/api/questions/' + encodeURIComponent(id));
+  currentQuestion = d;
+  const q = d.question;
+  $('q-detail').innerHTML = `
+    <div class="tagrow"><span class="tag">${q.year}</span><span class="tag">${q.section === 'A' ? 'A节 小作文' : 'B节 大作文'}</span><span class="tag">${esc(q.task_type)}</span>${d.submissions.length ? `<span class="badge ok">你的 ${d.submissions.length} 篇作文</span>` : ''}</div>
+    <div class="section-title">核心信息</div><div class="prose"><p>${esc(d.f1.core_message_zh)}</p></div>
+    <div class="section-title">必写要点</div><ul>${d.f1.required_points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    <div class="section-title">偏题陷阱</div><ul>${d.f1.deviation_traps.map(t => `<li><b>${esc(t.direction)}</b>：${esc(t.reason)}</li>`).join('')}</ul>
+    <div class="section-title">Directions 原文</div><div class="prompt-box">${esc(q.prompt_text || '（来源未给出完整原文）')}</div>
+    <p class="small"><a href="${esc(q.prompt_source_url || '#')}" target="_blank" rel="noreferrer">查看题目来源 ↗</a>${q.note ? ' · ' + esc(q.note) : ''}</p>
+    <div class="section-title">公开范文（${d.essays.length} 篇）</div>
+    ${d.essays.map(e => `<div class="list-item essay-item" data-essay="${e.id}" style="cursor:default">
+      <div class="title">${esc(e.source_name)} <span class="badge">${esc(e.band_claim)}</span></div>
+      <div class="meta">${esc(e.essay_text.slice(0, 110))}…</div>
+      <div class="toolbar" style="margin:8px 0 0"><button class="btn small primary" data-essay-view="${e.id}">查看并对比</button>
+      <a class="btn small ghost" href="${esc(e.source_url)}" target="_blank" rel="noreferrer">来源 ↗</a></div></div>`).join('')}
+    <div class="toolbar"><button class="btn ghost" id="q-to-correct">用这道题批改我的作文</button></div>`;
+  $('q-to-correct').onclick = async () => {
+    navigate('correction');
+    await loadQuestionOptions();
+    $('c-question').value = id;
+    await fillPrompt();
+  };
+  document.querySelectorAll('[data-essay-view]').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); openEssayModal(b.dataset.essayView); });
+}
+async function openEssayModalById(qid, essayId) {
+  const d = await api('/api/questions/' + encodeURIComponent(qid));
+  currentQuestion = d;
+  openEssayModal(essayId || (d.essays[0] && d.essays[0].id));
+}
+function openEssayModal(essayId) {
+  if (!currentQuestion) { toast('请先选择一道题目'); return; }
+  const essay = currentQuestion.essays.find(e => e.id === essayId);
+  if (!essay) { toast('未找到该范文'); return; }
+  const subs = currentQuestion.submissions || [];
+  const header = `<div class="tagrow"><span class="tag">${currentQuestion.question.year} 年</span><span class="tag">${esc(essay.source_name)}</span>
+    <span class="badge warn">${esc(essay.band_claim)}</span>
+    <a class="btn small ghost" href="${esc(essay.source_url)}" target="_blank" rel="noreferrer">来源 ↗</a></div>
+    <div class="modal-tabs"><button class="tab active" data-mtab="full">范文全文</button><button class="tab" data-mtab="compare">与我的作文对比${subs.length ? `（${subs.length}）` : ''}</button></div>`;
+  openModal('公开范文 · 阅读与对比', header + '<div id="modal-tab-body"></div>');
+  const showFull = () => {
+    setModal(header + `<div id="modal-tab-body"><div class="pane"><h4>范文全文（只读对照）</h4>
+      <div class="body">${esc(essay.essay_text)}</div>
+      <p class="muted small">该范文来自公开网页，来源未标注官方档次；仅用于对照，不作为可背诵答案。</p></div></div>`);
+    bindModalTabs();
+  };
+  const showCompare = () => {
+    if (!subs.length) {
+      setModal(header + `<div id="modal-tab-body"><div class="notice">这道题还没有你的批改记录。先提交一篇作文，就能在这里并排对比。</div>
+        <button class="btn primary" id="modal-go-correct">去提交我的作文</button></div>`);
+      $('modal-go-correct').onclick = async () => {
+        closeModal(); navigate('correction'); await loadQuestionOptions();
+        $('c-question').value = currentQuestion.question.id; await fillPrompt();
+      };
+      bindModalTabs();
+      return;
+    }
+    setModal(header + `<div id="modal-tab-body"><div class="toolbar">
+      <select id="modal-sub-select">${subs.map(s => `<option value="${s.id}">${esc(s.label || ('#' + s.id))}${s.band ? ' · ' + s.band + '档' : ''}</option>`).join('')}</select>
+      <button class="btn primary" id="modal-compare-run">生成对比</button></div><div id="modal-compare-result"><p class="muted">选择记录后点「生成对比」。</p></div></div>`);
+    $('modal-compare-run').onclick = () => renderModalCompare($('modal-sub-select').value, essay.id, header);
+    bindModalTabs();
+  };
+  function bindModalTabs() {
+    document.querySelectorAll('#modal .modal-tabs .tab').forEach(t => t.onclick = () => {
+      document.querySelectorAll('#modal .modal-tabs .tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      if (t.dataset.mtab === 'full') showFull(); else showCompare();
+    });
+  }
+  showFull();
+}
+async function renderModalCompare(sid, eid, header) {
+  $('modal-compare-result').innerHTML = '<p class="muted">对比生成中…</p>';
+  try {
+    const d = await api(`/api/compare?submission_id=${sid}&essay_id=${eid}`);
+    setModal(header + `<div id="modal-tab-body">${renderCompare(d)}</div>`);
+    document.querySelectorAll('#modal .modal-tabs .tab').forEach(t => t.onclick = () => {
+      document.querySelectorAll('#modal .modal-tabs .tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      if (t.dataset.mtab === 'full') openEssayModal(eid); else renderModalCompare(sid, eid, header);
+    });
+  } catch (e) { $('modal-compare-result').innerHTML = '<div class="notice">对比失败：' + esc(e.message) + '</div>'; }
+}
+async function loadTrends() {
+  const d = await api('/api/trends');
+  const max = Math.max(1, ...d.clusters.map(c => c.count));
+  $('trend-box').innerHTML = `
+    <div class="section-title">高频主题聚类（基于 40 道已核真题）</div>
+    ${d.clusters.map(c => `<div class="list-item" style="cursor:default"><div class="title">${esc(c.name)} · ${c.count} 次</div>
+      <div class="bar"><i style="width:${c.count / max * 100}%"></i></div><div class="meta">年份：${c.years.join('、')}</div></div>`).join('')}
+    <div class="section-title">逐年主题</div><div class="list" style="max-height:320px">${d.bank_by_year.map(y => `<div class="list-item" style="cursor:default"><div class="title">${y.year}</div>
+      <div class="meta">A：${esc(y.A || '-')} ｜ B：${esc(y.B || '-')}</div></div>`).join('')}</div>
+    <div class="section-title">既往对话中的趋势记录</div><div class="list" style="max-height:260px">${d.dialogue_trend.map(t => `<div class="list-item" style="cursor:default"><div class="title">${t.year} · ${esc(t.topic_zh)}</div>
+      <div class="meta">${esc(t.source_name)} · ${t.in_verified_bank ? '题库已覆盖' : '仅趋势参考'}</div></div>`).join('')}</div>
+    <div class="notice">${esc(d.note_zh)}</div>`;
+}
+
+// ---------- 批改 ----------
+async function loadQuestionOptions() {
+  const d = await api('/api/questions');
+  $('c-question').innerHTML = '<option value="">选择真题（可自动填入题目）</option>' + d.questions.map(q =>
+    `<option value="${q.id}">${q.year} · ${q.section === 'A' ? '小' : '大'} · ${esc(q.topic_zh || q.id)}</option>`).join('');
+  $('c-question').onchange = fillPrompt;
+}
+async function fillPrompt() {
+  const id = $('c-question').value;
+  if (!id) return;
+  const d = await api('/api/questions/' + encodeURIComponent(id));
+  $('c-prompt').value = d.question.prompt_text || '';
+  $('c-type').value = d.question.task_type;
+}
+$('c-fill').onclick = fillPrompt;
+$('c-upload').onclick = () => $('c-file').click();
+$('c-file').onchange = async () => {
+  const f = $('c-file').files[0];
+  if (!f) return;
+  const name = f.name.toLowerCase();
+  if (!/\.(txt|docx|doc)$/.test(name)) { toast('仅支持 .txt 或 .docx'); $('c-file').value = ''; return; }
+  $('c-status').textContent = '正在读取文件…';
+  try {
+    const buf = await f.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let binary = '';
+    const CHUNK = 0x8000;
+    for (let i = 0; i < bytes.length; i += CHUNK) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+    }
+    const d = await post('/api/import-text', {filename: f.name, base64: btoa(binary)});
+    $('c-essay').value = d.text;
+    cEssaySaveState();
+    $('c-status').textContent = '已导入：' + f.name;
+    toast('已导入作文文本');
+  } catch (e) {
+    $('c-status').textContent = '';
+    toast('导入失败：' + e.message);
+  } finally {
+    $('c-file').value = '';
+  }
+};
+$('c-clear').onclick = () => { ['c-prompt','c-essay'].forEach(i => $(i).value = ''); $('c-status').textContent = ''; $('c-results').innerHTML = '<div class="empty-state"><div class="e-icon">✍️</div><p style="margin:0 0 6px;font-weight:650">还没有批改结果</p><p class="muted small" style="margin:0">提交作文后，这里依次显示 STAGE A 合规校验 → STAGE B 多维批改 → STAGE C 档次与升档路径。</p></div>'; localStorage.removeItem('wb_draft_essay'); const wcEl = $('c-wordcount'); if (wcEl) wcEl.textContent = ''; };
+$('c-run').onclick = async () => {
+  const essay = $('c-essay').value.trim(), prompt = $('c-prompt').value.trim();
+  if (!essay || !prompt) { $('c-status').textContent = '请先填入题目与作文。'; return; }
+  $('c-status').textContent = '批改中…（配置 API 时三阶段分别调用，稍候）';
+  $('c-results').innerHTML = '';
+  try {
+    const qid = $('c-question').value || null;
+    const d = await post('/api/analyze', {
+      essay_text: essay, prompt_text: prompt, task_type: $('c-type').value, question_id: qid,
+    });
+    const r = d.result, s = r.stages;
+    let html = `<div class="card"><div class="card-head"><h3>批改结果</h3><span class="badge">${esc(r.engine)} · 记录 ${esc(d.label || ('#' + d.submission_id))}</span></div>`;
+    html += `<div class="stage ${s.A.compliant ? '' : 'halt'}"><h4>STAGE A · 合规校验 ${s.A.compliant ? '✓ 通过' : '✕ 未通过'}</h4>
+      <p>${esc(s.A.reason_zh)}</p><p class="muted small">词数 ${s.A.word_count} · 相关性 ${esc(s.A.relevance)} · 照搬片段 ${s.A.copied_spans.length} 处</p>
+      ${s.A.issues.length ? '<ul>' + s.A.issues.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : ''}</div>`;
+    if (!r.halted) {
+      const errs = s.B.error_list, grouped = {};
+      errs.forEach(e => { const k = e.paragraph_index || 1; (grouped[k] = grouped[k] || []).push(e); });
+      const hi = s.B.highlights || [];
+      // 总评卡（洞察优先：档次 + 一句话洞察 + 维度雷达图）
+      const DIMS = ['grammar', 'lexis', 'syntax', 'cohesion', 'content'];
+      const DIM_ZH = {grammar: '语法', lexis: '词汇', syntax: '句法', cohesion: '衔接', content: '内容'};
+      const dimCount = {grammar: 0, lexis: 0, syntax: 0, cohesion: 0, content: 0};
+      errs.forEach(e => { if (dimCount[e.dimension] !== undefined) dimCount[e.dimension]++; });
+      const sortedDims = DIMS.map(d => ({d, n: dimCount[d]})).sort((a, b) => b.n - a.n);
+      const insight = sortedDims[0].n > 0
+        ? `主要问题集中在「${DIM_ZH[sortedDims[0].d]}」${sortedDims[1].n > 0 ? `，其次「${DIM_ZH[sortedDims[1].d]}」` : ''}。`
+        : '本次未发现明显问题，整体较稳定。';
+      html += `<div class="verdict-card motion-enter">
+        <div class="verdict-main">
+          <div class="verdict-band">${s.C.band}<span class="verdict-unit">档</span></div>
+          <div class="muted small">${esc(s.C.score_range)} · ${esc(s.C.within_band)}</div>
+          <p class="verdict-insight">${esc(insight)}</p>
+        </div>
+        <div class="verdict-radar">${radar(DIMS.map(d => DIM_ZH[d]), DIMS.map(d => dimCount[d]), {size: 190})}</div>
+      </div>`;
+      html += `<div class="stage"><h4>逐条错误与建议（${errs.length} 条错误/建议 · ${hi.length} 处亮点）</h4>
+        <div class="section-title">原文标注（按问题类型分色）</div>
+        ${legendHtml()}
+        <div class="compare-grid">
+          <div class="pane"><h4>我的作文 · 模型评价处已着色</h4>
+            <div class="body" id="c-annotated">${highlightAll(essay, [...highlightRules(errs), ...highlightRulesGood(hi)])}</div></div>
+          <div class="pane"><h4>错题本式建议（点击可定位原文）</h4>
+            ${errs.map(e => `<div class="err" data-locate="${esc(e.span)}" role="button" tabindex="0" title="点击定位到原文">
+              <span class="span">${esc(e.span)}</span>
+              ${dimTag(e)}
+              <span class="tag">${esc(etypeZh(e.error_type))}</span>
+              <div>建议：${esc(e.correction)}</div><div class="reason">${esc(e.reason_zh)}</div></div>`).join('') || '<p class="muted small">本次未发现需要修改的错误。</p>'}
+          </div>
+        </div>
+        ${hi.length ? `<div class="section-title">本篇亮点（已达最高档水准）</div>
+          ${hi.map(h => `<div class="err"><span class="span" style="background:var(--good-bg);color:var(--good)">${esc(h.span)}</span>
+            <span class="tag">${esc(h.label)}</span><div class="reason">${esc(h.reason_zh)}</div></div>`).join('')}` : ''}
+        <div class="section-title">按段落分组</div>`;
+      for (const [p, list] of Object.entries(grouped)) {
+        html += `<div class="section-title">第 ${p} 段</div>` + list.map(e => `
+          <div class="err"><span class="span">${esc(e.span)}</span> ${dimTag(e)}
+          <span class="tag">${esc(etypeZh(e.error_type))}</span>
+          <div>建议：${esc(e.correction)}</div><div class="reason">${esc(e.reason_zh)}</div></div>`).join('');
+      }
+      html += `</div><div class="stage"><h4>STAGE C · 档次判定</h4>
+        <div class="section-title">评分档次原文（先引用）</div><div class="rubric">${esc(s.C.rubric_quote)}</div>
+        <div class="section-title">作文证据句（可回溯）</div><ul>${s.C.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('')}</ul>
+        <div class="band">${s.C.band} 档 <span class="muted small">${esc(s.C.score_range)} · ${esc(s.C.within_band)}</span></div>
+        <div class="section-title">升档路径</div><ul>${s.C.upgrade_paths.map(u => `<li>${esc(u.action_zh)} → ${esc(u.expected_effect)}</li>`).join('')}</ul>
+        <p class="muted small">错误仅来自 STAGE B：${s.C.cross_check.errors_used_only_from_stage_b ? '是' : '否'}${r.fallback_reason ? ' · 回退原因：' + esc(r.fallback_reason) : ''}</p>
+        <div class="toolbar"><button class="btn ghost" id="to-compare">去独立对比页</button>
+        <button class="btn ghost" onclick="window.print()">打印/导出标注页</button>
+        ${qid ? '<button class="btn primary" id="modal-compare">在弹窗中对比范文</button>' : ''}</div></div>`;
+    }
+    html += '</div>';
+    $('c-results').innerHTML = html;
+    $('c-status').textContent = '完成';
+    bumpToday('corrections');
+    document.querySelectorAll('#c-results [data-locate]').forEach(el => {
+      const go = () => locateSpan(el.dataset.locate);
+      el.onclick = go;
+      el.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } };
+    });
+    const btn = $('to-compare');
+    if (btn) btn.onclick = () => { navigate('compare'); loadSubmissionOptions(d.submission_id); };
+    const mb = $('modal-compare');
+    if (mb) mb.onclick = () => { navigate('questions'); showQuestion(qid).then(() => {
+      const first = currentQuestion.essays[0]; if (first) openEssayModal(first.id); else toast('该题暂无范文');
+    }); };
+  } catch (e) { $('c-status').textContent = '失败：' + e.message; }
+};
+
+// ---------- 独立对比页 ----------
+async function loadSubmissionOptions(prefer) {
+  const d = await api('/api/submissions');
+  $('cmp-submission').innerHTML = '<option value="">选择一次批改记录</option>' + d.submissions.map(s =>
+    `<option value="${s.id}" ${String(s.id) === String(prefer) ? 'selected' : ''}>${esc(s.label || ('#' + s.id))} · ${s.word_count}词 · ${esc(s.status)}</option>`).join('');
+  $('cmp-submission').onchange = () => loadEssayOptions();
+  if (prefer) await loadEssayOptions();
+}
+async function loadEssayOptions() {
+  const sid = $('cmp-submission').value;
+  if (!sid) { $('cmp-essay').innerHTML = '<option value="">选择范文</option>'; return; }
+  const d = await api('/api/submissions/' + sid);
+  const qid = d.submission.question_id;
+  if (!qid) { $('cmp-essay').innerHTML = '<option value="">该记录未关联真题</option>'; return; }
+  const q = await api('/api/questions/' + qid);
+  $('cmp-essay').innerHTML = q.essays.map(e => `<option value="${e.id}">${esc(e.source_name)} · ${esc(e.band_claim)}</option>`).join('');
+}
+$('cmp-run').onclick = async () => {
+  const sid = $('cmp-submission').value, eid = $('cmp-essay').value;
+  if (!sid || !eid) { $('cmp-result').innerHTML = '<div class="card muted">请选择批改记录与范文。</div>'; return; }
+  const d = await api(`/api/compare?submission_id=${sid}&essay_id=${eid}`);
+  renderCompareView(d);
+};
+let lastCompare = null, compareMode = 'full';
+let lastDeconstruct = null;
+
+function wireCompareLocate() {
+  document.querySelectorAll('#cmp-result [data-eid]').forEach(el => {
+    el.onclick = () => locateEvidence(el.dataset.eid, el.dataset.target);
+    el.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); el.click(); } };
+  });
+  document.querySelectorAll('#cmp-result [data-copy]').forEach(b => b.onclick = () => {
+    navigator.clipboard.writeText(b.dataset.copy).then(() => toast('已复制表达')).catch(() => toast('复制失败'));
+  });
+}
+
+function renderCompareView(d) {
+  lastCompare = d;
+  if (compareMode === 'para') { $('cmp-result').innerHTML = renderComparePara(d); wireCompareLocate(); return; }
+  $('cmp-result').innerHTML = renderCompare(d);
+  wireCompareLocate();
+}
+
+function setCompareMode(m) {
+  compareMode = m;
+  $('cmp-mode-full').classList.toggle('active', m === 'full');
+  $('cmp-mode-para').classList.toggle('active', m === 'para');
+  $('cmp-mode-deconstruct').classList.toggle('active', m === 'deconstruct');
+  if (m === 'deconstruct') { renderDeconstruct(); return; }
+  if (lastCompare) renderCompareView(lastCompare);
+  else $('cmp-result').innerHTML = '<div class="empty-state"><div class="e-icon">◫</div><p style="margin:0 0 6px;font-weight:650">请先生成对比</p><p class="muted small" style="margin:0">选择批改记录与范文后点「生成对比」。</p></div>';
+}
+
+async function renderDeconstruct() {
+  const eid = $('cmp-essay').value;
+  if (!eid) { toast('请先选择一篇范文'); return; }
+  if (lastDeconstruct && lastDeconstruct.essay_id === eid) { $('cmp-result').innerHTML = renderDeconstructHtml(lastDeconstruct); return; }
+  const d = await api(`/api/essays/${encodeURIComponent(eid)}/deconstruct`);
+  lastDeconstruct = d;
+  $('cmp-result').innerHTML = renderDeconstructHtml(d);
+}
+
+function renderDeconstructHtml(d) {
+  const roleZh = {opening: '开头', body: '主体', closing: '结尾'};
+  return `<div class="card"><div class="card-head"><h3>范文拆解</h3><span class="badge">${esc(d.essay_id)}</span></div>
+    ${d.paragraphs.map(p => `<div class="section-title">第 ${p.index} 段 · ${roleZh[p.role] || p.role}</div>
+      ${p.sentences.map(s => `<div class="err"><div>${esc(s.text)}</div>
+        <div class="reason">${s.features.length ? '功能：' + s.features.map(esc).join(' · ') : ''}${s.cohesive.length ? ' ｜ 衔接：' + s.cohesive.map(esc).join(' · ') : ''}</div>
+      </div>`).join('')}`).join('')}
+    <div class="notice">范文仅供拆解学习，不可整篇套用。</div></div>`;
+}
+function renderComparePara(d) {
+  const myHi = d.my_highlights || [];
+  const modelHi = d.model_highlights || [];
+  const myParas = (d.submission.essay_text || '').split(/\n\s*\n/).filter(s => s.trim());
+  const mdParas = (d.model_essay.essay_text || '').split(/\n\s*\n/).filter(s => s.trim());
+  const n = Math.max(myParas.length, mdParas.length);
+  const review = d.model_review || {};
+  return `
+    <p class="muted small">按空行分段对齐，逐段比对；错误标红、范文亮点标绿。</p>
+    ${legendHtml()}
+    ${Array.from({length: n}, (_, i) => `
+      <div class="para-row">
+        <div><div class="para-label">我的 · 第 ${i + 1} 段</div><div class="para-cell">${myParas[i] ? highlightAll(myParas[i], [...highlightRules(d.errors), ...highlightRulesGood(myHi)]) : '<span class="muted small">—</span>'}</div></div>
+        <div><div class="para-label">范文 · 第 ${i + 1} 段</div><div class="para-cell">${mdParas[i] ? highlightAll(mdParas[i], highlightRulesGood(modelHi)) : '<span class="muted small">—</span>'}</div></div>
+      </div>`).join('')}
+    ${review.structure_zh ? `<div class="section-title">范文结构点评</div><p class="muted small">${esc(review.structure_zh)}</p>` : ''}
+    ${review.learnable_zh ? `<div class="section-title">可迁移写法</div><p class="muted small">${esc(review.learnable_zh)}</p>` : ''}`;
+}
+function renderCompare(d) {
+  const myHi = d.my_highlights || [];
+  const modelHi = d.model_highlights || [];
+  const review = d.model_review || {};
+  const _dim = {grammar: 0, lexis: 0, syntax: 0, cohesion: 0, content: 0};
+  (d.errors || []).forEach(e => { if (_dim[e.dimension] !== undefined) _dim[e.dimension]++; });
+  const _dimZh = {grammar: '语法', lexis: '词汇', syntax: '句法', cohesion: '衔接', content: '内容'};
+  const _sorted = Object.entries(_dim).sort((a, b) => b[1] - a[1]);
+  const _gapDim = _sorted[0][1] > 0 ? _dimZh[_sorted[0][0]] : null;
+  const _bestExpr = modelHi[0] || null;
+  return `
+    <div class="card"><div class="card-head"><h3>评分依据（先于对比展示）</h3><span class="badge">${d.band ?? '-'} 档</span></div>
+      <div class="rubric">${esc(d.rubric_quote || '（该记录未通过合规校验，暂无档次判定）')}</div>
+      ${d.evidence.length ? '<div class="section-title">证据句</div><ul>' + d.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('') + '</ul>' : ''}
+      ${(d.submission && d.submission.fallback_reason) ? `<div class="notice">该记录由本地规则引擎生成（模型结果未通过校验）：${esc(d.submission.fallback_reason)}</div>` : ''}
+    </div>
+    <div class="insight-card">
+      <div class="insight-icon">${icon('compare', 24)}</div>
+      <div class="insight-body">
+        <div class="insight-title">差距洞察</div>
+        ${_gapDim ? `<div class="muted small">你的主要差距在「${_gapDim}」维度（${_sorted[0][1]} 处问题），优先对照范文该维度的写法。</div>` : '<div class="muted small">本次未发现明显维度差距。</div>'}
+        ${_bestExpr ? `<div class="insight-plan">最值得迁移的表达：${esc(_bestExpr.span)}</div>` : ''}
+      </div>
+    </div>
+    ${(d.priority_actions || []).length ? `<div class="card"><div class="card-head"><h3>优先行动（本次只做 3 件）</h3></div>
+      <ol style="margin:6px 0 0 18px;padding:0">${d.priority_actions.map(a => `<li>${esc(a.action_zh)}</li>`).join('')}</ol>
+      ${d.gap_fallback_note ? `<p class="muted small" style="margin:8px 0 0">${esc(d.gap_fallback_note)}</p>` : ''}</div>` : ''}
+    ${legendHtml()}
+    <div class="compare-grid">
+      <div class="pane"><h4>我的作文 <span class="badge warn">按问题类型分色</span></h4>
+        <div class="body" id="cmp-my-body">${highlightAll(d.submission.essay_text, [...highlightRules(d.errors), ...highlightRulesGood(myHi)])}</div>
+        <div class="section-title">问题清单</div>${(d.errors || []).map(e => `<div class="err" data-eid="${esc(e.id || '')}" data-target="cmp-my-body" role="button" tabindex="0" title="点击定位到原文"><span class="span">${esc(e.span)}</span> ${dimTag(e)}
+          <div>建议：${esc(e.correction)}</div><div class="reason">${esc(e.reason_zh)}</div></div>`).join('') || '<p class="muted small">未发现需要修改的问题。</p>'}
+        ${myHi.length ? `<div class="section-title">我的亮点</div>${myHi.map(h => `<div class="err"><span class="span" style="background:var(--good-bg);color:var(--good)">${esc(h.span)}</span>
+          <span class="tag">${esc(h.label)}</span><div class="reason">${esc(h.reason_zh)}</div></div>`).join('')}` : ''}
+      </div>
+      <div class="pane"><h4>公开范文 <span class="badge ok">亮点框选标绿</span></h4>
+        <p class="muted small">${esc(d.model_essay.source_name)} · ${esc(d.model_essay.band_claim)} · <a href="${esc(d.model_essay.source_url)}" target="_blank" rel="noreferrer">来源 ↗</a></p>
+        <div class="body" id="cmp-model-body">${highlightAll(d.model_essay.essay_text, highlightRulesGood(modelHi))}</div>
+        <div class="section-title">可迁移表达（范文亮点 · 点击定位 · 可复制）</div>${modelHi.map(f => `<div class="err" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+          <div style="min-width:0;cursor:pointer" data-eid="${esc(f.span || '')}" data-target="cmp-model-body" role="button" tabindex="0" title="点击定位到原文">
+            <span class="span" style="background:var(--good-bg);color:var(--good)">${esc(f.span)}</span>
+            <div class="reason"><b>${esc(f.label)}</b>：${esc(f.reason_zh)}</div>
+          </div>
+          <button class="btn ghost small" data-copy="${esc(f.span)}">复制</button>
+        </div>`).join('') || '<p class="muted small">该范文尚未预评测，当前显示本地规则匹配到的亮点。</p>'}
+        ${review.structure_zh ? `<div class="section-title">范文结构点评</div><p class="muted small">${esc(review.structure_zh)}</p>` : ''}
+        ${review.learnable_zh ? `<div class="section-title">可迁移写法</div><p class="muted small">${esc(review.learnable_zh)}</p>` : ''}
+        ${review.note_zh ? `<p class="muted small">${esc(review.note_zh)}</p>` : ''}
+        ${(d.content_points || []).length ? `<div class="section-title">内容要点覆盖（对照题目主题词）</div>
+          ${d.content_points.map(cp => `<div class="err"><span class="tag ${cp.status === 'covered' ? '' : cp.status === 'missing' ? 'warn' : ''}">${cp.status === 'covered' ? '已覆盖' : cp.status === 'missing' ? '我方缺失' : '未判断'}</span> <b>${esc(cp.term)}</b>
+            ${cp.mine_evidence ? `<div class="reason">我方：${esc(cp.mine_evidence)}</div>` : ''}
+            ${cp.status === 'missing' && cp.model_evidence ? `<div class="reason">范文：${esc(cp.model_evidence)}</div>` : ''}</div>`).join('')}` : ''}
+        ${(d.transfer_items || []).length ? `<div class="section-title">可迁移写法（局部仿写，勿整段照搬）</div>
+          ${d.transfer_items.map(ti => `<div class="err"><span class="span" style="background:var(--good-bg);color:var(--good)">${esc(ti.span)}</span> ${esc(ti.label || '')}
+            <div>槽位：<code>${esc(ti.slot)}</code></div><div class="reason">${esc(ti.task_zh)}</div></div>`).join('')}` : ''}
+      </div>
+    </div>`;
+}
+// 「拆解所选范文」已并入分析视图切换（cmp-mode-deconstruct → renderDeconstruct）
+
+// ---------- 弱项 ----------
+async function loadWeakness() {
+  const d = await api('/api/weakness');
+  $('weak-engine').textContent = d.summary.engine === 'llm' ? '外部模型' : '本地规则';
+  const ranking = d.frequency_ranking || [];
+  const zhMap = {};
+  ranking.forEach(r => { zhMap[r.error_type] = r.zh || r.error_type; });
+  const zh = (t) => zhMap[t] || etypeZh(t);
+  const top = (d.summary.top_weaknesses || [])[0];
+  // 核心结论（固定可见）
+  $('weak-verdict').innerHTML = top
+    ? `<div class="insight-card" style="margin:0">
+        <div class="insight-icon">${icon('target', 24)}</div>
+        <div class="insight-body">
+          <div class="insight-title">最该改进：${esc(zh(top.error_type))}</div>
+          <div class="muted small">${esc(top.advice_zh)}</div>
+        </div>
+      </div>${d.summary.summary_zh ? `<p class="muted small" style="margin:12px 0 0">${esc(d.summary.summary_zh)}</p>` : ''}`
+    : '<div class="empty-state"><div class="e-icon">🌱</div>还没有批改记录，弱项会在批改后自动归纳。</div>';
+  // 错误频次视图（每个规范类型一条，含原始类型）
+  $('weak-ranking').innerHTML = ranking.length
+    ? hBars(ranking.slice(0, 6).map(r => ({label: zh(r.error_type), value: r.count})), {width: 340, labelW: 104})
+      + renderRevisionTasks(d.revision_tasks, zh)
+      + renderSkillStates(d.skill_states, zh)
+    : '<p class="muted">暂无批改记录，先去作文批改提交一篇。</p>';
+  document.querySelectorAll('#weak-view-freq [data-rt]').forEach(b => b.onclick = async () => {
+    await post('/api/revision-tasks/complete', {task_id: Number(b.dataset.rt)});
+    loadWeakness();
+  });
+  // 归纳建议（由核心结论展开）
+  $('weak-summary').innerHTML = `
+    <div class="section-title">高频弱项</div><ul>${(d.summary.top_weaknesses || []).map(w => `<li><b>${esc(zh(w.error_type))}</b>：${esc(w.advice_zh)}</li>`).join('')}</ul>
+    <div class="section-title">下周计划</div><ul>${(d.summary.next_week_plan_zh || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    ${d.llm_configured ? '' : '<div class="notice">未配置外部 API，当前为本地规则摘要。可在设置页接入自己的模型。</div>'}`;
+}
+
+function renderRevisionTasks(tasks, zh) {
+  if (!tasks || !tasks.length) return '';
+  return `<div class="section-title">待办修改任务（${tasks.length}）</div>` +
+    tasks.slice(0, 10).map(t => `<div class="err" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+      <div style="min-width:0">
+        <div class="span">${esc(t.span || '')}</div>
+        <div class="reason">${esc(t.action_zh || (t.correction ? '建议：' + t.correction : ''))}</div>
+        ${t.canonical_type ? `<span class="tag">${esc(zh(t.canonical_type))}</span>` : ''}
+      </div>
+      <button class="btn ghost small" data-rt="${t.id}">完成</button>
+    </div>`).join('');
+}
+
+function renderSkillStates(states, zh) {
+  if (!states || !states.length) return '';
+  const STATUS_ZH = {learning: '学习中', reviewing: '复练中', mastered: '已掌握', paused: '已暂停'};
+  return `<div class="section-title">掌握状态（按复练证据更新）</div>` +
+    states.slice(0, 8).map(s => `<div class="err" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div><b>${esc(zh(s.skill_id))}</b> <span class="muted small">证据 ${s.evidence_count} 次${s.last_result ? ' · 最近' + (s.last_result === 'ok' ? '正确' : '待改进') : ''}</span></div>
+      <span class="badge ${s.status === 'mastered' ? 'ok' : (s.status === 'reviewing' ? 'warn' : 'info')}">${STATUS_ZH[s.status] || s.status}</span>
+    </div>`).join('');
+}
+document.querySelectorAll('#weak-segnav .seg-btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#weak-segnav .seg-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const v = b.dataset.wview;
+  $('weak-view-freq').classList.toggle('hidden', v !== 'freq');
+  $('weak-view-book').classList.toggle('hidden', v !== 'book');
+  $('weak-view-drill').classList.toggle('hidden', v !== 'drill');
+});
+
+// ---------- 练习 ----------
+let focusSeconds = 0, focusTimer = null;
+function renderFocus() {
+  const m = String(Math.floor(focusSeconds / 60)).padStart(2, '0');
+  const s = String(focusSeconds % 60).padStart(2, '0');
+  $('focus-timer').textContent = m + ':' + s;
+}
+$('focus-toggle').onclick = () => {
+  if (focusTimer) { clearInterval(focusTimer); focusTimer = null; $('focus-toggle').textContent = '继续'; }
+  else { focusTimer = setInterval(() => { focusSeconds++; renderFocus(); }, 1000); $('focus-toggle').textContent = '暂停'; }
+};
+$('focus-reset').onclick = () => { clearInterval(focusTimer); focusTimer = null; focusSeconds = 0; renderFocus(); $('focus-toggle').textContent = '开始'; };
+document.querySelectorAll('#practice-tabs .tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('#practice-tabs .tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('tab-quiz').classList.toggle('hidden', t.dataset.tab !== 'quiz');
+});
+// ---------- 模版库出题（写作练习 · 题库来自模版库） ----------
+let quizBank = [], quizCurrent = null;
+const QUIZ_FAV_KEY = 'wb_fav_quiz';
+const QUIZ_TYPE_ZH = {
+  sentence_completion: '句子补全', paragraph_skeleton: '段落骨架',
+  expression_practice: '高级表达', theme_word_fill: '主题词填空',
+  key_description: '真题关键描述',
+};
+const QUIZ_TYPE_DESC = {
+  sentence_completion: '模板句库 + 句型库：补全 ___ 槽位写出一句',
+  paragraph_skeleton: '构建块 + 三档骨架：按位置写出骨架句',
+  expression_practice: '高级表达：按中文释义写出英文表达',
+  theme_word_fill: '主题词库：写出该主题相关的英文名词短语',
+  key_description: '真题关键描述：按最高档行文关键句写出一句（不打分）',
+};
+let quizState = { type: '', category: '', section: '', difficulty: '', favOnly: false, collapsed: {} };
+let keyChallenge = null;
+function quizFavs() { try { return new Set(JSON.parse(localStorage.getItem(QUIZ_FAV_KEY) || '[]')); } catch (e) { return new Set(); } }
+function quizSaveFavs(s) { try { localStorage.setItem(QUIZ_FAV_KEY, JSON.stringify([...s])); } catch (e) { toast('收藏保存失败'); } }
+function quizCategories(type) {
+  const seen = [];
+  for (const e of quizBank) {
+    if (e.type !== type || !e.category || seen.includes(e.category)) continue;
+    seen.push(e.category);
+  }
+  return seen;
+}
+function quizPool() {
+  let list = quizBank;
+  if (quizState.type) list = list.filter(e => e.type === quizState.type);
+  if (quizState.category) list = list.filter(e => e.category === quizState.category);
+  if (quizState.section) list = list.filter(e => e.section === quizState.section);
+  if (quizState.difficulty) list = list.filter(e => e.difficulty === quizState.difficulty);
+  if (quizState.favOnly) { const f = quizFavs(); list = list.filter(e => f.has(e.id)); }
+  return list;
+}
+function quizRenderNav() {
+  const nav = $('quiz-nav');
+  const tnav = $('quiz-type-nav');
+  if (tnav) {
+    const allTypes = ['', 'sentence_completion', 'paragraph_skeleton', 'expression_practice', 'theme_word_fill', 'key_description'];
+    const cntByType = {};
+    for (const e of quizBank) cntByType[e.type] = (cntByType[e.type] || 0) + 1;
+    tnav.innerHTML = allTypes.map(t => {
+      const label = t ? QUIZ_TYPE_ZH[t] : '全部';
+      const cnt = t ? (cntByType[t] || 0) : quizBank.length;
+      return `<button class="seg-btn${quizState.type === t ? ' active' : ''}" data-qtype="${t}">${label} ${cnt}</button>`;
+    }).join('');
+    tnav.querySelectorAll('.seg-btn').forEach(b => b.onclick = () => {
+      quizState.type = b.dataset.qtype; quizState.category = '';
+      quizRenderNav(); quizDraw();
+    });
+  }
+  const byType = {};
+  for (const e of quizBank) byType[e.type] = (byType[e.type] || 0) + 1;
+  const types = ['sentence_completion', 'paragraph_skeleton', 'expression_practice', 'theme_word_fill'];
+  const groups = types.map(t => {
+    const cats = quizCategories(t);
+    const active = quizState.type === t;
+    const collapsed = quizState.collapsed[t];
+    return `<div class="sp-cat-group">
+      <button class="sp-cat-h${active ? ' on' : ''}" data-qtype="${t}" aria-expanded="${collapsed ? 'false' : 'true'}"><span class="tri">${collapsed ? '▸' : '▾'}</span>${QUIZ_TYPE_ZH[t]} <span class="cnt">${byType[t] || 0}</span></button>
+      <div class="sp-cat-list${collapsed ? ' hidden' : ''}" data-qlist="${t}">
+        ${cats.map(c => `<button class="sp-cat sub${active && quizState.category === c ? ' active' : ''}" data-qtype="${t}" data-qcat="${esc(c)}">${esc(c)}</button>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  nav.innerHTML = `<button class="sp-cat${!quizState.type ? ' active' : ''}" data-qtype="">全部题型 <span class="cnt">${quizBank.length}</span></button>` +
+    groups +
+    `<button class="sp-cat${quizState.type === 'key_description' ? ' active' : ''}" data-qtype="key_description">${QUIZ_TYPE_ZH.key_description} <span class="cnt">44</span></button>`;
+  nav.querySelectorAll('.sp-cat-h').forEach(h => h.onclick = () => {
+    const t = h.dataset.qtype;
+    quizState.collapsed[t] = !quizState.collapsed[t];
+    if (!quizState.collapsed[t]) { quizState.type = t; quizState.category = ''; }
+    quizRenderNav(); quizDraw();
+  });
+  nav.querySelectorAll('.sp-cat.sub').forEach(b => b.onclick = () => {
+    quizState.type = b.dataset.qtype; quizState.category = b.dataset.qcat;
+    quizRenderNav(); quizDraw();
+  });
+  const allBtn = nav.querySelector('.sp-cat[data-qtype=""]');
+  if (allBtn) allBtn.onclick = () => { quizState.type = ''; quizState.category = ''; quizRenderNav(); quizDraw(); };
+  const keyBtn = nav.querySelector('.sp-cat[data-qtype="key_description"]');
+  if (keyBtn) keyBtn.onclick = () => { quizState.type = 'key_description'; quizState.category = ''; quizRenderNav(); quizDraw(); };
+}
+function quizDraw() {
+  const t = quizState.type;
+  if (t === 'key_description') { loadKeyDesc(); return; }
+  const pool = quizPool();
+  $('quiz-count').textContent = pool.length + ' 题';
+  $('quiz-title').textContent = quizState.category ? (QUIZ_TYPE_ZH[t] + ' · ' + quizState.category) : (t ? QUIZ_TYPE_ZH[t] : '模版库出题');
+  $('quiz-desc').textContent = t ? QUIZ_TYPE_DESC[t] : '从模板句库 / 句型库 / 构建块 / 高级表达 / 主题词库 / 真题关键描述出题';
+  if (!pool.length) {
+    quizCurrent = null;
+    $('quiz-card').innerHTML = `<div class="sp-empty"><b>没有匹配的题目</b><p class="muted small" style="margin:4px 0 10px">换个题型/分类，或清空筛选。</p><button class="btn ghost small" id="quiz-reset-empty">清空筛选并返回全部</button></div>`;
+    const rb = $('quiz-reset-empty'); if (rb) rb.onclick = quizClearFilters;
+    return;
+  }
+  quizCurrent = pool[Math.floor(Math.random() * pool.length)];
+  renderQuizCard(quizCurrent);
+}
+async function loadKeyDesc() {
+  $('quiz-count').textContent = '44 题';
+  $('quiz-title').textContent = '真题关键描述';
+  $('quiz-desc').textContent = QUIZ_TYPE_DESC.key_description;
+  $('quiz-card').innerHTML = '<p class="muted">抽取真题关键描述…（首次可能调用模型，约需十几秒）</p>';
+  try {
+    const d = await api('/api/self-test/challenge');
+    keyChallenge = d.challenge;
+    quizCurrent = null;
+    renderKeyDescCard(keyChallenge);
+  } catch (e) { $('quiz-card').innerHTML = '<div class="notice">抽题失败：' + esc(e.message) + '</div>'; }
+}
+function renderKeyDescCard(c) {
+  const roleZh = {opening: '开头点题', body: '主体描述', closing: '结尾升华'}[c.role] || '关键描述';
+  $('quiz-card').innerHTML = `<div class="tagrow">
+      <span class="badge">真题关键描述</span><span class="tag">${esc(roleZh)}</span><span class="tag">${esc(c.hint || '')}</span>
+    </div>
+    <h3 style="margin:10px 0 4px">${esc(c.prompt_zh)}</h3>
+    <p class="muted small">题目编号 ${esc(c.id)} · 参考句只用于对照，写出你自己的一句即可</p>`;
+  $('quiz-input').value = '';
+  $('quiz-result').innerHTML = '';
+}
+function renderQuizCard(e) {
+  const fav = quizFavs().has(e.id);
+  const secZh = e.section === 'A' ? '小作文' : (e.section === 'B' ? '大作文' : '通用');
+  $('quiz-card').innerHTML = `<div class="tagrow">
+      <span class="badge">${esc(QUIZ_TYPE_ZH[e.type] || e.type)}</span><span class="tag">${esc(secZh)}</span>
+      <span class="tag">${esc(e.category || '')}</span><span class="tag">${esc(spDiffZh(e.difficulty))}</span>
+      ${e.source ? `<span class="muted small">来源：${esc(e.source)}</span>` : ''}
+    </div>
+    ${e.stem_en ? `<div class="pattern">${esc(e.stem_en)}</div>` : ''}
+    ${e.stem_zh ? `<p class="muted small">提示：${esc(e.stem_zh)}</p>` : ''}
+    ${e.fill_guide_zh ? `<p class="muted small">填充：${esc(e.fill_guide_zh)}</p>` : ''}
+    ${e.scene_zh ? `<p class="muted small">场景：${esc(e.scene_zh)}</p>` : ''}
+    ${e.example ? `<p class="muted small">参考：${esc(e.example)}</p>` : ''}
+    <div class="sp-actions">
+      ${e.stem_en ? `<button class="btn ghost small" data-qcopy="${esc(e.stem_en)}">复制题干</button>` : ''}
+      ${e.reference_en ? `<button class="btn ghost small" data-qcopy="${esc(e.reference_en)}">复制参考表达</button>` : ''}
+      <button class="btn ghost small quiz-fav" data-qfav="${esc(e.id)}">${fav ? '★ 已收藏' : '☆ 收藏'}</button>
+    </div>`;
+  $('quiz-input').value = '';
+  $('quiz-result').innerHTML = '';
+  const cp = $('quiz-card').querySelector('button[data-qcopy]');
+  if (cp) cp.onclick = () => navigator.clipboard.writeText(cp.dataset.qcopy).then(() => toast('已复制')).catch(() => toast('复制失败'));
+  const fv = $('quiz-card').querySelector('.quiz-fav');
+  if (fv) fv.onclick = () => {
+    const id = fv.dataset.qfav; const s = quizFavs();
+    if (s.has(id)) { s.delete(id); toast('已取消收藏'); } else { s.add(id); toast('已收藏题目'); }
+    quizSaveFavs(s); renderQuizCard(quizCurrent);
+  };
+}
+function quizClearFilters() {
+  $('quiz-section').value = ''; $('quiz-diff').value = ''; $('quiz-fav-only').checked = false;
+  quizState.type = ''; quizState.category = ''; quizState.section = ''; quizState.difficulty = ''; quizState.favOnly = false;
+  quizRenderNav(); quizDraw();
+}
+async function loadQuiz() {
+  if (!quizBank.length) {
+    const d = await api('/api/practice/bank');
+    quizBank = d.exercises || [];
+  }
+  quizRenderNav();
+  quizDraw();
+  loadQuizHistory().catch(() => {});
+}
+async function loadQuizHistory() {
+  const [q, st] = await Promise.all([
+    api('/api/quiz/history').catch(() => ({history: []})),
+    api('/api/self-test/history').catch(() => ({history: []})),
+  ]);
+  const items = [
+    ...(q.history || []).map(h => ({...h, typeLabel: QUIZ_TYPE_ZH[h.kind] || h.kind, prompt_zh: ''})),
+    ...(st.history || []).map(h => ({...h, typeLabel: '真题关键描述'})),
+  ].sort((a, b) => (a.id < b.id ? 1 : -1)).slice(0, 30);
+  $('quiz-history').innerHTML = items.length ? items.map(h => `
+    <div class="list-item" style="cursor:default"><div class="meta">${esc(h.created_at.slice(0,16))} · ${esc(h.typeLabel)}</div>
+      ${h.prompt_zh ? `<div class="title">${esc(h.prompt_zh)}</div>` : ''}
+      <div>作答：${esc(h.user_text)}</div>
+      <div class="reason">${h.feedback && h.feedback.suggestions_zh ? esc(h.feedback.suggestions_zh) : ''}${h.feedback && h.feedback.improved_en ? ' ｜ 建议：' + esc(h.feedback.improved_en) : ''}</div></div>`).join('')
+    : '<p class="muted small">暂无记录。提交一次后会出现在这里。</p>';
+}
+$('quiz-next').onclick = quizDraw;
+$('quiz-section').onchange = () => { quizState.section = $('quiz-section').value; quizDraw(); };
+$('quiz-diff').onchange = () => { quizState.difficulty = $('quiz-diff').value; quizDraw(); };
+$('quiz-fav-only').onchange = () => { quizState.favOnly = $('quiz-fav-only').checked; quizDraw(); };
+$('quiz-clear').onclick = quizClearFilters;
+$('quiz-submit').onclick = async () => {
+  const text = $('quiz-input').value.trim();
+  if (!text) { toast('请先作答'); return; }
+  const isKey = quizState.type === 'key_description';
+  if (isKey && !keyChallenge) { toast('请先「换一题」抽取题目'); return; }
+  if (!isKey && !quizCurrent) { toast('请先「换一题」抽取题目'); return; }
+  $('quiz-result').innerHTML = '<p class="muted">点评中…</p>';
+  try {
+    let f;
+    if (isKey) {
+      const d = await post('/api/self-test/submit', {challenge_id: keyChallenge.id, user_text: text});
+      f = d.feedback;
+    } else {
+      const d = await post('/api/practice/quiz', {exercise: quizCurrent, user_text: text});
+      f = d.feedback;
+    }
+    const refs = (f.references && f.references.length) ? f.references : (quizCurrent && quizCurrent.reference_en ? [quizCurrent.reference_en] : []);
+    $('quiz-result').innerHTML = `<div class="result-box"><b>${f.verdict === 'ok' ? '通过' : '需要改写'}</b> <span class="badge">${esc(f.engine || 'local-rule')} · 不打分</span>
+      ${(f.issues || []).length ? '<div class="section-title">发现的问题</div><ul>' + f.issues.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : ''}
+      <p>${esc(f.suggestions_zh || '')}</p>
+      ${f.improved_en ? `<div class="section-title">参考改法</div><div class="prompt-box">${esc(f.improved_en)}</div>` : ''}
+      ${refs.length ? `<div class="section-title">本题参考表达</div><ul>${refs.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+      ${(f.notes || []).length ? `<p class="muted small">说明：${f.notes.map(esc).join('；')}</p>` : ''}
+      ${f.fallback_reason ? `<p class="muted small">回退原因：${esc(f.fallback_reason)}</p>` : ''}</div>`;
+    bumpToday('quiz');
+    await loadQuizHistory();
+  } catch (e) { $('quiz-result').innerHTML = '<div class="notice">提交失败：' + esc(e.message) + '</div>'; }
+};
+
+// ---------- 表达框架 ----------
+let knowledge = null;
+const TAG_COLORS = [
+  ['var(--primary)', 'var(--primary-soft)'], ['var(--accent)', 'var(--accent-soft)'],
+  ['#c26b2c', '#fff1e4'], ['#3b82c4', '#e8f3ff'], ['#a05bbd', '#f7ebff'],
+  ['#19877a', '#e5f8f6'], ['#b57a1c', '#fff7e5'], ['#65718c', '#eef1f7'],
+];
+async function loadKnowledge() {
+  if (!knowledge) {
+    knowledge = await api('/api/knowledge');
+    $('knowledge-source').textContent = `${knowledge.source.title} · 导入于 ${knowledge.imported_at} · ${knowledge.source.url}`;
+    $('knowledge-official').textContent = knowledge.official_note_zh || '';
+  }
+  renderTags();
+  if (!sentenceBank) sentenceBank = await api('/api/sentence-bank');
+  spRenderNav();
+  renderSentencePatterns();
+}
+/* ===== 通用句型库（v2.3.0 分类树版：group 大类 → category/小类） ===== */
+const SP_FAV_KEY = 'wb_fav_sp';
+const SP_GROUP_ORDER = ['书信功能', '大作文功能', '高级句式', '建议与请求'];
+const SP_GROUP_DESC = {
+  '书信功能': '小作文各类信函：开头目的、结尾期待、推荐通知、邀请活动、感谢道歉',
+  '大作文功能': '大作文：描述图画图表、引入寓意、论证展开、分析原因、总结展望',
+  '高级句式': '跨场景句式升级：倒装、强调、名词化',
+  '建议与请求': '建议与请求（委婉 / 明确 / 条件 / 请求四小类），大小作文通用',
+};
+let spState = { group: '', cat: '', collapsed: {} };
+function spFavs() { try { return new Set(JSON.parse(localStorage.getItem(SP_FAV_KEY) || '[]')); } catch (e) { return new Set(); } }
+function spSaveFavs(s) { try { localStorage.setItem(SP_FAV_KEY, JSON.stringify([...s])); } catch (e) { toast('收藏保存失败'); } }
+function spDiffZh(d) { return d === 'ielts' ? '雅思可借鉴' : (d === 'advanced' ? '进阶表达' : '考研核心'); }
+// 建议大类下用 sub 作为小类，其余用 category
+function spCatKey(p) { return p.group === '建议与请求' ? (p.sub || p.category) : p.category; }
+function spCategories(group) {
+  const pats = (sentenceBank && sentenceBank.sentence_patterns) || [];
+  const seen = [];
+  for (const p of pats) {
+    const c = spCatKey(p);
+    if (p.group !== group || !c || seen.includes(c)) continue;
+    seen.push(c);
+  }
+  return seen;
+}
+function spCounts() {
+  const pats = (sentenceBank && sentenceBank.sentence_patterns) || [];
+  const byGroup = {}, byCat = {};
+  for (const p of pats) {
+    byGroup[p.group] = (byGroup[p.group] || 0) + 1;
+    const c = spCatKey(p);
+    if (c) byCat[p.group + '|' + c] = (byCat[p.group + '|' + c] || 0) + 1;
+  }
+  return { byGroup, byCat, total: pats.length };
+}
+function spRenderNav() {
+  const { byGroup, byCat, total } = spCounts();
+  const nav = $('sp-nav');
+  nav.innerHTML = `<button class="sp-cat${!spState.group ? ' active' : ''}" data-spgroup="" data-spcat="">全部句型 <span class="cnt">${total}</span></button>` +
+    SP_GROUP_ORDER.map(g => {
+      const cats = spCategories(g);
+      const active = spState.group === g;
+      const collapsed = spState.collapsed[g];
+      return `<div class="sp-cat-group">
+        <button class="sp-cat-h${active ? ' on' : ''}" data-grouph="${g}" aria-expanded="${collapsed ? 'false' : 'true'}"><span class="tri">${collapsed ? '▸' : '▾'}</span>${esc(g)} <span class="cnt">${byGroup[g] || 0}</span></button>
+        <div class="sp-cat-list${collapsed ? ' hidden' : ''}" data-list="${esc(g)}">
+          ${cats.map(c => `<button class="sp-cat sub${active && spState.cat === c ? ' active' : ''}" data-spgroup="${esc(g)}" data-spcat="${esc(c)}">${esc(c)} <span class="cnt">${byCat[g + '|' + c] || 0}</span></button>`).join('')}
+        </div>
+      </div>`;
+    }).join('');
+  nav.querySelectorAll('.sp-cat-h').forEach(h => h.onclick = () => {
+    const g = h.dataset.grouph;
+    spState.collapsed[g] = !spState.collapsed[g];
+    if (!spState.collapsed[g]) { spState.group = g; spState.cat = ''; }
+    spRenderNav(); renderSentencePatterns();
+  });
+  nav.querySelectorAll('.sp-cat').forEach(b => {
+    b.onclick = () => {
+      spState.group = b.dataset.spgroup || '';
+      spState.cat = b.dataset.spcat || '';
+      spRenderNav(); renderSentencePatterns();
+    };
+  });
+}
+function renderSentencePatterns() {
+  const pats = (sentenceBank && sentenceBank.sentence_patterns) || [];
+  const kw = ($('sp-search').value || '').trim().toLowerCase();
+  const diff = $('sp-diff').value;
+  const favOnly = $('sp-fav-only').checked;
+  const favs = spFavs();
+  let list = pats;
+  if (spState.group) list = list.filter(p => p.group === spState.group);
+  if (spState.cat) list = list.filter(p => spCatKey(p) === spState.cat);
+  if (diff) list = list.filter(p => p.difficulty === diff);
+  if (favOnly) list = list.filter(p => favs.has(p.id));
+  if (kw) list = list.filter(p => [p.pattern, p.function_zh, p.scene_zh, p.fill_guide_zh, p.example, p.group, spCatKey(p)].some(v => (v || '').toLowerCase().includes(kw)));
+  const title = spState.cat ? (spState.group + ' · ' + spState.cat) : (spState.group ? spState.group : '全部句型');
+  $('sp-title').textContent = title;
+  $('sp-desc').textContent = (spState.group ? (SP_GROUP_DESC[spState.group] || '') : '按左侧大类 → 小类浏览，点句型直接复制');
+  $('sp-count').textContent = list.length + ' 条';
+  // 树结构分组折叠展示（禁止卡片平铺堆叠）
+  const grouped = {};
+  for (const p of list) {
+    const key = spState.group ? spCatKey(p) : (p.group + ' · ' + spCatKey(p));
+    (grouped[key] = grouped[key] || []).push(p);
+  }
+  const row = (p) => {
+    const fav = favs.has(p.id);
+    return `<div class="sp-row${fav ? ' faved' : ''}">
+      <div class="sp-row-main">
+        <div class="sp-pattern" data-pat="${esc(p.pattern)}" title="点击复制句型">${esc(p.pattern)}</div>
+        ${p.example ? `<div class="muted small">例：${esc(p.example)}</div>` : ''}
+        <div class="meta">${esc(p.function_zh || '')}${p.scene_zh ? ' · ' + esc(p.scene_zh) : ''}${p.fill_guide_zh ? ' · ' + esc(p.fill_guide_zh) : ''} · ${esc(spDiffZh(p.difficulty))}</div>
+      </div>
+      <div class="sp-row-actions">
+        <button class="btn ghost small" data-copy="${esc(p.pattern)}">复制</button>
+        <button class="btn ghost small sp-fav" data-fav="${esc(p.id)}">${fav ? '★' : '☆'}</button>
+      </div>
+    </div>`;
+  };
+  const LIMIT = 30;
+  let html = '';
+  for (const [key, items] of Object.entries(grouped)) {
+    const shown = items.slice(0, LIMIT);
+    html += `<details class="sp-block" open><summary><b>${esc(key)}</b><span class="cnt">${items.length}</span></summary>
+      ${shown.map(row).join('')}
+      ${items.length > LIMIT ? `<button class="btn ghost small sp-more" data-key="${esc(key)}" style="margin-top:6px">展开全部 ${items.length} 条</button>` : ''}
+    </details>`;
+  }
+  $('sentence-patterns').innerHTML = html || '<div class="sp-empty"><b>没有匹配的句型</b><p class="muted small" style="margin:4px 0 10px">换个关键词，或清空筛选后从左侧分类进入。</p><button class="btn ghost small" id="sp-reset-empty">清空筛选并返回全部</button></div>';
+  document.querySelectorAll('.sp-more').forEach(m => m.onclick = () => {
+    const items = grouped[m.dataset.key] || [];
+    m.outerHTML = items.map(row).join('');
+    bindSpPattern();
+  });
+  const resetBtn = $('sp-reset-empty');
+  if (resetBtn) resetBtn.onclick = spClearFilters;
+  bindSpPattern();
+}
+function bindSpPattern() {
+  document.querySelectorAll('.sp-pattern').forEach(el => el.onclick = () => {
+    navigator.clipboard.writeText(el.dataset.pat).then(() => toast('已复制句型')).catch(() => toast('复制失败'));
+  });
+  document.querySelectorAll('button[data-copy]').forEach(el => el.onclick = () => {
+    navigator.clipboard.writeText(el.dataset.copy).then(() => toast('已复制句型')).catch(() => toast('复制失败'));
+  });
+  document.querySelectorAll('.sp-fav').forEach(el => el.onclick = () => {
+    const id = el.dataset.fav; const s = spFavs();
+    if (s.has(id)) { s.delete(id); toast('已取消收藏'); } else { s.add(id); toast('已收藏句型'); }
+    spSaveFavs(s); spRenderNav(); renderSentencePatterns();
+  });
+}
+function spClearFilters() {
+  $('sp-search').value = ''; $('sp-diff').value = ''; $('sp-fav-only').checked = false;
+  spState.group = ''; spState.cat = '';
+  spRenderNav(); renderSentencePatterns();
+}
+$('sp-search').oninput = renderSentencePatterns;
+$('sp-diff').onchange = renderSentencePatterns;
+$('sp-fav-only').onchange = renderSentencePatterns;
+$('sp-clear').onclick = spClearFilters;
+function renderTags() {
+  const groups = knowledge.expression_groups || [];
+  // v1.9.0：按大作文 / 小作文 / 我的标签 三区展示；scope 由 expression_notes schema 3.0 提供
+  const parts = { B: [], A: [], mine: [] };
+  groups.forEach((g, i) => {
+    if (g.scope === 'B') parts.B.push([g, i]);
+    else if (g.scope === 'A') parts.A.push([g, i]);
+    else parts.mine.push([g, i]);
+  });
+  const block = (title, note, list) => list.length ? `<div class="expr-scope">
+    <div class="expr-scope-h"><b>${title}</b><span class="muted small">${note}</span></div>
+    <div class="tag-cloud">${list.map(([g, i]) => {
+      const c = TAG_COLORS[i % TAG_COLORS.length];
+      return `<button class="expr-tag" data-group="${i}" style="--tag-color:${c[0]};--tag-soft:${c[1]}">
+        <b>${esc(g.topic_zh)}</b><small>${g.llm_generated ? '模型整理' : (g.source && g.source.indexOf('项目补充') === 0 ? '项目整理' : '对话沉淀')}</small><br>
+        <span class="expr-count">${(g.items || []).length} 条 · T4</span></button>`;
+    }).join('')}</div></div>` : '';
+  const html = block('大作文表达', '图画图表 · 论证 · 建议升华', parts.B)
+    + block('小作文表达', '各类信件与通知', parts.A)
+    + block('我的标签', '模型整理生成', parts.mine);
+  $('expr-tags').innerHTML = html || '<p class="muted">暂无标签，可点「添加标签」由模型整理。</p>';
+  document.querySelectorAll('#expr-tags .expr-tag').forEach(el => el.onclick = () => openExprModal(groups[Number(el.dataset.group)]));
+}
+function openExprModal(g) {
+  if (!g) return;
+  openModal('高级表达 · ' + g.topic_zh, `<div class="tagrow"><span class="tag">${(g.items || []).length} 条</span><span class="tag">${esc(g.source || (g.llm_generated ? 'llm_generated' : '项目标签库'))}</span><button class="btn ghost small" id="expr-recite-toggle">背诵卡：隐藏英文</button></div>
+    ${g.note_zh ? `<div class="notice">${esc(g.note_zh)}</div>` : ''}
+    ${(g.items || []).map(x => `<div class="expr-row"><div class="expr-en">${esc(x.en)}</div>
+      <div class="expr-meta"><span class="tag">${esc(x.level || 'T4')}</span><span class="tag">${esc(x.register || '书面')}</span>${x.difficulty ? `<span class="tag">${esc(spDiffZh(x.difficulty))}</span>` : ''}${x.recommended ? '<span class="badge ok">推荐</span>' : ''}</div>
+      <div class="muted small">${esc(x.zh)} · ${esc(x.note)}</div></div>`).join('')}
+    <div class="notice">仅作表达参考，不要整段背诵；搭配自然度须结合具体语境判断。</div>`);
+  const btn = $('expr-recite-toggle');
+  let hidden = false;
+  if (btn) btn.onclick = () => {
+    hidden = !hidden;
+    document.querySelectorAll('#modal-body .expr-en').forEach(el => el.classList.toggle('recite-hidden', hidden));
+    btn.textContent = hidden ? '背诵卡：显示英文' : '背诵卡：隐藏英文';
+  };
+}
+$('expr-add-toggle').onclick = () => { $('expr-add-form').classList.toggle('hidden'); if (!$('expr-add-form').classList.contains('hidden')) $('expr-topic-input').focus(); };
+$('expr-add-cancel').onclick = () => { $('expr-add-form').classList.add('hidden'); $('expr-add-status').textContent = '由外部模型实时整理，结果标注来源；不会覆盖已有标签。'; };
+$('expr-add-confirm').onclick = async () => {
+  const topic = $('expr-topic-input').value.trim();
+  if (!topic) { $('expr-add-status').textContent = '请先输入标签名。'; return; }
+  $('expr-add-status').textContent = '正在调用模型整理…';
+  try {
+    const d = await post('/api/expressions/generate', {topic_zh: topic});
+    knowledge = null;
+    await loadKnowledge();
+    $('expr-add-form').classList.add('hidden');
+    $('expr-topic-input').value = '';
+    toast('已添加标签：' + d.group.topic_zh);
+    openExprModal(d.group);
+  } catch (e) { $('expr-add-status').textContent = '添加失败：' + e.message; }
+};
+async function loadErrorBook() {
+  const d = await api('/api/error-book');
+  $('static-corr-list').innerHTML = (d.static_corrections || []).map(c => `
+    <div class="list-item" style="cursor:default"><div class="title">${esc(c.original)} <span class="badge warn">${esc(c.verdict)}</span></div>
+    <ul>${(c.issues || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+    <div class="muted small">推荐：${(c.corrected || []).map(esc).join(' ｜ ')}</div>
+    <div class="muted small">${esc(c.note_zh)}</div></div>`).join('');
+  const max = Math.max(1, ...d.ranking.map(r => r.count));
+  $('errorbook-summary').innerHTML = `<div class="section-title">我的错误类型分布（${d.items.length} 条）</div>
+    ${d.ranking.map(r => `<div class="list-item" style="cursor:default"><div class="title">${esc(etypeZh(r.error_type))} · ${r.count}</div><div class="bar"><i style="width:${r.count / max * 100}%"></i></div></div>`).join('') || '<div class="notice">还没有批改记录，先去作文批改提交一篇。</div>'}`;
+  const grouped = {};
+  d.items.forEach(i => { (grouped[i.error_type] = grouped[i.error_type] || []).push(i); });
+  $('errorbook-list').innerHTML = Object.entries(grouped).map(([type, items]) => `
+    <details class="guide-tip" open><summary><b>${esc(etypeZh(type))}</b> · ${items.length} 条</summary>
+      ${items.slice(0, 12).map(i => `<div class="err"><div class="muted small">${esc(i.label || ('记录 #' + i.submission_id))}</div>
+        <div>${highlightAll(i.sentence || i.span, [{span: i.span, cls: 'bad'}])}</div>
+        <div class="reason">建议：${esc(i.correction)} ｜ ${esc(i.reason_zh)}</div></div>`).join('')}
+      ${items.length > 12 ? `<p class="muted small">仅展示最近 12 条。</p>` : ''}
+    </details>`).join('');
+}
+let currentDrill = null;
+async function loadDrill() {
+  const d = await api('/api/drill');
+  currentDrill = d.drill;
+  $('drill-input').value = '';
+  $('drill-result').innerHTML = '';
+  $('drill-box').innerHTML = `<div class="tagrow"><span class="badge">${currentDrill.kind === 'connector' ? '连接词选择' : '改错'}</span><span class="tag">${esc(etypeZh(currentDrill.error_type))}</span></div>
+    <p style="white-space:pre-wrap;margin:8px 0 4px">${esc(currentDrill.prompt_zh)}</p>
+    ${currentDrill.options ? '<div class="tagrow">' + currentDrill.options.map(o => `<span class="tag">${esc(o)}</span>`).join('') + '</div>' : ''}
+    <p class="muted small">真实错误样本 ${currentDrill.sample_count || 0} 条；不足时以连接词题兜底，不虚构能力分。</p>`;
+  await loadDrillHistory();
+}
+async function loadDrillHistory() {
+  const d = await api('/api/drill/history');
+  $('drill-history').innerHTML = d.history.length ? d.history.map(h => `
+    <div class="list-item" style="cursor:default"><div class="meta">${esc(h.created_at.slice(0,16))} · ${esc(h.topic_id || '')}</div>
+      <div>作答：${esc(h.user_text)}</div>
+      <div class="reason">${esc(h.feedback.suggestions_zh || '')} ｜ <span class="badge ${h.feedback.mastery === '掌握' ? 'ok' : 'warn'}">${esc(h.feedback.mastery)}</span></div></div>`).join('')
+    : '<p class="muted small">暂无记录。提交一次后会出现在这里。</p>';
+}
+$('drill-next').onclick = () => loadDrill().catch(e => toast('抽题失败：' + e.message));
+$('drill-submit').onclick = async () => {
+  const answer = $('drill-input').value.trim();
+  if (!answer) { toast('请先作答'); return; }
+  if (!currentDrill) { toast('请先点「换一题」'); return; }
+  $('drill-result').innerHTML = '<p class="muted">批改中…</p>';
+  try {
+    const d = await post('/api/drill/submit', {drill_id: currentDrill.id, answer});
+    const f = d.feedback;
+    $('drill-result').innerHTML = `<div class="result-box"><b>${f.verdict === 'ok' ? '回答正确' : '需要复习'}</b> <span class="badge ${f.mastery === '掌握' ? 'ok' : 'warn'}">${esc(f.mastery)}</span>
+      ${f.improved_en ? `<div class="section-title">参考答案</div><div class="prompt-box">${esc(f.improved_en)}</div>` : ''}
+      <p>${esc(f.suggestions_zh)}</p></div>`;
+    bumpToday('drills');
+    await loadDrillHistory();
+  } catch (e) { $('drill-result').innerHTML = '<div class="notice">提交失败：' + esc(e.message) + '</div>'; }
+};
+
+let sentenceBank = null, expressionNotes = null, buildCurrentId = null;
+const BUILD_POS = {opening: '开头', body: '主体', closing: '结尾'};
+const BUILD_VARIANTS = {
+  A: [['', '全部小作文'], ['Letter', '书信'], ['Notice', '通知/告示'], ['Minutes', '会议纪要']],
+  B: [['', '全部大作文'], ['Cartoon', '图画作文'], ['Chart', '图表作文'], ['Text', '文字/材料评论']]
+};
+let buildState = {
+  currentStep: 'opening', slots: {opening: '', body: '', closing: ''},
+  selected: {opening: '', body: '', closing: ''}, variables: {}, drafts: {}, contextKey: ''
+};
+function buildVariantOptions() {
+  const section = $('build-section').value;
+  $('build-variant').innerHTML = (BUILD_VARIANTS[section] || []).map(v => `<option value="${v[0]}">${v[1]}</option>`).join('');
+}
+let buildInitialized = false;
+async function loadBuildPage() {
+  // 幂等：首次进入才加载数据并初始化；再次进入只刷新模板列表并重渲染，不重置草稿
+  if (!buildInitialized) {
+    buildInitialized = true;
+    await loadBuild();
+  } else {
+    await loadBuildList();
+    renderBuild();
+  }
+}
+async function loadBuild() {
+  if (!sentenceBank) sentenceBank = await api('/api/sentence-bank');
+  if (!expressionNotes) expressionNotes = await api('/api/knowledge');
+  buildVariantOptions();
+  await loadBuildList();
+  initBuildSlots();
+  renderBuild();
+}
+async function loadBuildList() {
+  const d = await api('/api/templates/custom');
+  $('build-versions').innerHTML = '<option value="">我的模板…</option>' + d.templates.map(t =>
+    `<option value="${t.id}">${esc(t.name)} · ${esc(t.section)}${t.variant ? '/' + esc(t.variant) : ''}</option>`).join('');
+}
+function buildContextKey() { return $('build-section').value + ':' + $('build-variant').value; }
+function blockVariants(b) { return b.variants || (b.variant ? [b.variant] : []); }
+function buildBlocks() {
+  const section = $('build-section').value;
+  const variant = $('build-variant').value;
+  return (sentenceBank.build_blocks || []).filter(b => b.section === section && (!variant || blockVariants(b).includes(variant)));
+}
+function findBuildBlock(id) { return (sentenceBank.build_blocks || []).find(b => b.id === id) || null; }
+function cloneBuildVariables(variables) {
+  return {...(variables || {}), expression_by_pos: {...(variables?.expression_by_pos || {})}};
+}
+function cacheBuildDraft() {
+  if (!buildState.contextKey) return;
+  buildState.drafts[buildState.contextKey] = {
+    slots: {...buildState.slots}, selected: {...buildState.selected}, variables: cloneBuildVariables(buildState.variables)
+  };
+}
+function initBuildSlots(useDraft = true) {
+  const key = buildContextKey();
+  const draft = useDraft ? buildState.drafts[key] : null;
+  if (draft) {
+    buildState.slots = {...draft.slots};
+    buildState.selected = {...draft.selected};
+    buildState.variables = cloneBuildVariables(draft.variables);
+  } else {
+    const blocks = buildBlocks();
+    buildState.slots = {opening: '', body: '', closing: ''};
+    buildState.selected = {opening: '', body: '', closing: ''};
+    buildState.variables = {};
+    Object.keys(BUILD_POS).forEach(pos => {
+      const first = blocks.find(b => b.position === pos);
+      if (first) { buildState.slots[pos] = first.template; buildState.selected[pos] = first.id; }
+    });
+  }
+  buildState.contextKey = key;
+  buildState.currentStep = 'opening';
+}
+function normalizeExpressionText(text) {
+  return String(text || '').replace(/\[[^\]]*\]|【[^】]*】|\{[^}]*\}/g, '___').replace(/[ \t]+/g, ' ').trim();
+}
+function expressionItemsById() {
+  const out = {};
+  (expressionNotes?.expression_groups || []).forEach(g => (g.items || []).forEach(item => {
+    if (item.id) out[item.id] = {...item, group_id: g.id, group_topic: g.topic_zh};
+  }));
+  return out;
+}
+function buildExpressionHtml(block, pos) {
+  const refs = block?.expression_refs || [];
+  if (!refs.length) return '';
+  const lookup = expressionItemsById();
+  const groups = {};
+  refs.forEach(ref => {
+    const item = lookup[ref];
+    if (item) (groups[item.group_id] ||= {topic: item.group_topic, items: []}).items.push(item);
+  });
+  const selectedRef = buildState.variables.expression_by_pos?.[pos] || '';
+  const content = Object.entries(groups).map(([gid, g]) => `<section class="expression-group"><div class="expression-group-title">${esc(g.topic)} <span class="muted small">${gid}</span></div>${g.items.map(item => `<button type="button" class="expression-choice build-choice${selectedRef === item.id ? ' is-selected' : ''}" data-pos="${pos}" data-expr-id="${esc(item.id)}" aria-pressed="${selectedRef === item.id}" title="用此表达替换当前段，可继续改写"><span class="expression-en">${esc(normalizeExpressionText(item.en))}</span><span class="expression-zh">${esc(item.zh || '')}</span></button>`).join('')}</section>`).join('');
+  return `<details class="build-expressions build-choice-panel" open><summary><span><b>高级表达积累</b><small>在骨架基础上选择表达，点击后仍可改写</small></span><span class="badge info">${refs.length} 条</span></summary><div class="expression-list">${content}</div></details>`;
+}
+function applyBuildExpression(pos, ref) {
+  const item = expressionItemsById()[ref];
+  if (!item || !BUILD_POS[pos]) return;
+  buildState.slots[pos] = normalizeExpressionText(item.en);
+  buildState.variables.expression_by_pos = {...(buildState.variables.expression_by_pos || {}), [pos]: ref};
+  buildState.variables.last_expression_ref = ref;
+  buildState.variables.last_expression_group = item.group_id;
+  renderBuildStep(buildBlocks());
+  refreshBuildPreview();
+}
+function bindExpressionChoices() {
+  document.querySelectorAll('.expression-choice').forEach(btn => {
+    btn.onclick = () => applyBuildExpression(btn.dataset.pos, btn.dataset.exprId);
+  });
+}
+function renderBuildStep(blocks) {
+  const pos = buildState.currentStep;
+  const group = blocks.filter(b => b.position === pos);
+  const posMeta = {opening: '点题 · 表明立场', body: '论证 · 展开细节', closing: '总结 · 升华'};
+  if (!group.length) {
+    $('build-slots').innerHTML = `<div class="empty-state"><div class="e-icon">◌</div><p style="margin:0 0 6px;font-weight:650">${BUILD_POS[pos]}段暂无候选句</p><p class="muted small" style="margin:0">切换题型或段落再试。</p></div>`;
+    return;
+  }
+  const selectedId = buildState.selected[pos] || '';
+  const current = group.find(b => b.id === selectedId) || group.find(b => b.template === buildState.slots[pos]) || null;
+  if (current && !selectedId) buildState.selected[pos] = current.id;
+  const cands = group.map((b, i) => `<button class="cand-chip build-choice${b.id === buildState.selected[pos] ? ' is-selected' : ''}" draggable="true" data-pos="${pos}" data-idx="${i}" data-id="${esc(b.id)}" aria-pressed="${b.id === buildState.selected[pos]}" title="${esc(b.strategy || '功能候选')} · 点击填入 · 拖动排序"><span>${esc(b.function_zh)}</span></button>`).join('');
+  const meta = current ? `${posMeta[pos]} · 适用：${esc(current.scene_zh)}` : `${posMeta[pos]} · 当前为自定义改写文本`;
+  const guide = current ? `填充：${esc(current.fill_guide_zh)}` : '填充：保留当前自定义文本，或重新选择候选。';
+  const detail = current ? `<div class="build-meta"><span class="tag">${esc(current.difficulty || 'core')}</span><span class="tag">${esc(current.strategy || '功能候选')}</span><span class="tag">${(current.template.match(/___/g) || []).length} 个槽位</span><span class="build-source">来源：${esc(current.source_locator || current.source || '未标注')}</span></div>` : '';
+  const expressions = current ? buildExpressionHtml(current, pos) : '';
+  $('build-slots').innerHTML = `<div class="build-slot" data-pos="${pos}" id="slot-${pos}">
+    <div class="card-head" style="margin-bottom:8px"><h4><span class="slot-drag" title="段落步骤">⠿</span>${BUILD_POS[pos]}</h4><span class="badge info">${group.length} 种候选</span></div>
+    <p class="muted small" style="margin:0 0 4px">${meta}</p><p class="muted small" style="margin:0 0 8px">${guide}</p>${detail}
+    <div class="builder-candidates">
+      <details class="build-library build-choice-panel" open><summary><span><b>选择${BUILD_POS[pos]}骨架</b><small>先确定段落结构，点击填入，可拖动排序</small></span><span class="badge info">${group.length} 种</span></summary><div class="tagrow" data-chipgroup="${pos}">${cands}</div></details>
+      ${expressions}
+    </div>
+    <textarea class="build-fill" data-pos="${pos}" rows="7" placeholder="点击上方候选句填入，或直接改写">${esc(buildState.slots[pos] || '')}</textarea>
+  </div>`;
+  bindBuildChips();
+  bindExpressionChoices();
+  const ta = $('build-slots').querySelector('.build-fill');
+  ta.oninput = () => {
+    buildState.slots[pos] = ta.value;
+    buildState.selected[pos] = '';
+    if (buildState.variables.expression_by_pos) delete buildState.variables.expression_by_pos[pos];
+    refreshBuildPreview();
+  };
+}
+function renderBuild() {
+  const blocks = buildBlocks();
+  if (!blocks.length) { $('build-slots').innerHTML = '<div class="notice">句型库尚未就绪，请稍后重试。</div>'; return; }
+  // 高亮当前步骤 + 只渲染该步骤（避免三段槽位堆叠）
+  document.querySelectorAll('#build-steps .step-item').forEach(st => st.classList.toggle('active', st.dataset.step === buildState.currentStep));
+  renderBuildStep(blocks);
+  refreshBuildPreview();
+  document.querySelectorAll('#build-steps .step-item').forEach(st => st.onclick = () => {
+    buildState.currentStep = st.dataset.step;
+    document.querySelectorAll('#build-steps .step-item').forEach(x => x.classList.toggle('active', x.dataset.step === buildState.currentStep));
+    renderBuildStep(buildBlocks());
+  });
+}
+function bindBuildChips() {
+  document.querySelectorAll('.cand-chip').forEach(ch => {
+    ch.onclick = () => {
+      const pos = ch.dataset.pos;
+      const block = findBuildBlock(ch.dataset.id);
+      if (!block) return;
+      buildState.slots[pos] = block.template;
+      buildState.selected[pos] = block.id;
+      if (buildState.variables.expression_by_pos) delete buildState.variables.expression_by_pos[pos];
+      renderBuildStep(buildBlocks());
+      refreshBuildPreview();
+    };
+    ch.addEventListener('dragstart', e => { e.dataTransfer.effectAllowed = 'move'; ch.classList.add('dragging'); });
+    ch.addEventListener('dragend', () => ch.classList.remove('dragging'));
+    ch.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
+    ch.addEventListener('drop', e => {
+      e.preventDefault();
+      const src = document.querySelector('.cand-chip.dragging');
+      const group = ch.parentElement;
+      if (!src || src === ch || src.dataset.pos !== ch.dataset.pos) return;
+      const rect = ch.getBoundingClientRect();
+      group.insertBefore(src, (e.clientX > rect.left + rect.width / 2) ? ch.nextSibling : ch);
+      [...group.children].forEach((c, i) => c.dataset.idx = i);
+    });
+  });
+}
+function buildSlotsText() {
+  const out = {};
+  Object.keys(BUILD_POS).forEach(pos => { out[pos] = (buildState.slots[pos] || '').trim(); });
+  return out;
+}
+function currentFormatProfile() {
+  const variant = $('build-variant').value;
+  return variant ? ((sentenceBank.format_profiles || {})[variant] || {prefix: '', suffix: '', note_zh: ''}) : {prefix: '', suffix: '', note_zh: '选择具体题型后显示应用文格式。'};
+}
+function buildVariables() {
+  return {...buildState.variables, selected_block_ids: {...buildState.selected}, format_variant: $('build-variant').value};
+}
+function refreshBuildPreview() {
+  const slots = buildSlotsText();
+  const bodyText = ['opening', 'body', 'closing'].map(pos => slots[pos]).filter(Boolean).join('\n\n');
+  const format = currentFormatProfile();
+  const text = [format.prefix, bodyText, format.suffix].filter(Boolean).join('\n\n');
+  $('build-preview').textContent = text || '（先选择并填充各段句型）';
+  if ($('build-format')) $('build-format').textContent = format.note_zh || '';
+  const wc = bodyText ? bodyText.split(/\s+/).filter(Boolean).length : 0;
+  const checks = [];
+  ['opening', 'body', 'closing'].forEach(pos => { if (!slots[pos]) checks.push({level: 'error', msg: BUILD_POS[pos] + '段为空'}); });
+  if (text && text.includes('___')) checks.push({level: 'warning', msg: '仍存在未填充槽位 ___（含格式信息）'});
+  if (slots.body && !/(Moreover|Furthermore|Besides|However|Therefore|In addition|What'?s more|Meanwhile|First|Second|For instance|Compared|At the individual level)/i.test(slots.body)) {
+    checks.push({level: 'suggestion', msg: '主体段建议加入衔接/递进表达'});
+  }
+  $('build-check').innerHTML = `<div class="muted small">正文词数 ${wc}</div>` + (checks.length ? checks.map(c =>
+    `<div class="notice" style="margin:6px 0;border-left-color:${c.level === 'error' ? 'var(--bad)' : c.level === 'warning' ? 'var(--warn)' : 'var(--accent)'}">${c.level === 'error' ? '错误' : c.level === 'warning' ? '提醒' : '建议'}：${esc(c.msg)}</div>`).join('')
+    : '<div class="muted small">体检通过：无空槽、无未填充占位符。</div>');
+}
+function resetExclusiveSlots() { initBuildSlots(false); renderBuild(); }
+async function saveBuildTemplate() {
+  const name = $('build-name').value.trim();
+  if (!name) { toast('请先填写模板名'); return; }
+  const d = await post('/api/templates/custom', {
+    id: buildCurrentId, name, section: $('build-section').value, variant: $('build-variant').value,
+    slots: buildSlotsText(), variables: buildVariables(),
+  });
+  buildCurrentId = d.id;
+  toast('已保存模板 ' + d.name + (d.new_version ? '（生成新版本）' : ''));
+  await loadBuildList();
+  $('build-versions').value = d.id;
+}
+async function loadBuildTemplate() {
+  const id = $('build-versions').value;
+  if (!id) { toast('请先选择一个模板'); return; }
+  if (!sentenceBank) sentenceBank = await api('/api/sentence-bank');
+  const t = await api('/api/templates/custom/' + encodeURIComponent(id));
+  buildCurrentId = t.id;
+  $('build-name').value = t.name || '';
+  $('build-section').value = t.section || 'B';
+  buildVariantOptions();
+  $('build-variant').value = t.variant || '';
+  const slots = t.slots || {};
+  const variables = t.variables || {};
+  buildState.slots = {opening: slots.opening || '', body: slots.body || '', closing: slots.closing || ''};
+  buildState.selected = {opening: '', body: '', closing: '', ...(variables.selected_block_ids || {})};
+  buildState.variables = cloneBuildVariables(variables);
+  delete buildState.variables.selected_block_ids;
+  buildState.contextKey = buildContextKey();
+  buildState.currentStep = 'opening';
+  renderBuild();
+  if (t.versions && t.versions.length) toast('该模板有 ' + t.versions.length + ' 个历史版本，当前载入最新');
+}
+$('build-section').onchange = () => { cacheBuildDraft(); buildVariantOptions(); if (sentenceBank) { initBuildSlots(); renderBuild(); loadBuildList(); } };
+$('build-variant').onchange = () => { if (sentenceBank) { cacheBuildDraft(); initBuildSlots(); renderBuild(); } };
+$('build-reset').onclick = () => { if (sentenceBank) { resetExclusiveSlots(); } };
+$('build-save').onclick = saveBuildTemplate;
+$('build-restore').onclick = loadBuildTemplate;
+$('build-new').onclick = () => { buildCurrentId = null; $('build-name').value = ''; if (sentenceBank) { initBuildSlots(false); renderBuild(); } };
+$('build-copy').onclick = () => {
+  const text = $('build-preview').textContent;
+  if (!text || text.startsWith('（')) { toast('请先拼装出内容'); return; }
+  navigator.clipboard.writeText(text).then(() => toast('已复制拼装结果')).catch(() => toast('复制失败，请手动选择复制'));
+};
+document.querySelectorAll('#k-tabs .side-nav-item').forEach(t => t.onclick = () => {
+  document.querySelectorAll('#k-tabs .side-nav-item').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  document.querySelectorAll('.ktabpane').forEach(p => p.classList.add('hidden'));
+  $('ktab-' + t.dataset.ktab).classList.remove('hidden');
+  if (t.dataset.ktab === 'playbook') loadPlaybook().catch(e => toast(e.message));
+});
+// 模版库 → 模版构建 页面入口
+document.querySelectorAll('[data-goto="builder"]').forEach(btn => btn.onclick = () => navigate('builder'));
+$('build-back').onclick = () => navigate('knowledge');
+
+// ---------- 模板逻辑库（来自「作文/」目录的模板素材整理） ----------
+let playbook = null;
+const PB_GROUPS = [
+  { key: 'big', label: '大作文', desc: '图画 · 图表 · 三档骨架 · 七方案 · 六大方面 · 三段公式 · 描述' },
+  { key: 'small', label: '小作文', desc: '三分归元法 · 称呼 · 首段 · 主体段 · 尾段 · 审题六问' },
+  { key: 'theme', label: '主题词库', desc: '七类核心价值观英文名词短语' },
+];
+let pbState = { section: 'big', blockId: '', collapsed: {} };
+async function loadPlaybook() {
+  if (!playbook) {
+    playbook = await api('/api/template-playbook');
+    $('pb-source').textContent = (playbook.source && playbook.source.title) || '';
+  }
+  renderPlaybook();
+}
+function pbList(items, cls) {
+  return `<ul class="${cls || ''}">${(items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+}
+function pbEnList(arr) {
+  return `<ul class="en-list">${(arr || []).map(x => `<li><code>${esc(x)}</code></li>`).join('')}</ul>`;
+}
+// 第二段原因分析七方案 / 六大方面 / 三段公式 / 图表描述 / 文字作文（来自 1.27 大作文模板素材）
+// 返回分区数组 [{id, label, html}]，由 renderPlaybook 统一渲染为可折叠区块。
+function renderBig27(big) {
+  const plans = (big.sentence_plans && big.sentence_plans.plans) || [];
+  const aspects = (big.six_aspects && big.six_aspects.aspects) || [];
+  const pf = big.paragraph_frame || {};
+  const cd = big.chart_desc || {};
+  const pd = big.picture_desc || {};
+  const ed = big.essay_desc || {};
+  const blocks = [];
+  if (plans.length) {
+    blocks.push({ id: 'pb-plans', label: '七方案', html: `
+      <p class="muted small">${esc((big.sentence_plans && big.sentence_plans.note_zh) || '')}</p>
+      ${plans.map(p => `<details class="guide-tip"><summary><b>${esc(p.name_zh)}</b></summary>
+        ${p.formula_zh ? `<p class="muted small">公式：${esc(p.formula_zh)}</p>` : ''}
+        ${p.pattern_en ? `<p class="muted small"><code>${esc(p.pattern_en)}</code></p>` : ''}
+        ${(p.steps_zh || []).length ? `<p class="muted small">组装步骤</p>${pbList(p.steps_zh)}` : ''}
+        ${(p.connectors_en || []).length ? `<p class="muted small">连接词组</p>${pbEnList(p.connectors_en)}` : ''}
+        ${(p.candidates_en || []).length ? `<p class="muted small">待选句</p>${pbEnList(p.candidates_en)}` : ''}
+        ${(p.variants_en || []).length ? `<p class="muted small">变体</p>${pbEnList(p.variants_en)}` : ''}
+        ${(p.variants_zh || []).length ? `<p class="muted small">变体</p>${pbList(p.variants_zh)}` : ''}
+        ${(p.substitutions_zh || []).length ? `<p class="muted small">可替换词</p>${pbList(p.substitutions_zh)}` : ''}
+        ${(p.phrase_bank_zh || []).length ? `<p class="muted small">搭配库</p>${pbList(p.phrase_bank_zh)}` : ''}
+        ${p.relation_zh ? `<p class="muted small">${esc(p.relation_zh)}</p>` : ''}
+        ${p.example_en ? `<p class="muted small">例：<code>${esc(p.example_en)}</code></p>` : ''}
+        ${p.note_zh ? `<p class="muted small">${esc(p.note_zh)}</p>` : ''}
+      </details>`).join('')}` });
+  }
+  if (aspects.length) {
+    blocks.push({ id: 'pb-aspects', label: '六大方面', html: `
+      <p class="muted small">${esc((big.six_aspects && big.six_aspects.note_zh) || '')}</p>
+      ${aspects.map(a => `<details class="guide-tip"><summary><b>${esc(a.name_zh)}</b> <span class="muted small">核心：${esc(a.core_zh || '')}</span></summary>
+        <p class="muted small">目标</p>${pbList(a.goals_zh)}
+        <p class="muted small">方式</p>${pbList(a.ways_zh)}
+        <p class="muted small">主题词</p>${pbList(a.topics_zh)}
+      </details>`).join('')}` });
+  }
+  blocks.push({ id: 'pb-formula', label: '三段公式', html: `
+    <p class="muted small">${esc(pf.second_zh || '')}</p>
+    <p class="muted small">过渡句待选</p>${pbEnList(pf.transition_candidates_en)}
+    <p class="muted small">${esc(pf.third_zh || '')}</p>${pbList(pf.third_formulas_zh)}
+    <p class="muted small">${esc(pf.chart_third_zh || '')}</p>${pbList(pf.chart_third_formulas_zh)}
+    ${pf.third_note_zh ? `<p class="muted small">${esc(pf.third_note_zh)}</p>` : ''}` });
+  blocks.push({ id: 'pb-chartdesc', label: '图表描述', html: `
+    <p class="muted small">${esc(cd.overall_zh || '')}</p>
+    ${(cd.scenes_zh || []).map(s => `<details class="guide-tip"><summary><b>${esc(s.name_zh)}</b> <span class="muted small">${esc(s.example_zh || '')}</span></summary>
+      ${pbEnList(s.candidates_en)}${s.note_zh ? `<p class="muted small">${esc(s.note_zh)}</p>` : ''}</details>`).join('')}
+    <p class="muted small">${esc(cd.detail_zh || '')}</p>${pbList(cd.detail_formulas_zh)}
+    ${cd.detail_note_zh ? `<p class="muted small">${esc(cd.detail_note_zh)}</p>` : ''}
+    <p class="muted small">数据动词/副词口径</p>${pbList(cd.data_lexicon_zh)}` });
+  blocks.push({ id: 'pb-picturedesc', label: '图画描述', html: `
+    <p class="muted small">${esc(pd.method_zh || '')}</p>
+    <p class="muted small">${esc(pd.formula_zh || '')}</p>
+    <p class="muted small">${esc(pd.dialogue_zh || '')}</p>${pbList(pd.caption_formulas_en)}
+    <p class="muted small">${esc(pd.center_thought_zh || '')}</p>${pbList(pd.center_thought_formulas_en)}
+    <p class="muted small">历年中心思想汇总</p>${pbList(pd.topics_zh)}` });
+  blocks.push({ id: 'pb-essaydesc', label: '文字作文', html: `
+    <p class="muted small">${esc(ed.rewrite_zh || '')}</p>${pbList(ed.rewrite_opinion_en)}${pbList(ed.attitude_en)}
+    <p class="muted small">引出主题待选</p>${pbList(ed.intro_en)}
+    ${ed.note_zh_2 ? `<p class="muted small">${esc(ed.note_zh_2)}</p>` : ''}` });
+  if ((playbook.study_plan || []).length) {
+    blocks.push({ id: 'pb-study', label: '练习节奏', html: pbList(playbook.study_plan) });
+  }
+  return blocks;
+}
+// 把三大分区（大作文 / 小作文 / 主题词库）统一成 [{id,label,html}]，供左栏导航 + 右栏单块渲染。
+function pbBlocks(kind) {
+  if (kind === 'big') {
+    const big = playbook.big_essay || {};
+    const pic = big.picture || {}, chart = big.chart || {}, sk = big.skeleton || {};
+    const blocks = [
+      { id: 'pb-picture', label: '图画作文', html: `
+        ${pbList((pic.categories || []).map(c => `${c.name_zh}：${c.examples_zh}`))}
+        <div class="section-title">影响对象与主旨口径</div>${pbList([...(pic.impact_zh || []), ...(pic.logic_zh || [])])}
+        <div class="section-title">英文框架（开头 / 主体 / 结尾）</div>
+        <div class="prose">${Object.entries(pic.framework_en || {}).map(([k, v]) =>
+          `<p><b>${esc({opening: '开头', body: '主体', closing: '结尾'}[k] || k)}</b></p>${pbList(v)}`).join('')}</div>
+        <div class="section-title">审题四步（主题词怎么定）</div>${pbList(pic.theme_steps_zh)}` },
+      { id: 'pb-chart', label: '图表作文', html: `
+        ${pbList((chart.types || []).map(t => `${t.name_zh}（${t.logic_zh}）：${t.examples_zh}`))}${pbList(chart.logic_zh || [])}
+        <div class="section-title">图表英文框架</div>
+        <div class="prose">${Object.entries(chart.framework_en || {}).map(([k, v]) =>
+          `<p><b>${esc({opening: '开头', body: '主体', closing: '结尾'}[k] || k)}</b></p>${pbList(v)}`).join('')}</div>
+        <div class="section-title">图表数据表述口径</div>${pbList(chart.data_wording_zh)}` },
+      { id: 'pb-skeleton', label: '三档骨架', html: `
+        ${(sk.levels || []).map(l => `<div class="card" style="box-shadow:none;margin-bottom:10px"><div class="card-head"><h4>${esc(l.name_zh)}</h4></div>
+          <p class="muted small">${esc(l.desc_zh || '')}</p>
+          ${l.opening_en ? `<p class="muted small">开头：${esc(l.opening_en)}</p>` : ''}
+          ${l.body_en ? `<p class="muted small">主体：${esc(l.body_en)}</p>` : ''}
+          ${l.closing_en ? `<p class="muted small">结尾：${esc(l.closing_en)}</p>` : ''}
+          ${(l.steps_en || []).length ? pbList(l.steps_en) : ''}</div>`).join('')}
+        <div class="section-title">槽位说明（骨架里的 ______ 该填什么）</div>${pbList((sk.slots_zh || []).map(s => `${s.key}：${s.desc_zh}`))}` },
+    ];
+    blocks.push(...renderBig27(big));
+    return blocks;
+  }
+  if (kind === 'small') {
+    const s = playbook.small_essay || {};
+    return [
+      { id: 'pb-3parts', label: '三分归元法', html: pbList(s.logic_zh) },
+      { id: 'pb-salutation', label: '称呼', html: pbList((s.salutation || []).map(x => `${x.case_zh} → ${x.en}`)) },
+      { id: 'pb-opening', label: '首段', html: `${pbList(s.opening && s.opening.minor_purpose_en || [])}${pbList(s.opening && s.opening.main_purpose_en || [])}${pbList(s.opening && s.opening.active_vs_passive_zh || [])}${pbList(s.opening && s.opening.self_intro_en || [])}` },
+      { id: 'pb-body', label: '主体段', html: `${pbList(s.body && s.body.transition_en || [])}${pbList((s.body && s.body.triad_zh || []).map(t => `${t.name_zh}：${t.en}`))}${pbList(s.body && s.body.detail_sentences_en || [])}` },
+      { id: 'pb-ending', label: '尾段', html: pbList((s.ending || []).map(e => `${e.case_zh} → ${e.en}`)) },
+      { id: 'pb-6q', label: '审题六问', html: pbList(s.review_questions_zh) },
+    ];
+  }
+  const tw = playbook.theme_words || {};
+  const overview = { id: 'pb-tw-overview', label: '主题词库总览', html: `
+    <div class="section-title">${esc(tw.name_zh || '主题词库')}</div>
+    <p class="muted small">${esc(tw.note_zh || '')}</p>
+    <p class="muted small">槽位顺序：${esc((tw.slots_zh || []).join(' → '))}</p>` };
+  const values = (tw.values || []).map((v, i) => ({ id: 'pb-tw-' + i, label: v.name_zh, html: `
+    <div class="section-title">${esc(v.name_zh)} <span class="muted small">${esc(v.name_en || '')} · ${(v.phrases || []).length} 条</span></div>
+    <p class="muted small">${esc(v.note_zh || '')}</p>
+    ${(v.phrases || []).map(p => `<div class="err"><div class="span" style="background:var(--primary-soft);color:var(--primary)">${esc(p.en)}</div>
+      <div class="reason">${esc(p.zh)}</div></div>`).join('')}` }));
+  return [overview, ...values];
+}
+function pbRenderNav() {
+  const nav = $('pb-nav');
+  nav.innerHTML = PB_GROUPS.map(g => {
+    const blocks = pbBlocks(g.key);
+    const active = pbState.section === g.key;
+    const collapsed = pbState.collapsed[g.key];
+    return `<div class="sp-cat-group">
+      <button class="sp-cat-h${active ? ' on' : ''}" data-pbsection="${g.key}" aria-expanded="${collapsed ? 'false' : 'true'}"><span class="tri">${collapsed ? '▸' : '▾'}</span>${esc(g.label)} <span class="cnt">${blocks.length}</span></button>
+      <div class="sp-cat-list${collapsed ? ' hidden' : ''}" data-pblist="${g.key}">
+        ${blocks.map(b => `<button class="sp-cat sub${active && pbState.blockId === b.id ? ' active' : ''}" data-pbsection="${g.key}" data-pbblock="${esc(b.id)}">${esc(b.label)}</button>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  nav.querySelectorAll('.sp-cat-h').forEach(h => h.onclick = () => {
+    const g = h.dataset.pbsection;
+    pbState.collapsed[g] = !pbState.collapsed[g];
+    if (!pbState.collapsed[g]) { pbState.section = g; pbState.blockId = ''; }
+    pbRenderNav(); pbRenderContent();
+  });
+  nav.querySelectorAll('.sp-cat.sub').forEach(b => b.onclick = () => {
+    pbState.section = b.dataset.pbsection;
+    pbState.blockId = b.dataset.pbblock;
+    pbRenderNav(); pbRenderContent();
+  });
+}
+function pbRenderContent() {
+  const group = PB_GROUPS.find(g => g.key === pbState.section) || PB_GROUPS[0];
+  const blocks = pbBlocks(group.key);
+  const block = blocks.find(b => b.id === pbState.blockId) || blocks[0];
+  $('pb-title').textContent = group.label + (block ? ' · ' + block.label : '');
+  $('pb-desc').textContent = group.desc;
+  $('pb-count').textContent = blocks.length + ' 个分区';
+  $('pb-content').innerHTML = block
+    ? block.html + (group.key !== 'theme' && (playbook.usage_zh || []).length ? `<div class="notice">${esc((playbook.usage_zh || []).join('　'))}</div>` : '')
+    : '<p class="muted">暂无内容。</p>';
+}
+function renderPlaybook() {
+  if (!playbook) { $('pb-content').innerHTML = '<p class="muted">加载中…</p>'; return; }
+  pbRenderNav();
+  pbRenderContent();
+}
+$('pb-float').onclick = () => {
+  if (!playbook) return;
+  const group = PB_GROUPS.find(g => g.key === pbState.section) || PB_GROUPS[0];
+  const blocks = pbBlocks(group.key);
+  const block = blocks.find(b => b.id === pbState.blockId) || blocks[0];
+  if (!block) return;
+  openModal(group.label + ' · ' + block.label, block.html + `<div class="notice" style="margin-top:12px">${esc((playbook.usage_zh || []).join('　'))}</div>`);
+};
+
+// ---------- 设置 ----------
+async function loadSettings() {
+  const d = await api('/api/settings');
+  $('set-base').value = d.settings.api_base || '';
+  $('set-key').value = '';
+  $('set-key').placeholder = d.settings.api_key ? '已保存：' + d.settings.api_key + '（留空不修改）' : '输入 API Key';
+  $('set-model').value = d.settings.model || '';
+  $('set-configured').textContent = d.settings.configured ? '模型已就绪' : '未配置（本地规则）';
+  loadEngineBadge();
+}
+$('preset-deepseek').onclick = () => {
+  $('set-base').value = 'https://api.deepseek.com';
+  $('set-model').value = 'deepseek-chat';
+  $('set-status').textContent = '已填入 DeepSeek 预设，填写 Key 后保存即可。';
+};
+$('preset-generic').onclick = () => {
+  $('set-base').value = '';
+  $('set-model').value = '';
+  $('set-status').textContent = '已清空，按你的兼容服务填写。';
+};
+$('set-save').onclick = async () => {
+  const body = {api_base: $('set-base').value.trim(), model: $('set-model').value.trim()};
+  if ($('set-key').value.trim()) body.api_key = $('set-key').value.trim();
+  await post('/api/settings', body);
+  $('set-status').textContent = '已保存（仅本机）';
+  loadSettings();
+};
+
+$('archive-export').onclick = async () => {
+  try {
+    const d = await api('/api/export');
+    const blob = new Blob([JSON.stringify(d, null, 2)], {type: 'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '考研写作工具-存档-' + new Date().toISOString().slice(0,10) + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    $('archive-status').textContent = '已导出（API Key 已脱敏）';
+  } catch (e) { $('archive-status').textContent = '导出失败：' + e.message; }
+};
+$('archive-file').onchange = async (ev) => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  $('archive-status').textContent = '正在导入…';
+  try {
+    const data = JSON.parse(await file.text());
+    const d = await post('/api/import', {data});
+    $('archive-status').textContent = '导入完成：' + JSON.stringify(d.imported);
+    loadSettings();
+  } catch (e) { $('archive-status').textContent = '导入失败：' + e.message; }
+  ev.target.value = '';
+};
+
+// ---------- 主题管理器（ThemeManager）：深浅 + 字号 + 四季主题（auto/manual，持久化） ----------
+const SEASONS = {
+  spring: {zh: '春 · 花间清晨', desc: '清新轻盈，嫩绿与柔粉'},
+  summer: {zh: '夏 · 海岸日光', desc: '明亮清爽，海蓝与青绿'},
+  autumn: {zh: '秋 · 暖金书页', desc: '沉静温暖，琥珀与米色'},
+  winter: {zh: '冬 · 雪境静谧', desc: '纯净安静，冰蓝与银灰'},
+};
+function currentSeasonByDate(d = new Date()) {
+  const m = d.getMonth() + 1; // 1—12
+  if (m >= 3 && m <= 5) return 'spring';
+  if (m >= 6 && m <= 8) return 'summer';
+  if (m >= 9 && m <= 11) return 'autumn';
+  return 'winter'; // 12 / 1 / 2
+}
+const ThemeManager = {
+  mode: () => localStorage.getItem('wb_season_mode') || 'auto',
+  manual: () => localStorage.getItem('wb_season'),
+  resolved() {
+    const q = new URLSearchParams(location.search).get('season'); // 会话级预览 ?season=spring
+    if (q && SEASONS[q]) return q;
+    return (this.mode() === 'manual' && this.manual()) ? this.manual() : currentSeasonByDate();
+  },
+  apply() {
+    const root = document.documentElement;
+    let theme = localStorage.getItem('wb_theme');
+    if (!theme) theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    root.dataset.theme = theme;
+    const font = localStorage.getItem('wb_font') || 'medium';
+    root.dataset.font = font;
+    root.dataset.season = this.resolved();
+    document.querySelectorAll('[data-font]').forEach(b => b.classList.toggle('active', b.dataset.font === font));
+    $('theme-toggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+    this.refreshPicker();
+    this.renderAmbience();
+  },
+  renderAmbience() {
+    const amb = document.querySelector('.ambience');
+    if (!amb) return;
+    amb.querySelectorAll('.amb-p').forEach(el => el.remove());
+    const season = this.resolved();
+    const cls = {spring: 'amb-spring', summer: 'amb-summer', autumn: 'amb-autumn', winter: 'amb-winter'}[season];
+    if (!cls) return;
+    const n = season === 'summer' ? 9 : 10;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('i');
+      p.className = 'amb-p ' + cls;
+      const size = 6 + Math.random() * 8;
+      p.style.width = p.style.height = size + 'px';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDelay = (-Math.random() * 14) + 's';
+      if (season === 'summer') {
+        p.style.top = (Math.random() * 92) + '%';
+        p.style.animationDuration = (4 + Math.random() * 5) + 's';
+      } else {
+        p.style.setProperty('--sway', (Math.random() * 120 - 60) + 'px');
+        p.style.animationDuration = (9 + Math.random() * 7) + 's';
+      }
+      frag.appendChild(p);
+    }
+    amb.appendChild(frag);
+  },
+  setMode(mode) { localStorage.setItem('wb_season_mode', mode); this.apply(); this.renderConsole(); this.renderWeather(); },
+  setSeason(season) { localStorage.setItem('wb_season_mode', 'manual'); localStorage.setItem('wb_season', season); this.apply(); this.renderConsole(); this.renderWeather(); },
+  refreshPicker() {
+    const active = this.mode() === 'manual' ? (this.manual() || 'auto') : 'auto';
+    document.querySelectorAll('#season-picker .season-dot').forEach(b => b.classList.toggle('active', b.dataset.season === active));
+    const badge = $('season-mode-badge');
+    if (badge) badge.textContent = this.mode() === 'manual' ? ('手动 · ' + (SEASONS[this.manual()] || {}).zh) : ('自动 · ' + SEASONS[this.resolved()].zh);
+  },
+  renderConsole() {
+    const el = $('season-console'); if (!el) return;
+    const dots = {auto: '#8a8f98,#c3c7cf', spring: '#79bd7f,#d98aa0', summer: '#3fb6cf,#1fa89a', autumn: '#d99a4e,#b0592a', winter: '#7a9cc9,#4a6fa5'};
+    const opts = [{key: 'auto', zh: '自动跟随', desc: '按北半球日历季节自动切换'}, ...Object.entries(SEASONS).map(([k, v]) => ({key: k, zh: v.zh, desc: v.desc}))];
+    const cur = this.resolved();
+    const activeKey = this.mode() === 'manual' ? (this.manual() || 'auto') : 'auto';
+    el.innerHTML = `<div class="quick-grid">` + opts.map(o => {
+      const [c1, c2] = dots[o.key].split(',');
+      const autoMark = (o.key === cur && this.mode() === 'auto' && o.key !== 'auto') ? ' · 当前' : '';
+      return `<button class="quick-card season-opt" data-season="${o.key}" style="${o.key === activeKey ? 'border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)' : ''}">
+        <span class="g-icon" style="background:radial-gradient(circle at 35% 30%, ${c1}, ${c2})"></span>
+        <span><b>${esc(o.zh)}${autoMark}</b><span>${esc(o.desc)}</span></span></button>`;
+    }).join('') + `</div>`;
+    el.querySelectorAll('.season-opt').forEach(b => b.onclick = () => { if (b.dataset.season === 'auto') this.setMode('auto'); else this.setSeason(b.dataset.season); });
+  },
+  renderWeather() {
+    const el = $('hero-weather'); if (!el) return;
+    const cur = this.resolved();
+    const icons = {spring: '🌸', summer: '☀️', autumn: '🍂', winter: '❄️'};
+    const words = {spring: '适合轻盈起步', summer: '保持专注节奏', autumn: '沉下心慢慢写', winter: '安静写一篇'};
+    el.innerHTML = `<span class="sw">${icons[cur]}</span>今日 · ${esc(SEASONS[cur].zh)} · ${esc(words[cur])}（${this.mode() === 'auto' ? '自动' : '手动'}）`;
+  },
+};
+document.querySelectorAll('#season-picker .season-dot').forEach(b => b.onclick = () => { if (b.dataset.season === 'auto') ThemeManager.setMode('auto'); else ThemeManager.setSeason(b.dataset.season); });
+$('theme-toggle').onclick = () => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = next; localStorage.setItem('wb_theme', next);
+  $('theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+};
+document.querySelectorAll('[data-font]').forEach(b => b.onclick = () => {
+  document.documentElement.dataset.font = b.dataset.font; localStorage.setItem('wb_font', b.dataset.font);
+  document.querySelectorAll('[data-font]').forEach(x => x.classList.toggle('active', x === b));
+});
+
+// ---------- 今日进度追踪（localStorage，供首页「今日训练目标」） ----------
+function todayStamp() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function bumpToday(key) {
+  const s = todayStamp();
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem('wb_today') || '{}'); } catch (e) {}
+  if (d.date !== s) d = {date: s, corrections: 0, drills: 0};
+  d[key] = (d[key] || 0) + 1;
+  localStorage.setItem('wb_today', JSON.stringify(d));
+}
+function todayCount(key) {
+  const s = todayStamp();
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem('wb_today') || '{}'); } catch (e) {}
+  return d.date === s ? (d[key] || 0) : 0;
+}
+
+// ---------- 左右分屏与草稿自动保存（阶段2） ----------
+function initSplit(id) {
+  const el = document.getElementById(id); if (!el) return;
+  const handle = el.querySelector('.split-handle'); if (!handle) return;
+  let dragging = false;
+  handle.addEventListener('mousedown', e => { dragging = true; handle.classList.add('dragging'); e.preventDefault(); });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const rect = el.getBoundingClientRect();
+    let pct = ((e.clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(20, Math.min(65, pct));
+    el.style.setProperty('--split-left', pct + '%');
+  });
+  window.addEventListener('mouseup', () => { dragging = false; handle.classList.remove('dragging'); });
+  handle.addEventListener('touchstart', e => { dragging = true; }, {passive: false});
+  handle.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    const rect = el.getBoundingClientRect();
+    let pct = ((e.touches[0].clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(20, Math.min(65, pct));
+    el.style.setProperty('--split-left', pct + '%');
+  }, {passive: false});
+  handle.addEventListener('touchend', () => { dragging = false; });
+}
+function locateEvidence(evidenceId, containerId) {
+  const box = document.getElementById(containerId || 'c-annotated');
+  if (!box || !evidenceId) return false;
+  let target = null;
+  try { target = box.querySelector('[data-eid="' + CSS.escape(evidenceId) + '"]'); } catch (e) { target = null; }
+  if (!target) {
+    for (const m of box.querySelectorAll('mark')) { if (m.textContent && m.textContent.includes(evidenceId)) { target = m; break; } }
+  }
+  if (!target) target = box;
+  target.scrollIntoView({behavior: 'smooth', block: 'center'});
+  target.style.outline = '2px solid var(--primary)';
+  target.classList.add('motion-spot');
+  setTimeout(() => { target.style.outline = ''; target.classList.remove('motion-spot'); }, 1600);
+  return true;
+}
+function locateSpan(span) {
+  return locateEvidence(span, 'c-annotated');
+}
+let cEssayDraftTimer = null;
+function cEssaySaveState() {
+  const essay = $('c-essay').value.trim();
+  const wc = essay ? essay.split(/\s+/).filter(Boolean).length : 0;
+  const wcEl = $('c-wordcount'); if (wcEl) wcEl.textContent = wc ? wc + ' 词' : '';
+  clearTimeout(cEssayDraftTimer);
+  cEssayDraftTimer = setTimeout(() => {
+    localStorage.setItem('wb_draft_essay', essay);
+    $('c-status').textContent = '草稿已自动保存';
+  }, 650);
+}
+function cEssayRestore() {
+  const draft = localStorage.getItem('wb_draft_essay');
+  if (draft) { $('c-essay').value = draft; cEssaySaveState(); }
+}
+
+// ---------- 滚动显现（Apple 式克制动效：进入视口轻量渐入） ----------
+function initScrollReveal() {
+  const targets = document.querySelectorAll('.card, .stat, .guide-hub-card, .hero-card, .guide-hero, .goal-card, .wb-pane, .season-picker');
+  if (!('IntersectionObserver' in window)) return; // 不支持则保持可见，不隐藏任何内容
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  targets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+}
+
+// ---------- 初始化 ----------
+ThemeManager.apply();
+(function initYears() {
+  const sel = $('q-year');
+  for (let y = 2026; y >= 2005; y--) sel.insertAdjacentHTML('beforeend', `<option value="${y}">${y} 年</option>`);
+})();
+$('q-search-btn').onclick = loadQuestions;
+$('q-section').onchange = loadQuestions;
+$('q-year').onchange = loadQuestions;
+initSplit('correction-split');
+initSplit('build-split');
+$('c-essay').oninput = cEssaySaveState;
+cEssayRestore();
+const cwg = $('console-weak-go'); if (cwg) cwg.onclick = () => navigate('weakness');
+$('cmp-mode-full').onclick = () => setCompareMode('full');
+$('cmp-mode-para').onclick = () => setCompareMode('para');
+$('cmp-mode-deconstruct').onclick = () => setCompareMode('deconstruct');
+// 侧栏折叠
+function applySidebarCollapsed(collapsed) {
+  document.body.classList.toggle('sidebar-collapsed', collapsed);
+  const expand = $('sidebar-expand');
+  if (expand) expand.classList.toggle('hidden', !collapsed);
+}
+$('sidebar-toggle').onclick = () => {
+  const collapsed = !document.body.classList.contains('sidebar-collapsed');
+  applySidebarCollapsed(collapsed);
+  localStorage.setItem('wb_sidebar_collapsed', collapsed ? '1' : '0');
+};
+$('sidebar-expand').onclick = () => {
+  applySidebarCollapsed(false);
+  localStorage.setItem('wb_sidebar_collapsed', '0');
+};
+applySidebarCollapsed(localStorage.getItem('wb_sidebar_collapsed') === '1');
+renderGuideHub();
+loadMeta().catch(e => console.error(e));
+initScrollReveal();
+loadEngineBadge().catch(e => console.error(e));
+loadDashboard().catch(e => console.error(e));

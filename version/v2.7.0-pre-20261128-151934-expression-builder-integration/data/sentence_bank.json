@@ -1,0 +1,5741 @@
+{
+  "schema_version": "3.0",
+  "source_note": "考研英语一写作句型库 + 模板构建块。sentence_patterns 来源：Monkey 27 作文模板入门讲义（三分归元法 + 图画/图表万能模板）、AI归来 27 考研英语小作文模板、大作文一页纸（模版部分），以及用户既往 DeepSeek 对话（source=deepseek对话-u9xlbhlqwwr5wtq9s2）。build_blocks 按大小作文段落位置（opening/body/closing）拆分，优先吸收 Monkey 三分归元法首段目的、尾段期望、主体段架构的划分。 v3.0：扩充 Letter/Notice/Minutes/Cartoon/Chart/Text 六题型三段候选，补题型、策略、槽位、来源定位和格式配置。",
+  "sentence_patterns": [
+    {
+      "id": "SP-A-001",
+      "section": "A",
+      "function_zh": "开头说明目的",
+      "pattern": "I am writing this letter for the purpose of ___ .",
+      "example": "I am writing this letter for the purpose of expressing my sincere gratitude for your generous help.",
+      "fill_guide_zh": "槽位填动词短语或名词短语，说明写信的核心目的，如感谢、建议、邀请、推荐等。",
+      "scene_zh": "书信通用",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "i am writing this letter for the purpose of ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-002",
+      "section": "A",
+      "function_zh": "建议信开头",
+      "pattern": "I am writing to put forward some suggestions concerning ___ .",
+      "example": "I am writing to put forward some suggestions concerning the improvement of campus facilities.",
+      "fill_guide_zh": "槽位填建议针对的对象或事项，如校园设施、图书馆服务、学习方法等。",
+      "scene_zh": "建议信",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "i am writing to put forward some suggestions concerning ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-003",
+      "section": "A",
+      "function_zh": "委婉建议",
+      "pattern": "It would be more than great if you could ___ .",
+      "example": "It would be more than great if you could spare some time to attend our graduation ceremony.",
+      "fill_guide_zh": "填希望对方做的具体动作，语气委婉，适合给长辈或不太熟的对象提请求。",
+      "scene_zh": "建议信",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "委婉建议",
+      "content_key": "it would be more than great if you could ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-004",
+      "section": "A",
+      "function_zh": "明确建议",
+      "pattern": "I strongly suggest that ___ (should) ___ .",
+      "example": "I strongly suggest that the library (should) extend its opening hours on weekends.",
+      "fill_guide_zh": "第一个槽位填建议对象（名词或代词），第二个槽位填谓语动词原形，should 可省略。",
+      "scene_zh": "建议信",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "明确建议",
+      "content_key": "i strongly suggest that ___ should ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-005",
+      "section": "A",
+      "function_zh": "建议/推荐",
+      "pattern": "It is advisable for you to ___ .",
+      "example": "It is advisable for you to prepare some questions before the interview.",
+      "fill_guide_zh": "填建议对方做的动作，可替换为 necessary/important 等形容词表达不同语气。",
+      "scene_zh": "建议信/介绍信",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "明确建议",
+      "content_key": "it is advisable for you to ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-006",
+      "section": "A",
+      "function_zh": "建议分点",
+      "pattern": "The specific suggestions are as follows. First of all, ___ . Besides, ___ .",
+      "example": "The specific suggestions are as follows. First of all, make a detailed plan. Besides, seek advice from experienced classmates.",
+      "fill_guide_zh": "两个槽位分别填第一点和第二点建议，可用 Firstly/Secondly 等连接词替换。",
+      "scene_zh": "建议信",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "明确建议",
+      "content_key": "the specific suggestions are as follows first of all ___ besides ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-007",
+      "section": "A",
+      "function_zh": "推荐核心句",
+      "pattern": "I suppose that ___ is the most suitable ___ for ___ .",
+      "example": "I suppose that The Old Man and the Sea is the most suitable book for a beginner.",
+      "fill_guide_zh": "第一个槽位填推荐对象，第二个填其类别（book/movie/place 等），第三个填推荐对象/人群。",
+      "scene_zh": "推荐信",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "推荐与通知",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "i suppose that ___ is the most suitable ___ for ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-008",
+      "section": "A",
+      "function_zh": "推荐理由",
+      "pattern": "The reasons why I recommend ___ are as follows.",
+      "example": "The reasons why I recommend this documentary are as follows.",
+      "fill_guide_zh": "槽位填被推荐对象，后续逐条展开理由。",
+      "scene_zh": "推荐信",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "推荐与通知",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "the reasons why i recommend ___ are as follows",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-009",
+      "section": "A",
+      "function_zh": "突出独特性",
+      "pattern": "What makes ___ stand out is that ___ .",
+      "example": "What makes this museum stand out is that it offers an immersive interactive experience.",
+      "fill_guide_zh": "第一个槽位填推荐对象，第二个填其突出特点或独有优势。",
+      "scene_zh": "推荐/介绍信",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "推荐与通知",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "what makes ___ stand out is that ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-010",
+      "section": "A",
+      "function_zh": "邀请开头",
+      "pattern": "On behalf of ___ , I am pleased to invite you to ___ .",
+      "example": "On behalf of the Student Union, I am pleased to invite you to deliver a speech at our opening ceremony.",
+      "fill_guide_zh": "第一个槽位填邀请的发出方（机构/团体），第二个填希望对方参加的活动。",
+      "scene_zh": "邀请信",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "on behalf of ___ i am pleased to invite you to ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-011",
+      "section": "A",
+      "function_zh": "活动信息",
+      "pattern": "The ___ is scheduled to take place on ___ in/at ___ .",
+      "example": "The charity sale is scheduled to take place on Sunday morning in the school gym.",
+      "fill_guide_zh": "依次填活动名称、时间、地点，注意介词 in/at 视地点类型选择。",
+      "scene_zh": "邀请/通知",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "邀请与活动",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "the ___ is scheduled to take place on ___ in at ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-012",
+      "section": "A",
+      "function_zh": "通知核心句",
+      "pattern": "This is to inform/announce that ___ .",
+      "example": "This is to inform all students that the annual sports meeting will be held next Friday.",
+      "fill_guide_zh": "槽位填通知的核心内容（事项+对象），inform 和 announce 可互换。",
+      "scene_zh": "通知",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "推荐与通知",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "this is to inform announce that ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-013",
+      "section": "A",
+      "function_zh": "活动目的",
+      "pattern": "In order to ___ , ___ is going to hold ___ .",
+      "example": "In order to enrich students' campus life, our university is going to hold a cultural festival.",
+      "fill_guide_zh": "第一个槽位填活动目的，第二个填举办方，第三个填活动名称。",
+      "scene_zh": "通知/邀请",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "in order to ___ ___ is going to hold ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-014",
+      "section": "A",
+      "function_zh": "礼貌请求",
+      "pattern": "I would be grateful if you could ___ .",
+      "example": "I would be grateful if you could send me the detailed schedule of the conference.",
+      "fill_guide_zh": "填希望对方做的动作，语气礼貌，适用于多种书信的请求。",
+      "scene_zh": "介绍/邀请/通知",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "请求与需求",
+      "content_key": "i would be grateful if you could ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-015",
+      "section": "A",
+      "function_zh": "期待回复",
+      "pattern": "I am looking forward to your favorable reply at your earliest convenience.",
+      "example": "I am looking forward to your favorable reply at your earliest convenience.",
+      "fill_guide_zh": "固定结尾句，无需填空，直接整句套用即可。",
+      "scene_zh": "书信结尾",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "结尾与期待",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "i am looking forward to your favorable reply at your earliest convenience",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-001",
+      "section": "B",
+      "function_zh": "图画描述",
+      "pattern": "As is vividly depicted in the cartoon, ___ .",
+      "example": "As is vividly depicted in the cartoon, a young man is climbing a steep mountain despite the heavy rain.",
+      "fill_guide_zh": "槽位填图画描述内容，用现在进行时或一般现在时描述图中人物的动作。",
+      "scene_zh": "首段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "描述图画与图表",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "as is vividly depicted in the cartoon ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-002",
+      "section": "B",
+      "function_zh": "细节聚焦",
+      "pattern": "What catches the reader's attention most is that ___ .",
+      "example": "What catches the reader's attention most is that the man never gives up despite repeated failures.",
+      "fill_guide_zh": "填图中最引人注目的细节或反差点。",
+      "scene_zh": "首段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "描述图画与图表",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "what catches the reader s attention most is that ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-003",
+      "section": "B",
+      "function_zh": "寓意揭示",
+      "pattern": "The symbolic meaning conveyed by this picture is that ___ .",
+      "example": "The symbolic meaning conveyed by this picture is that perseverance is the key to success.",
+      "fill_guide_zh": "填图画的深层寓意，通常是一个抽象品质或意识的名词短语。",
+      "scene_zh": "首段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "引入主题与寓意",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "the symbolic meaning conveyed by this picture is that ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-005",
+      "section": "B",
+      "function_zh": "过渡",
+      "pattern": "This phenomenon deserves a closer examination of its underlying causes / profound implications.",
+      "example": "This phenomenon deserves a closer examination of its underlying causes.",
+      "fill_guide_zh": "在 causes 和 implications 之间二选一，作为第二段过渡句引出原因或影响分析。",
+      "scene_zh": "第二段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "引入主题与寓意",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "this phenomenon deserves a closer examination of its underlying causes profound implications",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-006",
+      "section": "B",
+      "function_zh": "原因分析",
+      "pattern": "The root cause lies in ___ .",
+      "example": "The root cause lies in the fierce competition for limited educational resources.",
+      "fill_guide_zh": "填根本原因，通常是一个名词短语或动名词结构。",
+      "scene_zh": "第二段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "分析原因",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "the root cause lies in ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-007",
+      "section": "B",
+      "function_zh": "群体行为",
+      "pattern": "A host of people, in the contemporary society, ___ , ignoring the significance of ___ .",
+      "example": "A host of people, in the contemporary society, are obsessed with mobile phones, ignoring the significance of face-to-face communication.",
+      "fill_guide_zh": "第一个槽位填人们的某种行为，第二个填被忽视的重要事物。",
+      "scene_zh": "第二段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "论证展开",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "a host of people in the contemporary society ___ ignoring the significance of ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-008",
+      "section": "B",
+      "function_zh": "强调句",
+      "pattern": "It is ___ that ___ .",
+      "example": "It is the shared sense of responsibility that drives the community forward.",
+      "fill_guide_zh": "强调句型，第一个槽位填被强调成分（主语/宾语/状语），第二个填其余成分。",
+      "scene_zh": "第二段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "论证展开",
+      "difficulty": "advanced",
+      "group": "大作文功能",
+      "content_key": "it is ___ that ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-009",
+      "section": "B",
+      "function_zh": "举例论证",
+      "pattern": "A case in point is ___ , who/which ___ .",
+      "example": "A case in point is my classmate Li Hua, who overcame great difficulties to win the national contest.",
+      "fill_guide_zh": "第一个槽位填例子主体，who 指人、which 指物，第二个填其事迹。",
+      "scene_zh": "第二段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "论证展开",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "a case in point is ___ who which ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-010",
+      "section": "B",
+      "function_zh": "倒装强调重要性",
+      "pattern": "Such is the significance of ___ that ___ .",
+      "example": "Such is the significance of teamwork that no great achievement can be made without it.",
+      "fill_guide_zh": "第一个槽位填主题词，第二个填由此得出的结果，构成如此…以致于…的倒装强调。",
+      "scene_zh": "第二段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "论证展开",
+      "difficulty": "advanced",
+      "group": "大作文功能",
+      "content_key": "such is the significance of ___ that ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-011",
+      "section": "B",
+      "function_zh": "建议措施",
+      "pattern": "Top priority should be given to ___ .",
+      "example": "Top priority should be given to the cultivation of good learning habits.",
+      "fill_guide_zh": "填应被优先处理的事项，通常是名词短语。",
+      "scene_zh": "尾段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "明确建议",
+      "content_key": "top priority should be given to ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-012",
+      "section": "B",
+      "function_zh": "个人建议",
+      "pattern": "It is advisable for individuals to ___ .",
+      "example": "It is advisable for individuals to cultivate a habit of regular exercise.",
+      "fill_guide_zh": "填建议个人采取的行为。",
+      "scene_zh": "尾段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "明确建议",
+      "content_key": "it is advisable for individuals to ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-013",
+      "section": "B",
+      "function_zh": "结论倒装",
+      "pattern": "Only by ___ can we ___ .",
+      "example": "Only by staying true to ourselves can we win genuine respect.",
+      "fill_guide_zh": "第一个槽位填方式状语（动名词短语），第二个填主句（部分倒装），only 置于句首。",
+      "scene_zh": "尾段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "总结与展望",
+      "difficulty": "advanced",
+      "group": "大作文功能",
+      "content_key": "only by ___ can we ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-014",
+      "section": "B",
+      "function_zh": "总结",
+      "pattern": "From what has been discussed above, we may safely draw the conclusion that ___ .",
+      "example": "From what has been discussed above, we may safely draw the conclusion that honesty is the foundation of trust.",
+      "fill_guide_zh": "填总结性结论句。",
+      "scene_zh": "尾段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "总结与展望",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "from what has been discussed above we may safely draw the conclusion that ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-015",
+      "section": "B",
+      "function_zh": "展望",
+      "pattern": "If we do our utmost to ___ , the future of ___ will be promising and hopeful.",
+      "example": "If we do our utmost to protect the environment, the future of our planet will be promising and hopeful.",
+      "fill_guide_zh": "第一个槽位填努力方向，第二个填受益对象。",
+      "scene_zh": "尾段",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "总结与展望",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "if we do our utmost to ___ the future of ___ will be promising and hopeful",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-001",
+      "section": "通用",
+      "function_zh": "让步倒装 + 省略关系代词定语从句",
+      "pattern": "Simple as the drawing is, the symbolic meaning it conveys is thought-provoking.",
+      "example": "Simple as the drawing is, the symbolic meaning it conveys is thought-provoking.",
+      "fill_guide_zh": "固定高级句式，无需填空，用于大小作文首段引出寓意均可。",
+      "scene_zh": "大小作文通用",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "倒装与强调",
+      "difficulty": "advanced",
+      "group": "高级句式",
+      "content_key": "simple as the drawing is the symbolic meaning it conveys is thought provoking",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-002",
+      "section": "通用",
+      "function_zh": "倒装强调",
+      "pattern": "Such is ___ that ___ .",
+      "example": "Such is the value of honesty that it underpins every lasting relationship.",
+      "fill_guide_zh": "第一个槽位填主题词，第二个填由此产生的结果，构成 such…that 的倒装强调。",
+      "scene_zh": "大小作文通用",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "倒装与强调",
+      "difficulty": "advanced",
+      "group": "高级句式",
+      "content_key": "such is ___ that ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-003",
+      "section": "通用",
+      "function_zh": "否定倒装",
+      "pattern": "Under no circumstances should we ___ .",
+      "example": "Under no circumstances should we give up our dreams.",
+      "fill_guide_zh": "否定倒装，填谓语动词原形，语气强烈，适合表达坚决态度。",
+      "scene_zh": "大小作文通用",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "倒装与强调",
+      "difficulty": "advanced",
+      "group": "高级句式",
+      "content_key": "under no circumstances should we ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-004",
+      "section": "通用",
+      "function_zh": "状语倒装",
+      "pattern": "Only by ___ can we ___ .",
+      "example": "Only by taking concrete actions can we turn the ideal into reality.",
+      "fill_guide_zh": "第一个槽位填方式状语（动名词短语），第二个填主句（部分倒装）。",
+      "scene_zh": "大小作文通用",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "倒装与强调",
+      "difficulty": "advanced",
+      "group": "高级句式",
+      "content_key": "only by ___ can we ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-005",
+      "section": "通用",
+      "function_zh": "not only 倒装",
+      "pattern": "Not only does ___ , but it also ___ .",
+      "example": "Not only does regular exercise build our body, but it also relieves mental stress.",
+      "fill_guide_zh": "not only 置于句首，第一个槽位填主语+谓语（部分倒装），第二个填并列的好处。",
+      "scene_zh": "大小作文通用",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "倒装与强调",
+      "difficulty": "advanced",
+      "group": "高级句式",
+      "content_key": "not only does ___ but it also ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-006",
+      "section": "通用",
+      "function_zh": "委婉建议",
+      "pattern": "you would do well to ___ .",
+      "example": "You would do well to double-check your essay before submission.",
+      "fill_guide_zh": "委婉建议，填建议对方做的动作。",
+      "scene_zh": "大小作文通用",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "委婉建议",
+      "content_key": "you would do well to ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-007",
+      "section": "通用",
+      "function_zh": "of + 名词结构",
+      "pattern": "It is of ___ importance/significance to ___ .",
+      "example": "It is of vital importance to develop good reading habits.",
+      "fill_guide_zh": "第一个槽位填修饰重要性的形容词（great/vital/paramount 等），第二个填要做的事。",
+      "scene_zh": "大小作文通用",
+      "source": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "category": "名词化与说明好处",
+      "difficulty": "advanced",
+      "group": "高级句式",
+      "content_key": "it is of ___ importance significance to ___",
+      "source_id": "deepseek对话-u9xlbhlqwwr5wtq9s2",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-016",
+      "section": "A",
+      "function_zh": "说明写信目的",
+      "pattern": "I am writing this letter to ___ .",
+      "example": "I am writing this letter to offer you some suggestions about how to adapt to campus life.",
+      "fill_guide_zh": "槽位填主要目的动词短语，如 offer suggestions / extend an invitation / recommend sth，是三分归元法首段的核心句。",
+      "scene_zh": "小作文书信开头（三分归元法首段）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "i am writing this letter to ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-017",
+      "section": "A",
+      "function_zh": "公告说明目的",
+      "pattern": "This notice is to ___ .",
+      "example": "This notice is to inform all students of the upcoming singing contest.",
+      "fill_guide_zh": "槽位填公告的核心目的，用于通知/告示类开头。",
+      "scene_zh": "小作文通知/公告开头",
+      "source": "作文PDF-Monkey讲义",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "this notice is to ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-018",
+      "section": "A",
+      "function_zh": "次要目的（客套礼节）",
+      "pattern": "I am writing this letter to thank you for ___ / congratulate you for ___ / apologize for ___ .",
+      "example": "I am writing this letter to thank you for your warm hospitality during my stay in London.",
+      "fill_guide_zh": "从 thank/congratulate/apologize 中按题目情感需要选一个，槽位填具体事件，作首段的次要目的。",
+      "scene_zh": "小作文书信开头（感谢/祝贺/道歉等情感类）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "i am writing this letter to thank you for ___ congratulate you for ___ apologize for ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-019",
+      "section": "A",
+      "function_zh": "表达期望（无需回信）",
+      "pattern": "I would be glad if you found the information/suggestions mentioned above helpful.",
+      "example": "I would be glad if you found the information mentioned above helpful.",
+      "fill_guide_zh": "固定句式，在 information/suggestions 间按上文内容二选一，用于公告、招募、问询等无需回信的信件结尾。",
+      "scene_zh": "小作文书信结尾（三分归元法尾段·无需回信）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "结尾与期待",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "i would be glad if you found the information suggestions mentioned above helpful",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-020",
+      "section": "A",
+      "function_zh": "礼貌结尾",
+      "pattern": "Should you have any further questions, please feel free to contact me.",
+      "example": "Should you have any further questions, please feel free to contact me.",
+      "fill_guide_zh": "固定虚拟倒装结尾句，无需填空，承接上句表示欢迎进一步联系。",
+      "scene_zh": "小作文书信结尾",
+      "source": "作文PDF-Monkey讲义",
+      "category": "结尾与期待",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "should you have any further questions please feel free to contact me",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-021",
+      "section": "A",
+      "function_zh": "期待回复（需回信）",
+      "pattern": "I would appreciate it if you could take my ___ into serious consideration.",
+      "example": "I would appreciate it if you could take my recommendation into serious consideration.",
+      "fill_guide_zh": "槽位填 complaint/application/recommendation/invitation 等名词，表示希望对方认真考虑。",
+      "scene_zh": "小作文书信结尾（三分归元法尾段·需回信）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "结尾与期待",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "i would appreciate it if you could take my ___ into serious consideration",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-022",
+      "section": "A",
+      "function_zh": "期待回复",
+      "pattern": "I would be much obliged to you for an early and positive reply.",
+      "example": "I would be much obliged to you for an early and positive reply.",
+      "fill_guide_zh": "固定结尾句，无需填空，表示不胜感谢对方的早日积极回复。",
+      "scene_zh": "小作文书信结尾",
+      "source": "作文PDF-Monkey讲义",
+      "category": "结尾与期待",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "i would be much obliged to you for an early and positive reply",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-023",
+      "section": "A",
+      "function_zh": "主体段架构",
+      "pattern": "Regarding ___ , there are several points I would like to mention. First of all, ___ . What's more, ___ . In addition, ___ .",
+      "example": "Regarding this project, there are several points I would like to mention. First of all, it will be held next Sunday. What's more, our staff will provide necessary guidance. In addition, you could refer to the attachment for details.",
+      "fill_guide_zh": "第一个槽位填话题，其后三个槽位分别填论点1/2/3，对应三分归元法主体段的是/为什么/怎么办。",
+      "scene_zh": "小作文书信主体段（三分归元法第二段）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "regarding ___ there are several points i would like to mention first of all ___ what s more ___ in addition ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-024",
+      "section": "A",
+      "function_zh": "活动注意事项",
+      "pattern": "It is highly recommended to be properly/warmly/plainly dressed for the occasion.",
+      "example": "It is highly recommended to be warmly dressed for the occasion.",
+      "fill_guide_zh": "在 properly/warmly/plainly 中按活动性质选一个副词，说明穿着建议。",
+      "scene_zh": "小作文活动说明主体段",
+      "source": "作文PDF-Monkey讲义",
+      "category": "邀请与活动",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "it is highly recommended to be properly warmly plainly dressed for the occasion",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-025",
+      "section": "A",
+      "function_zh": "说明知名度/好处",
+      "pattern": "___ enjoys a widespread popularity / reputation / concern among ___ .",
+      "example": "This museum enjoys a widespread reputation among tourists from home and abroad.",
+      "fill_guide_zh": "第一个槽位填对象，第二个填人群，popularity/reputation/concern 按语境三选一，说明受欢迎/有名/受关注。",
+      "scene_zh": "小作文推荐/介绍主体段（分析利弊·为什么）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "推荐与通知",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "___ enjoys a widespread popularity reputation concern among ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-026",
+      "section": "A",
+      "function_zh": "回复信背景提要",
+      "pattern": "Thanks for your email. I'm so pleased/glad/excited/sorry/disappointed to hear that ___ .",
+      "example": "Thanks for your email. I'm so glad to hear that you are interested in the innovative craft-making exhibition.",
+      "fill_guide_zh": "按来信性质在 pleased/glad/excited/sorry/disappointed 中选词，槽位填题干交代的来信内容。",
+      "scene_zh": "小作文回复信开头（背景提要）",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "thanks for your email i m so pleased glad excited sorry disappointed to hear that ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-027",
+      "section": "A",
+      "function_zh": "说明写信目的（正式）",
+      "pattern": "The purpose of this letter is to ___ .",
+      "example": "The purpose of this letter is to provide further details about the plan.",
+      "fill_guide_zh": "槽位填正式目的动词短语，语气比 I am writing to 更正式，适合公务信函。",
+      "scene_zh": "小作文书信开头（正式/公务）",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "the purpose of this letter is to ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-028",
+      "section": "A",
+      "function_zh": "活动信息",
+      "pattern": "The ___ is scheduled to take place in ___ on ___ from ___ to ___ .",
+      "example": "The English corner is scheduled to take place in the library on Friday from 7:00 to 8:00 p.m.",
+      "fill_guide_zh": "依次填活动名称、地点、日期、起止时间，交代时间地点事件三要素。",
+      "scene_zh": "小作文邀请/通知主体段（活动基本信息）",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "邀请与活动",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "the ___ is scheduled to take place in ___ on ___ from ___ to ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-029",
+      "section": "A",
+      "function_zh": "活动主题目的",
+      "pattern": "The purpose of the ___ is to discuss ___ .",
+      "example": "The purpose of the conference is to discuss the protection of traditional culture.",
+      "fill_guide_zh": "第一个槽位填活动名称，第二个填讨论/进行的事项，交代活动主题目的。",
+      "scene_zh": "小作文邀请/通知主体段（活动主题目的）",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "开头与写信目的",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "the purpose of the ___ is to discuss ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-030",
+      "section": "A",
+      "function_zh": "推荐理由",
+      "pattern": "What makes ___ highly recommendable is the unique experience it offers, which includes ___ .",
+      "example": "What makes the art exhibition highly recommendable is the unique experience it offers, which includes an art performance.",
+      "fill_guide_zh": "第一个槽位填推荐对象，第二个填其包含的具体环节，突出独有体验。",
+      "scene_zh": "小作文推荐信主体段",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "推荐与通知",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "what makes ___ highly recommendable is the unique experience it offers which includes ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-031",
+      "section": "A",
+      "function_zh": "表达感谢",
+      "pattern": "I am extremely grateful to you for your unselfish assistance/advice during the period of ___ .",
+      "example": "I am extremely grateful to you for your unselfish assistance during the period of the cultural exchange program.",
+      "fill_guide_zh": "在 assistance/advice 中按实际帮助类型选词，槽位填时间段或事件。",
+      "scene_zh": "小作文感谢/道歉信主体段",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "感谢与道歉",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "i am extremely grateful to you for your unselfish assistance advice during the period of ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-032",
+      "section": "A",
+      "function_zh": "感谢（虚拟语气）",
+      "pattern": "Without your generous help, I would not have made such great progress in ___ .",
+      "example": "Without your generous help, I would not have made such great progress in my English study.",
+      "fill_guide_zh": "槽位填取得进步的领域，用虚拟语气强调对方帮助的关键作用。",
+      "scene_zh": "小作文感谢/道歉信主体段",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "感谢与道歉",
+      "difficulty": "advanced",
+      "group": "书信功能",
+      "content_key": "without your generous help i would not have made such great progress in ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-033",
+      "section": "A",
+      "function_zh": "提出需求",
+      "pattern": "We are badly in need of ___ , which can help us ___ .",
+      "example": "We are badly in need of updating the database, which can help us acquire the latest knowledge.",
+      "fill_guide_zh": "第一个槽位填急需的事物，第二个填其能带来的帮助，用 which 定语从句串联。",
+      "scene_zh": "小作文建议/投诉信主体段",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "请求与需求",
+      "content_key": "we are badly in need of ___ which can help us ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-034",
+      "section": "A",
+      "function_zh": "礼貌请求",
+      "pattern": "I wonder if you can ___ so that I can ___ .",
+      "example": "I wonder if you can visit my country in due course so that you can experience the charm of traditional Chinese culture.",
+      "fill_guide_zh": "第一个槽位填请求对方做的动作，第二个填自己的目的，so that 引出目的状语。",
+      "scene_zh": "小作文建议/邀请信主体段",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "委婉建议",
+      "content_key": "i wonder if you can ___ so that i can ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-A-035",
+      "section": "A",
+      "function_zh": "期待回复",
+      "pattern": "Your prompt reply will be highly appreciated.",
+      "example": "Your prompt reply will be highly appreciated.",
+      "fill_guide_zh": "固定结尾句，无需填空，表示非常感谢对方及时回复。",
+      "scene_zh": "小作文书信结尾",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "结尾与期待",
+      "difficulty": "core",
+      "group": "书信功能",
+      "content_key": "your prompt reply will be highly appreciated",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-018",
+      "section": "B",
+      "function_zh": "过渡引出论述",
+      "pattern": "To examine the significance of ___ , certain factors should be specifically pointed out here.",
+      "example": "To examine the significance of perseverance, certain factors should be specifically pointed out here.",
+      "fill_guide_zh": "槽位填主题词，作为第二段开头引出对主旨重要性的论述。",
+      "scene_zh": "大作文第二段开头",
+      "source": "作文PDF-Monkey讲义",
+      "category": "引入主题与寓意",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "to examine the significance of ___ certain factors should be specifically pointed out here",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-019",
+      "section": "B",
+      "function_zh": "强调重要性",
+      "pattern": "It is a truth widely acknowledged that all other factors being equal, ___ could be the decisive difference between academic/professional/social success or not.",
+      "example": "It is a truth widely acknowledged that all other factors being equal, perseverance could be the decisive difference between academic success or not.",
+      "fill_guide_zh": "槽位填主题词，仿《傲慢与偏见》开头句式强调其决定性作用，academic/professional/social 按立意三选一。",
+      "scene_zh": "大作文第二段论证",
+      "source": "作文PDF-Monkey讲义",
+      "category": "论证展开",
+      "difficulty": "advanced",
+      "group": "大作文功能",
+      "content_key": "it is a truth widely acknowledged that all other factors being equal ___ could be the decisive difference between academic professional social success or not",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-020",
+      "section": "B",
+      "function_zh": "个人成长论证",
+      "pattern": "Since young people always play a vanguard role in promoting social progress, and ___ exerts remarkable influence on the development of their characters, it will inevitably shape multiple aspects of China in the foreseeable future.",
+      "example": "Since young people always play a vanguard role in promoting social progress, and perseverance exerts remarkable influence on the development of their characters, it will inevitably shape multiple aspects of China in the foreseeable future.",
+      "fill_guide_zh": "槽位填主题词，从个人成长角度论证其对青年品格发展的影响（个人类主旨选用）。",
+      "scene_zh": "大作文第二段（个人成长类）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "论证展开",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "since young people always play a vanguard role in promoting social progress and ___ exerts remarkable influence on the development of their characters it will inevitably shape multiple aspects of china in the foreseeable future",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-021",
+      "section": "B",
+      "function_zh": "社会发展论证",
+      "pattern": "We are living in a world with common interest, and since ___ exerts remarkable influence on our shared community, its impact will inevitably extend to each and every single one of us.",
+      "example": "We are living in a world with common interest, and since cultural confidence exerts remarkable influence on our shared community, its impact will inevitably extend to each and every single one of us.",
+      "fill_guide_zh": "槽位填主题词，从社会发展角度论证其对共同社群的影响（社会类主旨选用）。",
+      "scene_zh": "大作文第二段（社会发展类）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "论证展开",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "we are living in a world with common interest and since ___ exerts remarkable influence on our shared community its impact will inevitably extend to each and every single one of us",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-022",
+      "section": "B",
+      "function_zh": "反面论证",
+      "pattern": "Consequently, the lack of ___ will hinder us from making substantial progress and eventually cost us dearly.",
+      "example": "Consequently, the lack of perseverance will hinder us from making substantial progress and eventually cost us dearly.",
+      "fill_guide_zh": "槽位填主题词，从反面论证缺少该品质/意识的严重后果。",
+      "scene_zh": "大作文第二段（反面论证）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "论证展开",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "consequently the lack of ___ will hinder us from making substantial progress and eventually cost us dearly",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-023",
+      "section": "B",
+      "function_zh": "结论+措施",
+      "pattern": "In brief, ___ is of true significance and relevant measures must be taken promptly.",
+      "example": "In brief, perseverance is of true significance and relevant measures must be taken promptly.",
+      "fill_guide_zh": "槽位填主题词，作为尾段开头总结重要性并引出措施。",
+      "scene_zh": "大作文尾段",
+      "source": "作文PDF-Monkey讲义",
+      "category": "总结与展望",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "in brief ___ is of true significance and relevant measures must be taken promptly",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-024",
+      "section": "B",
+      "function_zh": "展望（the more 句型）",
+      "pattern": "The more rapidly concrete efforts are made, the more effectively this virtue/awareness will benefit us in the upcoming future.",
+      "example": "The more rapidly concrete efforts are made, the more effectively this virtue will benefit us in the upcoming future.",
+      "fill_guide_zh": "在 virtue/awareness 中按主旨性质二选一，用 the more…the more 句型收尾展望。",
+      "scene_zh": "大作文尾段（展望）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "总结与展望",
+      "difficulty": "advanced",
+      "group": "大作文功能",
+      "content_key": "the more rapidly concrete efforts are made the more effectively this virtue awareness will benefit us in the upcoming future",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-025",
+      "section": "B",
+      "function_zh": "图表描述",
+      "pattern": "As is illustrated in the statistics (among sb about sth), the number/percentage of ___ is ___/increased/decreased from 数字1 to 数字2 in the xx years between 年份1 and 年份2.",
+      "example": "As is illustrated in the statistics, the number of museum visitors increased from 3 million to 8 million in the five years between 2013 and 2017.",
+      "fill_guide_zh": "按图表选 number/percentage 与 is/increased/decreased，槽位依次填描述对象、变化数据、年份区间。",
+      "scene_zh": "大作文图表类首段（动态图）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "描述图画与图表",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "as is illustrated in the statistics among sb about sth the number percentage of ___ is ___ increased decreased from 1 to 2 in the xx years between 1 and 2",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-026",
+      "section": "B",
+      "function_zh": "趋势揭示",
+      "pattern": "From my perspective, the above figures reveal a currently prevailing tendency among contemporary society.",
+      "example": "From my perspective, the above figures reveal a currently prevailing tendency among contemporary society.",
+      "fill_guide_zh": "固定过渡句，无需填空，用于图表作文首段末尾点明数据反映的社会趋势。",
+      "scene_zh": "大作文图表类首段",
+      "source": "作文PDF-Monkey讲义",
+      "category": "描述图画与图表",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "from my perspective the above figures reveal a currently prevailing tendency among contemporary society",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-027",
+      "section": "B",
+      "function_zh": "原因分析（偏好多样性）",
+      "pattern": "The phenomenon under discussion could be attributed to the diversity/shift of relevant population's preferences/interests/values.",
+      "example": "The phenomenon under discussion could be attributed to the shift of relevant population's preferences.",
+      "fill_guide_zh": "在 diversity/shift 与 preferences/interests/values 中按语境选择，说明现象源于人群偏好/兴趣/价值观的多样或变化。",
+      "scene_zh": "大作文图表类第二段（原因分析）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "分析原因",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "the phenomenon under discussion could be attributed to the diversity shift of relevant population s preferences interests values",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-028",
+      "section": "B",
+      "function_zh": "原因分析（社交媒体）",
+      "pattern": "Social media platforms substantially facilitate the flow and intensification of certain awareness, thus accelerating the transition from an emerging phenomenon into the new reality.",
+      "example": "Social media platforms substantially facilitate the flow and intensification of certain awareness, thus accelerating the transition from an emerging phenomenon into the new reality.",
+      "fill_guide_zh": "固定原因分析句，无需填空，从社交媒体角度解释新现象加速成为常态。",
+      "scene_zh": "大作文图表类第二段（原因分析）",
+      "source": "作文PDF-Monkey讲义",
+      "category": "分析原因",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "social media platforms substantially facilitate the flow and intensification of certain awareness thus accelerating the transition from an emerging phenomenon into the new reality",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-029",
+      "section": "B",
+      "function_zh": "总结（图表）",
+      "pattern": "In conclusion, this tendency is of profound inevitability, and will continue to exist in the foreseeable future.",
+      "example": "In conclusion, this tendency is of profound inevitability, and will continue to exist in the foreseeable future.",
+      "fill_guide_zh": "固定总结句，无需填空，点明趋势的必然性与持续性。",
+      "scene_zh": "大作文图表类尾段",
+      "source": "作文PDF-Monkey讲义",
+      "category": "总结与展望",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "in conclusion this tendency is of profound inevitability and will continue to exist in the foreseeable future",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-030",
+      "section": "B",
+      "function_zh": "展望升华（图表）",
+      "pattern": "As the vanguard and successor of our society, we should grasp the pulse of this trend, surf the wave of this era, and actively meet whatever challenges and opportunities it may bring forth.",
+      "example": "As the vanguard and successor of our society, we should grasp the pulse of this trend, surf the wave of this era, and actively meet whatever challenges and opportunities it may bring forth.",
+      "fill_guide_zh": "固定展望句，无需填空，收尾升华应对趋势的挑战与机遇。",
+      "scene_zh": "大作文图表类尾段",
+      "source": "作文PDF-Monkey讲义",
+      "category": "总结与展望",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "as the vanguard and successor of our society we should grasp the pulse of this trend surf the wave of this era and actively meet whatever challenges and opportunities it may bring forth",
+      "source_id": "pdf-monkey",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-031",
+      "section": "B",
+      "function_zh": "图画总起（让步）",
+      "pattern": "Though deceptively simple, this scene conveys a meaningful message: ___ .",
+      "example": "Though deceptively simple, this scene conveys a meaningful message: an old couple are supporting each other on a long journey.",
+      "fill_guide_zh": "槽位填图画描述内容，用让步结构总起，先抑后扬。",
+      "scene_zh": "大作文图画类首段",
+      "source": "作文PDF-大作文一页纸",
+      "category": "描述图画与图表",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "though deceptively simple this scene conveys a meaningful message ___",
+      "source_id": "pdf-big27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-032",
+      "section": "B",
+      "function_zh": "寓意揭示",
+      "pattern": "It serves as a compelling testament to the significance of ___ .",
+      "example": "It serves as a compelling testament to the significance of filial piety.",
+      "fill_guide_zh": "槽位填主题词（名词短语），承接上句点明图画所证明的核心价值。",
+      "scene_zh": "大作文图画类首段",
+      "source": "作文PDF-大作文一页纸",
+      "category": "引入主题与寓意",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "it serves as a compelling testament to the significance of ___",
+      "source_id": "pdf-big27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-033",
+      "section": "B",
+      "function_zh": "图表总起",
+      "pattern": "The figures in the bar chart/line chart/pie chart/table reveal notable changes/differences concerning ___ .",
+      "example": "The figures in the bar chart reveal notable changes concerning the consumption habits of college students.",
+      "fill_guide_zh": "按图表类型在 bar chart/line chart/pie chart/table 中选择，槽位填主题词。",
+      "scene_zh": "大作文图表类首段",
+      "source": "作文PDF-大作文一页纸",
+      "category": "描述图画与图表",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "the figures in the bar chart line chart pie chart table reveal notable changes differences concerning ___",
+      "source_id": "pdf-big27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-034",
+      "section": "B",
+      "function_zh": "现象引入",
+      "pattern": "___ has attracted attention, not least because of its far-reaching implications.",
+      "example": "Cultural confidence has attracted attention, not least because of its far-reaching implications.",
+      "fill_guide_zh": "槽位填主题词，作为第二段开头引入现象并点明其深远影响。",
+      "scene_zh": "大作文第二段开头",
+      "source": "作文PDF-大作文一页纸",
+      "category": "引入主题与寓意",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "___ has attracted attention not least because of its far reaching implications",
+      "source_id": "pdf-big27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-035",
+      "section": "B",
+      "function_zh": "个人层面论证",
+      "pattern": "At the individual level, it is reflected in the way people ___ , ultimately contributing to personal development and well-being.",
+      "example": "At the individual level, it is reflected in the way people practice self-discipline, ultimately contributing to personal development and well-being.",
+      "fill_guide_zh": "槽位填人们的具体行为，从个人层面论证主题词的体现与作用。",
+      "scene_zh": "大作文第二段（个人层面）",
+      "source": "作文PDF-大作文一页纸",
+      "category": "论证展开",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "at the individual level it is reflected in the way people ___ ultimately contributing to personal development and well being",
+      "source_id": "pdf-big27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-036",
+      "section": "B",
+      "function_zh": "社会层面论证",
+      "pattern": "Beyond personal advancement, this principle can strengthen communities by ___ , laying the groundwork for sustainable progress.",
+      "example": "Beyond personal advancement, this principle can strengthen communities by fostering mutual trust, laying the groundwork for sustainable progress.",
+      "fill_guide_zh": "槽位填社会效果（动名词短语），从社会层面论证主题词的价值。",
+      "scene_zh": "大作文第二段（社会层面）",
+      "source": "作文PDF-大作文一页纸",
+      "category": "论证展开",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "beyond personal advancement this principle can strengthen communities by ___ laying the groundwork for sustainable progress",
+      "source_id": "pdf-big27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-B-037",
+      "section": "B",
+      "function_zh": "总结",
+      "pattern": "In conclusion, a rational consensus has emerged that both individuals and communities benefit immeasurably when ___ guides action.",
+      "example": "In conclusion, a rational consensus has emerged that both individuals and communities benefit immeasurably when integrity guides action.",
+      "fill_guide_zh": "槽位填主题词，作为尾段首句总结全文共识。",
+      "scene_zh": "大作文尾段",
+      "source": "作文PDF-大作文一页纸",
+      "category": "总结与展望",
+      "difficulty": "core",
+      "group": "大作文功能",
+      "content_key": "in conclusion a rational consensus has emerged that both individuals and communities benefit immeasurably when ___ guides action",
+      "source_id": "pdf-big27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-008",
+      "section": "通用",
+      "function_zh": "提出建议",
+      "pattern": "It is advisable to ___ , which can really help you ___ .",
+      "example": "It is advisable to make a detailed plan, which can really help you manage your time.",
+      "fill_guide_zh": "第一个槽位填建议的动作，第二个填其带来的好处，which 定语从句串联。",
+      "scene_zh": "小作文建议段 / 大作文建议段通用",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "明确建议",
+      "content_key": "it is advisable to ___ which can really help you ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-009",
+      "section": "通用",
+      "function_zh": "条件+建议",
+      "pattern": "Given the fact that ___ , it would be wise for us to ___ .",
+      "example": "Given the fact that time is limited, it would be wise for us to set clear priorities.",
+      "fill_guide_zh": "第一个槽位填客观事实或前提，第二个填据此做出的明智选择。",
+      "scene_zh": "小作文 / 大作文建议段通用",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "条件建议",
+      "content_key": "given the fact that ___ it would be wise for us to ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-010",
+      "section": "通用",
+      "function_zh": "原因/条件",
+      "pattern": "Due to ___ , it is convenient/inconvenient/possible/impossible for us to ___ .",
+      "example": "Due to the noisy environment, it is impossible for us to study effectively.",
+      "fill_guide_zh": "第一个槽位填原因，第二个填受影响的事，形容词按语义四选一。",
+      "scene_zh": "小作文 / 大作文原因条件句通用",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "建议与请求",
+      "difficulty": "core",
+      "group": "建议与请求",
+      "sub": "条件建议",
+      "content_key": "due to ___ it is convenient inconvenient possible impossible for us to ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-011",
+      "section": "通用",
+      "function_zh": "说明好处",
+      "pattern": "It offers you a good chance to ___ .",
+      "example": "It offers you a good chance to broaden your horizons.",
+      "fill_guide_zh": "槽位填该事物能带来的机会或好处（动词原形）。",
+      "scene_zh": "小作文推荐 / 大作文好处论证通用",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "名词化与说明好处",
+      "difficulty": "core",
+      "group": "高级句式",
+      "content_key": "it offers you a good chance to ___",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    },
+    {
+      "id": "SP-通用-012",
+      "section": "通用",
+      "function_zh": "说明好处",
+      "pattern": "___ broadens your horizons and enriches your knowledge.",
+      "example": "Reading classics broadens your horizons and enriches your knowledge.",
+      "fill_guide_zh": "槽位填主语（活动/书籍/习惯等），说明其开阔眼界、丰富知识的好处。",
+      "scene_zh": "小作文推荐 / 大作文好处论证通用",
+      "source": "作文PDF-27考研小作文模板",
+      "category": "名词化与说明好处",
+      "difficulty": "core",
+      "group": "高级句式",
+      "content_key": "___ broadens your horizons and enriches your knowledge",
+      "source_id": "pdf-27",
+      "source_locator": "0",
+      "status": "approved"
+    }
+  ],
+  "build_blocks": [
+    {
+      "id": "BB-A-opening-001",
+      "section": "A",
+      "position": "opening",
+      "function_zh": "直接说明写信目的",
+      "template": "I am writing this letter to ___ .",
+      "fill_guide_zh": "槽位填主要目的动词短语，如提出建议、介绍信息或发出邀请。",
+      "scene_zh": "各类书信首段",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "i am writing this letter to ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.2 · 三分归元法首段",
+      "status": "approved",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "strategy": "direct_purpose",
+      "scene_tags": [
+        "各类书信首段（三分归元法首段目的）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-opening-002",
+      "section": "A",
+      "position": "opening",
+      "function_zh": "首段次要目的（客套礼节）",
+      "template": "I am writing this letter to thank you for ___ / congratulate you for ___ / apologize for ___ .",
+      "fill_guide_zh": "从 thank/congratulate/apologize 中按题目情感选一个，槽位填具体事件。",
+      "scene_zh": "感谢/祝贺/道歉等情感类书信首段",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "i am writing this letter to thank you for ___ congratulate you for ___ apologize for ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.2-14 · Monkey 三分归元法与图画/图表框架",
+      "status": "approved",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "strategy": "emotion_purpose",
+      "scene_tags": [
+        "感谢/祝贺/道歉等情感类书信首段"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-opening-003",
+      "section": "A",
+      "position": "opening",
+      "function_zh": "回复信背景提要",
+      "template": "Thanks for your email. I'm so pleased/glad/excited/sorry/disappointed to hear that ___ .",
+      "fill_guide_zh": "按来信性质选择情绪词，槽位填来信内容。",
+      "scene_zh": "回复信/答复信",
+      "source": "作文PDF-27考研小作文模板",
+      "content_key": "thanks for your email i m so pleased glad excited sorry disappointed to hear that ___",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.6 · 被动写信背景提要",
+      "status": "approved",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "strategy": "reply_background",
+      "scene_tags": [
+        "回复信/答复信首段"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-opening-004",
+      "section": "A",
+      "position": "opening",
+      "function_zh": "公务信函自我介绍",
+      "template": "As a student in the ___ Department, I am writing to ___ .",
+      "fill_guide_zh": "依次填院系身份与写信目的；收信人不认识你时使用。",
+      "scene_zh": "公务信函/自荐/求职",
+      "source": "作文PDF-27考研小作文模板",
+      "content_key": "as a student in the ___ department i am writing to ___",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.11 · 公务信函自我介绍",
+      "status": "approved",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "strategy": "self_introduction",
+      "scene_tags": [
+        "公务信函/自荐/求职首段"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-body-001",
+      "section": "A",
+      "position": "body",
+      "function_zh": "三点整体架构",
+      "template": "Regarding ___ , there are several points I would like to mention. First of all, ___ . What's more, ___ . In addition, ___ .",
+      "fill_guide_zh": "依次填话题和三个论点，论点按是什么/为什么/怎么办组织。",
+      "scene_zh": "通用书信主体",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "regarding ___ there are several points i would like to mention first of all ___ what s more ___ in addition ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.3 · 主体段整体架构",
+      "status": "approved",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "strategy": "three_points",
+      "scene_tags": [
+        "书信主体段（三分归元法第二段）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-body-002",
+      "section": "A",
+      "position": "body",
+      "function_zh": "时间地点与目的",
+      "template": "The ___ will be held in ___ at ___ on ___. It is designed to ___ .",
+      "fill_guide_zh": "依次填活动、地点、时间、日期和目的。",
+      "scene_zh": "活动基本信息",
+      "source": "作文PDF-27考研小作文模板",
+      "content_key": "the ___ will be held in ___ at ___ on ___ it is designed to ___",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.13 · 活动基本信息",
+      "status": "approved",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "strategy": "event_basics",
+      "scene_tags": [
+        "邀请/通知主体段（活动信息）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        },
+        {
+          "key": "slot_5",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-body-003",
+      "section": "A",
+      "position": "body",
+      "function_zh": "主题与参与收益",
+      "template": "The purpose of the ___ is to discuss ___ . Participants will have the opportunity to ___ .",
+      "fill_guide_zh": "依次填活动、讨论主题和参与者收益。",
+      "scene_zh": "活动主题目的",
+      "source": "作文PDF-27考研小作文模板",
+      "content_key": "the purpose of the ___ is to discuss ___ participants will have the opportunity to ___",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.13-16 · 主题与收获",
+      "status": "approved",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "strategy": "theme_benefit",
+      "scene_tags": [
+        "邀请/通知主体段（主题目的）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-body-004",
+      "section": "A",
+      "position": "body",
+      "function_zh": "推荐理由与收益",
+      "template": "I would highly recommend ___ for its/her/his exceptional ___ and remarkable ___ . It will enable you to ___ .",
+      "fill_guide_zh": "依次填推荐对象、两个特点和具体收益。",
+      "scene_zh": "推荐书籍/地点/活动",
+      "source": "作文PDF-27考研小作文模板",
+      "content_key": "i would highly recommend ___ for its her his exceptional ___ and remarkable ___ it will enable you to ___",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.16-17 · 推荐理由",
+      "status": "approved",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "strategy": "recommendation",
+      "scene_tags": [
+        "推荐信主体段"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-body-005",
+      "section": "A",
+      "position": "body",
+      "function_zh": "提出需求与建议",
+      "template": "We are badly in need of ___ , which can help us ___ . In addition, ___ .",
+      "fill_guide_zh": "依次填所需事物、帮助和补充建议。",
+      "scene_zh": "建议/投诉/求助",
+      "source": "作文PDF-27考研小作文模板",
+      "content_key": "we are badly in need of ___ which can help us ___ in addition ___",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.19-20 · 通用建议",
+      "status": "approved",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "strategy": "need_suggestion",
+      "scene_tags": [
+        "建议/投诉信主体段"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-closing-001",
+      "section": "A",
+      "position": "closing",
+      "function_zh": "尾段期望（无需回信）",
+      "template": "I would be glad if you found the ___ mentioned above helpful. Should you have any further questions about ___ , please feel free to contact me.",
+      "fill_guide_zh": "在 information/suggestions 中按上文内容二选一，用于公告、招募、问询等无需回信的信件结尾。",
+      "scene_zh": "公告/招募/问询信结尾（三分归元法尾段）",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "i would be glad if you found the ___ mentioned above helpful should you have any further questions about ___ please feel free to contact me",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.2-14 · Monkey 三分归元法与图画/图表框架",
+      "status": "approved",
+      "variant": "Notice",
+      "variants": [
+        "Letter",
+        "Notice"
+      ],
+      "strategy": "contact_optional",
+      "scene_tags": [
+        "公告/招募/问询信结尾（三分归元法尾段）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-closing-002",
+      "section": "A",
+      "position": "closing",
+      "function_zh": "重视事项并期待回复",
+      "template": "I would appreciate it if you could take my ___ into serious consideration. And I would be much obliged to you for an early and positive reply.",
+      "fill_guide_zh": "槽位填 complaint/application/recommendation/invitation 等名词。",
+      "scene_zh": "建议/推荐/申请",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "i would appreciate it if you could take my ___ into serious consideration and i would be much obliged to you for an early and positive reply",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.2-3 · 期待回信",
+      "status": "approved",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "strategy": "consideration_reply",
+      "scene_tags": [
+        "建议/推荐/申请等需回信书信结尾（三分归元法尾段）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-A-closing-003",
+      "section": "A",
+      "position": "closing",
+      "function_zh": "简洁期待后续沟通",
+      "template": "I am looking forward to hearing from you soon. Please let me know if ___ .",
+      "fill_guide_zh": "槽位填希望对方进一步确认或补充的事项。",
+      "scene_zh": "通用书信",
+      "source": "作文PDF-27考研小作文模板",
+      "content_key": "i am looking forward to hearing from you soon please let me know if ___",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.28 · 期待回信",
+      "status": "approved",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "strategy": "brief_reply",
+      "scene_tags": [
+        "各类书信结尾"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-B-opening-001",
+      "section": "B",
+      "position": "opening",
+      "function_zh": "生动描述图画",
+      "template": "As is vividly/ironically depicted in the cartoon, ___ .",
+      "fill_guide_zh": "槽位填谁在做什麼；双图可加 while 对照，突出主旨动作。",
+      "scene_zh": "单图/双图描述",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "as is vividly ironically depicted in the cartoon ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.7-9 · 图画描述",
+      "status": "approved",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "strategy": "vivid_description",
+      "scene_tags": [
+        "大作文图画类首段"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-B-opening-002",
+      "section": "B",
+      "position": "opening",
+      "function_zh": "通用动态数据",
+      "template": "As is illustrated in the statistics, the number/percentage of ___ increased/decreased from ___ to ___ between ___ and ___ .",
+      "fill_guide_zh": "依次填描述对象、起止数值和起止年份，按实际选择 number/percentage 与趋势词。",
+      "scene_zh": "动态图表",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "as is illustrated in the statistics the number percentage of ___ increased decreased from ___ to ___ between ___ and ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.12-14 · 图表描述",
+      "status": "approved",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "strategy": "general_dynamic",
+      "scene_tags": [
+        "大作文图表类首段（动态图）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        },
+        {
+          "key": "slot_5",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-B-opening-003",
+      "section": "B",
+      "position": "opening",
+      "function_zh": "简洁画面与寓意",
+      "template": "Though deceptively simple, this scene conveys a meaningful message: ___ . It serves as a compelling testament to the significance of ___ .",
+      "fill_guide_zh": "依次填图画描述和主题词，注意主题不可拔高。",
+      "scene_zh": "图画总起+寓意",
+      "source": "作文PDF-大作文一页纸",
+      "content_key": "though deceptively simple this scene conveys a meaningful message ___ it serves as a compelling testament to the significance of ___",
+      "source_id": "pdf-big27",
+      "source_locator": "PDF p.3-4 + playbook.big_essay.skeleton",
+      "status": "approved",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "strategy": "scene_meaning",
+      "scene_tags": [
+        "大作文图画类首段"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-B-body-001",
+      "section": "B",
+      "position": "body",
+      "function_zh": "引出论述",
+      "template": "To examine the significance of ___ , certain factors should be specifically pointed out here. First and foremost, it is a truth widely acknowledged that ___ .",
+      "fill_guide_zh": "两个槽位均填主题词，作为第二段开头引出对主旨重要性的论述。",
+      "scene_zh": "大作文第二段开头",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "to examine the significance of ___ certain factors should be specifically pointed out here first and foremost it is a truth widely acknowledged that ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.2-14 · Monkey 三分归元法与图画/图表框架",
+      "status": "approved",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "strategy": "introduce_significance",
+      "scene_tags": [
+        "大作文第二段开头"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-B-body-002",
+      "section": "B",
+      "position": "body",
+      "function_zh": "个人层面论证",
+      "template": "___ has attracted attention, not least because of its far-reaching implications. At the individual level, it is reflected in the way people ___ , ultimately contributing to personal development and well-being.",
+      "fill_guide_zh": "第一个槽位填主题词，第二个填人们的具体行为，从个人层面展开论证。",
+      "scene_zh": "大作文第二段（个人层面）",
+      "source": "作文PDF-大作文一页纸",
+      "content_key": "___ has attracted attention not least because of its far reaching implications at the individual level it is reflected in the way people ___ ultimately contributing to personal development and well being",
+      "source_id": "pdf-big27",
+      "source_locator": "PDF p.3-7 + template_playbook 交叉核对",
+      "status": "approved",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "strategy": "personal_effect",
+      "scene_tags": [
+        "大作文第二段（个人层面）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-B-body-003",
+      "section": "B",
+      "position": "body",
+      "function_zh": "社会层面论证",
+      "template": "Since ___ exerts considerable influence on our shared community, its impact can extend to ___ . This influence can be seen in ___ and ___ .",
+      "fill_guide_zh": "依次填主题、受影响对象和两种具体表现。",
+      "scene_zh": "社会发展类",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "since ___ exerts considerable influence on our shared community its impact can extend to ___ this influence can be seen in ___ and ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.8-9 · 社会层面",
+      "status": "approved",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "strategy": "social_effect",
+      "scene_tags": [
+        "大作文第二段（社会发展类）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-B-body-004",
+      "section": "B",
+      "position": "body",
+      "function_zh": "缺失后果论证",
+      "template": "Without ___, individuals may ___ , while communities may ___ . Such consequences would gradually undermine ___ .",
+      "fill_guide_zh": "依次填主题、个人后果、社会后果和受损方面。",
+      "scene_zh": "反面论证",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "without ___ individuals may ___ while communities may ___ such consequences would gradually undermine ___",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.9 · 反面论证",
+      "status": "approved",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "strategy": "negative_consequence",
+      "scene_tags": [
+        "大作文第二段（反面论证）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-B-closing-001",
+      "section": "B",
+      "position": "closing",
+      "function_zh": "结论总结",
+      "template": "In conclusion, a rational consensus has emerged that both individuals and communities benefit immeasurably when ___ guides action. Promoting this principle is therefore not merely advisable but essential for holistic development.",
+      "fill_guide_zh": "槽位填主题词，作为尾段首句总结全文共识。",
+      "scene_zh": "大作文尾段",
+      "source": "作文PDF-大作文一页纸",
+      "content_key": "in conclusion a rational consensus has emerged that both individuals and communities benefit immeasurably when ___ guides action promoting this principle is therefore not merely advisable but essential for holistic development",
+      "source_id": "pdf-big27",
+      "source_locator": "PDF p.3-7 + template_playbook 交叉核对",
+      "status": "approved",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "strategy": "rational_conclusion",
+      "scene_tags": [
+        "大作文尾段"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-B-closing-002",
+      "section": "B",
+      "position": "closing",
+      "function_zh": "建议措施",
+      "template": "In brief, ___ is of true significance and relevant measures must be taken promptly. To be specific, governments should implement proper policies and launch mass media campaigns, and education institutions should provide necessary guidance to infuse such an indispensable virtue/awareness into everyone.",
+      "fill_guide_zh": "槽位填主题词，尾段先总结重要性，再从政府与教育机构两个层面给出措施。",
+      "scene_zh": "大作文尾段（建议措施）",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "in brief ___ is of true significance and relevant measures must be taken promptly to be specific governments should implement proper policies and launch mass media campaigns and education institutions should provide necessary guidance to infuse such an indispensable virtue awareness into everyone",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.2-14 · Monkey 三分归元法与图画/图表框架",
+      "status": "approved",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "strategy": "institutional_actions",
+      "scene_tags": [
+        "大作文尾段（建议措施）"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "BB-B-closing-003",
+      "section": "B",
+      "position": "closing",
+      "function_zh": "趋势持续与影响",
+      "template": "In conclusion, this tendency is likely to continue in the foreseeable future, and its influence on ___ will become increasingly evident.",
+      "fill_guide_zh": "槽位填受趋势影响的领域；只有题干支持持续趋势时使用。",
+      "scene_zh": "趋势展望",
+      "source": "作文PDF-Monkey讲义",
+      "content_key": "in conclusion this tendency is likely to continue in the foreseeable future and its influence on ___ will become increasingly evident",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.13 · 趋势总结",
+      "status": "approved",
+      "variant": "Cartoon",
+      "variants": [
+        "Chart"
+      ],
+      "strategy": "trend_continuation",
+      "scene_tags": [
+        "大作文图表类尾段"
+      ],
+      "origin": "adapted",
+      "quality_status": "agent_reviewed",
+      "difficulty": "core",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "礼节问候加目的",
+      "strategy": "greeting_purpose",
+      "template": "I hope this email finds you well. I am writing to ___ .",
+      "fill_guide_zh": "槽位填核心目的；题干信息较少时可用通用问候。",
+      "scene_zh": "通用书信/回复信",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.6 · 通用寒暄",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-005",
+      "section": "A",
+      "position": "opening",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "通用书信/回复信"
+      ],
+      "content_key": "i hope this email finds you well i am writing to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "感谢分享加目的",
+      "strategy": "thanks_purpose",
+      "template": "Thank you for sharing ___ with me. I am writing to ___ .",
+      "fill_guide_zh": "第一个槽位填对方分享的内容，第二个填本文目的。",
+      "scene_zh": "回复分享/询问类来信",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.6、p.9 · 分享与来信意图",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-006",
+      "section": "A",
+      "position": "opening",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "回复分享/询问类来信"
+      ],
+      "content_key": "thank you for sharing ___ with me i am writing to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "正式目的句",
+      "strategy": "formal_purpose",
+      "template": "The purpose of this letter is to ___ .",
+      "fill_guide_zh": "槽位填动词短语，适用于较正式的通知、邀请或建议。",
+      "scene_zh": "正式书信",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.10 · 正式开头",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-007",
+      "section": "A",
+      "position": "opening",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "正式书信"
+      ],
+      "content_key": "the purpose of this letter is to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "活动信息与目的",
+      "strategy": "activity_details",
+      "template": "The ___ will be held in ___ at ___ on ___. It is designed to ___ .",
+      "fill_guide_zh": "依次填活动、地点、时间、日期和活动目的。",
+      "scene_zh": "邀请信/活动介绍",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.13 · 活动基本信息",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-006",
+      "section": "A",
+      "position": "body",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "邀请信/活动介绍"
+      ],
+      "content_key": "the ___ will be held in ___ at ___ on ___ it is designed to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        },
+        {
+          "key": "slot_5",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "逐项回答问题",
+      "strategy": "answer_questions",
+      "template": "As for the questions you raised, here are my answers. First, ___ . Second, ___ .",
+      "fill_guide_zh": "两个槽位分别填对两个问题的具体回答，可按需增加第三点。",
+      "scene_zh": "答复信/咨询回复",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.12 · 过渡句",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-007",
+      "section": "A",
+      "position": "body",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "答复信/咨询回复"
+      ],
+      "content_key": "as for the questions you raised here are my answers first ___ second ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "感谢帮助与结果",
+      "strategy": "gratitude_result",
+      "template": "Thank you for ___ . Without your ___, I would not have ___ .",
+      "fill_guide_zh": "依次填对方帮助、具体支持及其带来的结果。",
+      "scene_zh": "感谢信/道歉后的弥补",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.18-19 · 感谢和道歉",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-008",
+      "section": "A",
+      "position": "body",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "感谢信/道歉后的弥补"
+      ],
+      "content_key": "thank you for ___ without your ___ i would not have ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "感谢对方考虑",
+      "strategy": "gratitude_consideration",
+      "template": "I would like to express my gratitude for your kind consideration of my ___ .",
+      "fill_guide_zh": "槽位填 suggestion/application 等名词。",
+      "scene_zh": "建议/申请结尾",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.27 · 表示情感",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-004",
+      "section": "A",
+      "position": "closing",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "建议/申请结尾"
+      ],
+      "content_key": "i would like to express my gratitude for your kind consideration of my ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "致歉并说明补救",
+      "strategy": "apology_action",
+      "template": "Please accept my sincere apology for ___ . I will ___ to address the matter.",
+      "fill_guide_zh": "依次填造成的问题和具体补救动作。",
+      "scene_zh": "道歉信/解释信",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.27、p.19 · 致歉与补救",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-005",
+      "section": "A",
+      "position": "closing",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "道歉信/解释信"
+      ],
+      "content_key": "please accept my sincere apology for ___ i will ___ to address the matter",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "期待接受邀请",
+      "strategy": "accept_invitation",
+      "template": "We would appreciate it very much if you could accept our invitation to ___ .",
+      "fill_guide_zh": "槽位填具体活动或行程。",
+      "scene_zh": "邀请信",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.27 · 接受邀请",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-006",
+      "section": "A",
+      "position": "closing",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "邀请信"
+      ],
+      "content_key": "we would appreciate it very much if you could accept our invitation to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "提供进一步联系",
+      "strategy": "further_contact",
+      "template": "For more information about ___, please do not hesitate to contact me at ___ .",
+      "fill_guide_zh": "依次填活动或事项、邮箱或其他联系方式。",
+      "scene_zh": "信息介绍/活动邀请",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.27 · 联系信息",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-007",
+      "section": "A",
+      "position": "closing",
+      "variant": "Letter",
+      "variants": [
+        "Letter"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "信息介绍/活动邀请"
+      ],
+      "content_key": "for more information about ___ please do not hesitate to contact me at ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "愉快宣布活动",
+      "strategy": "announce_pleasure",
+      "template": "It is a pleasure to inform everyone that ___ will be held in ___ .",
+      "fill_guide_zh": "依次填活动名称和举办地点。",
+      "scene_zh": "校园活动通知",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.29 · 通知概况",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-008",
+      "section": "A",
+      "position": "opening",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "校园活动通知"
+      ],
+      "content_key": "it is a pleasure to inform everyone that ___ will be held in ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "正式发布公告",
+      "strategy": "formal_announcement",
+      "template": "We are pleased to announce that ___ will be held in ___ .",
+      "fill_guide_zh": "依次填活动名称和举办地点。",
+      "scene_zh": "比赛/会议/展览通知",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.29 · 通知概况",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-009",
+      "section": "A",
+      "position": "opening",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "比赛/会议/展览通知"
+      ],
+      "content_key": "we are pleased to announce that ___ will be held in ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "召集目标读者",
+      "strategy": "audience_attention",
+      "template": "Attention all students interested in ___ ! This notice provides details about ___ .",
+      "fill_guide_zh": "依次填兴趣主题和通知事项。",
+      "scene_zh": "招募/活动通知",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.29 · 目标读者",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-010",
+      "section": "A",
+      "position": "opening",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "招募/活动通知"
+      ],
+      "content_key": "attention all students interested in ___ this notice provides details about ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "背景目的加活动",
+      "strategy": "background_activity",
+      "template": "To enrich ___ and improve ___, our ___ will host ___ .",
+      "fill_guide_zh": "依次填校园生活、交流能力、主办单位和活动。",
+      "scene_zh": "社团/校园活动",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.29 · 活动背景",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-011",
+      "section": "A",
+      "position": "opening",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "社团/校园活动"
+      ],
+      "content_key": "to enrich ___ and improve ___ our ___ will host ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "直接说明通知目的",
+      "strategy": "notice_purpose",
+      "template": "This notice is intended to introduce the details of ___ .",
+      "fill_guide_zh": "槽位填比赛、活动或安排。",
+      "scene_zh": "事项说明类通知",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.29 · 通知目的",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-012",
+      "section": "A",
+      "position": "opening",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "事项说明类通知"
+      ],
+      "content_key": "this notice is intended to introduce the details of ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "相关事项如下",
+      "strategy": "details_follow",
+      "template": "The relevant matters concerning ___ are hereby notified as follows.",
+      "fill_guide_zh": "槽位填通知主题，后文接时间、地点和要求。",
+      "scene_zh": "正式事项通知",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.29 · 通知目的",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-013",
+      "section": "A",
+      "position": "opening",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "正式事项通知"
+      ],
+      "content_key": "the relevant matters concerning ___ are hereby notified as follows",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "参与范围与规模",
+      "strategy": "participants_scope",
+      "template": "Students of ___ are eligible to participate in ___ . The event is expected to attract ___ .",
+      "fill_guide_zh": "依次填适用人群、活动和预期参与者。",
+      "scene_zh": "招募/比赛通知",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.14 · 参与范围",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-009",
+      "section": "A",
+      "position": "body",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "招募/比赛通知"
+      ],
+      "content_key": "students of ___ are eligible to participate in ___ the event is expected to attract ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "活动流程",
+      "strategy": "event_process",
+      "template": "The event will commence with ___ , followed by ___ . It will conclude with ___ .",
+      "fill_guide_zh": "依次填开场、中间环节和结束环节。",
+      "scene_zh": "会议/比赛/活动流程",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.14-15 · 流程环节",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-010",
+      "section": "A",
+      "position": "body",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "会议/比赛/活动流程"
+      ],
+      "content_key": "the event will commence with ___ followed by ___ it will conclude with ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "参与要求与秩序",
+      "strategy": "requirements_order",
+      "template": "Participants should ___ and ___ . Please observe ___ during the event.",
+      "fill_guide_zh": "依次填两项要求和现场规则。",
+      "scene_zh": "活动要求/注意事项",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.18、p.31 · 要求与秩序",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-011",
+      "section": "A",
+      "position": "body",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "活动要求/注意事项"
+      ],
+      "content_key": "participants should ___ and ___ please observe ___ during the event",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "收获与奖励",
+      "strategy": "rewards_benefits",
+      "template": "Participants will have the opportunity to ___ and ___ . In addition, ___ .",
+      "fill_guide_zh": "依次填两项收获和奖励或附加机会。",
+      "scene_zh": "活动收获/奖项",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.15-16 · 奖品收获",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-012",
+      "section": "A",
+      "position": "body",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "活动收获/奖项"
+      ],
+      "content_key": "participants will have the opportunity to ___ and ___ in addition ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "邮箱报名",
+      "strategy": "email_registration",
+      "template": "If you are interested in ___ , please email ___ to sign up. We look forward to ___ .",
+      "fill_guide_zh": "依次填活动、报名邮箱和期待的参与行动。",
+      "scene_zh": "活动报名",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.31 · 发出邀请与报名",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-008",
+      "section": "A",
+      "position": "closing",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "活动报名"
+      ],
+      "content_key": "if you are interested in ___ please email ___ to sign up we look forward to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "扫码报名",
+      "strategy": "qr_registration",
+      "template": "Please scan ___ to register for ___ . We look forward to ___ .",
+      "fill_guide_zh": "依次填二维码位置、活动和参与行动；无二维码时改用其他候选。",
+      "scene_zh": "线上/线下活动报名",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.31 · 扫码报名",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-009",
+      "section": "A",
+      "position": "closing",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "线上/线下活动报名"
+      ],
+      "content_key": "please scan ___ to register for ___ we look forward to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "欢迎加入与咨询",
+      "strategy": "welcome_contact",
+      "template": "You are welcome to join us for ___ . Please contact ___ if ___ .",
+      "fill_guide_zh": "依次填活动、联系人和需要咨询的情形。",
+      "scene_zh": "社团/志愿活动",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.31 · 欢迎加入",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-010",
+      "section": "A",
+      "position": "closing",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "社团/志愿活动"
+      ],
+      "content_key": "you are welcome to join us for ___ please contact ___ if ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "兴趣号召与申请",
+      "strategy": "interest_application",
+      "template": "If you are passionate about ___ , this is an ideal opportunity for you. To apply, please ___ .",
+      "fill_guide_zh": "依次填兴趣主题和申请方式。",
+      "scene_zh": "招募/志愿者通知",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.31 · 兴趣号召",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-011",
+      "section": "A",
+      "position": "closing",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "招募/志愿者通知"
+      ],
+      "content_key": "if you are passionate about ___ this is an ideal opportunity for you to apply please ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "截止时间与配合",
+      "strategy": "deadline_cooperation",
+      "template": "Please complete your registration by ___ and observe ___ . Your cooperation will help ensure ___ .",
+      "fill_guide_zh": "依次填截止日期、参与规则和预期效果。",
+      "scene_zh": "有截止要求的通知",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.31 · 参与要求",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-012",
+      "section": "A",
+      "position": "closing",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "有截止要求的通知"
+      ],
+      "content_key": "please complete your registration by ___ and observe ___ your cooperation will help ensure ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "期待参与与收获",
+      "strategy": "participation_benefit",
+      "template": "We look forward to your active participation in ___ and believe it will bring you ___ .",
+      "fill_guide_zh": "依次填活动和参与者将获得的体验。",
+      "scene_zh": "通用活动结尾",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.31 · 期待参与",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-013",
+      "section": "A",
+      "position": "closing",
+      "variant": "Notice",
+      "variants": [
+        "Notice"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "通用活动结尾"
+      ],
+      "content_key": "we look forward to your active participation in ___ and believe it will bring you ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "欢迎与主题导入",
+      "strategy": "welcome_introduction",
+      "template": "The meeting commenced with a warm welcome from ___ , followed by an introduction to ___ .",
+      "fill_guide_zh": "依次填主持人和会议主题。",
+      "scene_zh": "会议纪要开场",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.32 · 导入介绍",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-014",
+      "section": "A",
+      "position": "opening",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "会议纪要开场"
+      ],
+      "content_key": "the meeting commenced with a warm welcome from ___ followed by an introduction to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "代表致辞与概览",
+      "strategy": "representative_overview",
+      "template": "The ___ delivered welcoming remarks and provided a brief overview of ___ .",
+      "fill_guide_zh": "依次填发言人身份和会议主题的意义。",
+      "scene_zh": "正式会议纪要",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.32 · 欢迎与概览",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-015",
+      "section": "A",
+      "position": "opening",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "正式会议纪要"
+      ],
+      "content_key": "the ___ delivered welcoming remarks and provided a brief overview of ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "回顾既往活动",
+      "strategy": "review_purpose",
+      "template": "The meeting aimed to review ___ . Many ___ participated in the discussion.",
+      "fill_guide_zh": "依次填回顾对象和参会人员。",
+      "scene_zh": "活动复盘纪要",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.32-33 · 会议目的",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-016",
+      "section": "A",
+      "position": "opening",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "活动复盘纪要"
+      ],
+      "content_key": "the meeting aimed to review ___ many ___ participated in the discussion",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "制定后续计划",
+      "strategy": "planning_purpose",
+      "template": "The meeting aimed to make a plan for ___ . Participants focused on ___ .",
+      "fill_guide_zh": "依次填计划事项和讨论重点。",
+      "scene_zh": "活动规划纪要",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.32-33 · 会议目的",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-017",
+      "section": "A",
+      "position": "opening",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "活动规划纪要"
+      ],
+      "content_key": "the meeting aimed to make a plan for ___ participants focused on ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "讨论问题与方案",
+      "strategy": "problem_solutions",
+      "template": "The meeting aimed to discuss ___ and find suitable solutions for ___ .",
+      "fill_guide_zh": "依次填问题现象和需要解决的具体问题。",
+      "scene_zh": "问题研讨纪要",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.32 · 会议目的",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-018",
+      "section": "A",
+      "position": "opening",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "问题研讨纪要"
+      ],
+      "content_key": "the meeting aimed to discuss ___ and find suitable solutions for ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "专题报告开场",
+      "strategy": "presentation_overview",
+      "template": "A detailed presentation was delivered by ___ , highlighting ___ and ___ .",
+      "fill_guide_zh": "依次填发言人和报告的两个重点。",
+      "scene_zh": "报告型会议纪要",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.33 · 详细发言",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-opening-019",
+      "section": "A",
+      "position": "opening",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "报告型会议纪要"
+      ],
+      "content_key": "a detailed presentation was delivered by ___ highlighting ___ and ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "主持观点与讨论",
+      "strategy": "chair_opinion",
+      "template": "The chair expressed the opinion that ___ . Participants then discussed ___ .",
+      "fill_guide_zh": "依次填主持观点和与会者讨论内容。",
+      "scene_zh": "发言与讨论",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.33 · 大佬发言",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-013",
+      "section": "A",
+      "position": "body",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "发言与讨论"
+      ],
+      "content_key": "the chair expressed the opinion that ___ participants then discussed ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "多数赞成",
+      "strategy": "majority_support",
+      "template": "The majority of attendees were in favour of ___ . They agreed that ___ .",
+      "fill_guide_zh": "依次填获支持的提案和一致意见。",
+      "scene_zh": "表决/共识",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.33 · 与会者赞同",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-014",
+      "section": "A",
+      "position": "body",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "表决/共识"
+      ],
+      "content_key": "the majority of attendees were in favour of ___ they agreed that ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "互动讨论挑战",
+      "strategy": "interactive_challenges",
+      "template": "Participants engaged in an interactive discussion to address ___ . The main concerns included ___ and ___ .",
+      "fill_guide_zh": "依次填主要挑战和两个关注点。",
+      "scene_zh": "问题讨论",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.33 · 互动讨论",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-015",
+      "section": "A",
+      "position": "body",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "问题讨论"
+      ],
+      "content_key": "participants engaged in an interactive discussion to address ___ the main concerns included ___ and ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "形成具体决定",
+      "strategy": "concrete_decision",
+      "template": "As a concrete measure, the meeting decided that ___ . It was also agreed that ___ .",
+      "fill_guide_zh": "依次填主要决定和补充决议。",
+      "scene_zh": "会议决议",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.33 · 最终决定",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-016",
+      "section": "A",
+      "position": "body",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "会议决议"
+      ],
+      "content_key": "as a concrete measure the meeting decided that ___ it was also agreed that ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "行动项与负责人",
+      "strategy": "action_items",
+      "template": "The meeting assigned ___ to ___ . The task is expected to be completed by ___ .",
+      "fill_guide_zh": "依次填任务、负责人和截止时间。",
+      "scene_zh": "行动项纪要",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.33 · 会议决定",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-017",
+      "section": "A",
+      "position": "body",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "行动项纪要"
+      ],
+      "content_key": "the meeting assigned ___ to ___ the task is expected to be completed by ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "总结成果与致谢",
+      "strategy": "outcomes_thanks",
+      "template": "The meeting concluded with a vote of thanks to ___ for ___ . The main outcomes were summarized as follows: ___ .",
+      "fill_guide_zh": "依次填感谢对象、原因和主要成果。",
+      "scene_zh": "会议总结",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.33 · 总结与致谢",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-body-018",
+      "section": "A",
+      "position": "body",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "会议总结"
+      ],
+      "content_key": "the meeting concluded with a vote of thanks to ___ for ___ the main outcomes were summarized as follows ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "通知下次会议",
+      "strategy": "next_meeting_notice",
+      "template": "The date and location of the next meeting will be announced via ___ to ___ .",
+      "fill_guide_zh": "依次填通知渠道和接收人；一次性会议不用此候选。",
+      "scene_zh": "周期性会议",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.34 · 下次会议",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-014",
+      "section": "A",
+      "position": "closing",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "周期性会议"
+      ],
+      "content_key": "the date and location of the next meeting will be announced via ___ to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "行动截止与复查",
+      "strategy": "followup_review",
+      "template": "All participants are expected to complete ___ by ___ . Progress will be reviewed at ___ .",
+      "fill_guide_zh": "依次填行动项、截止时间和复查场合。",
+      "scene_zh": "行动项跟进",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.34 · 后续安排",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-015",
+      "section": "A",
+      "position": "closing",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "行动项跟进"
+      ],
+      "content_key": "all participants are expected to complete ___ by ___ progress will be reviewed at ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "负责人核查",
+      "strategy": "responsibility_check",
+      "template": "The assigned coordinators will check whether ___ has been completed and report ___ to ___ .",
+      "fill_guide_zh": "依次填待核查事项、进展结果和接收人。",
+      "scene_zh": "责任落实",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Minutes responsibility follow-up",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-A-closing-016",
+      "section": "A",
+      "position": "closing",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "责任落实"
+      ],
+      "content_key": "the assigned coordinators will check whether ___ has been completed and report ___ to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "收集后续反馈",
+      "strategy": "feedback_collection",
+      "template": "Participants are invited to submit feedback on ___ to ___ by ___ .",
+      "fill_guide_zh": "依次填反馈主题、接收人和截止时间。",
+      "scene_zh": "会议反馈",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Minutes feedback",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-A-closing-017",
+      "section": "A",
+      "position": "closing",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "会议反馈"
+      ],
+      "content_key": "participants are invited to submit feedback on ___ to ___ by ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "确认事项后休会",
+      "strategy": "adjournment_summary",
+      "template": "The meeting was adjourned after confirming ___ and ___ .",
+      "fill_guide_zh": "依次填最终决议和后续安排。",
+      "scene_zh": "会议结束",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.33-34 · 结束与后续",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-018",
+      "section": "A",
+      "position": "closing",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "会议结束"
+      ],
+      "content_key": "the meeting was adjourned after confirming ___ and ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "下次例会安排",
+      "strategy": "next_regular_schedule",
+      "template": "The next regular meeting is scheduled for ___ at ___ , subject to confirmation via ___ .",
+      "fill_guide_zh": "依次填日期、地点和确认渠道。",
+      "scene_zh": "周期性例会",
+      "source": "作文PDF-27考研小作文模板",
+      "source_id": "pdf-27",
+      "source_locator": "PDF p.34 · 下次会议",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-A-closing-019",
+      "section": "A",
+      "position": "closing",
+      "variant": "Minutes",
+      "variants": [
+        "Minutes"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "周期性例会"
+      ],
+      "content_key": "the next regular meeting is scheduled for ___ at ___ subject to confirmation via ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "鲜明对比",
+      "strategy": "sharp_contrast",
+      "template": "The cartoon presents a sharp contrast between ___ and ___ .",
+      "fill_guide_zh": "依次填图中两个对照对象或行为。",
+      "scene_zh": "双图对比/人物对照",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "expression_notes.G-B-PIC · contrast",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-opening-004",
+      "section": "B",
+      "position": "opening",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "双图对比/人物对照"
+      ],
+      "content_key": "the cartoon presents a sharp contrast between ___ and ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "中心人物与特征",
+      "strategy": "central_figure",
+      "template": "At the center of the picture stands ___ , whose ___ immediately catches our eye.",
+      "fill_guide_zh": "依次填主体和关键特征，whose 后接完整描述。",
+      "scene_zh": "人物主导型图画",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "expression_notes.G-B-PIC · central figure",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-opening-005",
+      "section": "B",
+      "position": "opening",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "人物主导型图画"
+      ],
+      "content_key": "at the center of the picture stands ___ whose ___ immediately catches our eye",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "画面与标题",
+      "strategy": "caption_description",
+      "template": "The cartoon depicts ___ , while the caption below reads, '___'.",
+      "fill_guide_zh": "依次填主要动作和标题文字；无标题时不用此候选。",
+      "scene_zh": "含标题图画",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · cartoon caption",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-opening-006",
+      "section": "B",
+      "position": "opening",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "含标题图画"
+      ],
+      "content_key": "the cartoon depicts ___ while the caption below reads ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "简图折射主旨",
+      "strategy": "simple_symbol",
+      "template": "Simple as the drawing is, it draws attention to ___ through ___ .",
+      "fill_guide_zh": "依次填主题和图中的关键细节。",
+      "scene_zh": "寓意型图画",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "expression_notes.G-B-PIC · simple as",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-opening-007",
+      "section": "B",
+      "position": "opening",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "寓意型图画"
+      ],
+      "content_key": "simple as the drawing is it draws attention to ___ through ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "引出重要性论述",
+      "strategy": "introduce_significance",
+      "template": "To examine the significance of ___ , certain factors should be specifically pointed out here. First and foremost, it is widely acknowledged that ___ .",
+      "fill_guide_zh": "依次填主题词和首个公认观点。",
+      "scene_zh": "重要性分析",
+      "source": "作文PDF-Monkey讲义",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.8-9 · 引出论述",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-005",
+      "section": "B",
+      "position": "body",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "重要性分析"
+      ],
+      "content_key": "to examine the significance of ___ certain factors should be specifically pointed out here first and foremost it is widely acknowledged that ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "个人层面论证",
+      "strategy": "personal_effect",
+      "template": "___ has attracted attention, not least because of its far-reaching implications. At the individual level, it is reflected in the way people ___ , ultimately contributing to ___ .",
+      "fill_guide_zh": "依次填主题、具体行为和个人成果。",
+      "scene_zh": "个人影响",
+      "source": "作文PDF-大作文一页纸",
+      "source_id": "pdf-big27",
+      "source_locator": "PDF p.4-5 + playbook.big_essay.skeleton",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-006",
+      "section": "B",
+      "position": "body",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon",
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "个人成长类"
+      ],
+      "content_key": "___ has attracted attention not least because of its far reaching implications at the individual level it is reflected in the way people ___ ultimately contributing to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "生活举例论证",
+      "strategy": "example_argument",
+      "template": "For instance, ___ , which helps ___ . This example shows that ___ .",
+      "fill_guide_zh": "依次填生活化例子、直接结果和说明的道理。",
+      "scene_zh": "举例论证",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.sentence_plans.plan1_example",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-007",
+      "section": "B",
+      "position": "body",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "举例论证"
+      ],
+      "content_key": "for instance ___ which helps ___ this example shows that ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "群众观点与结果",
+      "strategy": "majority_argument",
+      "template": "The majority of people believe that ___ will provide ___ , which may enable them to ___ . This belief is reasonable because ___ .",
+      "fill_guide_zh": "依次填主题、机会、长期收益和理由。",
+      "scene_zh": "群众观点论证",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.sentence_plans.plan2_object_relative",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-008",
+      "section": "B",
+      "position": "body",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "群众观点论证"
+      ],
+      "content_key": "the majority of people believe that ___ will provide ___ which may enable them to ___ this belief is reasonable because ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "从句强调作用",
+      "strategy": "clause_argument",
+      "template": "There is no doubt that ___ plays a crucial role in ___ . Moreover, ___ .",
+      "fill_guide_zh": "依次填主题、作用领域和补充论据。",
+      "scene_zh": "从句论证",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.sentence_plans.plan3_clause",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-009",
+      "section": "B",
+      "position": "body",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "从句论证"
+      ],
+      "content_key": "there is no doubt that ___ plays a crucial role in ___ moreover ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "倒装双重收益",
+      "strategy": "inversion_argument",
+      "template": "Not only does ___ improve ___ , but it also enables people to ___ .",
+      "fill_guide_zh": "依次填单数主题、直接改善和间接收益；复数主题改用 do。",
+      "scene_zh": "倒装论证",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.sentence_plans.plan4_inversion",
+      "difficulty": "advanced",
+      "origin": "adapted",
+      "id": "BB-B-body-010",
+      "section": "B",
+      "position": "body",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "倒装论证"
+      ],
+      "content_key": "not only does ___ improve ___ but it also enables people to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "对比论证",
+      "strategy": "contrast_argument",
+      "template": "Compared with ___ , ___ can ___ , leading to ___ .",
+      "fill_guide_zh": "依次填对照对象、主要对象、直接作用和长期影响。",
+      "scene_zh": "对比论证",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.sentence_plans.plan6_contrast",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-011",
+      "section": "B",
+      "position": "body",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "对比论证"
+      ],
+      "content_key": "compared with ___ ___ can ___ leading to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "比喻论证",
+      "strategy": "metaphor_argument",
+      "template": "___ is the foundation upon which we build ___ . It enables us to ___ .",
+      "fill_guide_zh": "依次填主题、目标领域和具体作用；比喻必须贴合题意。",
+      "scene_zh": "比喻论证",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.sentence_plans.plan7_metaphor",
+      "difficulty": "advanced",
+      "origin": "adapted",
+      "id": "BB-B-body-012",
+      "section": "B",
+      "position": "body",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "比喻论证"
+      ],
+      "content_key": "___ is the foundation upon which we build ___ it enables us to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "总结共同认识",
+      "strategy": "rational_conclusion",
+      "template": "In conclusion, a rational consensus has emerged that both individuals and communities benefit when ___ guides action. Promoting this principle is therefore essential for ___ .",
+      "fill_guide_zh": "依次填主题和受益领域。",
+      "scene_zh": "总结全文",
+      "source": "作文PDF-大作文一页纸",
+      "source_id": "pdf-big27",
+      "source_locator": "PDF p.4-5 + playbook.big_essay.skeleton",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-closing-004",
+      "section": "B",
+      "position": "closing",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon",
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "总结全文"
+      ],
+      "content_key": "in conclusion a rational consensus has emerged that both individuals and communities benefit when ___ guides action promoting this principle is therefore essential for ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "政府与学校措施",
+      "strategy": "institutional_actions",
+      "template": "In brief, ___ is of true significance and relevant measures must be taken promptly. Governments should ___ , and educational institutions should ___ .",
+      "fill_guide_zh": "依次填主题、政府措施和学校措施；措施必须与题目匹配。",
+      "scene_zh": "建议措施",
+      "source": "作文PDF-Monkey讲义",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.9 · 建议措施",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-closing-005",
+      "section": "B",
+      "position": "closing",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "建议措施"
+      ],
+      "content_key": "in brief ___ is of true significance and relevant measures must be taken promptly governments should ___ and educational institutions should ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "必要性总结",
+      "strategy": "necessity_conclusion",
+      "template": "The discussion leads us to the realization that ___ is not an option, but a necessity for ___ .",
+      "fill_guide_zh": "依次填主题和需要它的领域。",
+      "scene_zh": "意义总结",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.paragraph_frame.third_formulas_zh",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-closing-006",
+      "section": "B",
+      "position": "closing",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "意义总结"
+      ],
+      "content_key": "the discussion leads us to the realization that ___ is not an option but a necessity for ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "重视与双方行动",
+      "strategy": "importance_actions",
+      "template": "The importance of ___ cannot be overstated. Individuals should ___ , while institutions should ___ .",
+      "fill_guide_zh": "依次填主题、个人行动和机构行动。",
+      "scene_zh": "个人与机构措施",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.paragraph_frame.third_formulas_zh",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-closing-007",
+      "section": "B",
+      "position": "closing",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "个人与机构措施"
+      ],
+      "content_key": "the importance of ___ cannot be overstated individuals should ___ while institutions should ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "牢记意义并行动",
+      "strategy": "remember_action",
+      "template": "We should bear in mind that ___ is of great importance to ___ . Concrete action should be taken to ___ .",
+      "fill_guide_zh": "依次填主题、受益领域和行动方向。",
+      "scene_zh": "总结+行动",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.paragraph_frame.third_formulas_zh",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-closing-008",
+      "section": "B",
+      "position": "closing",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "总结+行动"
+      ],
+      "content_key": "we should bear in mind that ___ is of great importance to ___ concrete action should be taken to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "行动与未来收益",
+      "strategy": "action_future",
+      "template": "The more rapidly we act to promote ___ , the more effectively ___ will benefit from these efforts.",
+      "fill_guide_zh": "依次填主题和受益对象，避免空泛宏大主题。",
+      "scene_zh": "展望升华",
+      "source": "作文PDF-Monkey讲义",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.9 · 行动与收益",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-closing-009",
+      "section": "B",
+      "position": "closing",
+      "variant": "Cartoon",
+      "variants": [
+        "Cartoon"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "展望升华"
+      ],
+      "content_key": "the more rapidly we act to promote ___ the more effectively ___ will benefit from these efforts",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "单方向变化",
+      "strategy": "single_trend",
+      "template": "The line chart above illustrates the changes in ___ from ___ to ___ , during which it rose/fell steadily from ___ to ___ .",
+      "fill_guide_zh": "依次填主题、起止年份和起止数值。",
+      "scene_zh": "动态·单方向",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.chart_desc.dynamic_single",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-opening-008",
+      "section": "B",
+      "position": "opening",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "动态·单方向"
+      ],
+      "content_key": "the line chart above illustrates the changes in ___ from ___ to ___ during which it rose fell steadily from ___ to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        },
+        {
+          "key": "slot_5",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "多方向变化",
+      "strategy": "multiple_trends",
+      "template": "The bar chart above illustrates divergent trends in ___ from ___ to ___ , with ___ rising while ___ fell.",
+      "fill_guide_zh": "依次填总主题、年份区间、上升项和下降项。",
+      "scene_zh": "动态·多方向",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.chart_desc.dynamic_multiple",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-opening-009",
+      "section": "B",
+      "position": "opening",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "动态·多方向"
+      ],
+      "content_key": "the bar chart above illustrates divergent trends in ___ from ___ to ___ with ___ rising while ___ fell",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        },
+        {
+          "key": "slot_5",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "静态占比",
+      "strategy": "static_distribution",
+      "template": "The chart presents the distribution of ___ in ___ , with ___ accounting for the largest share at ___ .",
+      "fill_guide_zh": "依次填主题、年份、最大项和比例。",
+      "scene_zh": "静态图/占比",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.chart_desc.static",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-opening-010",
+      "section": "B",
+      "position": "opening",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "静态图/占比"
+      ],
+      "content_key": "the chart presents the distribution of ___ in ___ with ___ accounting for the largest share at ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "双图表信息",
+      "strategy": "double_charts",
+      "template": "The chart on the left illustrates ___ , while the chart on the right presents ___ . Together, they show ___ .",
+      "fill_guide_zh": "依次填左图、右图和共同主题。",
+      "scene_zh": "双图表",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.chart_desc.double_charts",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-opening-011",
+      "section": "B",
+      "position": "opening",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "双图表"
+      ],
+      "content_key": "the chart on the left illustrates ___ while the chart on the right presents ___ together they show ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "总体变化与重点",
+      "strategy": "overall_highlight",
+      "template": "The figures in the ___ chart reveal notable changes/differences concerning ___ . In particular, ___ .",
+      "fill_guide_zh": "依次填图表类型、主题和最值得关注的数据。",
+      "scene_zh": "图表总体概括",
+      "source": "作文PDF-大作文一页纸",
+      "source_id": "pdf-big27",
+      "source_locator": "PDF p.4 · 图表总起",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-opening-012",
+      "section": "B",
+      "position": "opening",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "图表总体概括"
+      ],
+      "content_key": "the figures in the ___ chart reveal notable changes differences concerning ___ in particular ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "环境变化与结果",
+      "strategy": "conditions_cause",
+      "template": "Several factors contribute to this tendency. To begin with, changes in ___ have made ___ possible. As a result, ___ .",
+      "fill_guide_zh": "依次填环境变化、可行条件和直接结果。",
+      "scene_zh": "经济/社会条件分析",
+      "source": "作文PDF-Monkey讲义",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.13 · 成因分析",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-013",
+      "section": "B",
+      "position": "body",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "经济/社会条件分析"
+      ],
+      "content_key": "several factors contribute to this tendency to begin with changes in ___ have made ___ possible as a result ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "偏好变化原因",
+      "strategy": "preferences_cause",
+      "template": "The phenomenon can also be attributed to the diversity/shift of ___ . People increasingly prefer ___ because ___ .",
+      "fill_guide_zh": "依次填偏好或价值观、具体选择和原因。",
+      "scene_zh": "人群偏好分析",
+      "source": "作文PDF-Monkey讲义",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.13 · 偏好与价值观",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-014",
+      "section": "B",
+      "position": "body",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "人群偏好分析"
+      ],
+      "content_key": "the phenomenon can also be attributed to the diversity shift of ___ people increasingly prefer ___ because ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "传播加速趋势",
+      "strategy": "media_cause",
+      "template": "Social media platforms facilitate the flow of ___ , thus accelerating ___ . This influence is particularly evident in ___ .",
+      "fill_guide_zh": "依次填传播内容、被加速的变化和具体表现。",
+      "scene_zh": "社交媒体影响",
+      "source": "作文PDF-Monkey讲义",
+      "source_id": "pdf-monkey",
+      "source_locator": "PDF p.13 · 传播影响",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-015",
+      "section": "B",
+      "position": "body",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "社交媒体影响"
+      ],
+      "content_key": "social media platforms facilitate the flow of ___ thus accelerating ___ this influence is particularly evident in ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "对比解释趋势",
+      "strategy": "contrast_chart",
+      "template": "Compared with ___ , ___ is more likely to ___ , which explains why ___ .",
+      "fill_guide_zh": "依次填对照对象、主要对象、趋势特征和图表结果。",
+      "scene_zh": "对比论证",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.sentence_plans.plan6_contrast",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-016",
+      "section": "B",
+      "position": "body",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "对比论证"
+      ],
+      "content_key": "compared with ___ ___ is more likely to ___ which explains why ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "实例解释趋势",
+      "strategy": "example_chart",
+      "template": "For instance, ___ . This case illustrates how ___ contributes to ___ .",
+      "fill_guide_zh": "依次填具体实例、影响因素和图表趋势。",
+      "scene_zh": "举例论证",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.sentence_plans.plan1_example",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-017",
+      "section": "B",
+      "position": "body",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "举例论证"
+      ],
+      "content_key": "for instance ___ this case illustrates how ___ contributes to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "个人与社会影响",
+      "strategy": "individual_social_chart",
+      "template": "At the individual level, this trend enables people to ___ . At the community level, it promotes ___ .",
+      "fill_guide_zh": "依次填个人行为或收益、社会层面影响。",
+      "scene_zh": "趋势影响分析",
+      "source": "作文PDF-大作文一页纸",
+      "source_id": "pdf-big27",
+      "source_locator": "PDF p.4-5 + playbook.big_essay.skeleton",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-018",
+      "section": "B",
+      "position": "body",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "趋势影响分析"
+      ],
+      "content_key": "at the individual level this trend enables people to ___ at the community level it promotes ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "基于原因预测",
+      "strategy": "reasoned_prediction",
+      "template": "Based on the above reasons, we can predict that ___ , and this trend is likely to continue in the near future.",
+      "fill_guide_zh": "槽位填由上文原因支持的合理预测。",
+      "scene_zh": "趋势预测",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.paragraph_frame.chart_third_formulas_zh",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-closing-010",
+      "section": "B",
+      "position": "closing",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "趋势预测"
+      ],
+      "content_key": "based on the above reasons we can predict that ___ and this trend is likely to continue in the near future",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "未来发展意义",
+      "strategy": "future_significance",
+      "template": "Overall, as society keeps moving forward, ___ is likely to gain even greater significance in ___ .",
+      "fill_guide_zh": "依次填主题和作用领域。",
+      "scene_zh": "未来展望",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.paragraph_frame.chart_third_formulas_zh",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-closing-011",
+      "section": "B",
+      "position": "closing",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "未来展望"
+      ],
+      "content_key": "overall as society keeps moving forward ___ is likely to gain even greater significance in ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "趋势与积极影响",
+      "strategy": "positive_trend",
+      "template": "In conclusion, the phenomenon reflected in the chart is bound to continue, and it will keep exerting a positive influence on ___ .",
+      "fill_guide_zh": "槽位填受益领域；负面或中性图表改用其他候选。",
+      "scene_zh": "积极趋势总结",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.paragraph_frame.chart_third_formulas_zh",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-closing-012",
+      "section": "B",
+      "position": "closing",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "积极趋势总结"
+      ],
+      "content_key": "in conclusion the phenomenon reflected in the chart is bound to continue and it will keep exerting a positive influence on ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "个人与机构应对",
+      "strategy": "trend_actions",
+      "template": "To make the most of this trend, individuals should ___ , while institutions should ___ .",
+      "fill_guide_zh": "依次填个人行动和机构行动，措施须回应图表数据。",
+      "scene_zh": "建议措施",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · chart response",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-closing-013",
+      "section": "B",
+      "position": "closing",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "建议措施"
+      ],
+      "content_key": "to make the most of this trend individuals should ___ while institutions should ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "欢迎与审慎并重",
+      "strategy": "balanced_trend",
+      "template": "A balanced approach is therefore required: we should welcome ___ while remaining attentive to ___ .",
+      "fill_guide_zh": "依次填积极趋势和潜在问题，适合双面影响图表。",
+      "scene_zh": "辩证总结",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · chart balanced response",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-closing-014",
+      "section": "B",
+      "position": "closing",
+      "variant": "Chart",
+      "variants": [
+        "Chart"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "辩证总结"
+      ],
+      "content_key": "a balanced approach is therefore required we should welcome ___ while remaining attentive to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "材料观点与评价",
+      "strategy": "passage_evaluation",
+      "template": "The passage offers a fresh perspective on ___ , arguing that ___ . I find this view ___ .",
+      "fill_guide_zh": "依次填议题、材料核心观点和自己的评价。",
+      "scene_zh": "文字材料评论",
+      "source": "作文PDF-大作文一页纸",
+      "source_id": "pdf-big27",
+      "source_locator": "PDF p.4 · 文本评论",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-opening-013",
+      "section": "B",
+      "position": "opening",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "文字材料评论"
+      ],
+      "content_key": "the passage offers a fresh perspective on ___ arguing that ___ i find this view ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "争议背景与立场",
+      "strategy": "debate_position",
+      "template": "___ has long been a subject of public debate. The passage maintains that ___ , and I agree/disagree for the following reasons.",
+      "fill_guide_zh": "依次填争议主题、材料观点和自己的立场。",
+      "scene_zh": "争议型材料",
+      "source": "作文PDF-大作文一页纸",
+      "source_id": "pdf-big27",
+      "source_locator": "PDF p.4 · 文本评论",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-opening-014",
+      "section": "B",
+      "position": "opening",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "争议型材料"
+      ],
+      "content_key": "___ has long been a subject of public debate the passage maintains that ___ and i agree disagree for the following reasons",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "承认与强调",
+      "strategy": "acknowledge_emphasize",
+      "template": "While the author acknowledges that ___ , the passage emphasizes ___ . This argument deserves careful consideration because ___ .",
+      "fill_guide_zh": "依次填材料承认的观点、强调的内容和评价理由。",
+      "scene_zh": "含让步的材料",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Text concession opening",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-opening-015",
+      "section": "B",
+      "position": "opening",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "含让步的材料"
+      ],
+      "content_key": "while the author acknowledges that ___ the passage emphasizes ___ this argument deserves careful consideration because ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "设问与回答",
+      "strategy": "question_answer",
+      "template": "The passage raises an important question: ___ ? My answer is that ___ .",
+      "fill_guide_zh": "依次填材料提出的核心问题和自己的中心论点。",
+      "scene_zh": "问题型材料",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Text question opening",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-opening-016",
+      "section": "B",
+      "position": "opening",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "问题型材料"
+      ],
+      "content_key": "the passage raises an important question ___ my answer is that ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "表面合理与深析",
+      "strategy": "surface_reexamination",
+      "template": "At first glance, the claim that ___ may seem convincing. However, closer examination shows that ___ .",
+      "fill_guide_zh": "依次填材料主张和分析后的结论，避免无依据反驳。",
+      "scene_zh": "需要辨析的材料",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Text critical opening",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-opening-017",
+      "section": "B",
+      "position": "opening",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "需要辨析的材料"
+      ],
+      "content_key": "at first glance the claim that ___ may seem convincing however closer examination shows that ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "重要性与中心概括",
+      "strategy": "importance_summary",
+      "template": "The passage highlights the growing importance of ___ in contemporary life. Its central argument can be summarized as ___ .",
+      "fill_guide_zh": "依次填主题和材料中心观点。",
+      "scene_zh": "现象评论型材料",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Text summary opening",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-opening-018",
+      "section": "B",
+      "position": "opening",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "现象评论型材料"
+      ],
+      "content_key": "the passage highlights the growing importance of ___ in contemporary life its central argument can be summarized as ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "生活实例支持",
+      "strategy": "example_text",
+      "template": "For instance, ___ , which helps ___ . This example shows that ___ .",
+      "fill_guide_zh": "依次填生活实例、直接结果和支撑的观点。",
+      "scene_zh": "举例论证",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.sentence_plans.plan1_example",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-019",
+      "section": "B",
+      "position": "body",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "举例论证"
+      ],
+      "content_key": "for instance ___ which helps ___ this example shows that ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "对比不同选择",
+      "strategy": "contrast_text",
+      "template": "Compared with ___ , ___ can ___ , leading to ___ .",
+      "fill_guide_zh": "依次填对照选择、主要选择、作用和结果。",
+      "scene_zh": "对比论证",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.sentence_plans.plan6_contrast",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-020",
+      "section": "B",
+      "position": "body",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "对比论证"
+      ],
+      "content_key": "compared with ___ ___ can ___ leading to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "因果机制分析",
+      "strategy": "causal_mechanism",
+      "template": "The primary reason is that ___ . When people ___ , they are more likely to ___ .",
+      "fill_guide_zh": "依次填根本原因、行为条件和产生的结果。",
+      "scene_zh": "原因分析",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Text causal analysis",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-body-021",
+      "section": "B",
+      "position": "body",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "原因分析"
+      ],
+      "content_key": "the primary reason is that ___ when people ___ they are more likely to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "让步与回应",
+      "strategy": "concession_rebuttal",
+      "template": "Admittedly, ___ . Nevertheless, this does not mean that ___ , because ___ .",
+      "fill_guide_zh": "依次填合理让步、需要澄清的结论和理由；不得歪曲材料。",
+      "scene_zh": "让步反驳",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Text concession rebuttal",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-body-022",
+      "section": "B",
+      "position": "body",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "让步反驳"
+      ],
+      "content_key": "admittedly ___ nevertheless this does not mean that ___ because ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "个人与社会扩展",
+      "strategy": "individual_social_text",
+      "template": "At the individual level, ___ enables people to ___ . Beyond personal benefits, it can also strengthen ___ by ___ .",
+      "fill_guide_zh": "依次填主题、个人收益、社会领域和社会作用。",
+      "scene_zh": "个人到社会",
+      "source": "作文PDF-大作文一页纸",
+      "source_id": "pdf-big27",
+      "source_locator": "PDF p.4-5 + playbook.big_essay.skeleton",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-body-023",
+      "section": "B",
+      "position": "body",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "个人到社会"
+      ],
+      "content_key": "at the individual level ___ enables people to ___ beyond personal benefits it can also strengthen ___ by ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        },
+        {
+          "key": "slot_4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "平衡立场",
+      "strategy": "balanced_position",
+      "template": "In conclusion, while ___ has its merits, a balanced approach to ___ remains essential.",
+      "fill_guide_zh": "依次填材料中的合理观点和需要平衡处理的问题。",
+      "scene_zh": "辩证结论",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Text balanced conclusion",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-closing-015",
+      "section": "B",
+      "position": "closing",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "辩证结论"
+      ],
+      "content_key": "in conclusion while ___ has its merits a balanced approach to ___ remains essential",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "必要性总结",
+      "strategy": "necessity_conclusion",
+      "template": "The discussion leads us to the realization that ___ is not an option, but a necessity for ___ .",
+      "fill_guide_zh": "依次填主题和需要它的领域。",
+      "scene_zh": "意义总结",
+      "source": "作文PDF-1.27考研大作文模板",
+      "source_id": "pdf-big127",
+      "source_locator": "playbook.big_essay.paragraph_frame.third_formulas_zh",
+      "difficulty": "core",
+      "origin": "adapted",
+      "id": "BB-B-closing-016",
+      "section": "B",
+      "position": "closing",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "意义总结"
+      ],
+      "content_key": "the discussion leads us to the realization that ___ is not an option but a necessity for ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "双方共同行动",
+      "strategy": "joint_action",
+      "template": "Therefore, both individuals and institutions should act to ___ . Only in this way can ___ .",
+      "fill_guide_zh": "依次填共同目标和预期结果。",
+      "scene_zh": "建议行动",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Text joint action",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-closing-017",
+      "section": "B",
+      "position": "closing",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "建议行动"
+      ],
+      "content_key": "therefore both individuals and institutions should act to ___ only in this way can ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "未来持续意义",
+      "strategy": "future_relevance",
+      "template": "As society continues to evolve, ___ will remain crucial to ___ .",
+      "fill_guide_zh": "依次填主题和未来受益领域。",
+      "scene_zh": "未来展望",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Text future relevance",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-closing-018",
+      "section": "B",
+      "position": "closing",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "未来展望"
+      ],
+      "content_key": "as society continues to evolve ___ will remain crucial to ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "function_zh": "审慎判断与选择",
+      "strategy": "informed_choice",
+      "template": "Rather than accepting ___ uncritically, we should consider ___ and make informed choices about ___ .",
+      "fill_guide_zh": "依次填材料观点、相关证据和需要决定的事项。",
+      "scene_zh": "批判性结论",
+      "source": "project-original",
+      "source_id": "project-original",
+      "source_locator": "agent-curated · Text informed choice",
+      "difficulty": "core",
+      "origin": "original",
+      "id": "BB-B-closing-019",
+      "section": "B",
+      "position": "closing",
+      "variant": "Text",
+      "variants": [
+        "Text"
+      ],
+      "status": "approved",
+      "quality_status": "agent_reviewed",
+      "scene_tags": [
+        "批判性结论"
+      ],
+      "content_key": "rather than accepting ___ uncritically we should consider ___ and make informed choices about ___",
+      "slots": [
+        {
+          "key": "slot_1",
+          "required": true
+        },
+        {
+          "key": "slot_2",
+          "required": true
+        },
+        {
+          "key": "slot_3",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "group_note_zh": "句型库树结构：group(大类) → category(小类)；「建议与请求」大类下按 sub 分四小类。",
+  "format_profiles": {
+    "Letter": {
+      "prefix": "Dear ___ ,",
+      "suffix": "Yours sincerely,\nLi Ming",
+      "note_zh": "称呼与落款独立于正文候选。"
+    },
+    "Notice": {
+      "prefix": "Notice",
+      "suffix": "___\n___",
+      "note_zh": "标题、署名和日期独立于正文候选。"
+    },
+    "Minutes": {
+      "prefix": "Minutes of Meeting\nDate: ___\nTime: ___\nLocation: ___\nObjective: ___\nAttendees: ___\n\nMeeting content:",
+      "suffix": "Recorded by: ___\nDate: ___",
+      "note_zh": "纪要元数据独立于正文候选。"
+    },
+    "Cartoon": {
+      "prefix": "",
+      "suffix": "",
+      "note_zh": "大作文无应用文格式。"
+    },
+    "Chart": {
+      "prefix": "",
+      "suffix": "",
+      "note_zh": "大作文无应用文格式。"
+    },
+    "Text": {
+      "prefix": "",
+      "suffix": "",
+      "note_zh": "材料评论无应用文格式。"
+    }
+  },
+  "builder_meta": {
+    "matrix_version": "1.0",
+    "minimum_candidates_per_cell": 6,
+    "minimum_specific_candidates": 4,
+    "maximum_shared_candidates": 2,
+    "minimum_strategies": 4,
+    "updated_at": "2026-11-28",
+    "source_note_zh": "PDF 提取/改编与项目原创分标；1.27 使用项目专用解码与 playbook 交叉核对。"
+  }
+}

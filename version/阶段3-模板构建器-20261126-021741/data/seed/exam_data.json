@@ -1,0 +1,1219 @@
+{
+  "collected_at": "2026-11-23",
+  "notes": [
+    "覆盖范围：2010-2024 年英语一 Part A / Part B 共 30 题，Directions 与参考范文逐字提取自英语真题网（www.yingyuzhenti.com/papers/<year>-english-one/writing），该站 2005-2009 对应 URL 仅返回 SPA 外壳、无写作内容，故 2005-2009 年改用中公考研（wap.kaoyan365.cn/yingyu/zuowen/79921-79925.html）逐字提取，共 10 题。合计 2005-2024 共 40 题。",
+    "缺口：2009 年 Part B 的 prompt_text 来自中公考研页面，该页 Directions 缺少首句（未给出“Write an essay of 160-200 words based on the following drawing. In your essay, you should”），仅保留页面实际出现的文字，verified=false 并在 note 中说明；未补全、未改写。",
+    "范文数量：英语真题网与中公考研每题各提供 1 篇参考范文；另从研招网（yz.chsi.com.cn）、新东方在线（kaoyan.koolearn.com）、新东方考研网（kaoyan.xdf.cn）、中公考研、启航考研、文都教育等公开网页为 39 道题补充了第二篇公开参考范文。目前 40 题中 39 题各有 2 篇范文，仅 E2006-B 仍只有 1 篇（不在本次优先补齐范围）。",
+    "所有范文的 band_claim 统一写为“参考范文（来源未标档次）”；所引页面均未标注官方档次/分数，未声称“官方满分/最高档”。",
+    "逐字原则：prompt_text 与 essay_text 均按来源页面文字提取，保留源页存在的 OCR/排版瑕疵（例如 2023 Part B 的“I 60- 200”、2022 Part B 的“公 置 栏”、2015 Part B 的全角序号“1）”），未做校对或改写。",
+    "类型说明：2024 年 Part B 为图画+图表组合题，来源页面将其归类为图画作文，task_type 记为 Postgrad1B_Cartoon；英语一 2005-2024 未出现纯图表作文，故无 Postgrad1B_Chart 记录。",
+    "topic_zh 为根据来源页 Directions 与中文解析归纳的中文主题摘要，不属于真题原文；prompt_text 才是对照来源逐字提取的英文原文。",
+    "本次补齐：以上 31 篇第二范文均逐字提取自真实公开网页并附 source_url 与 source_name，来源包含新东方考研网、新东方在线、中国研究生招生信息网、中公考研、启航考研、文都教育；保留源页文字瑕疵（如源页标点、拼写与批改标注），未作校对改写；band_claim 统一为“参考范文（来源未标档次）”，未声称官方档次。",
+    "E2006-B 第二篇范文补自新东方网教育头条；现已全部 40 题均有 2 篇公开来源范文。",
+    "v1.5.0：为 40 题补充 topic_terms_en，供 STAGE_A 语义相关性判定，避免用 Directions 通用指令词误判偏题。"
+  ],
+  "questions": [
+    {
+      "id": "E2005-A",
+      "year": 2005,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Two months ago you got a job as an editor for the magazine Designs & Fashions. But now you find that the work is not what you expected. You decide to quit. Write a letter to your boss, Mr. Wang, telling him your decision, stating your reason (s), and making an apology.\nWrite your letter with no less than 100 words. Write it neatly on ANSWER SHEET 2.\nDo not sign your own name at the end of the letter; use “Li Ming” instead.\nYou do not need to write the address. (10 points)",
+      "topic_zh": "辞职信：辞去杂志编辑工作，说明理由并向老板致歉",
+      "prompt_source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79921.html",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "resignation editor magazine apology reason career"
+    },
+    {
+      "id": "E2005-B",
+      "year": 2005,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Write an essay of 160-200 words based on the following drawing. In your essay, you should first describe the drawing, then interpret its meaning, and give your comment on it.\nYou should write neatly on ANSWER SHEET 2. (20 points)",
+      "topic_zh": "图画作文：子女各自成家却把老父亲拒之门外，呼吁赡养父母与敬老传统",
+      "prompt_source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79921.html",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "filial piety elderly respect family children care aged parents"
+    },
+    {
+      "id": "E2006-A",
+      "year": 2006,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "You want to contribute to Project Hope by offering financial aid to a child in a remote area. Write a letter to the department concerned, asking them to help find a candidate. You should specify what kind of child you want to help and how you will carry out your plan.\nWrite your letter in no less than 100 words. Write it neatly on ANSWER SHEET 2.\nDo not sign your own name at the end of the letter; use “Li Ming” instead.\nDo not write the address. (10 points)",
+      "topic_zh": "请求信：希望资助偏远地区儿童，请相关部门推荐人选并说明资助计划",
+      "prompt_source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79922.html",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "financial aid sponsor remote children donation project"
+    },
+    {
+      "id": "E2006-B",
+      "year": 2006,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Study the following photos carefully and write an essay in which you should\n1. describe the photos briefly,\n2. interpret the social phenomenon reflected by them, and\n3. give your point of view.\nYou should write 160-200 words neatly on ANSWER SHEET 2. (20 points)",
+      "topic_zh": "图画作文：两幅偶像崇拜照片（脸上写贝克汉姆、花300元做“小贝头”），反思盲目追星",
+      "prompt_source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79922.html",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "idol worship role model Beckham admiration youth hairstyle"
+    },
+    {
+      "id": "E2007-A",
+      "year": 2007,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Write a letter to you university library, making suggestions for improving its service.\nYou should write about 100 words on ANSWER SHEET 2.\nDo not sign your own name at the end of the letter. Use “Li Ming” instead.\nDo not write the address. (10 points)",
+      "topic_zh": "建议信：就改善大学图书馆服务提出建议",
+      "prompt_source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79923.html",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "library service suggestion improvement books facilities"
+    },
+    {
+      "id": "E2007-B",
+      "year": 2007,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Write an essay of 160-200 words based on the following drawing. In your essay, you should\n1) describe the drawing briefly,\n2) explain its intended meaning, and then\n3) support your view with an example/examples.\nYou should write neatly on ANSWER SHEET 2. (20 points)",
+      "topic_zh": "图画作文：点球决战中守门员与前锋的不同心态，面对挑战要自信、客观看待困难",
+      "prompt_source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79923.html",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "confidence challenge goalkeeper penalty shooter perspective difficulty"
+    },
+    {
+      "id": "E2008-A",
+      "year": 2008,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "You have just come back from Canada and found a music CD in your luggage that you forgot to return to Bob, your landlord there. Write him a letter to\n1) make an apology, and\n2) suggest a solution.\nYou should write about 100 words on ANSWER SHEET 2.\nDo not sign your own name at the end of the letter. Use “Li Ming” instead.\nDo not write the address. (10 points)",
+      "topic_zh": "道歉信：归还从加拿大房东处借来的音乐CD并致歉、提出解决方案",
+      "prompt_source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79924.html",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "apology CD return landlord Canada borrowed music"
+    },
+    {
+      "id": "E2008-B",
+      "year": 2008,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Write an essay of 160-200 words based on the following drawing. In your essay, you should\n1) describe the drawing briefly,\n2) explain its intended meaning, and then\n3) give your comments.\nYou should write neatly on ANSWER SHEET 2. (20 points)",
+      "topic_zh": "图画作文：两位残疾人互相支撑前行，合作与团队精神的重要性",
+      "prompt_source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79924.html",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "cooperation teamwork disability support mutual help physically challenged"
+    },
+    {
+      "id": "E2009-A",
+      "year": 2009,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Restrictions on the use of plastic bags have not been so successful in some regions. \"White pollution \"is still going on. Write a letter to the editor(s) of your local newspaper to\ngive your opinions briefly and\nmake two or three suggestions\nYou should write about 100 words. Do not sign your own name at the end of the letter. Use \"Li Ming\" instead. You do not need to write the address.",
+      "topic_zh": "建议信：就治理“白色污染”给当地报纸编辑写信，简述看法并提出两三条建议",
+      "prompt_source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79925.html",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "white pollution plastic bag suggestion environment waste"
+    },
+    {
+      "id": "E2009-B",
+      "year": 2009,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "In your essay, you should\n1) describe the drawing briefly,\n2) explain its intended meaning, and then\n3) give your comments.\nYou should write neatly on ANSHWER SHEET 2. (20 points)",
+      "topic_zh": "图画作文：人们在社交网络上彼此隔离、沉迷上网，网络的“近”与“远”",
+      "prompt_source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79925.html",
+      "verified": false,
+      "note": "来源页面所载 Part B Directions 缺少首句（未给出“Write an essay of 160-200 words based on the following drawing. In your essay, you should”），仅保留页面实际出现的文字，故 verified=false。",
+      "topic_terms_en": "internet online isolation relationship distance social network communication"
+    },
+    {
+      "id": "E2010-A",
+      "year": 2010,
+      "section": "A",
+      "task_type": "Postgrad1A_Notice",
+      "prompt_text": "Part A 51. Directions: You are supposed to write for the Postgraduates’ Association a notice to recruit volunteers for an international conference on globalization. The notice should include the basic qualifications for applicants and the other information which you think is relevant. You should write about 100 words on ANSWER SHEET 2. Do not sign your own name at the end of the notice. Use “Postgraduates’ Association” instead. (10 points)",
+      "topic_zh": "通知：为全球化国际会议招募志愿者，写明申请基本条件及其他相关信息",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2010-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "volunteer conference recruitment qualification application international"
+    },
+    {
+      "id": "E2010-B",
+      "year": 2010,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the following drawing. In your essay, you should 1) describe the drawing briefly, 2) explain its intended meaning, and 3) give your comments. You should write neatly on ANSWER SHEET 2. (20 points)",
+      "topic_zh": "图画作文：“文化火锅”中中外文化符号共存，寓意文化融合与文化交流",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2010-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "culture cultural fusion exchange diversity global火锅 symbols"
+    },
+    {
+      "id": "E2011-A",
+      "year": 2011,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: Write a letter to a friend of yours to 1) recommend one of your favorite movies and 2) give reasons for your recommendation. You should write about 100 words on ANSWER SHEET 2. Do not sign your own name at the end of the letter. Use “Li Ming” instead. Do not write the address. (10 points)",
+      "topic_zh": "推荐信：向朋友推荐一部喜爱的电影并给出推荐理由",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2011-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "movie film recommend reason friend cinema"
+    },
+    {
+      "id": "E2011-B",
+      "year": 2011,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the following drawing. In your essay, you should 1) describe the drawing briefly, 2) explain its intended meaning, and 3) give your comments. You should write neatly on ANSWER SHEET 2. (20 points)",
+      "topic_zh": "图画作文：“旅程之‘余’”，游船过后水面漂浮垃圾，反思旅游中的环保与公德",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2011-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "environment tourism garbage travel litter protection scenic"
+    },
+    {
+      "id": "E2012-A",
+      "year": 2012,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: Some international students are coming to your university. Write them an email in the name of the Students' Union to 1) extend your welcome and 2) provide some suggestions for their campus life here. You should write about 100 words on ANSWER SHEET 2. Do not sign your name at the end of the letter. Use “Li Ming” instead. Do not write the address. (10 points)",
+      "topic_zh": "欢迎+建议信：欢迎来华国际学生并向他们介绍校园生活、提出建议",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2012-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "campus international student suggestion welcome life study"
+    },
+    {
+      "id": "E2012-B",
+      "year": 2012,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the following drawing. In your essay you should 1) describe the drawing briefly 2) explain its intended meaning, and 3) give your comments. You should write neatly on ANSWER SHEET 2. (20 points)",
+      "topic_zh": "图画作文：洒掉的瓶子前悲观者与乐观者的对比，心态决定视角与行动",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2012-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "optimism pessimism attitude perspective bottle water mindset"
+    },
+    {
+      "id": "E2013-A",
+      "year": 2013,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: Write an e-mail of about 100 words to a foreign teacher in your college, inviting him/her to be a judge for the upcoming English speech contest. You should include the details you think necessary. You should write neatly on ANSWER SHEET. Do not sign your own name at the end of the e-mail. Use “Li Ming” instead. Do not write the address. (10 points)",
+      "topic_zh": "邀请信：邀请外教担任英语演讲比赛评委，写清时间地点与理由",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2013-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "invitation judge speech contest foreign teacher time place"
+    },
+    {
+      "id": "E2013-B",
+      "year": 2013,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the following drawing. In your essay, you should 1) describe the drawing briefly, 2) interpret its intended meaning, and 3) give your comments. You should write neatly on ANSWER SHEET. (20 points)",
+      "topic_zh": "图画作文：毕业生站在十字路口面对就业、创业、出国、考研等多种选择",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2013-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "choice career graduation future decision employment study abroad"
+    },
+    {
+      "id": "E2014-A",
+      "year": 2014,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: Write a letter of about 100 words to the president of your university, suggesting how to improve students’ physical condition. You should include the details you think necessary. You should write neatly on the ANSWER SHEET. Do not sign your own name at the end of the letter. Use “Li Ming” instead. Do not write the address. (10 points)",
+      "topic_zh": "建议信：就改善学生体质向校长提出建议",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2014-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "physical fitness student health suggestion exercise body"
+    },
+    {
+      "id": "E2014-B",
+      "year": 2014,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the following drawing. In your essay, you should 1) describe the drawing briefly, 2) interpret its intended meaning, and 3) give your comments. You should write neatly on the ANSWER SHEET. (20 points)",
+      "topic_zh": "图画作文：“相携”，三十年前母亲牵女儿、如今女儿搀母亲，孝道与反哺",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2014-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "filial mother daughter care respect family aging reverse"
+    },
+    {
+      "id": "E2015-A",
+      "year": 2015,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: You are going to host a club reading session. Write an email of about 100 words recommending a book to the club members. You should state reasons for your recommendation. You should write neatly on the ANSWER SHEET. Do not sign your own name at the end of the letter, use “Li Ming” instead. Do not write the address. (10 points)",
+      "topic_zh": "推荐信：主持俱乐部读书会，向成员推荐一本书并说明理由",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2015-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "book reading club recommend member knowledge"
+    },
+    {
+      "id": "E2015-B",
+      "year": 2015,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the following picture. In your essay, you should 1）describe the picture briefly, 2）interpret its intended meaning, and 3）give your comments. You should write neatly on ANSWER SHEET. (20 points) 手机时代的聚会",
+      "topic_zh": "图画作文：“手机时代的聚会”，围桌聚餐者各自刷手机，反思科技带来的隔阂",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2015-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "smartphone phone dinner gathering isolation table technology"
+    },
+    {
+      "id": "E2016-A",
+      "year": 2016,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: Suppose you are a librarian in a university. You just received an email from a foreign student asking how to register for the library. Write a reply to him/her, and introduce the registration procedure. You should write about 100 words on the ANSWER SHEET. Do not use your own name. Use “Li Ming” instead. (10 points)",
+      "topic_zh": "回复信：以图书馆员身份回复留学生咨询，说明借书证办理流程",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2016-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "library card borrowing international student registration"
+    },
+    {
+      "id": "E2016-B",
+      "year": 2016,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the following pictures. In your essay, you should 1) describe the pictures briefly, 2) interpret the meaning, and 3) give your comments. You should write neatly on the ANSWER SHEET. (20 points)",
+      "topic_zh": "图画作文：“言传身教”，父亲玩手机却命令孩子学习 vs 父亲陪孩子读书",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2016-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "example role model father child education behavior influence"
+    },
+    {
+      "id": "E2017-A",
+      "year": 2017,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: You are to write an email to James Cook, a newly-arrived Australian professor, recommending some tourist attractions in your city. Please give reasons for your recommendation. You should write neatly on the ANSWER SHEET. Do not sign your own name at the end of the email. Use “Li Ming” instead. Do not write the address. (10 points)",
+      "topic_zh": "推荐信：向新到任的澳大利亚教授推荐本市景点并说明理由",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2017-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "recommend scenic attraction city professor visit tour"
+    },
+    {
+      "id": "E2017-B",
+      "year": 2017,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the following pictures. In your essay, you should 1) describe the pictures briefly, 2) interpret the meaning, and 3) give your comments. You should write neatly on the ANSWER SHEET. (20 points)",
+      "topic_zh": "图画作文：“有书与读书”，藏书满架 vs 计划读完20本书，拥有不等于吸收",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2017-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "book reading knowledge learning ownership absorb计划"
+    },
+    {
+      "id": "E2018-A",
+      "year": 2018,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: Write an email to all international experts on campus inviting them to attend the graduation ceremony. In your email you should include time, place and other relevant information about the ceremony. You should write about 100 words neatly on the ANSWER SHEET. Do not use your own name at the end of the email. Use “Li Ming” instead. (10 points)",
+      "topic_zh": "邀请信：邀请校内国际专家参加活动，写清时间地点并补充相关信息",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2018-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "invitation expert activity campus international event"
+    },
+    {
+      "id": "E2018-B",
+      "year": 2018,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the picture below. In your essay, you should 1) describe the picture briefly, 2) interpret the meaning, and 3) give your comments. You should write neatly on the ANSWER SHEET. (20 points)",
+      "topic_zh": "图画作文：“选课进行时”，学生争抢易拿高分的课、回避有难度的创新课",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2018-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "course selection difficulty innovation grade credit challenge"
+    },
+    {
+      "id": "E2019-A",
+      "year": 2019,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: Suppose you are working for the “Aiding Rural Primary School” project of your university. Write an email to answer the inquiry from an international student volunteer, specifying the details of the project. You should write about 100 words on the ANSWER SHEET. Do not use your own name in the email. Use “Li Ming” instead. (10 points)",
+      "topic_zh": "回复信：就“援助农村小学”项目答复咨询，介绍项目内容并提供建议",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2019-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "rural primary school aid project volunteer teaching support"
+    },
+    {
+      "id": "E2019-B",
+      "year": 2019,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the picture below. In your essay, you should 1) describe the picture briefly, 2) interpret the implied meaning, and 3) give your comments. You should write neatly on the ANSWER SHEET. (20 points)",
+      "topic_zh": "图画作文：“途中”，登山者疲惫欲放弃、同伴递水鼓励，坚持与目标感",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2019-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "climber mountain perseverance encouragement support journey water rest"
+    },
+    {
+      "id": "E2020-A",
+      "year": 2020,
+      "section": "A",
+      "task_type": "Postgrad1A_Notice",
+      "prompt_text": "Part A 51. Directions: The Student Union of your university has assigned you to inform the international students about an upcoming singing contest. Write a notice in about 100 words. Write your answer on the ANSWER SHEET. Do not use your own name in the notice. (10 points)",
+      "topic_zh": "通知：通知国际学生参加校园歌唱比赛",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2020-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "notice singing competition international student campus"
+    },
+    {
+      "id": "E2020-B",
+      "year": 2020,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay of 160-200 words based on the pictures below. In your essay, you should 1) describe the picture briefly, 2) interpret the implied meaning, and 3) give your comments. You should write neatly on the ANSWER SHEET. (20 points)",
+      "topic_zh": "图画作文：“习惯”，提前完成任务 vs 拖延到最后，习惯带来的掌控感与能力差距",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2020-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "habit procrastination task discipline time management"
+    },
+    {
+      "id": "E2021-A",
+      "year": 2021,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: A foreign friend of yours has recently graduated from college and intends to find a job inChina. Write him/her an email to make some suggestions. You should write about 100 words on ANSWER SHEET 2. Do not sign your own name at the end. Use “Li Ming” instead. You do not need to write the address. (10 points)",
+      "topic_zh": "建议信：祝贺朋友大学毕业，并就在中国求职给出具体建议",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2021-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "graduation job career China suggestion employment"
+    },
+    {
+      "id": "E2021-B",
+      "year": 2021,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52.Directions: Write an essay of 160-200 words based on the pictures below. In your essay, you should 1) describe the drawing briefly, 2) explain the intended meaning, and then 3) give your comments. Write your answer on the ANSWER SHEET. (20 points)",
+      "topic_zh": "图画作文：孩子与拉二胡的长辈谈戏曲、历史故事，传统文化的代际传承",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2021-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "traditional culture opera heritage intergenerational story art"
+    },
+    {
+      "id": "E2022-A",
+      "year": 2022,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: Write an email to a professor at a British university, inviting him/her to organize a team for the international innovation contest to be held at your university. You should write about 100 words on the ANSWER SHEET. Do not use your own name. Use “Li Ming,! instead. (10 points)",
+      "topic_zh": "邀请信：邀请英国高校教授组织学生团队参加本校国际创新大赛",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2022-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "invitation innovation competition professor team international"
+    },
+    {
+      "id": "E2022-B",
+      "year": 2022,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "52. Directions: Write an essay of 160-200 words based on the picture below. In your essay, you should 1) describe the picture briefly, 2) explain its intended meaning, and 3) give your comments. You should write neatly on the ANSWER SHEET. ( 20 points) 公 置 栏 — 二” 公 置 栏 — 二",
+      "topic_zh": "图画作文：两块公告栏一热一冷，众人围观热闹栏而冷落空栏，反思从众与独立判断",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2022-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "crowd choice independence judgment poster conformity围观"
+    },
+    {
+      "id": "E2023-A",
+      "year": 2023,
+      "section": "A",
+      "task_type": "Postgrad1A_Notice",
+      "prompt_text": "Part A 51. Directions: Write a notice to recruit a student for Prof. Smith's research project on campus sports activities. Specify the duties and requirements of the job. Write your answer in about 100 words on the ANSWER SHEET. Do not use your own name in the notice; use \"Li Ming\" instead. (10 points)",
+      "topic_zh": "通知：为史密斯教授校园体育活动研究项目招募学生助理，写明职责与要求",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2023-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "notice assistant research project recruitment responsibility requirement"
+    },
+    {
+      "id": "E2023-B",
+      "year": 2023,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay based on the picture below. In your essay, you should 1) describe the picture briefly, 2) interpret the implied meaning, and 3) give your·comments. Write your answer in I 60- 200 words on the ANSWER SHEET. (20 points) 英语（一）试题.14. (共14页） ,”. (共14页） ，",
+      "topic_zh": "图画作文：赛龙舟及岸上村民赞叹龙舟队壮大，社区凝聚力与传统文化的活态传承",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2023-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "dragon boat community tradition teamwork culture festival"
+    },
+    {
+      "id": "E2024-A",
+      "year": 2024,
+      "section": "A",
+      "task_type": "Postgrad1A_Letter",
+      "prompt_text": "Part A 51. Directions: Read the following email from an international student and write a reply. Dear Li Ming. I've got a class assignment to make an oral report on an ancient Chinese scientist, but I'm not sure how to prepare for it. Can you give me some advice? Thank you for your help. Yours. Paul Write your answer in about 100 words on the ANSWER SHEET. Do not use your own name in the letter. Use“Li Ming”instead. (10 points)",
+      "topic_zh": "回信：就如何准备关于中国古代科学家的口头报告给留学生提建议",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2024-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "oral report scientist ancient suggestion presentation research"
+    },
+    {
+      "id": "E2024-B",
+      "year": 2024,
+      "section": "B",
+      "task_type": "Postgrad1B_Cartoon",
+      "prompt_text": "Part B 52. Directions: Write an essay based on the picture below. In your essay. you should 1) describe the picture and the chart briefly. 2) interpret the implied meaning. and 3) give your comments. Write your answer in 160-200 words on the ANSWER SHEET. (20 points)",
+      "topic_zh": "图画+图表作文：“健身圈”与某市公园数量增长，公共健身设施可及性与健康生活",
+      "prompt_source_url": "https://www.yingyuzhenti.com/papers/2024-english-one/writing",
+      "verified": true,
+      "note": null,
+      "topic_terms_en": "fitness park exercise facility health public sports"
+    }
+  ],
+  "essays": [
+    {
+      "id": "M2005-A-1",
+      "question_id": "E2005-A",
+      "essay_text": "A Letter, to Quit\n\nJun 22, 2005\n\nDear Mr. Wang,\n\nFirst of all, please allow me to express my deep sorry to you for my resignation. I do know that this will bring about much trouble to you so that I write to you for my explanation.\n\nI decided to quit for some reasons as follows. To begin with, the job as an editor for the magazine Designs & Fashions is not suitable to me. What’s more, I am preparing for another degree and I prefer to further my study. Again, I apologize for my resignation to you!\n\nI am looking forward to your early reply.\n\nSincerely yours,\n\nLi Ming",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79921.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2005-B-1",
+      "question_id": "E2005-B",
+      "essay_text": "A Helpless Father\n\nThe picture ironically shows that a pitiable old man in rags is being helplessly kicked off by his three sons and a daughter, who all wear decent clothes. The father’s negligent children are all guarding their home gates lest their old father “roll into” their households. In other words, they four ignore their moral sense of assuming the responsibility for their old father even though they may be all living a satisfying life. That is a painful scene we often encounter in our daily life.\n\nSad to say, the moral decline of the younger generations may be a rather explosive situation in our modern society. People definitely have their living conditions improved by wider and wider margins, as evidenced by the four children’s decent dressing, but their moral sense still remains sadly unchanged or in some cases becomes dramatically downgrading. Most people might have become too much self-centered, and even worse, they discard the tradition of giving respect to the elderly. They no longer care for their elders, let alone their neighbors or the disadvantaged; instead they try every means to avoid responsibility for other citizens. When one cares for others, one might even appear stupid or may even be distrusted.\n\nTherefore, we have to take some useful measures to avoid the scene that is mentioned above. We must launch a variety of campaigns about the return to the good tradition of giving help and love to the elderly. Moreover, we must appeal to our government to establish some relevant laws to punish those who avoid their duties. The last but not the least, our respect for age is an indication of the progress of human society, as imperatives of traditions require. We sincerely wish that the old man could be welcome to any of the four households, elegantly dressed, and a smile on the face.",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79921.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2006-A-1",
+      "question_id": "E2006-A",
+      "essay_text": "Dear Sir or Madam,\n\nAs a college student who is studying and living in a good environment, I wish to contribute to Project Hope by offering financial assistance to a child in a remote area. Having conceived such a plan for a long time, I write this letter to request your help to recommend a proper candidate.\n\nI wonder if it is convenient for you if three things concerning the child are taken into consideration. First, the child should come from Gansu Province, for I intend to help a child from my hometown. Second, it will be better if the child is a primary school student. I hope I will help him/her from the very beginning. In addition, he/she must be willing to return to his hometown to help built it after graduation from university.\n\nMy plan will be carried out as follows. On one hand, I will remit at least 2,000 Yuan in cash every year until he/she finishes his/her education before entering college. On the other hand, I decide to teach the child math and English in person during my summer vacation, which will surely be more beneficial to the child.\n\nYour prompt help would be highly appreciated. And I am looking forward to your reply very soon.\n\nYours sincerely,\n\nLi Ming",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79922.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2006-B-1",
+      "question_id": "E2006-B",
+      "essay_text": "How ironic the two pictures are in describing one of the most widespread social phenomena concerning idol adoration! In the first picture, a young man writes the name of Beckham on his face. In the second picture, another young man spends 300 Yuan in dealing with his hair to make himself look like Beckham.\n\nThe meaning conveyed in the two pictures reveals that in current China some young people are losing themselves. I am greatly shocked by the enthusiasm for this British football superstar shown by these two young men. Frankly speaking, things of this kind really happen among us. Some people, especially college students, do nothing but concentrate on imitating superstars. This does great harm to their study and growth. If we can’t stop the worsening of this tendency, our own culture will be damaged, and we ourselves will be the ultimate victims.\n\nFrom my point of view, a lot of measures should be taken to save our losing culture and re-find ourselves. In fact, some measures have already been taken. In my university, campaigns have been launched to educate people to pay more attention to our traditional culture and read more books instead of focusing on our appearances. As a result, we have witnessed some improvements but still there is a long way to go.",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79922.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2007-A-1",
+      "question_id": "E2007-A",
+      "essay_text": "January 20th, 2007\n\nDear Sir or Madam,\n\nI’m a student in the university and a loyal reader of this library. I’m writing to tell some of my ideas, which I hope to be helpful for you.\n\nI notice that many magazines in our library are out of date. It would be beneficial to us students if they could be updated in time. And I suggest introducing some new journals so as to bring new fresh air to the library. Furthermore, since we have a huge number of books, it is not easy to find the right one easily. However, if we can introduce some new searching means, such as implementing new information management system that would be useful.\n\nThank you for taking time reading this letter and I’m looking forward to seeing some new changes soon.\n\nSincerely Yours,\n\nLi Ming",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79923.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2007-B-1",
+      "question_id": "E2007-B",
+      "essay_text": "As can be seen from the cartoon, different ideas may come from the same thing. In the picture, while trying to catch the upcoming soccer, the goal-keeper says to himself why it is so big. And, the striker simply thinks in a different way, that is why it is so small?\n\nWhat makes such a big contrary on the same tournament at the same moment? It is no doubt that they are facing the very same goal and experiencing the very same moment. However, the subjective views result in different impression on the same object. Many of us may still remember the story of a pony crossing the river, which we learned from the textbook in primary school. The squirrel tells him, the river is deep; and the cow tells him, the river is not deep at all. However, in the end, he tells himself a third answer. Therefore, it is not exaggerating to say that most of us are looking into the world with personal ideas. Subjective mental status may result in a really big difference in personal views, just like the goal-keeper and the striker in the drawing.\n\nA possible solution might be to face any situation as objectively as possible. If we realize this in an objective way, it would be good for us to deal with what we encounter in life, especially when we are in setbacks or facing difficulties.",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79923.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2008-A-1",
+      "question_id": "E2008-A",
+      "essay_text": "Dear Bob,\n\nI am writing the letter to inform you that I wish to extend my sincere apology to you. I am a tenant from China who had been living in your house in Canada for two weeks.\n\nFirst and foremost, I take this opportunity show my heartfelt appreciation to the kind assistance you render me during my stay in Canada. In addition, I borrowed one CD of Beethoven’s symphonies from you in Canada. Unfortunately, when I returned home, I found to my surprise that CD in my personal baggage due to my carelessness.\n\nTo solve the problem, I would like to send this CD to you by Express Mail Service. Once again, please accept my sincere apology for any inconveniences I have caused. I hope the settlement of the matter will meet your wishes.\n\nSincerely yours,\n\nLiming",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79924.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2008-B-1",
+      "question_id": "E2008-B",
+      "essay_text": "What an impressive cartoon it is in describing one of the most wide-spread social phenomena concerning cooperation and communication. As is symbolically illustrated in the cartoon, supporting each other with their powerful hands, two handicapped adolescents are continuing their new journey on the ground. Crutches left behind, they have successfully cracked the hard nut of lameness which might have confused the majority of the disabled. The caption indicates, “You have merely one leg and so do I. Helping each other, we can travel extensively.”\n\nUndoubtedly, we can deduce from the portrayal that the cartoonist is trying to attract our attention to the issue cooperation makes success. According to a survey conducted among a group of people who were in the same college class 10 years ago, those who are ready to give their cooperation to others all become rich or managers of all field, while not a single young man having difficulty in getting along with their classmates becomes an executive or boss. Why those who are excellent in team work tend to be managers or own their own enterprise in their later life? The answer seems self-evident. On the one hand, if you are competent in profession, but have difficulty in getting along with your colleagues and even your boss, you can hardly survive the corporation. On the other hand, your chances of success are much higher with wide circle of friends who are willing to cooperate with you to provide information and resources.\n\nIt is my view that, first of all, we can frequently use the drawings to enlighten the juvenile to learn to cooperate successfully with each other. On the other hand, whatever difficulty or situation we are confronted with, those who have the spirit of cooperation and team work are nearer to success.\n\nJust as John Adams, the second U.S. president quoted from the ancient Greek Aesop’s Fables, “United we stand, divided we fall.”",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79924.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2009-A-1",
+      "question_id": "E2009-A",
+      "essay_text": "Dear Editor:\n\nI am writing this letter to draw your attention to the deteriorating situation of “white pollution” in some regions despite the implementation of restrictions on the use of plastic bags.\n\nIn order to put an effective stop to the wide spread of “white pollution”, I would like to make the following suggestions . Firstly, the price of plastic bags should be further raised; Secondly , special government departments should be established to supervise the making and using of plastic bags to ensure they are used when really needed.\n\nI hope my suggestions would be of help and thank you for your attention.\n\nSincerely Yours\n\nLi Ming",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79925.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2009-B-1",
+      "question_id": "E2009-B",
+      "essay_text": "Vividly depicted in the cartoon is a race of humans on a social network that are isolated in their own little cubicles. They are all sitting in front of their computers, connected to each other through the Internet and their devoted looks and postures showed their addiction to the Internet.\n\nThis cartoon, I believe, intends to draw our attentions to the negative effects the Internet has brought to our daily life as it brings in some benefits, such as easy access to information, instant communication with people from afar and cheap cost of communication. The more people are hooked to the Net, the more isolated they are from the real world. Since people can easily pretend their identities on the Internet, everything online becomes illusive and untrustworthy. The Internet, which was intended to bring people closer to each other, in effect prevents people from making real acquaintances that one can make with a casual exchange of greetings and eye-contact in a face-to-face communication.\n\nSerious consequences, such as fear of real-time interactions, online cheating or blackmailing, may follow if the use of the Internet is not brought under systematic control. I strongly suggest that people only use the Internet for necessary business transactions and personal contacts with those they have already known face to face.",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zuowen/79925.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2010-A-1",
+      "question_id": "E2010-A",
+      "essay_text": "参考范文：\nNotice\n\nVolunteers Wanted\n\nThe Postgraduates’ Association is recruiting volunteers for an international conference on globalization to be held on campus next month. Applicants should be currently enrolled postgraduates with a good command of English, especially listening and speaking. Previous volunteer experience or knowledge of international affairs will be an advantage. Duties include reception, interpretation and logistic support.\n\nPlease send your resume and a recent photo to pga@xxx.edu.cn by May 15. We look forward to your participation.\n\nPostgraduates’ Association",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2010-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2010-B-1",
+      "question_id": "E2010-B",
+      "essay_text": "参考范文：\nThe drawing depicts a boiling hot pot in which a variety of Chinese and Western cultural symbols, such as Buddhism, Confucianism, Peking Opera, Shakespeare and Einstein, are simmering together. A caption beside it reads: “Cultural ‘hot pot’ is both delicious and nutritious.” The image vividly portrays culture as a shared feast.\n\nThe intended meaning is that cultural integration enables different civilizations to complement and nourish one another, rather than replace each other. Just as a hot pot gains its rich flavor from the harmonious blend of diverse ingredients, human society becomes more vibrant when ideas, arts and values are integrated with openness and respect. No single tradition can monopolize the pot; each contributes its unique taste to the common dish.\n\nTherefore, we should absorb foreign cultures with an open mind while safeguarding the roots of our own. Only by blending the best of different traditions can we be nourished by culture and build a more inclusive, harmonious and sustainable world.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2010-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2011-A-1",
+      "question_id": "E2011-A",
+      "essay_text": "参考范文：\nDear Xiaoming,\nI am writing to recommend one of my favorite movies, The Shawshank Redemption, which I believe you will enjoy as much as I do.\nThe film tells a touching story of hope and friendship. The protagonist Andy, wrongly imprisoned, never loses faith and finally escapes after years of planning. What impresses me most is the profound friendship between Andy and Red, as well as the message that hope can set us free even in the darkest moments. The acting is superb and the plot is both gripping and inspiring.\nI am sure this classic will leave a lasting impression on you. Do watch it when you have time!\nYours,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2011-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2011-B-1",
+      "question_id": "E2011-B",
+      "essay_text": "参考范文：\nAs is vividly depicted in the drawing, a tour boat glides through the water, leaving behind a trail of waves, yet the surface is littered with bags, bottles, and other floating waste. The title, “The Leftovers of the Journey,” is ironically apt, for what the boat carries away is not only passengers but also the residue of careless tourism.\n\nThe intended meaning is clear. Traveling is supposed to bring people closer to nature, but when visitors casually discard trash, beautiful scenery is turned into a floating dump. The root of the problem lies in the lack of public morality and environmental awareness. Some tourists regard clean water as a public resource that can be exploited at the expense of ecological protection, assuming that their litter will be removed by others.\n\nTherefore, both institutional measures and personal self-discipline are needed. Authorities should restrict single-use plastics, impose fines on littering, and improve waste sorting and collection. At the same time, tourists should carry their own trash home and respect the places they visit. Only in this way can a journey leave behind memories rather than waste.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2011-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2012-A-1",
+      "question_id": "E2012-A",
+      "essay_text": "参考范文：\nDear friends,\n\nOn behalf of the Students' Union, I am writing to extend our warmest welcome to you as international students joining our university.\n\nTo help you settle into campus life, I would like to offer a few suggestions. First, attend the orientation week and join clubs so that you can make friends and experience Chinese culture. Second, download our campus app to check timetables, canteens and library hours. Finally, feel free to turn to teachers or Chinese classmates whenever you meet difficulties.\n\nWe look forward to seeing you on campus and hope you will enjoy a memorable stay here.\n\nYours sincerely,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2012-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2012-B-1",
+      "question_id": "E2012-B",
+      "essay_text": "参考范文：\nAs is vividly depicted in the drawing, a spilled bottle is placed on the ground. In contrast, two people react to it in completely different ways. One crouches beside it, sighing with a dejected face, “It is all over.” While he only sees the loss, the other reaches out to pick up the remaining contents, smiling and saying, “At least there is still some left.”\n\nThe intended meaning of the picture is that a person’s attitude largely determines his or her perspective and action. Faced with the same setback, the pessimist focuses on what has been lost, which makes him feel helpless, whereas the optimist notices what remains and is therefore motivated to take practical steps. In other words, it is not the accident itself but the difference in mindset that decides whether one gives up or tries to make the best of the situation.\n\nFrom my perspective, instead of complaining about what cannot be changed, we should focus on what can still be done. Optimism does not mean ignoring difficulties; rather, it means directing our attention to possible remedies. Only in this way can we turn a setback into an opportunity for improvement.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2012-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2013-A-1",
+      "question_id": "E2013-A",
+      "essay_text": "参考范文：\nDear Professor Smith,\n\nI am Li Ming from the English Department. On behalf of the Students’ Union, I am writing to invite you to serve as a judge at our upcoming English Speech Contest.\n\nThe contest will take place in the university auditorium on November 20 from 2:00 p.m. to 5:00 p.m. About thirty contestants will deliver speeches on the theme “Youth and Responsibility.” Your professional insight and native-speaker perspective would greatly inspire the participants and ensure a fair evaluation.\n\nWe would be truly honored if you could accept this invitation. Please let me know your availability at your earliest convenience.\n\nYours sincerely,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2013-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2013-B-1",
+      "question_id": "E2013-B",
+      "essay_text": "参考范文：\nIn the drawing, a group of graduates are hesitating at a crossroads after graduation. Four signs point to different paths: employment, entrepreneurship, studying abroad, and postgraduate entrance examination. Their hesitant expressions and wandering gazes reveal their confusion and anxiety. The scene vividly captures the dilemma facing many young people today.\n\nThe intended meaning is clear. When too many options are presented, people may feel more anxious rather than freer. This anxiety often stems from a lack of self-awareness and excessive worry about outcomes. Graduates may be torn between what they want and what others expect, and they fear making the wrong choice.\n\nIn my view, there is no single right path for everyone. What matters is to think carefully about what one truly wants, and then take responsibility for the consequences of one's choice. A practical suggestion is to set a clear personal goal and make a firm decision before acting, because hesitation itself is, in fact, the greatest obstacle.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2013-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2014-A-1",
+      "question_id": "E2014-A",
+      "essay_text": "参考范文：\nDear Mr. President,\n\nI am writing to offer some suggestions on improving students’ physical condition on campus.\n\nMany students sit for long hours and lack regular exercise. I recommend adding more PE classes and making them more varied, such as swimming and ball games. The university could also upgrade sports facilities, extend gym opening hours, and organize weekly sports events or morning runs. A simple health check each term would help students monitor their fitness.\n\nThese measures would greatly benefit students’ health and academic performance. I hope you will consider them.\n\nYours sincerely,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2014-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2014-B-1",
+      "question_id": "E2014-B",
+      "essay_text": "参考范文：\nThe drawing vividly depicts two scenes of “walking hand in hand.” In the first, in the past, a young mother holds her little daughter’s hand while they walk, full of care and trust. In the second, now, the grown daughter gently supports her aging mother, who leans on her for balance. The roles have been reversed, yet the same tenderness remains.\n\nThe intended meaning is that raising children and caring for parents are two sides of one responsibility. Parents give love in the past; in return, children give care in the present. Filial piety is not a slogan, but daily care: helping an elderly parent walk, preparing meals, listening patiently, and accompanying them to appointments.\n\nIn an aging society, families should shoulder this responsibility with warmth, while social elderly-care services provide necessary support. Neither families alone nor institutions alone can fully meet the elderly’s needs. Busyness should not become an excuse for absence. Only when family care and public support work together can the elderly be truly cared for.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2014-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2015-A-1",
+      "question_id": "E2015-A",
+      "essay_text": "参考范文：\nDear Club Members,\n\nI am delighted to host our next club reading session and would like to recommend To Kill a Mockingbird by Harper Lee.\n\nThis classic novel, told through the eyes of young Scout Finch, explores justice, racial prejudice and moral courage in a small Southern town. Its vivid characters, accessible yet powerful language, and timeless themes of empathy and integrity are sure to provoke thoughtful discussion. The story also reminds us why literature matters in understanding society and ourselves.\n\nI believe it will be both enjoyable and enlightening for all of us. Please join me in reading it.\n\nYours sincerely,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2015-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2015-B-1",
+      "question_id": "E2015-B",
+      "essay_text": "参考范文：\nAs is vividly depicted in the picture, several people are sitting around a table at what should be a lively gathering. Instead of chatting with one another, however, they all bury themselves in their smartphones, completely ignoring those around them. The caption “A Gathering in the Age of Mobile Phones” highlights this ironic scene.\n\nThe drawing intends to criticize the alienation caused by excessive mobile-phone use in modern social life. While technology was meant to connect people, it has paradoxically created invisible walls even among friends and family sitting face to face. Real conversation, eye contact and emotional exchange are being replaced by endless scrolling and virtual interaction.\n\nIn my view, we should not let phones dominate our gatherings. Setting phones aside during meals, practicing “phone-free” time and valuing face-to-face communication can restore genuine human connection. Only by using technology mindfully can we enjoy both digital convenience and authentic relationships.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2015-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2016-A-1",
+      "question_id": "E2016-A",
+      "essay_text": "参考范文：\nDear Student,\n\nThank you for your email inquiring about library registration at our university.\n\nTo register, please come to the circulation desk on the first floor of the library with your student ID card and a valid passport. Fill out the application form available there. After verification, a library card will be issued immediately. The whole process takes about ten minutes. Our library is open from 8 a.m. to 10 p.m. on weekdays.\n\nIf you have any further questions, feel free to contact me.\n\nYours sincerely,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2016-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2016-B-1",
+      "question_id": "E2016-B",
+      "essay_text": "参考范文：\nThe two pictures present a striking contrast in family education. In the first one, a father lies on the sofa, absorbed in his mobile phone, while ordering his child to study. In the second, a father sits beside his child, reading a book together with him. The former scene shows empty commands, whereas the latter demonstrates shared effort.\n\nThe contrast reveals a simple truth: children learn more from what they see than from what they are told. When parents demand one standard of behavior but practice another, their words lose authority. A child who watches a parent playing with a phone may naturally imitate the behavior, even if he is asked to study. In this way, double standards make education ineffective.\n\nTherefore, parents should lead by example instead of merely issuing orders. If they want their children to become diligent readers, they should first put down their phones and open a book themselves. Personal demonstration is not only the lowest-cost but also the most effective form of education. By acting as role models, parents can turn daily life into a powerful classroom.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2016-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2017-A-1",
+      "question_id": "E2017-A",
+      "essay_text": "参考范文：\nDear James Cook,\n\nWelcome to our city! As a local student, I would like to recommend two tourist attractions that I believe you will enjoy.\n\nThe first is the Forbidden City, the world’s largest imperial palace complex. Its magnificent architecture and rich historical relics will give you a vivid insight into traditional Chinese culture.\n\nThe second is the Summer Palace. With its beautiful lakes, gardens and pavilions, it offers a peaceful atmosphere perfect for a relaxing walk after your busy academic schedule.\n\nBoth places are conveniently located and well worth a visit. I hope you have a pleasant stay.\n\nYours sincerely,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2017-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2017-B-1",
+      "question_id": "E2017-B",
+      "essay_text": "参考范文：\nThe two cartoons present a striking contrast in attitudes toward books. In the left picture, a man stands proudly before a huge bookcase filled with books, boasting, “I have so many books.” In the right picture, another man holds only a few books but declares, “I will try to finish reading twenty books this year.” The first emphasizes possession, while the second emphasizes actual reading.\n\nThe meaning is clear: collecting books is not the same as absorbing knowledge. Many people mistake ownership for learning, believing that the more books they possess, the more cultured they become. However, books left untouched on shelves cannot digest ideas into wisdom. Treating “having” as “having read” is a kind of self-comfort that gives a false sense of achievement.\n\nIn my view, the value of knowledge lies in digestion and application. Rather than stockpiling books, we should turn pages carefully and finish what we start. Only by reading and using what we learn can books truly enrich our minds.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2017-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2018-A-1",
+      "question_id": "E2018-A",
+      "essay_text": "参考范文：\nDear International Experts,\n\nI am writing on behalf of the university to invite all of you to attend this year’s graduation ceremony.\n\nThe ceremony will be held at 9:00 a.m. on Saturday, June 20, in the Grand Auditorium on the main campus. The program includes the president’s address, the conferral of degrees, and speeches by outstanding graduates. We would be greatly honored if you could join us and, if possible, share a few words of encouragement with the students.\n\nFormal dress is recommended. Kindly confirm your attendance by June 15.\n\nWe look forward to your presence.\n\nYours sincerely,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2018-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2018-B-1",
+      "question_id": "E2018-B",
+      "essay_text": "参考范文：\nAs is vividly shown in the picture, two courses are being selected at the same time. One is packed with new knowledge, innovation and challenges, yet students shy away from it and walk past. The other promises high grades, easy passing and little homework, so it is crowded with eager applicants. The contrast is striking: the demanding course is deserted, while the easy one is packed.\n\nThe phenomenon is easy to understand. It is human nature to avoid difficulty and seek convenience. However, if university life is reduced to chasing grades, students may miss the real training of critical thinking, problem solving and independent learning. A course that is hard but valuable can broaden horizons and build competence, whereas an easy course may only bring temporary satisfaction.\n\nIn my view, course selection is a value judgment rather than a simple comparison of workload. Short-term ease cannot be exchanged for long-term ability. Students should choose courses that challenge them and truly enrich their knowledge, so that their university experience becomes meaningful and useful for future development.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2018-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2019-A-1",
+      "question_id": "E2019-A",
+      "essay_text": "参考范文：\nDear Volunteer,\n\nThank you for inquiring about our university’s “Aiding Rural Primary School” project. The program aims to improve educational resources in underprivileged rural areas by sending volunteers to teach English, donate books and stationery, and organize after-class activities. The next two-week session will take place during the summer vacation, focusing on basic subjects and cultural exchange. International students are warmly welcome. Kindly send us your résumé and available dates so that we can arrange a suitable placement. We look forward to working with you.\n\nYours sincerely,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2019-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2019-B-1",
+      "question_id": "E2019-B",
+      "essay_text": "参考范文：\nThe picture depicts two hikers resting on a mountain path. One, exhausted, says, \"I'm tired. I won't climb any more.\" The other hands him a bottle of water and encourages him, \"Are you also here to climb? Don't give up.\" The contrast between fatigue and encouragement is striking: one person is ready to stop, while the other helps him keep going.\n\nThe implied meaning is that giving up halfway is often not due to a lack of ability, but to a collapse of purpose. When the goal feels too distant, people easily lose confidence. In such moments, a companion's support can significantly change the probability of persistence. A simple bottle of water or a word of encouragement may rekindle determination, turning an impossible climb into a manageable one.\n\nTherefore, instead of merely shouting slogans about willpower, we should break a big goal into smaller, achievable stages. Each short step can rebuild confidence and make the final destination less intimidating. Whether in study, work, or life, we should learn to keep going, especially when others offer a helping hand.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2019-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2020-A-1",
+      "question_id": "E2020-A",
+      "essay_text": "参考范文：\nNOTICE\n\nAn International Students’ Singing Contest\n\nThe Student Union is delighted to inform all international students that a singing contest will be held at 7 p.m. on December 20 in the university auditorium. The event aims to celebrate cultural diversity and provide a stage for you to share your musical talent.\n\nSongs in any language are welcome. Interested students should register at the Student Union office (Room 201, Building A) before December 10. Attractive prizes await the top three winners.\n\nWe look forward to your enthusiastic participation!\n\nThe Student Union",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2020-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2020-B-1",
+      "question_id": "E2020-B",
+      "essay_text": "参考范文：\nThe two pictures present two students facing the same task. In the left one, a student says, “I feel relieved only after I get it done ahead of time.” His desk is tidy, with books neatly arranged and a clear plan on the paper. In the right one, another student thinks, “I will not start until the last moment.” His desk is messy, with papers scattered and a clock showing little time left. The contrast is striking.\n\nThe implied meaning is that different habits lead to different mental states and long-term abilities. Students who put off work carry a continuous psychological burden, because the unfinished task keeps troubling them. By contrast, those who finish early gain a sense of control and can review their work calmly. Over time, such small differences in habits accumulate into a real gap in competence and confidence.\n\nTherefore, instead of relying on willpower alone, we should break tasks into smaller steps and set earlier deadlines for ourselves. By doing so, we can avoid last-minute panic and build a habit of steady progress.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2020-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2021-A-1",
+      "question_id": "E2021-A",
+      "essay_text": "参考范文：\nDear friend,\n\nCongratulations on your graduation! I am delighted to hear that you intend to seek employment in China. Here are some suggestions that may help.\n\nFirst, improve your Mandarin, as it is essential for most positions and daily communication. Second, research popular job platforms such as Zhaopin, 51job and LinkedIn China, and tailor your résumé to Chinese employers’ preferences. Third, consider cities like Shanghai, Beijing or Shenzhen, which offer more opportunities for foreigners, and prepare the necessary work visa documents in advance.\n\nI believe your qualifications will be highly valued here. Feel free to contact me if you need further help.\n\nYours sincerely,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2021-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2021-B-1",
+      "question_id": "E2021-B",
+      "essay_text": "参考范文：\nAs is vividly depicted in the drawing, an elderly man is playing the erhu while a young boy stands beside him. The boy says, “Chinese opera and historical stories are also traditional Chinese culture.” Hearing this, the old man’s face lights up with a warm, satisfied expression. The simple scene conveys a meaningful exchange between generations about cultural heritage.\n\nThe intended meaning is that traditional culture should not remain a static display in museums. Instead, it needs to be passed down from one generation to the next and expressed in contemporary ways. Young people’s interests often become the best carriers for such transmission, because they can make old stories, folk arts, and customs more familiar and attractive in modern life.\n\nTherefore, we should make cultural inheritance come alive rather than reduce it to formal performance. It can enter classrooms, short videos, and real-life settings, where young people can experience, discuss, and create it. Only in this way can traditional culture keep its vitality and be shared by more people.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2021-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2022-A-1",
+      "question_id": "E2022-A",
+      "essay_text": "参考范文：\nDear Professor,\n\nI am Li Ming from the Student Union of XX University. On behalf of our university, I sincerely invite you to organize a team of your students to participate in the International Innovation Contest to be held on our campus from May 10 to 15.\n\nThe contest aims to foster cross-border collaboration and showcase original ideas in science and technology. Your expertise and your students’ outstanding performance would greatly enrich the event. We will provide accommodation, meals and a guided campus tour.\n\nWe would be honored if you could accept this invitation. Please reply at your earliest convenience.\n\nYours sincerely,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2022-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2022-B-1",
+      "question_id": "E2022-B",
+      "essay_text": "参考范文：\nThe picture shows two bulletin boards standing side by side. One is crowded with overlapping notices, while the other remains almost empty, with only a few sheets posted neatly. Several people gather around the crowded board, stretching to read, whereas the empty one is ignored.\n\nThe drawing satirizes our tendency to follow the crowd rather than think independently. People assume that a busy notice board must contain more valuable information, so they flock to it and overlook quieter but equally useful sources. This herd mentality appears in job hunting, online shopping and even academic choices, where popularity is mistaken for quality.\n\nIn my view, we should cultivate independent judgment. Before joining the crowd, we ought to pause, compare options and decide according to our own needs. Only then can we make rational choices instead of being swept along by the majority.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2022-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2023-A-1",
+      "question_id": "E2023-A",
+      "essay_text": "参考范文：\nNOTICE\n\nProfessor Smith’s research project on campus sports activities is recruiting one student assistant.\n\nDuties include designing questionnaires, interviewing students on sports participation, assisting with data collection and analysis, and helping organize related campus events.\n\nApplicants should be undergraduates with a genuine interest in sports, strong communication and teamwork skills, and proficiency in English and office software. A weekly commitment of about 8–10 hours is required.\n\nPlease send your resume and a brief statement of interest to the Student Union office or email liming@xxx.edu by March 20.\n\nLi Ming\nStudent Union\nMarch 10",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2023-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2023-B-1",
+      "question_id": "E2023-B",
+      "essay_text": "参考范文：\nThe picture depicts a lively dragon boat race. A long dragon boat glides across the river, and the villagers row in unison with great effort. The drumbeats echo loudly, while the crowd on the bank cheers enthusiastically. One person exclaims, “How wonderful! Our village’s dragon boat team is becoming bigger and stronger.”\n\nThe scene conveys a deeper meaning than a mere competition. Dragon boat racing is not only a sporting event but also a vivid carrier of community cohesion and traditional culture. The fact that the team is growing larger suggests that more people are willing to join in and pass on the tradition. Such collective participation strengthens mutual trust, shared identity, and a sense of belonging among villagers.\n\nTherefore, traditional festivals should preserve their ritualistic charm while attracting young people to take part. Only by combining cultural heritage with modern vitality can these customs remain lively and meaningful. In this way, the spirit of dragon boat racing will continue to inspire unity and cultural confidence in contemporary society.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2023-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2024-A-1",
+      "question_id": "E2024-A",
+      "essay_text": "参考范文：\nDear Paul,\n\nI'm delighted to offer some advice on your oral report about an ancient Chinese scientist. I recommend Zhang Heng, inventor of the world's first seismograph.\n\nStart by collecting reliable materials from history books or academic websites, focusing on his life, key inventions and lasting influence. Then organize your talk into three parts: a brief introduction, his major achievements, and a short conclusion highlighting his significance. Practice speaking slowly and clearly, and prepare a few simple slides or pictures to make it more engaging.\n\nFeel free to contact me if you need further help.\n\nYours,\nLi Ming",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2024-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2024-B-1",
+      "question_id": "E2024-B",
+      "essay_text": "参考范文：\nAs is vividly shown in the picture, elderly people and children are exercising on community paths and in sports courts, forming a lively “fitness circle” in their neighborhood. The bar chart on the right further reveals that the number of parks in a certain city increased from 406 three years ago to 532 the following year and 670 last year, indicating a steady expansion of public fitness spaces.\n\nThe implied meaning is that the accessibility of facilities directly shapes people’s exercise habits. When parks, walking paths, and sports grounds are within a 15-minute fitness circle, citizens can easily turn their desire to exercise into actual action. In other words, convenient and nearby infrastructure makes healthy living more attainable for ordinary people, especially the elderly and children.\n\nTherefore, while building more facilities is important, continuous operation and maintenance should also be emphasized. Authorities and community managers should avoid leaving equipment idle or grounds neglected, and should regularly repair facilities, organize activities, and improve safety. Only in this way can public spaces truly serve residents’ daily fitness needs.",
+      "source_name": "英语真题网",
+      "source_url": "https://www.yingyuzhenti.com/papers/2024-english-one/writing",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2006-A-2",
+      "question_id": "E2006-A",
+      "essay_text": "To Whom It May Concern,\n\nI am writing this letter to ask if there is a child in need of financial sponsorship through the Project Hope.\n\nI am willing to give financial aid to the children without stable sources of education fees in poverty-stricken area，especially those whose academic performance is excellent. To accomplish my goal, I have already begun to save the necessary financial aid required since last year, and I commit myself to continue. And I would also like to be kept informed of the academic progress of each student.\n\nI hope that my application could get your favorable consideration.\n\nYours sincerely,\n\nLi Ming",
+      "source_name": "新东方在线",
+      "source_url": "https://kaoyan.koolearn.com/20161116/966948_2.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2007-A-2",
+      "question_id": "E2007-A",
+      "essay_text": "To Whom It May Concern,\n\nI am a student in this university who regularly comes to the library to spend my spare time. Generally speaking, the services you offer here are quite good; however, I have some better suggestions for you.\n\nFirstly, it would be greatly appreciated if you could prolong the time for reading, because in the daytime, most of the students are having classes, and they cannot come to the library. Moreover, since some of the books on shelves are out of date, it is advisable for you to provide us with some new books, such as the latest magazines.\n\nI hope that you will find the above suggestions practical.\n\nSincerely yours,\n\nLi Ming",
+      "source_name": "新东方在线",
+      "source_url": "https://kaoyan.koolearn.com/20161116/966949_2.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2007-B-2",
+      "question_id": "E2007-B",
+      "essay_text": "It is symbolically illustrated in the cartoon that a striker is preparing to shoot at the goal defended by a goalkeeper on a football field. In the goalkeeper’s mind, he is so much smaller than he actually is that guarding the goal becomes a mission impossible. On the contrary, the giant guard seems to fill up the whole goal in the attacking player’s mind.\n\nThe purpose of the drawing is to show us that in the face of seemingly insurmountable challenges or predicament, possessing self-confidence is of utmost significance. Regardless of how much success one has had in school or at work, there are bound to be times when he or she will encounter difficulties and problems. It is at these critical times that his self-confidence, towards difficulty and life in general, eventually plays a crucial role in determining whether he can turn failure into victory.\n\nI can think of no better illustration than the following one. Helen Keller was born deaf, dumb and blind, certainly nothing to give her self-confidence. Nevertheless, she went on to conquer her multiple handicaps to finally become a writer and lecturer, to become an inspiration to all. This case effectively clarifies that no matter what tasks we are confronted with, we should never overestimate the difficulties or underestimate our abilities.",
+      "source_name": "中国研究生招生信息网（原载人民网，资料提供：新东方）",
+      "source_url": "https://yz.chsi.com.cn/kyzx/jyxd/200701/20070124/748807.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2008-A-2",
+      "question_id": "E2008-A",
+      "essay_text": "Dear Bob,\n\nI am writing to apologize for bringing back a music CD borrowed from you in Canada. When packing my luggage, I did not notice the CD inserted in a book.\n\nAs I know you may need it, I will send it back to you right away. To solve the problem, I want to FedEx or DHL it to you, which will take about 3-5 days to arrive. Please give me your current mail address and cell phone number. Really sorry again for the inconvenience caused and I hope you are happy with the solution.\n\nLook forward to receive your reply at your earliest convenience.\n\nYours sincerely,\n\nLi Ming",
+      "source_name": "中国研究生招生信息网",
+      "source_url": "https://yz.chsi.com.cn/kyzx/other/200811/20081126/10548711.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2008-B-2",
+      "question_id": "E2008-B",
+      "essay_text": "As is illustrated in the picture, two crippled men bind themselves together, each of who has only one leg left, leaving the crutches behind and supporting each other on a journey. Apparently, this thought-provoking picture aims at communicating this message: facing adversity, people need to be cooperative and act as a team.\n\nThere are several reasons accounting for this. To begin with, everyone may meet with ups and downs in his/her life, and may be confused about what to do. As an individual is always limited in his/her capacity, others’ assistance or cooperation will help him/her out. Most importantly, a team will perform well only if all the members do their utmost and cooperate well. A game is often a game for all but not a game for one. Even the most brilliant football or basketball stars, like Yao Ming and Renaldo , would have to rely on the team, let alone people with difficulties or in hardships.\n\nFrom the discussion above, we can identify the value of teamwork and collective spirits. It is, therefore, sensible that every responsible citizen advocate it and apply it. People are supposed to enhance the awareness of caring for each other especially when they are in trouble. We should remember, “united, we will win; separated, we will fail.” A harmonious relationship between people and a harmonious society of people demand cooperation and teamwork.",
+      "source_name": "中国研究生招生信息网",
+      "source_url": "https://yz.chsi.com.cn/kyzx/other/200811/20081126/10548711.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2010-A-2",
+      "question_id": "E2010-A",
+      "essay_text": "Volunteers Wanted\n\nAn international conference on globalization will be held in the coming winter vacation. This conference will be organized by the Postgraduates’ Association.\n\nAt present we will recruit 10 volunteers to work as assistants for this conference. The applicants are required to speak English fluently. Those who can speak another foreign language such as French or Japanese are preferable. In addition to the language skills, those volunteers are expected to be patient, helpful, open-minded with a loving heart. The volunteers will be provided free three meals a day as well as transportation from and back to the conference site.\n\nThose who are interested in working as volunteers, please send your resume and application letter to the e-mail address XX. The Postgraduates’ Association will contact those chosen candidates for an interview before Febulary, 10th.\n\nWe are sincerely waiting for you to join us!\n\nPostgraduates’ Association",
+      "source_name": "中国研究生招生信息网（来源：腾讯考研）",
+      "source_url": "https://yz.chsi.com.cn/kyzx/en/201001/20100111/61414662.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2010-B-2",
+      "question_id": "E2010-B",
+      "essay_text": "As is vividly depicted in the drawing, in the middle of the cartoon stands a hot pot, containing many Chinese cultural symbols, such as Beijing operas, Daoism, and some foreigh cultural symbols, etc. How impressive the drawing is in describing the common phenomenon that Chinese culture is becoming increasingly integrated into the world. The drawer’s intention seems to be highly self-evident and the meaning causes us to be thought-provoking.\n\nIt holds to be apparent that the cartoon is indicative of a pervasive phenomenon with regard to culture. When it comes to(一谈到) culture，its great impacts and benefits can’t be too estimated. As China opens to the outside world, our traditional culture is embracing the foreign culture, thus making our Chinese culture more diversified, colorful and internationalized just like a melting pot. What the picture conveys goes far beyond this. The fact that people from different countries are attracted to each other, indicating that to some extent different cultures can be accepted，respected，appreciated and shared internationally. In other words，Chinese unique culture can become international through worldwide economic and cultural exchanges. Since the trend of globalization become irresistible, cultural integration can effectively improve mutual understanding and friendship among different countries.\n\nIn my personal sense, Chinese national culture as priceless spiritual treasure should be preserved and cherished. Meanwhile，there are good reasons to embrace foreign cultures on the ground that those ideas from the other cultures can provide a different perspective for us to observe the world in the long run. However，confronted with a different culture，we should be sensible enough to absorb its essence and to resist its dark side. Only in this way can we promote cultural integration and development positively, thus making our motherland dimensional，colorful and vigorous. （303 words）",
+      "source_name": "中国研究生招生信息网（来源：腾讯考研）",
+      "source_url": "https://yz.chsi.com.cn/kyzx/en/201001/20100111/61414662.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2024-A-2",
+      "question_id": "E2024-A",
+      "essay_text": "Dear Paul,\n\nI am extremely delighted to receive your email. As far as I am concerned, you could report on Li Shizhen, a far-reaching figure in the history of Chinese medicine. His contributions to the field are truly remarkable and deserve to be recognized.\n\nI sincerely hope the suggestions above are conducive to your research and writing. If you need any further assistance or have any questions, please do not hesitate to reach out to me.\n\nYours sincerely,  \nLi Ming",
+      "source_name": "新东方考研网",
+      "source_url": "https://kaoyan.xdf.cn/202312/13554776.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2005-A-2",
+      "question_id": "E2005-A",
+      "essay_text": "Dear Mr. Wang,\n\nI am writing to inform you of my intention of withdrawing from my current position in this magazine.\n\nThough having worked here for merely two months, I, unfortunately, find that this job is quite different from my expectation. First of all, I have to say that my salary is far from satisfying, which barely sustains me in this expensive city. Moreover, so far I have never had the responsibility of any challenging task.\n\nI apologize in advance for any inconvenience it might bring to you.\n\nYours truly,\n\nLi Ming",
+      "source_name": "中国研究生招生信息网",
+      "source_url": "https://yz.chsi.com.cn/kyzx/en/200709/20070925/1359491.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2005-B-2",
+      "question_id": "E2005-B",
+      "essay_text": "The picture shows(reveal;conveys the message)that the father is not treated well by his four children.None of his three sons and daughter wants to look after him.his three sons and daughter wants to look after him.What is happening to this father says a lot about the relationship between parents and their grown-up children in China today.\n\nIt is true that some parents in China are not well taken care of.This is，to many people，surprising or even shocking，because there has always been a fine tradition in China in which seniors and parents are respected and well attended to.However，this tradition is nov going，Well attended to.However，this tradition is nov going.Some grown-up children in China today are not paying much attention to their parents.which is a terrible thing.\n\nI am suggesting that parents shoule be well looked after by their children，since all children owe so much to their parents.Parents gave them life ，and brought them up by giving them food，clothes and love.It is only natural that children should care for them and love them in return.\n\nTherefore，Iwoule like to cnclude by saying that children in China should take on the duty to provide housing，food and most of all，love for their parents.The fine tradition of our culture and it should be something that we Chinese people ought to be proud of.",
+      "source_name": "中国研究生招生信息网",
+      "source_url": "https://yz.chsi.com.cn/kyzx/jyxd/200510/20051013/134619.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2009-A-2",
+      "question_id": "E2009-A",
+      "essay_text": "Dear Editors,\n\nI, as your faithful reader, am writing this letter to suggest that plastic bags should be restricted in our daily life. However, to my surprise and sadness, I have found that disposable plastic bags are still widely used in some areas just because people are unwilling to change their old habits, thus causing their surroundings to be even worse.\n\nTo solve this serious problem, I would like to put forward a couple of practical suggestions. Above all, our country should establish a strong agency to limit the production of those bags and monitor the use of them. Furthermore, some other choices should be adovcated to replace plastic bags with paper or bamboo ones. Finally, consumers should pay for the use of plastic bags so as to enhance their consciousness of environmental protection.\n\nI really hope my suggestions would attract your due attention and receive an early reply.\n\nYours Sincerely,\n\nLi Ming",
+      "source_name": "中国研究生招生信息网（来源：搜狐教育）",
+      "source_url": "https://yz.chsi.com.cn/kyzx/other/200901/20090119/16727092.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2009-B-2",
+      "question_id": "E2009-B",
+      "essay_text": "As is vividly depicted in the drawing, in front of computers and in narrow spaces are sitting many people, exchanging their views with each other by surfing the Internet. How impressive the drawing is in describing the people’s addiction to the Internet. The drawer’s intention seems to be highly self-evident and the meaning causes us to be thought-provoking.\n\nIt holds apparent that the cartoon is indicative of a pervasive problem with regard to Internet. When it comes to(一谈到) Internet，its great impacts and benefits can’t be too estimated. It is the Internet that makes our big world become a global village. However, as a growing number of individuals are addicted to (沉溺于) the Internet, they forget doing other important work and are gradually indulged in(沉溺在) the virtual world, unwilling to go into the real society. As a consequence(因此), they close their doors and never go out as soon as they return home from work, reluctant to have any face-to-face connection even with other folks except on line. What’s worse, they become indifferent（漠不关心）to their friends, neighbours, as well as relatives.\n\nThis phenomenon is harmful to us and our community too. As the pressure in life and work increases, we should learn to use proper ways to relieve it. It’s time that we took some measures to improve the situation. People can be organized to hold some activities together to develop some good hobbies. Consequently, we must make full use of Internet to do everything beneficial to make our daily life both joyful and meaningful. （272 words ）",
+      "source_name": "中国研究生招生信息网（来源：搜狐教育）",
+      "source_url": "https://yz.chsi.com.cn/kyzx/other/200901/20090119/16727092.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2011-A-2",
+      "question_id": "E2011-A",
+      "essay_text": "Dear Liu Lei,\n\nI’m writing to tell you about a fantastic movie I have just watched, as we always share the same taste of movies.\n\nThe movie is Avatar, which tells a story of a soldier who, on an alien planet filled with exotic life forms, finds himself torn between two worlds in a fight for the survival of the alien people. Besides the touching and thrilling story, the movie also features brilliant visual effects, thanks to the talented director and advanced computer technology.\n\nSo I recommend it to you as one of the best movies I have ever watched. I’m sure you will love it as much as I do. I’m looking forward to discussing more with you after you watch it.\n\nYours,\n\nLi Ming",
+      "source_name": "新东方考研网",
+      "source_url": "https://kaoyan.xdf.cn/201611/10570921_2.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2011-B-2",
+      "question_id": "E2011-B",
+      "essay_text": "Our surroundings are being polluted fast and man's present efforts can not prevent it. Time is bringing us more people, and more people will bring us more industry, more cars, larger cities and the growing use of man-made materials.\n\nWhat can explain and solve this problem? The fact is that pollution is caused by man -- by his desire for a modern way of life. We make \"increasing industrialization\" our chief aim.So we are often ready to offer everything: clean air, pure water, good food, our health and the future of our children.There is a constant flow of people from the countryside into the cities, eager for the benefits of our modern society. But as our technological achievements have grown in the last twentyyears, pollution has become a serious problem.\n\nIsn't it time we stopped to ask ourselves where we are going-- and why? It makes one think of the story about the airline pilot who told his passengers over the loudspeaker,\"I've some good news and some bad news. The good news is that we're making rapid progress at 530 miles per hour. The bad news is that we're lost and don't know where we're going. \" The sad fact is that this becomes a true story when speaking of our modern society.\n\nIn my opinion, to protect environment, the government must take even more concrete measures. First, it should let people fully realize the importance of environmental protection through education. Second, much more efforts should be made to put the population planning policy into practice, because more people means more people means more pollution. Finally, those who destroy the environment intentionally should be severely punished. We should let them know that destroying environment means destroying mankind themselves.",
+      "source_name": "新东方考研网",
+      "source_url": "https://kaoyan.xdf.cn/201611/10570921.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2012-A-2",
+      "question_id": "E2012-A",
+      "essay_text": "Dear friends,\n\nOn behalf of the Students’ Union, I am writing to express my warmest  welcome to all of you.\n\nSince you will live and study in a totally different environment, I would like to make several practical suggestions with regard to your life in our university. First of all, you’d better learn as much Chinese as possible to get along better with Chinese students and teachers. In addition, it is recommended that you take part in some extracurricular activities so that you can improve your interpersonal skills and expand your horizon. Finally, please relax yourself and feel confident toward your future life.\n\nWe are looking forward to seeing you soon and wish everything goes well.\n\nYours sincerely,\n\nLi Ming",
+      "source_name": "新东方考研网",
+      "source_url": "https://kaoyan.xdf.cn/201611/10570913_2.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2012-B-2",
+      "question_id": "E2012-B",
+      "essay_text": "In the above picture, we can see an interesting scene: a bottle is knocked over with the liquid inside splitting out, and two men respond to it in totally different ways. One is expressing his disappointment for the loss of half of the liquid while the other feels thankful for the remaining half with a smile on his face. Obviously, the drawer wants to tell us that different people may have different outlooks on various difficulties in life.\n\nWhen faced with obstacles in life, the pessimistic person always focuses on the negative side and exaggerates the worst situation, while the optimistic one always look on the bright side of life. The pessimistic person chooses to give up quickly and then broods over their loss or failure, which in turn will throw their life in the vicious circle. On the contrary, the optimistic person, who always bears hope in mind, will never flinch and will summon up courage to find the way to conquer the obstacles. Therefore, the way people perceive difficulties will determine their way to cope with them.\n\nFrom the above discussion, we come to know that if people want to succeed in this highly competitive society, they should try to develop an optimistic perception toward life. Moreover, the government, mass media and schools should take the responsibly to awaken people to the significance of optimism. Only in these ways can people achieve more rapid progress and greater success in their life.",
+      "source_name": "新东方考研网",
+      "source_url": "https://kaoyan.xdf.cn/201611/10570913.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2013-A-2",
+      "question_id": "E2013-A",
+      "essay_text": "Dear professor,\n\nI am the chairman of the Students’ Union of Foreign Language Department in Peking University. We plan to hold an English speech contest and I am writing to ask whether you can honor us to be a judge for the competition.\n\nThe contest will be held in Room 201, Teaching Building No. 3 on next  Sunday, January 12, 2013. It will begin at 6:30 and may last for 3 hours.  Participants are excellent students fluent in spoken English from different majors in our university. Judges to be invited include another three professors and language experts who are very familiar to you.\n\nWe would be greatly honored if you can show your presence and provide us with your valuable comments. Please contact us at 1234567 if you can come.\n\nYours sincerely,\n\nLi Ming",
+      "source_name": "新东方考研网",
+      "source_url": "https://kaoyan.xdf.cn/201611/10571527_2.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2013-B-2",
+      "question_id": "E2013-B",
+      "essay_text": "Recently, there has been a growing concern among the public over the topic of the choice after graduation. As is described in the picture, a group of graduates are facing various roads to go, such as searching for jobs, pursuing further study, going abroad and becoming entrepreneurs. The picture intends to convey us that, as adults, college graduates have to make their own decisions about future life.\n\nAfter graduation, college students should choose future life based on their own realities and dreams. For those, who are eager to become economically independent and to put into practice what they have learned in college, taking a job or doing poineering work may be satisfying and rewarding. Getting established as a bread-winner after graduation is their main desire. By contrast, others who want to take advantage of the favorable conditions in college, however, ought to try to enroll in graduate programs inside or outside. For them, a Master's degree or even a Doctoral degree represents a much more ambitious goal than a bachelor's degree, because they cherish lifetime success and interest more in academic achievements than money.\n\nIt is sensible that we should take a rational attitude towards the decisive choice. For the part of my own, getting a higher degree abroad has long been my dream. I’m a strong believer that one should do more research and learn more while he or she is still young.",
+      "source_name": "新东方考研网",
+      "source_url": "https://kaoyan.xdf.cn/201611/10571527.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2014-A-2",
+      "question_id": "E2014-A",
+      "essay_text": "Dear Mr. President,\n\nIt is my great honor to write to you. As far as I am concerned, we have enough extraordinary lectures and what we need now is physical exercise.\n\nSince most of the time is spent in watching TV and playing computer games, our physical conditions are not good enough. i still have some suggestions for you. To begin with, our university should arrange more PE classes. To continue, we should have a fixed schedule for a certain time of outdoor activity. What is more, teaching faculty should be involved in the same kind of physical exercise.\n\nI hope that our university could take the responsibility for our students’ physical health. I will be highly grateful if you could take my suggestions into account.\n\nYours sincerely,\n\nLi Ming",
+      "source_name": "新东方在线",
+      "source_url": "https://kaoyan.koolearn.com/20161118/967160_2.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2014-B-2",
+      "question_id": "E2014-B",
+      "essay_text": "As is vividly described in the left part of the drawing, thirty years ago, there stood a delicate mother, holding the tiny hand of a lovely girl, who wore a red scarf. On the contrary, the right part of the picture illustrates that with time flying quickly, the little girl, who has already grown up as a gorgeous lady, is supporting her old mother. We are informed: accompanying.\n\nIt is without saying that the old and the young are two indispensable parts in society. On the one hand, what we have and enjoy now was created by our parents in the early days, as the old Chinese saying goes, \"One generation plants tress under whose shade another generation rests\". On the other hand, all of us are supposed to take good care of the youngsters, too. It is children who make us see the future of our state, for they are the future builders of our country.\n\nThe young should consider it a moral obligation respecting and taking care of old parents. Meanwhile, it is also the duty of the parents to protect, educate and look after the youths. Let's bear this in mind and cultivate that virtue together, because only by doing so, can we feel as if we were living in a happy and harmonious family.",
+      "source_name": "新东方在线",
+      "source_url": "https://kaoyan.koolearn.com/20161118/967160.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2015-A-2",
+      "question_id": "E2015-A",
+      "essay_text": "Dear friends，\n\nI am writing to tell you about a fantastic book I have just read, as we always share the same taste of books.\n\nThe book is called Journey to the West, which tells us a story that four monks conquered multiple handicaps to achieve their final destination. Besides the touching and thrilling plot, the book also features humorous languages, thanks to the talented author.\n\nSo I recommend it to all of you as one of the favorite books that I have ever read. I am sure you will love it as much as I do. I am looking forward to discussing more with you after you read it.\n\nYours sincerely,\n\no Li Ming",
+      "source_name": "新东方在线",
+      "source_url": "https://kaoyan.koolearn.com/20161118/967162_2.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2015-B-2",
+      "question_id": "E2015-B",
+      "essay_text": "A group of friends, boys or girls, are having a dinner party while each one of them is checking messages in their mobile phones without saying a word to one another, leaving the dishes untouched.We are informed that this is a gathering in the era of mobile phone.\n\nThe above picture unveils a common social phenomenon and the symbolic meaning of the photo is the effect of the mobile phone on people's way of life. Undoubtedly, the phone provides us with considerable convenience, making many things possible which are beyond our dreams. As a communication tool, the phone makes us closer than ever before by providing immediate communication. Meanwhile, there are negative effects on our personal life. As is shown in the picture, people are imprisoned in their own world! They choose contacting online rather than communicating face to face.\n\nAccordingly, enjoying the convenience provided by the phones, we should bear in mind that human beings are social beings who need real interpersonal interactions! Joint efforts are needed to ensure people to have face-to-face communication! I believe a harmonious relationship between friends is awaiting us if we set aside our mobile phones and enjoy the untouched meal!",
+      "source_name": "新东方在线",
+      "source_url": "https://kaoyan.koolearn.com/20161118/967162.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2016-A-2",
+      "question_id": "E2016-A",
+      "essay_text": "Notice\n\nFor better serving the international students, a notice is released here to provide the necessary information about the library.\n\nThe university library opens at 8 a.m. and closes at 10 p.m. from Monday to Friday, but from 9 a.m. to 9 p.m. on weekends. If you need to borrow books, please follow the following steps. First, bring your student card and register first at the librarian’s office. At most six books can be borrowed once from the library. You should keep in mind the days that you can keep the book(s) you borrow. Three months is the longest period. If you exceed the limited time, some fines should be paid.\n\nIf you have any questions or suggestions about borrowing or returning books, telephone 010-8248119 or send an email to university@163.com. We sincerely hope you all enjoy the study and life in our university.\n\nUniversity Library\n\nDecember 26, 2015",
+      "source_name": "新东方考研网",
+      "source_url": "https://kaoyan.xdf.cn/201611/10571876_2.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2016-B-2",
+      "question_id": "E2016-B",
+      "essay_text": "(When the issue of teaching and learning / education / role model arouses wide concern from the public, can we still stand there, hesitating for what occurs?) As we can see from the depiction, a father, sitting in front of a television which broadcasts some kinds of soap operas, is appreciating nuts and bolts of these invariable plots, without any caring about his kids. Actually, it is a Morning Call to send us a message that we adults always perform something wasting much of precious time, thus spoiling youth as every second elapses.\n\n(But my own worry today is less that of the overwhelming problem of common housewives or househusbands than it is of the slightly more luxurious agony of the decline in time-managing ability even of the educated teenagers.) Several factors could weigh heavily for this degeneration, yet, suspended at the top of the list are the following two aspects. To begin with, habit is habit. We parents are good at giving ourselves sufficient excuses to support what we always do in our daily life. If one example is needed, I could not but mention the following well-known scientist, whose name is Freud, illuminating that a kind of habit, representing a sense of spiritual existence, can never be changed as long as continuing for 47 days, nor is this kind of negative model behaviors. Furthermore, externally, our society is witnessing an overwhelming number of low-level TV programs, ranging from entertaining shows, TV talk shows and TV series to some other inferior products, which differ in forms as well as broadcasting time but never in their contents. Then, the consequence is distinct. It goes with no exaggeration to say that soap opera ruins the concept of \"Like father, like son\".\n\nFortunately, that is not the Day of Judgment. It is, undoubtedly, the very time that we should take some available methods to end up these inappropriate behaviors, including laying down the effective regulations to arrange family time, shaping a moderate education / family outlook and guaranteeing more rational lifestyles.",
+      "source_name": "新东方考研网",
+      "source_url": "https://kaoyan.xdf.cn/201611/10571876.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2017-A-2",
+      "question_id": "E2017-A",
+      "essay_text": "Dear Professor Cook,\n\nI am glad to hear that you have arrived and you are willing to visit China, and I am writing to recommend you tourist attractions of Beijing.\n\nAs the  capital city,Beijing boasts many historical relics, such as the Great Wall, the Forbidden City, Summer Palace and other tourist attractions. And I highly  recommend the Forbidden City which served as the emperors' dwelling and imperial palace of both Ming Dynasty and Qing Dynasty. It is the perfect place where some millions of preserved historical relics have been collected, displayed in a site that has kept its original splendid architecture for the pleasure of millions of tourists visiting the old city every year.\n\nI wish my recommendation is of value to you.\n\nYours sincerely,\n\nLi Ming",
+      "source_name": "新东方考研网",
+      "source_url": "https://kaoyan.xdf.cn/201612/10592307.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2017-B-2",
+      "question_id": "E2017-B",
+      "essay_text": "This set of pictures capture two vivid but quite different scenes.In one picture， a man is lying on the armchair， pointing to the bookshelf full of books in front of him。 He is proudly bragging about the number of his books.By stark contrast， another man is sitting at his desk with a book open and a few books besides him。 He wants to read twenty books this year。 The major theme is humorously reflected in the subtitle： “I have books” and “I read books”。\n\nIn fact， the seemingly simple cartoons subtly disclose a prevailing phenomenon。 Nowadays， fewer people read books and more people have books。 Reading is of utmost importance for one’s life。 Firstly， a good book is our faithful friend。 Reading can increase our contentment when we are cheerful and happy，and can lessen our pain when we are sad or lonely。 Secondly， reading can help people to relax and unwind。 Few of us can travel far from home， but all of us can savor a wide range of experiences through reading。 Besides， reading can also increase our knowledge and skills， broaden our horizons and make us wise。\n\nTo advocate the importance of reading books， the mass media should be held accountable。 They should make relevant public campaign to promote the idea that read more books rather than have books。 As the saying goes， “action speaks louder than words”",
+      "source_name": "中公考研",
+      "source_url": "https://www.offcn.com/kaoyan/2017/0909/94805.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2018-A-2",
+      "question_id": "E2018-A",
+      "essay_text": "Dear Sir or Madam,\n\nI am writing this letter in order to invite you to attend the forthcoming graduation ceremony.\n\nThe ceremony will be hosted in the auditorium on our campus, at 10 o'clock in the morning on next Monday, January 15. It is advisable for you to dress formal. Please let us know your decision as soon as possible so that we could send you further details concerned. Since you are so popular among us that we sincerely hope you could accept this invitation and give the graduates a wonderful memory of our campus.\n\nIf you are available, we request the honor of your company. It will be highly appreciated if you could give us an earliest favorable reply.\n\nYours sincerely,\n\nLi Ming",
+      "source_name": "新东方在线",
+      "source_url": "https://m.koolearn.com/news/20171223/1142483.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2018-B-2",
+      "question_id": "E2018-B",
+      "essay_text": "As is depicted by the picture, a student is selecting courses. He is considering whether to choose the courses which are high scored, easily passed with less homework, or to choose those that contain new knowledge, focus on creating and are difficult to learn. From my perspective, I will choose the latter ones. The reasons are as follows.\n\nThe college students are faced with fierce competition in nowadays. Those courses which are full of advanced knowledge can broaden our horizon and enrich our knowledge. More over, they pay more attention to creativity so that I can be equipped with novel viewpoints in the future when seeking a job, which can help me become more competitive among the peers. Last but not least, to learn those courses which are difficult can give me a sense of accomplishment.\n\nWe young people are the hope of our country, and we must study hard to become the future star of our country!",
+      "source_name": "新东方在线",
+      "source_url": "https://news.koolearn.com/20171223/1142482.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2019-A-2",
+      "question_id": "E2019-A",
+      "essay_text": "Dear Mike,\n\nI am writing this letter on behalf of the “Aiding Rural Primary Schools” project of our university, and I am going to answer all the questions raised by you.\n\nFirst of all, this project is for charity, aiming to help those who are forced to drop school because of poverty. To continue, those primary schools lack of teachers. This means that you are supposed to come and become a teacher of the school. Finally, international volunteer teachers should speak both English and Chinese well so as to teach the students bilingually.\n\nI wonder whether the information I offered is enough for you, please feel free to contact me if you have more questions.\n\nSincerely yours,\n\nLi Ming",
+      "source_name": "启航考研",
+      "source_url": "https://m-jixun.iqihang.com/kyzt/yingyu/yingyu1/20188256.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2019-B-2",
+      "question_id": "E2019-B",
+      "essay_text": "The cartoon provides us with a thought-provoking scene: two men are climbing a hill, but one of them desires to give up due to tiredness, while the other one encourages him to keep going.\n\nUndoubtedly, the cartoonist aims at reminding us of the significance of persistence. At the top of the list, we should attach importance to perseverance mainly due to that it can enable us to ameliorate ourselves so we can be qualified for future career promotion, and be ready for meeting the forthcoming challenges.What’s more, we ought to place a high value on the role played by persistence in personal growth. Put it another way, in this ever-changing world, perseverance is to personal growth what water is to fish. To sum up, if persistence misses our attention in any possible way, we will suffer a great loss beyond imagination.\n\nHence, it is vital for us to derive positive implications from the above cartoon. For one thing, we should frequently use it to enlighten the young. For another, we should cultivate the awareness of teenagers that it is very vital to keep going toward our goals. Only by doing so, can we become winner in the face of difficulties.",
+      "source_name": "新东方在线",
+      "source_url": "https://m.koolearn.com/kaoyan/20190509/1045563.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2020-A-2",
+      "question_id": "E2020-A",
+      "essay_text": "Notice\n\nDec. 21, 2019\n\nIn order to enrich the campus life and provide the colorful life for you, the Students’ Union is preparing the upcoming singing contest, which will be held in the auditorium in our university on the evening of December 31, 2019. Now, the Union is recruiting contestants for this competition.\n\nAnyone who are fond of signing or interested in the competition, please send his or her application to students’ union @sohu.com before next Wednesday. Besides, there are generous awards in gratitude for this activity. Please do not hesitate to contact us if you have any queries concerning the singing contest. Meanwhile, volunteers for this activity are badly needed to assist us in organizing the relevant affairs.\n\nWe are looking forward to your participation.\n\nThe Students’ Union",
+      "source_name": "文都教育（中国教育在线转载）",
+      "source_url": "https://kaoyan.eol.cn/shiti/yingyu/201912/t20191221_1700446.shtml",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2020-B-2",
+      "question_id": "E2020-B",
+      "essay_text": "As is vividly portrayed in the set of cartoons, the drawing on the left depicts a girl keeping her pen moving and saying, \"My heart will rest after I finish my work\". It could be surmised that she has worked for a long time because her notebook is not empty. In contrast, the drawing on the right describes that a boy is resting on a sofa, saying, \"I would not take actions until the very last minute.\"\n\nObviously, the author of these pictures aims to praise the girl and criticize the boy. It must be admitted that taking actions is less comfortable than resting. In effect, however, taking actions early benefits us and delaying always makes things worse. If we start finishing our assignments early, we may finish it early and have much extra time to check it carefully and checking, doubtlessly, means perfecting. However, if we have formed the habit of delaying, and become accustomed to submit our assignments a minute before the deadline, we are likely to have little time to check our work so that there will be a large number of mistakes in our work.\n\nAll in all, we are supposed to form a habit of taking actions early, which is inevitably good for us. Moreover, the mass media shoulder the responsibility of encouraging people, especially college students, to take actions early.",
+      "source_name": "新东方考研网（大连新东方）",
+      "source_url": "https://kaoyan.xdf.cn/202001/11017825.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2021-A-2",
+      "question_id": "E2021-A",
+      "essay_text": "Dear Friend,\n\nI am writing this email to you to make suggestions for your job hunting in China.\n\nFor one thing, it would be greatly appreciated if you could dress formally for the interview because it is beneficial for showing your sincerity and leaving a good impression. For another, it is advisable to display your confidence when answering questions, because employers are more likely to judge your capacity by your external performance.\n\nI sincerely hope that my advice can draw your attention and wish you to find a desirable job.\n\nSincerely yours,\n\nLi Ming",
+      "source_name": "新东方在线",
+      "source_url": "https://kaoyan.koolearn.com/20210623/1455877.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2021-B-2",
+      "question_id": "E2021-B",
+      "essay_text": "As is vividly and clearly depicted in the enlightening cartoon, a boy learning traditional Chinese opera said to his father “Dad, many friends of mine see Chinese opera as boring.” To encourage his son and arouse his enthusiasm in learning, the father responded by saying “But opera is what you are interested in, and that is enough. Right，right?”\n\nUndoubtedly, the drawing is aimed at glorifying the importance of interest. There is no denying that it is interest, rather than others’ views插逗号入that inspires us to make great achievements. On the one hand, interest may not only result in skills and knowledge, but also lead to great inventions and discoveries. To be a successful person in the world, one should develop and insist on his own interest. On the other hand, without interest, the goal we set cannot be reached easily, and the hard nut cannot be cracked. Obviously, if we care about others’ opinions or criticism, and ignore our own interest, we will never taste the fruit of success.\n\nIn view of the description and analysis above, we can arrive at the conclusion that interest is the key to success. A person who is interested in something will devote himself to it, and meanwhile, a big miracle will be made.",
+      "source_name": "新东方考研网（武汉新东方）",
+      "source_url": "https://mtoutiao.xdf.cn/kaoyan/202012/11139907.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2022-A-2",
+      "question_id": "E2022-A",
+      "essay_text": "Dear Professor,\n\nI am a student who is in charge of the Students’ Union. I am writing this email to invite you to organize a team to participate in the international innovation contest held at my university.\n\nThe relevant details are as follows. For one thing, the contest will be held in the gym of my university from March 3 to March 5. For another, it is advisable for you to know that the theme of the contest is “Internet+”. Besides, we will provide free accommodations for your team during the contest.\n\nI sincerely hope that my invitation can draw your attention and I am looking forward to hearing from you soon.\n\nSincerely yours,\n\nLi Ming",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zhenti/314216_17.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2022-B-2",
+      "question_id": "E2022-B",
+      "essay_text": "What comes into view is that in the picture, two girls are looking at the poster for a lecture. If we take a closer look, it can be found that one student says, “It has nothing to do with our major. It is useless for us!” while the other replies, “There are always some benefits.” Obviously, the above picture has shown an implication that great emphasis should be placed on extensive learning.\n\nWhat the cartoonist has conveyed in the picture can be clearly and accurately summarized as the following: the phenomenon will make a huge difference to our lives. The supporting point is that extensive learning can expand the knowledge of students, broaden their horizons, and arouse their enthusiasm for study. Besides, it is not rare to find that extensive learning is helpful to the formation of students’ good character because while learning different knowledge, people are inspired to think about the world and their own lives, gradually recognize themselves, and actively think about their future.\n\nIn summary, it is high time that we took concrete and efficient actions. The mass media, such as television and the Internet, should make every effort to advocate the phenomenon. Only in this way can we make our life more colorful and vigorous.",
+      "source_name": "中公考研",
+      "source_url": "https://wap.kaoyan365.cn/yingyu/zhenti/314216_17.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2023-A-2",
+      "question_id": "E2023-A",
+      "essay_text": "Notice\n\nDecember 20, 2022\n\nThis notice is released on behalf of Professor Smith to recruit a student to work for his research project on campus sports activities.\n\nThe relevant details are as follows. For one thing, the main duties of this job include assisting the professor in carrying out surveys among students, collecting relevant data, and completing research reports. For another, the applicants are requested to have good communication skills and can work well under pressure. Besides, those who have relevant experience of being a research assistant are preferred.\n\nIf you are interested or would like to know more about it, do not hesitate to contact us by email: introduction@126.com.\n\nLi Ming",
+      "source_name": "中公考研（陕西中公教育）",
+      "source_url": "https://sa.offcn.com/html/2022/12/309240.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2023-B-2",
+      "question_id": "E2023-B",
+      "essay_text": "As shown in the cartoon, there are crowds of people watching a dragon boat race on the bridge and along the river, while an elderly woman is saying to her husband joyfully, \"How great it is! Dragon boat racing is increasingly thriving in our village.\" Evidently, the cartoonist intends to convey to readers that it is cultural inheritance that plays an important and positive role in both our personal lives and society.\n\nThis phenomenon is thought-provoking in several ways, but two of them are particularly significant. First and foremost, excellent traditional culture can nourish our souls and promote personal growth and self-fulfillment, thus making life rewarding and meaningful. What’s more, cultural inheritance holds exceptional significance for a nation, as it serves as a crucial cornerstone for shaping national morals, further propelling social stability and sustainable development.\n\nIn brief, cultural inheritance is the catalyst for societal and personal development, from which we all stand to benefit. Therefore, we should actively promote and advocate cultural inheritance. Only by doing so can we develop individual potential, build a harmonious society, and make our world shine with renewed brilliance.",
+      "source_name": "启航考研",
+      "source_url": "https://jixun.iqihang.com/info/yyzd/2026793439.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2024-B-2",
+      "question_id": "E2024-B",
+      "essay_text": "As shown in the left-hand cartoon, there are some people exercising in a newly-built park, which a boy enjoys. Meanwhile, the right-hand bar chart clearly depicts the number of parks in a certain city from 2020 to 2022, which kept increasing. Evidently, the above information reflects that a good environment plays an important and positive role both in our personal life and in society.\n\nThe core reasons for this observed phenomenon can be summarized as follows. To start with, as the conductor orchestrating the symphony of changes, our government has made tremendous efforts to build a sound eco-friendly system and further create a more harmonious connection between human beings and environment. What is more, as we all know, the outbreak of COVID-19 has impacted every aspect of our lives. An increasing number of individuals have changed their behaviors and choices. Considering these factors, the phenomenon depicted is unsurprising.\n\nWhat about the future trends? I am confident that the number of parks will continue increasing in the following decades. Above all, we should actively support and advocate this trend, and take part in the endeavors to protect the environment. Only by doing so can we create a bright future.",
+      "source_name": "启航考研",
+      "source_url": "https://jixun.iqihang.com/info/yyzd/2026800793.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    },
+    {
+      "id": "M2006-B-2",
+      "question_id": "E2006-B",
+      "essay_text": "As is vividly depicted in the photos above, Beckham, the handsome British football superstar, is enjoying a striking popularity among young people. In the first photo, Beckham’s name appears on a young man’s face. The caption indicates that worship for the idol is written on the face. In the second photo, this young man is doing Beckham’s chic hairstyle in a barbershop. We are informed that he is spending 300 yuan imitating his idol’s hairdo. Undoubtedly, the photos have subtly reflected the social phenomenon that idol worship is prevalent among the youth nowadays. Beckham represents the image of sport hero whose handsome appearance and unparalleled football skills are passionately adored by all the sports fans. Likewise, several teenage girls won their fame overnight in The 2005 Super Girl Contest in China, which provoked nationwide noisy debates on the value and harm of admiring these idols. Generally speaking, young people are inclined to adore the people who excel in appearance, intelligence or talent. In my opinion, idol worship, the thought-provoking social phenomenon, is a double-edged sword which can deeply influence the growth of young people. If we simply worship the idols by imitating their hairstyles or pursuing fashions unreasonably, the obsession will certainly waste us a great deal of money or time, endangering the efficiency of our work. On the contrary, we will lead a positive and fruitful life if we endeavor to improve ourselves by bridging the gap between our models and us. Therefore, the latter attitude should be adopted to direct our way of life.",
+      "source_name": "新东方网教育头条",
+      "source_url": "https://mtoutiao.xdf.cn/kaoyan/201611/10570052.html",
+      "band_claim": "参考范文（来源未标档次）",
+      "verified": true
+    }
+  ]
+}

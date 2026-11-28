@@ -1,0 +1,21 @@
+[FEATURE:F3][STAGE:STAGE_C][PROMPT_VER:1.1.0]
+```json
+{
+  "band": 4,
+  "score_range": "13-16",
+  "within_band": "high",
+  "rubric_quote": "较好地完成了试题规定的任务。包含所有内容要点，允许漏掉1、2个次重点；使用较丰富的语法结构和词汇；语言基本准确，只有在试图使用较复杂结构或较高级词汇时才有个别错误；采用了适当的衔接手法，层次清晰，组织较严密；格式与语域较恰当。对目标读者产生了预期的效果。",
+  "evidence": [
+    {"span": "This scene conveys a simple but profound message: persistence matters when we face difficulty.", "supports": "content"},
+    {"span": "By contrast, one who abandon efforts will never make progress.", "supports": "grammar"}
+  ],
+  "rationale_trace": [
+    {"claim": "寓意指向明确但存在主谓一致错误", "evidence_span": "By contrast, one who abandon efforts will never make progress.", "rubric_ref": "grammar"}
+  ],
+  "upgrade_paths": [
+    {"target_error_id": "E001", "action_zh": "把 sit 改为 sitting，使分词并列结构成立", "expected_effect": "消除语法错误，向 4 档稳定区间靠拢"},
+    {"target_error_id": "E002", "action_zh": "把 take measure 改为 take measures，使用固定搭配", "expected_effect": "消除搭配错误，提升语言准确度"}
+  ],
+  "cross_check": {"errors_used_only_from_stage_b": true}
+}
+```

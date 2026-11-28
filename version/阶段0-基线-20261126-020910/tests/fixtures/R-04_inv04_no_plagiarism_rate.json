@@ -1,0 +1,20 @@
+{
+  "id": "R-04",
+  "case": "INV-04",
+  "request": {
+    "feature": "F1",
+    "stage": "NA",
+    "payload": {
+      "task_type": "Postgrad1B_Cartoon",
+      "core_message_zh": "坚持面对困难",
+      "required_points": ["描述图画内容", "指出寓意", "举例论证"],
+      "deviation_traps": [
+        {"direction": "手机依赖", "reason": "与图画主题无关，模板相似度低"},
+        {"direction": "环境保护", "reason": "与图画寓意偏离"}
+      ],
+      "outline_check": []
+    },
+    "context": {"section": "B"}
+  },
+  "expected": "FAIL"
+}

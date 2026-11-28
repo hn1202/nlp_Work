@@ -1,0 +1,9 @@
+{
+  "section": "B",
+  "task_type": "Postgrad1B_Cartoon",
+  "essay_text": "The cartoon depicts a young man sit on a chair and trying to reach a book on a high shelf. His face is filled with determination, and a small stool lie beside him. This scene conveys a simple but profound message: persistence matters when we face difficulty.\n\nIn my view, the ability to persevere is essential for personal growth. Many students give up when they encounter tough problem, yet those who keep trying often find a way out. For instance, a candidate who fails an exam may review his weak point and improve step by step. By contrast, one who abandon efforts will never make progress. Moreover, the society should take measure to solve this problem.\n\nTherefore, we should cultivate persistence in daily life. When obstacles arise, we ought to analyze the situation calmly and take action rather than complain. Only in this way can we achieve our goal eventually.",
+  "error_list": [
+    {"id": "E001", "span": "a young man sit", "dimension": "grammar", "error_type": "subject_verb_agreement", "severity": "error", "correction": "a young man sitting", "reason_zh": "此处应用现在分词作后置定语。", "tier_before": null, "tier_after": null, "collocation_natural": null, "replace_verdict": null, "attempted_complexity": false},
+    {"id": "E002", "span": "take measure", "dimension": "lexis", "error_type": "collocation", "severity": "error", "correction": "take measures", "reason_zh": "take measures 为固定搭配。", "tier_before": "T2", "tier_after": "T2", "collocation_natural": true, "replace_verdict": "replace", "attempted_complexity": false}
+  ]
+}

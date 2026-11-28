@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "tiers": {
+    "T1": "基础核心（高中及以下高频词）",
+    "T2": "大学四级核心",
+    "T3": "六级/考研核心",
+    "T4": "高级学术/低频精准词"
+  },
+  "tier_order": ["T1", "T2", "T3", "T4"],
+  "constraints": [
+    "tier_after MUST NOT 比 tier_before 高 2 级以上（避免堆砌）",
+    "tier_after 提升时 collocation_natural MUST == true，否则 replace_verdict = keep_original",
+    "英语一 5 档要求：T3+ 表达稳定出现，允许 T4 但以搭配自然为前提",
+    "英语一 4 档要求：T2-T3 为主，T4 出现时允许个别不精准",
+    "禁止将已地道的 T2 表达机械升级为 T4"
+  ]
+}

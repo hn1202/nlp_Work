@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0",
+  "imported_at": "2026-11-25",
+  "source": {
+    "type": "user_previous_practice_conversation",
+    "url": "https://chat.deepseek.com/share/l3nhz1f56grkae9phq",
+    "title": "DeepSeek 分享对话：表达纠错、高级句式与英语一大作文表达整理",
+    "note": "内容按对话原文整理，属于练习沉淀，不代表官方评分标准。"
+  },
+  "curation_note": "v1.4.0 按用户要求重构：高级表达按标签聚合，每标签 3—6 条，全部达到 T4（英语一最高档表达要求），部分参照雅思 7+ 表达；原三段式框架已移除，命题规律迁至真题题库页。",
+  "provenance_notes": [
+    "所有表达与纠错均来自用户既往练习对话及其中的框架升级层；是否适用于具体作文须结合语境与搭配自然度判断。",
+    "对话中提到的 2025 年题目不在本项目已核实的 2005—2024 真题库中，仅作为命题趋势参考，不写入真题表。",
+    "对话中关于官方评分的说明与本项目 F7/F8 约束一致：备考机构范文不等于官方标准范文，band_claim 禁止写满分/官方最高档。",
+    "通过『添加标签』由外部模型整理的新表达会标注来源为 llm_generated，需使用者自行核对搭配。"
+  ],
+  "expression_groups": [
+    {
+      "id": "G-TIME",
+      "topic_zh": "时间飞逝",
+      "source": "既往练习对话",
+      "items": [
+        {"en": "With time slipping through our fingers, ...", "zh": "时间从指缝中溜走，……", "level": "T4", "register": "书面", "note": "独立主格作背景状语，放句首须加逗号；对话推荐表达。", "recommended": true},
+        {"en": "As the years roll by, ...", "zh": "随着岁月流逝，……", "level": "T4", "register": "书面", "note": "as 后接完整从句，注意 time/years 与主谓一致。", "recommended": true},
+        {"en": "With the passage of time, ...", "zh": "随着时间的推移，……", "level": "T4", "register": "正式", "note": "考研写作高频正式过渡，搭配稳定。", "recommended": true},
+        {"en": "In the blink of an eye, ...", "zh": "一眨眼之间，……", "level": "T4", "register": "书面", "note": "强调极快，适合描述变化而非漫长过程。", "recommended": true},
+        {"en": "Time slips by unnoticed.", "zh": "时间不知不觉流逝。", "level": "T4", "register": "书面", "note": "拟人化但自然，可替换 Time flies。", "recommended": true},
+        {"en": "The relentless march of time spares no one.", "zh": "时间无情的脚步不放过任何人。", "level": "T4", "register": "书面·雅思 7+", "note": "拟人加名词化，力度强；考试使用前确认语境。", "recommended": false}
+      ]
+    },
+    {
+      "id": "G-DESCRIBE",
+      "topic_zh": "图画图表描述",
+      "source": "既往练习对话·框架升级层",
+      "items": [
+        {"en": "Exhibited in the cartoon is a scene that [完整场景].", "zh": "图画中展现的是……的场景。", "level": "T4", "register": "正式", "note": "倒装描述，比 The picture shows 更正式。", "recommended": true},
+        {"en": "Simple as the drawing is, the symbolic meaning it conveys is profound.", "zh": "图画虽简，寓意深刻。", "level": "T4", "register": "书面", "note": "让步倒装，适合第一段收束。", "recommended": true},
+        {"en": "What is conspicuous is that [关键细节].", "zh": "引人注目的是……", "level": "T4", "register": "书面", "note": "名词性从句强调细节，锚定读图重点。", "recommended": true},
+        {"en": "Depicted in the graph is a striking contrast between A and B.", "zh": "图表呈现出 A 与 B 的鲜明对比。", "level": "T4", "register": "正式", "note": "过去分词前置倒装，适合图表作文首句。", "recommended": true},
+        {"en": "The picture virtually drips with inspiration when it comes to [话题].", "zh": "图画在……话题上几乎带着启示意味。", "level": "T4", "register": "书面·雅思 7+", "note": "比喻化表达，语域偏高，谨慎使用。", "recommended": false}
+      ]
+    },
+    {
+      "id": "G-INTRO",
+      "topic_zh": "现象引入与强调",
+      "source": "既往练习对话·框架升级层",
+      "items": [
+        {"en": "Behind such a phenomenon lies a perception that [核心论点].", "zh": "此类现象背后隐藏着一种看法。", "level": "T4", "register": "正式", "note": "地点状语前置倒装，用于揭示寓意。", "recommended": true},
+        {"en": "It is not too much to say that [关键词] plays an indispensable role in [领域].", "zh": "说……在……中不可或缺并不为过。", "level": "T4", "register": "正式", "note": "双重否定强调；拼不准 indispensable 时改用 important。", "recommended": true},
+        {"en": "Nowhere is this more evident than in [具体领域].", "zh": "这一点在……上体现得最明显。", "level": "T4", "register": "学术·雅思 7+", "note": "否定词前置倒装，强调典型场景。", "recommended": false},
+        {"en": "What matters is not [表层] but [深层].", "zh": "重要的不是……而是……", "level": "T4", "register": "书面", "note": "对比焦点句，适合寓意段开头。", "recommended": true},
+        {"en": "Seldom has a social phenomenon attracted such widespread attention.", "zh": "很少有社会现象引起如此广泛关注。", "level": "T4", "register": "正式·雅思 7+", "note": "否定副词倒装；须与后文具体现象衔接。", "recommended": false}
+      ]
+    },
+    {
+      "id": "G-CAUSE",
+      "topic_zh": "因果论证",
+      "source": "既往练习对话·框架升级层",
+      "items": [
+        {"en": "This can be directly attributed to the fact that [事实], which in turn leads to [结果].", "zh": "这可归因于……，反过来又导致……", "level": "T4", "register": "正式", "note": "因果链加非限制性定语从句，逻辑外显。", "recommended": true},
+        {"en": "The reasons behind this phenomenon are manifold.", "zh": "这一现象背后的原因多样。", "level": "T4", "register": "正式", "note": "总起句，后面须跟分层理由。", "recommended": true},
+        {"en": "Conspicuously, were it not for [关键因素], [主语] would [不良后果].", "zh": "显然，若非……，……将会……", "level": "T4", "register": "书面", "note": "省略 if 的虚拟倒装，注意 would 后动词原形。", "recommended": true},
+        {"en": "A combination of factors contributes to this trend, among which [因素] stands out.", "zh": "多种因素共同促成该趋势，其中……尤为突出。", "level": "T4", "register": "学术·雅思 7+", "note": "介词+which 定语从句，层次清楚。", "recommended": false},
+        {"en": "Rather than [表层原因], the deeper driver lies in [深层原因].", "zh": "深层动因不在……而在……", "level": "T4", "register": "书面", "note": "对比式因果，适合提升论证深度。", "recommended": true}
+      ]
+    },
+    {
+      "id": "G-CONTRAST",
+      "topic_zh": "对比与让步",
+      "source": "既往练习对话·框架升级层",
+      "items": [
+        {"en": "For those who embrace it, [正面结果]; conversely, those who ignore it often end up [反面结果].", "zh": "接受者……；相反，忽视者往往……", "level": "T4", "register": "书面", "note": "正反对照，分号连接两个独立分句。", "recommended": true},
+        {"en": "This trend is a double-edged sword: while it brings [积极面], we must guard against [消极面].", "zh": "该趋势是把双刃剑：带来……的同时须防范……", "level": "T4", "register": "书面", "note": "辩证表达，避免单边论证。", "recommended": true},
+        {"en": "Admittedly, [让步事实]; nevertheless, [核心立场].", "zh": "诚然……；然而……", "level": "T4", "register": "正式", "note": "让步转折，注意分号与副词搭配。", "recommended": true},
+        {"en": "It is one thing to [表层行为], but quite another to [深层要求].", "zh": "做……是一回事，做到……则是另一回事。", "level": "T4", "register": "书面·雅思 7+", "note": "并列对比结构，语感地道。", "recommended": false},
+        {"en": "Far from being [负面判断], it is precisely [正面判断].", "zh": "远非……，恰恰是……", "level": "T4", "register": "学术·雅思 7+", "note": "强对比纠正，须有足够语境支撑。", "recommended": false}
+      ]
+    },
+    {
+      "id": "G-EXAMPLE",
+      "topic_zh": "举例与证据",
+      "source": "既往练习对话·框架升级层",
+      "items": [
+        {"en": "A good case in point is that [具体例子].", "zh": "一个恰当的例子是……", "level": "T4", "register": "书面", "note": "经典例证引导，稳定不易错。", "recommended": true},
+        {"en": "And I can think of no better illustration than the example of [人物/事件].", "zh": "我想不出比……更好的例证。", "level": "T4", "register": "正式", "note": "双重否定式举例，增强说服力。", "recommended": true},
+        {"en": "He chose to persist, just as his mother had done.", "zh": "他选择坚持，正如他母亲曾做过的那样。", "level": "T4", "register": "书面", "note": "just as 后接从句；just like 后接名词或代词。", "recommended": true},
+        {"en": "Take [人物] as an example: [具体行为], and [结果].", "zh": "以……为例：……，于是……", "level": "T4", "register": "书面", "note": "祈使句引入例证；冒号后保持句子完整。", "recommended": true}
+      ]
+    },
+    {
+      "id": "G-ADVICE",
+      "topic_zh": "建议与措施",
+      "source": "既往练习对话·框架升级层",
+      "items": [
+        {"en": "It is advisable that [主语] (should) take immediate action to [目标].", "zh": "建议……立即采取行动。", "level": "T4", "register": "正式", "note": "虚拟语气，should 可省；注意动词原形。", "recommended": true},
+        {"en": "Only by adopting a balanced approach can we harness the benefits of [现象] while mitigating its downsides.", "zh": "只有采取平衡方式，才能趋利避害。", "level": "T4", "register": "书面·雅思 7+", "note": "only+状语前置倒装；harness/mitigate 搭配须熟练。", "recommended": true},
+        {"en": "We would be well advised to [行动] before [问题] gets out of hand.", "zh": "我们最好在……失控前……", "level": "T4", "register": "书面", "note": "固定搭配 would be well advised to，比 should 更自然。", "recommended": true},
+        {"en": "Small as the step may seem, it can set a powerful example for others to follow.", "zh": " steps 虽小，却能为他人树立榜样。", "level": "T4", "register": "书面", "note": "让步倒装；中文提示中的 steps 为占位，写作用 step。", "recommended": false}
+      ]
+    },
+    {
+      "id": "G-CONCLUSION",
+      "topic_zh": "总结与升华",
+      "source": "既往练习对话·框架升级层",
+      "items": [
+        {"en": "From what has been discussed above, we may safely draw the conclusion that [结论].", "zh": "综上，我们可以得出结论……", "level": "T4", "register": "正式", "note": "经典结论句，安全稳定。", "recommended": true},
+        {"en": "Only in this way can we achieve our goal eventually and become better persons.", "zh": "唯其如此，我们才能最终达成目标并成为更好的人。", "level": "T4", "register": "书面", "note": "only+状语倒装；注意 can 后动词原形。", "recommended": true},
+        {"en": "It is not too much to say that [关键词] is exactly what we need to navigate challenges and stay grounded.", "zh": "说……正是我们应对挑战、保持定力所需并不为过。", "level": "T4", "register": "书面·雅思 7+", "note": "强调式升华；stay grounded 为地道搭配。", "recommended": false},
+        {"en": "In a nutshell, only by translating our attitude into a positive one can we redirect our mind.", "zh": "简言之，只有把态度转为积极，才能调整心态。", "level": "T4", "register": "书面", "note": "only by 前置倒装，注意主句倒装语序。", "recommended": true},
+        {"en": "The lesson the picture teaches us extends far beyond [具体场景].", "zh": "图画给我们的启示远超……", "level": "T4", "register": "学术·雅思 7+", "note": "主题升华句，extend far beyond 搭配自然。", "recommended": false},
+        {"en": "Only by doing so can our society be more harmonious, and we, as individuals, embrace a more promising prospect.", "zh": "唯其如此，社会更和谐，个人更有前景。", "level": "T4", "register": "正式·雅思 7+", "note": "长句结篇；prospect 前需冠词 a。", "recommended": false}
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "C01",
+      "original": "with time fleeting",
+      "verdict": "grammatical_but_less_natural",
+      "issues": ["with + 宾语 + 现在分词结构成立，但 fleeting 偏形容词化，语感略生硬。"],
+      "corrected": ["With time flying by, ...", "With time slipping away, ...", "As time flies by, ...", "With the passage of time, ..."],
+      "note_zh": "语法正确，考试写作更推荐后三种自然搭配。"
+    },
+    {
+      "id": "C02",
+      "original": "as time roll by",
+      "verdict": "incorrect",
+      "issues": ["time 是第三人称单数，动词需用 rolls。", "过去时用 rolled，完成时用 has rolled。"],
+      "corrected": ["as time rolls by", "as time rolled by", "as time has rolled by"],
+      "note_zh": "as 后必须接完整从句。"
+    },
+    {
+      "id": "C03",
+      "original": "With time slipping through our fingers, 主句...",
+      "verdict": "correct",
+      "issues": [],
+      "corrected": ["With time slipping through our fingers, we should make every moment count."],
+      "note_zh": "with 复合结构正确；放句首加逗号；with 后不能接完整句子，as 后不能直接接分词。强调已完成可用 with time having slipped through our fingers。"
+    },
+    {
+      "id": "C04",
+      "original": "...just as what her mother done before.",
+      "verdict": "incorrect",
+      "issues": ["just as 与 what 不能这样连用。", "done 是过去分词，不能单独作谓语。", "中文为『他母亲』，应用 his mother。", "before 多余且时态不清。"],
+      "corrected": ["...just as his mother had done.", "...just as his mother did.", "...just as his mother used to do.", "...just as his mother had once done.", "...just like his mother."],
+      "note_zh": "just as 后接从句；just like 后接名词或代词，正式写作中 just like + 从句不推荐。"
+    },
+    {
+      "id": "C05",
+      "original": "He asks his barber to cut his hair into the style of Beckham.",
+      "verdict": "grammatical_but_unnatural",
+      "issues": ["into the style of 搭配生硬。", "the style of Beckham 可能被理解为贝克汉姆的整体风格而非发型。", "若指某一次具体事件，时态宜用 asked。"],
+      "corrected": ["He asks his barber to cut his hair in Beckham's style.", "He asks his barber to give him a Beckham-style haircut.", "He asked his barber to give him a Beckham-style haircut."],
+      "note_zh": "最地道表达为 give him a Beckham-style haircut；保留 cut his hair 时用 in Beckham's style。"
+    }
+  ],
+  "topic_trend_from_dialogue": [
+    {"year": 2015, "topic_zh": "手机与聚餐 / 科技依赖", "source_name": "新东方在线（对话提及）", "in_verified_bank": true},
+    {"year": 2016, "topic_zh": "父与子 / 以身作则", "source_name": "新东方（对话提及）", "in_verified_bank": true},
+    {"year": 2017, "topic_zh": "读书习惯 / 阅读的重要性", "source_name": "新东方（对话提及）", "in_verified_bank": true},
+    {"year": 2018, "topic_zh": "选课纠结 / 创新精神", "source_name": "新东方、文都教育（对话提及）", "in_verified_bank": true},
+    {"year": 2019, "topic_zh": "两人爬山 / 坚持", "source_name": "新东方（对话提及）", "in_verified_bank": true},
+    {"year": 2020, "topic_zh": "两幅图对比 / 时间管理习惯", "source_name": "文都教育（对话提及）", "in_verified_bank": true},
+    {"year": 2021, "topic_zh": "男孩坚持京剧爱好 / 坚持自我", "source_name": "新东方（对话提及）", "in_verified_bank": true},
+    {"year": 2022, "topic_zh": "校园讲座 / 广泛学习", "source_name": "中公考研（对话提及）", "in_verified_bank": true},
+    {"year": 2023, "topic_zh": "龙舟赛 / 传统文化传承", "source_name": "新东方在线（对话提及）", "in_verified_bank": true},
+    {"year": 2024, "topic_zh": "公园数量变化（图画+图表）", "source_name": "启航考研（对话提及）", "in_verified_bank": true},
+    {"year": 2025, "topic_zh": "居民耐用消费品拥有量变化", "source_name": "启航考研（对话提及）", "in_verified_bank": false}
+  ],
+  "official_note_zh": "对话中说明：官方只公布试题与评分参考，作文不提供可背诵的标准范文；机构或教辅范文代表对高分标准的理解，不代表阅卷组认定的官方满分答案。本项目所有范文均标注为『参考范文（来源未标档次）』。"
+}

@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "note": "error_type 规范枚举 + 别名映射（R0 基线冻结）。canonical 为规范类型名，skill 为一级能力，zh 为中文名，aliases 为本地规则与模型自由输出的原始标识（raw_error_type）。程序按 aliases 反查 canonical；未命中时保留 raw_error_type 并归入未知类。",
+  "skills": {
+    "grammar": "语法",
+    "lexis": "词汇",
+    "syntax": "句法",
+    "cohesion": "衔接",
+    "content": "内容",
+    "task": "任务回应"
+  },
+  "error_types": [
+    {
+      "canonical": "subject_verb_agreement",
+      "skill": "grammar",
+      "zh": "主谓一致",
+      "aliases": [
+        "subject_verb_agreement"
+      ]
+    },
+    {
+      "canonical": "article",
+      "skill": "grammar",
+      "zh": "冠词误用",
+      "aliases": [
+        "article",
+        "article_error"
+      ]
+    },
+    {
+      "canonical": "tense",
+      "skill": "grammar",
+      "zh": "时态错误",
+      "aliases": [
+        "tense",
+        "tense_consistency"
+      ]
+    },
+    {
+      "canonical": "preposition",
+      "skill": "grammar",
+      "zh": "介词误用",
+      "aliases": [
+        "preposition"
+      ]
+    },
+    {
+      "canonical": "spelling",
+      "skill": "grammar",
+      "zh": "拼写错误",
+      "aliases": [
+        "spelling",
+        "spelling_variant",
+        "modal_verb_spelling"
+      ]
+    },
+    {
+      "canonical": "verb_form",
+      "skill": "grammar",
+      "zh": "动词形式",
+      "aliases": [
+        "verb_form"
+      ]
+    },
+    {
+      "canonical": "noun_number",
+      "skill": "grammar",
+      "zh": "名词单复数",
+      "aliases": [
+        "noun_number"
+      ]
+    },
+    {
+      "canonical": "pronoun",
+      "skill": "grammar",
+      "zh": "代词指代",
+      "aliases": [
+        "pronoun",
+        "pronoun_reference"
+      ]
+    },
+    {
+      "canonical": "run_on",
+      "skill": "grammar",
+      "zh": "连写句",
+      "aliases": [
+        "run_on",
+        "run_on_sentence"
+      ]
+    },
+    {
+      "canonical": "fragment",
+      "skill": "grammar",
+      "zh": "残缺句",
+      "aliases": [
+        "fragment",
+        "sentence_fragment"
+      ]
+    },
+    {
+      "canonical": "structure_mix",
+      "skill": "syntax",
+      "zh": "结构混杂",
+      "aliases": [
+        "structure_mix"
+      ]
+    },
+    {
+      "canonical": "with_complex_structure",
+      "skill": "syntax",
+      "zh": "with 复合结构",
+      "aliases": [
+        "with_complex_structure"
+      ]
+    },
+    {
+      "canonical": "as_clause_structure",
+      "skill": "syntax",
+      "zh": "as 从句结构",
+      "aliases": [
+        "as_clause_structure"
+      ]
+    },
+    {
+      "canonical": "dangling_participle",
+      "skill": "syntax",
+      "zh": "悬垂分词",
+      "aliases": [
+        "dangling_participle",
+        "dangling_modifier"
+      ]
+    },
+    {
+      "canonical": "relative_clause",
+      "skill": "syntax",
+      "zh": "定语从句",
+      "aliases": [
+        "relative_clause",
+        "relative_clause_ambiguity",
+        "relative_clause_redundancy"
+      ]
+    },
+    {
+      "canonical": "concessive_clause",
+      "skill": "syntax",
+      "zh": "让步从句",
+      "aliases": [
+        "concessive_clause",
+        "concessive_clause_awkward",
+        "inverted_concession_clause"
+      ]
+    },
+    {
+      "canonical": "existential_there_be",
+      "skill": "syntax",
+      "zh": "there be 句型",
+      "aliases": [
+        "existential_there_be"
+      ]
+    },
+    {
+      "canonical": "parallel_structure",
+      "skill": "syntax",
+      "zh": "平行结构",
+      "aliases": [
+        "parallel_structure",
+        "parallelism",
+        "comparison_parallelism"
+      ]
+    },
+    {
+      "canonical": "structure_monotony",
+      "skill": "syntax",
+      "zh": "结构单调",
+      "aliases": [
+        "structure_monotony"
+      ]
+    },
+    {
+      "canonical": "sentence_pattern",
+      "skill": "syntax",
+      "zh": "句式单一",
+      "aliases": [
+        "sentence_pattern"
+      ]
+    },
+    {
+      "canonical": "collocation",
+      "skill": "lexis",
+      "zh": "搭配不当",
+      "aliases": [
+        "collocation",
+        "preposition_collocation",
+        "collocation_error"
+      ]
+    },
+    {
+      "canonical": "redundancy",
+      "skill": "lexis",
+      "zh": "冗余重复",
+      "aliases": [
+        "redundancy",
+        "basic_repetition",
+        "redundant_intensifier"
+      ]
+    },
+    {
+      "canonical": "word_class",
+      "skill": "lexis",
+      "zh": "词性/可数性",
+      "aliases": [
+        "word_class"
+      ]
+    },
+    {
+      "canonical": "chinglish",
+      "skill": "lexis",
+      "zh": "中式表达",
+      "aliases": [
+        "chinglish"
+      ]
+    },
+    {
+      "canonical": "register",
+      "skill": "lexis",
+      "zh": "语体不当",
+      "aliases": [
+        "register",
+        "register_spelling",
+        "connective_register"
+      ]
+    },
+    {
+      "canonical": "word_choice",
+      "skill": "lexis",
+      "zh": "用词不当",
+      "aliases": [
+        "word_choice",
+        "vague_word"
+      ]
+    },
+    {
+      "canonical": "transition_missing",
+      "skill": "cohesion",
+      "zh": "衔接缺失",
+      "aliases": [
+        "transition_missing"
+      ]
+    },
+    {
+      "canonical": "transition_misuse",
+      "skill": "cohesion",
+      "zh": "衔接误用",
+      "aliases": [
+        "transition_misuse",
+        "transition_error"
+      ]
+    },
+    {
+      "canonical": "off_topic",
+      "skill": "content",
+      "zh": "偏题/跑题",
+      "aliases": [
+        "off_topic",
+        "relevance"
+      ]
+    },
+    {
+      "canonical": "content_point_missing",
+      "skill": "content",
+      "zh": "要点缺失",
+      "aliases": [
+        "content_point_missing",
+        "content_missing"
+      ]
+    },
+    {
+      "canonical": "logic",
+      "skill": "content",
+      "zh": "逻辑问题",
+      "aliases": [
+        "logic",
+        "logic_flow"
+      ]
+    },
+    {
+      "canonical": "task_requirement_mismatch",
+      "skill": "task",
+      "zh": "任务要求不符",
+      "aliases": [
+        "task_requirement_mismatch",
+        "topic_sentence_generic",
+        "task_response"
+      ]
+    }
+  ],
+  "alias_map": {
+    "subject_verb_agreement": "subject_verb_agreement",
+    "article": "article",
+    "article_error": "article",
+    "tense": "tense",
+    "tense_consistency": "tense",
+    "preposition": "preposition",
+    "spelling": "spelling",
+    "spelling_variant": "spelling",
+    "verb_form": "verb_form",
+    "noun_number": "noun_number",
+    "pronoun": "pronoun",
+    "pronoun_reference": "pronoun",
+    "run_on": "run_on",
+    "run_on_sentence": "run_on",
+    "fragment": "fragment",
+    "sentence_fragment": "fragment",
+    "structure_mix": "structure_mix",
+    "with_complex_structure": "with_complex_structure",
+    "as_clause_structure": "as_clause_structure",
+    "dangling_participle": "dangling_participle",
+    "dangling_modifier": "dangling_participle",
+    "relative_clause": "relative_clause",
+    "relative_clause_ambiguity": "relative_clause",
+    "relative_clause_redundancy": "relative_clause",
+    "concessive_clause": "concessive_clause",
+    "concessive_clause_awkward": "concessive_clause",
+    "inverted_concession_clause": "concessive_clause",
+    "existential_there_be": "existential_there_be",
+    "parallel_structure": "parallel_structure",
+    "parallelism": "parallel_structure",
+    "comparison_parallelism": "parallel_structure",
+    "structure_monotony": "structure_monotony",
+    "sentence_pattern": "sentence_pattern",
+    "collocation": "collocation",
+    "preposition_collocation": "collocation",
+    "collocation_error": "collocation",
+    "redundancy": "redundancy",
+    "basic_repetition": "redundancy",
+    "redundant_intensifier": "redundancy",
+    "word_class": "word_class",
+    "chinglish": "chinglish",
+    "register": "register",
+    "register_spelling": "register",
+    "connective_register": "register",
+    "word_choice": "word_choice",
+    "vague_word": "word_choice",
+    "transition_missing": "transition_missing",
+    "transition_misuse": "transition_misuse",
+    "transition_error": "transition_misuse",
+    "off_topic": "off_topic",
+    "relevance": "off_topic",
+    "content_point_missing": "content_point_missing",
+    "content_missing": "content_point_missing",
+    "logic": "logic",
+    "logic_flow": "logic",
+    "task_requirement_mismatch": "task_requirement_mismatch",
+    "topic_sentence_generic": "task_requirement_mismatch",
+    "task_response": "task_requirement_mismatch",
+    "modal_verb_spelling": "spelling"
+  }
+}
