@@ -552,6 +552,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); box-sh
 .verdict-unit { font-size: 18px; font-weight: 600; color: var(--muted); margin-left: 6px; }
 .verdict-insight { margin: 10px 0 0; font-size: var(--fs-sub); color: var(--ink); line-height: 1.6; }
 .verdict-radar { flex: 0 0 auto; }
+.verdict-priority { margin-top: 12px; }
+.verdict-priority-title { font-size: var(--fs-aux); font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.verdict-priority-item { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; cursor: pointer; font-size: var(--fs-sub); }
+.verdict-priority-item:hover .span { background: var(--primary-soft); }
 
 /* 智能洞察卡（洞察优先：你最该改什么 + 为什么 + 怎么练） */
 .insight-card {

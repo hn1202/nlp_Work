@@ -618,11 +618,19 @@ $('c-run').onclick = async () => {
       const insight = sortedDims[0].n > 0
         ? `主要问题集中在「${DIM_ZH[sortedDims[0].d]}」${sortedDims[1].n > 0 ? `，其次「${DIM_ZH[sortedDims[1].d]}」` : ''}。`
         : '本次未发现明显问题，整体较稳定。';
+      const priorityErrors = errs.filter(e => e.severity === 'error');
+      const priority = (priorityErrors.length ? priorityErrors : errs).slice(0, 3);
       html += `<div class="verdict-card motion-enter">
         <div class="verdict-main">
           <div class="verdict-band">${s.C.band}<span class="verdict-unit">档</span></div>
           <div class="muted small">${esc(s.C.score_range)} · ${esc(s.C.within_band)}</div>
           <p class="verdict-insight">${esc(insight)}</p>
+          ${priority.length ? `<div class="verdict-priority">
+            <div class="verdict-priority-title">优先改错</div>
+            ${priority.map(e => `<div class="verdict-priority-item" data-locate="${esc(e.span)}" role="button" tabindex="0" title="点击定位到原文">
+              <span class="span">${esc(e.span)}</span><span class="muted small"> → ${esc(e.correction)}</span>
+            </div>`).join('')}
+          </div>` : ''}
         </div>
         <div class="verdict-radar">${radar(DIMS.map(d => DIM_ZH[d]), DIMS.map(d => dimCount[d]), {size: 190})}</div>
       </div>`;
