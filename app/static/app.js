@@ -744,11 +744,19 @@ async function renderDeconstruct() {
 
 function renderDeconstructHtml(d) {
   const roleZh = {opening: '开头', body: '主体', closing: '结尾'};
-  return `<div class="card"><div class="card-head"><h3>范文拆解</h3><span class="badge">${esc(d.essay_id)}</span></div>
-    ${d.paragraphs.map(p => `<div class="section-title">第 ${p.index} 段 · ${roleZh[p.role] || p.role}</div>
+  const review = d.review || {};
+  const highlights = review.highlights || [];
+  return `<div class="card"><div class="card-head"><h3>范文拆解</h3><span class="badge">${esc(d.essay_id)} · ${esc(review.engine || 'local-rule')}</span></div>
+    ${review.structure_zh ? `<div class="analyze-strip" style="margin-bottom:14px"><div class="analyze-body">
+      <div class="insight-title">结构点评</div><div class="muted small">${esc(review.structure_zh)}</div></div></div>` : ''}
+    ${highlights.length ? `<div class="section-title">亮点表达（可迁移）</div>${highlights.map(h => `<div class="err"><span class="span" style="background:var(--good-bg);color:var(--good)">${esc(h.span)}</span> <span class="tag">${esc(h.label || '')}</span><div class="reason">${esc(h.reason_zh || '')}</div></div>`).join('')}` : ''}
+    <div class="section-title">段落结构（功能 · 衔接）</div>
+    ${d.paragraphs.map(p => `<div class="section-title">第 ${p.index} 段 · ${roleZh[p.role] || p.role}${p.sentences.length ? ` · ${p.sentences.length} 句` : ''}</div>
       ${p.sentences.map(s => `<div class="err"><div>${esc(s.text)}</div>
         <div class="reason">${s.features.length ? '功能：' + s.features.map(esc).join(' · ') : ''}${s.cohesive.length ? ' ｜ 衔接：' + s.cohesive.map(esc).join(' · ') : ''}</div>
       </div>`).join('')}`).join('')}
+    ${review.learnable_zh ? `<div class="section-title">可迁移写法</div><div class="insight-plan">${esc(review.learnable_zh)}</div>` : ''}
+    ${review.note_zh ? `<p class="muted small">${esc(review.note_zh)}</p>` : ''}
     <div class="notice">范文仅供拆解学习，不可整篇套用。</div></div>`;
 }
 function renderComparePara(d) {
@@ -1296,28 +1304,28 @@ $('sp-clear').onclick = spClearFilters;
 function renderTags() {
   const allGroups = knowledge.expression_groups || [];
   const q = ($('expr-search') && $('expr-search').value || '').trim().toLowerCase();
-  const groups = q ? allGroups.filter(g => (g.topic_zh || '').toLowerCase().includes(q)) : allGroups;
-  // v1.9.0：按大作文 / 小作文 / 我的标签 三区展示；scope 由 expression_notes schema 3.0 提供
-  const parts = { B: [], A: [], mine: [] };
-  groups.forEach((g, i) => {
-    if (g.scope === 'B') parts.B.push([g, i]);
-    else if (g.scope === 'A') parts.A.push([g, i]);
-    else parts.mine.push([g, i]);
-  });
-  const block = (title, note, list) => list.length ? `<div class="expr-scope">
-    <div class="expr-scope-h"><b>${title}</b><span class="muted small">${note}</span></div>
-    <div class="tag-cloud">${list.map(([g, i]) => {
-      const c = TAG_COLORS[i % TAG_COLORS.length];
-      return `<button class="expr-tag" data-group="${i}" style="--tag-color:${c[0]};--tag-soft:${c[1]}">
-        <b>${esc(g.topic_zh)}</b><small>${g.llm_generated ? '模型整理' : (g.source && g.source.indexOf('项目补充') === 0 ? '项目整理' : '对话沉淀')}</small><br>
-        <span class="expr-count">${(g.items || []).length} 条 · T4</span></button>`;
-    }).join('')}</div></div>` : '';
-  const html = block('大作文表达', '图画图表 · 论证 · 建议升华', parts.B)
-    + block('小作文表达', '各类信件与通知', parts.A)
-    + block('我的标签', '模型整理生成', parts.mine);
-  $('expr-tags').innerHTML = html || '<p class="muted">暂无标签，可点「添加标签」由模型整理。</p>';
-  document.querySelectorAll('#expr-tags .expr-tag').forEach(el => el.onclick = () => openExprModal(groups[Number(el.dataset.group)]));
+  const filtered = q ? allGroups.filter(g => (g.topic_zh || '').toLowerCase().includes(q)) : allGroups;
+  const indexOf = (g) => allGroups.indexOf(g);
+  const renderBlock = (list) => list.length ? `<div class="tag-cloud">${list.map(g => {
+    const i = indexOf(g);
+    const c = TAG_COLORS[i % TAG_COLORS.length];
+    return `<button class="expr-tag" data-group="${i}" style="--tag-color:${c[0]};--tag-soft:${c[1]}">
+      <b>${esc(g.topic_zh)}</b><small>${g.llm_generated ? '模型整理' : (g.source && g.source.indexOf('项目补充') === 0 ? '项目整理' : '对话沉淀')}</small><br>
+      <span class="expr-count">${(g.items || []).length} 条 · T4</span></button>`;
+  }).join('')}</div>` : '<p class="muted">暂无标签，可点「添加标签」由模型整理。</p>';
+  const elBig = $('expr-tags-big'); if (elBig) elBig.innerHTML = renderBlock(filtered.filter(g => g.scope === 'B'));
+  const elSmall = $('expr-tags-small'); if (elSmall) elSmall.innerHTML = renderBlock(filtered.filter(g => g.scope === 'A'));
+  document.querySelectorAll('#expr-big .expr-tag, #expr-small .expr-tag').forEach(el => el.onclick = () => openExprModal(allGroups[Number(el.dataset.group)]));
 }
+document.querySelectorAll('#expr-segnav .seg-btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#expr-segnav .seg-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const v = b.dataset.esub;
+  $('expr-big').classList.toggle('hidden', v !== 'big');
+  $('expr-small').classList.toggle('hidden', v !== 'small');
+  $('expr-sentences').classList.toggle('hidden', v !== 'sentences');
+  if (v === 'sentences') { spRenderNav(); renderSentencePatterns(); }
+});
 function openExprModal(g) {
   if (!g) return;
   openModal('高级表达 · ' + g.topic_zh, `<div class="tagrow"><span class="tag">${(g.items || []).length} 条</span><span class="tag">${esc(g.source || (g.llm_generated ? 'llm_generated' : '项目标签库'))}</span><button class="btn ghost small" id="expr-recite-toggle">背诵卡：隐藏英文</button></div>
