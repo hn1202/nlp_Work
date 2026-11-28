@@ -843,13 +843,14 @@ async function loadWeakness() {
   const top = (d.summary.top_weaknesses || [])[0];
   // 核心结论（固定可见）
   $('weak-verdict').innerHTML = top
-    ? `<div class="insight-card" style="margin:0">
-        <div class="insight-icon">${icon('target', 24)}</div>
-        <div class="insight-body">
-          <div class="insight-title">最该改进：${esc(zh(top.error_type))}</div>
+    ? `<div class="weak-verdict-strip">
+        <div class="weak-verdict-icon">${icon('target', 26)}</div>
+        <div class="weak-verdict-body">
+          <div class="weak-verdict-title">最该改进：<b>${esc(zh(top.error_type))}</b></div>
           <div class="muted small">${esc(top.advice_zh)}</div>
         </div>
-      </div>${d.summary.summary_zh ? `<p class="muted small" style="margin:12px 0 0">${esc(d.summary.summary_zh)}</p>` : ''}`
+        ${(d.summary.top_weaknesses || []).length ? `<div class="weak-verdict-tags">${d.summary.top_weaknesses.slice(0, 3).map(w => `<span class="badge">${esc(zh(w.error_type))}</span>`).join('')}</div>` : ''}
+      </div>${d.summary.summary_zh ? `<p class="muted small" style="margin:10px 0 0">${esc(d.summary.summary_zh)}</p>` : ''}`
     : '<div class="empty-state"><div class="e-icon">🌱</div>还没有批改记录，弱项会在批改后自动归纳。</div>';
   // 错误频次视图（每个规范类型一条，含原始类型）
   $('weak-ranking').innerHTML = ranking.length
