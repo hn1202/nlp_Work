@@ -635,7 +635,14 @@ $('c-run').onclick = async () => {
             </div>`).join('')}
           </div>` : ''}
         </div>
-        <div class="verdict-radar">${radar(DIMS.map(d => DIM_ZH[d]), DIMS.map(d => dimCount[d]), {size: 190})}</div>
+        <div class="verdict-radar">
+          ${radar(DIMS.map(d => DIM_ZH[d]), DIMS.map(d => dimCount[d]), {size: 190})}
+          <div class="verdict-dims">${DIMS.map(d => `<div class="dim-row">
+            <span class="dim-dot ${dimCount[d] === 0 ? 'ok' : dimCount[d] <= 2 ? 'warn' : 'bad'}"></span>
+            <span class="dim-name">${DIM_ZH[d]}</span>
+            <span class="muted small">${dimCount[d]} 处</span>
+          </div>`).join('')}</div>
+        </div>
       </div>`;
       html += `<div class="stage"><h4>逐条错误与建议（${errs.length} 条错误/建议 · ${hi.length} 处亮点）</h4>
         <div class="section-title">原文标注（按问题类型分色）</div>
@@ -1931,7 +1938,7 @@ const SEASONS = {
   spring: {zh: '春 · 花间清晨', desc: '清新轻盈，嫩绿与柔粉'},
   summer: {zh: '夏 · 海岸日光', desc: '明亮清爽，海蓝与青绿'},
   autumn: {zh: '秋 · 暖金书页', desc: '沉静温暖，琥珀与米色'},
-  winter: {zh: '冬 · 雪境静谧', desc: '纯净安静，冰蓝与银灰'},
+  winter: {zh: '冬 · 风雪主题', desc: '沉浸专注，冰川蓝与极光青'},
 };
 function currentSeasonByDate(d = new Date()) {
   const m = d.getMonth() + 1; // 1—12
@@ -1946,12 +1953,13 @@ const ThemeManager = {
   resolved() {
     const q = new URLSearchParams(location.search).get('season'); // 会话级预览 ?season=spring
     if (q && SEASONS[q]) return q;
-    return (this.mode() === 'manual' && this.manual()) ? this.manual() : currentSeasonByDate();
+    // 产品默认主视觉 = 风雪主题（winter），不再按日历季节自动切换
+    return (this.mode() === 'manual' && this.manual()) ? this.manual() : 'winter';
   },
   apply() {
     const root = document.documentElement;
     let theme = localStorage.getItem('wb_theme');
-    if (!theme) theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    if (!theme) theme = 'dark';  // 产品默认深色雪夜（风雪主题主视觉）
     root.dataset.theme = theme;
     const font = localStorage.getItem('wb_font') || 'medium';
     root.dataset.font = font;

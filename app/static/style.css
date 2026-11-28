@@ -203,7 +203,7 @@
   --season-glow-1: rgba(217, 154, 78, .12); --season-glow-2: rgba(224, 160, 95, .08);
 }
 [data-theme="dark"][data-season="winter"] {
-  --bg: #0a1622; --card: #10202e; --surface: #10202e; --surface-2: #182a3a;
+  --bg: #0a1622; --card: rgba(16, 32, 46, .78); --surface: rgba(16, 32, 46, .78); --surface-2: #182a3a;
   --line: #24384a; --line-soft: #1d2f3e;
   --primary: #6fb3e0; --primary-2: #8cc6ec; --primary-soft: #16324a;
   --accent: #4fd1c5; --accent-soft: #123a37;
@@ -367,6 +367,7 @@ nav.nav-list { display: flex; flex-direction: column; gap: 2px; }
 .card {
   background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--r-lg);
   padding: 22px 24px; box-shadow: var(--shadow-sm); margin-bottom: 20px;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur-slow) var(--ease);
 }
 .card:hover { border-color: var(--line); }
@@ -551,7 +552,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); box-sh
 .verdict-band { font-family: var(--font-editorial); font-size: 56px; font-weight: 600; line-height: 1; color: var(--primary); letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
 .verdict-unit { font-size: 18px; font-weight: 600; color: var(--muted); margin-left: 6px; }
 .verdict-insight { margin: 10px 0 0; font-size: var(--fs-sub); color: var(--ink); line-height: 1.6; }
-.verdict-radar { flex: 0 0 auto; }
+.verdict-radar { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.verdict-dims { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+.dim-row { display: flex; align-items: center; gap: 8px; font-size: var(--fs-aux); }
+.dim-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+.dim-dot.ok { background: var(--good); }
+.dim-dot.warn { background: var(--warn); }
+.dim-dot.bad { background: var(--bad); }
+.dim-name { flex: 1 1 auto; color: var(--ink); font-weight: 600; }
 .verdict-priority { margin-top: 12px; }
 .verdict-priority-title { font-size: var(--fs-aux); font-weight: 700; color: var(--primary); margin-bottom: 6px; }
 .verdict-priority-item { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; cursor: pointer; font-size: var(--fs-sub); }
