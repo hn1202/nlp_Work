@@ -371,7 +371,10 @@ function renderGoalCard(d) {
   const doneCount = [cDone > 0, dDone > 0, false].filter(Boolean).length;
   el.innerHTML = `<div class="goal-card">
     <div class="console-head"><div><h3>今日训练目标</h3><p>${todayStamp()} · 每天 1 篇批改 + 1 次微练习，稳步升档</p></div>
-    <span class="badge" style="background:rgba(255,255,255,.22);color:#fff">${doneCount} / 3 步</span></div>
+    <span style="display:inline-flex;align-items:center;gap:10px">
+      ${donut([{value: doneCount, color: 'rgba(255,255,255,.9)'}, {value: Math.max(0, 3 - doneCount), color: 'rgba(255,255,255,.2)'}], {size: 40, stroke: 5})}
+      <span class="badge" style="background:rgba(255,255,255,.22);color:#fff">${doneCount} / 3 步</span>
+    </span></div>
     <div class="goal-track">${steps.map(s => `<div class="goal-step ${s.done ? 'done' : ''}" data-go="${s.go}" style="cursor:pointer">
       <div class="g-dot">${s.done ? '✓' : s.n}</div><div><b>${esc(s.b)}</b><span>${esc(s.s)}</span></div></div>`).join('')}</div>
   </div>`;
