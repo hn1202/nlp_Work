@@ -104,9 +104,10 @@
         </div>
       </div>
 
-      <div id="goal-card"></div>
-
-      <div id="console-insight"></div>
+      <div class="action-strip">
+        <div class="action-strip-item" id="goal-card"></div>
+        <div class="action-strip-item" id="console-insight"></div>
+      </div>
 
       <div class="stats" id="stats"></div>
 
@@ -381,6 +382,10 @@
         </div>
       </div>
       <div class="builder-grid">
+        <aside class="builder-library" aria-label="组件库">
+          <div class="builder-library-head"><b>组件库</b><span class="muted small">骨架 · 表达</span></div>
+          <div id="build-library"><p class="muted">加载中…</p></div>
+        </aside>
         <div class="builder-main">
           <div id="build-slots"><p class="muted">加载中…</p></div>
         </div>
@@ -409,6 +414,7 @@
           <div class="k-content">
         <div id="ktab-expressions" class="ktabpane">
           <div class="toolbar">
+            <input id="expr-search" type="search" placeholder="搜索标签（如：环境 / 建议 / 文化）" style="max-width:220px">
             <button class="btn primary" id="expr-add-toggle">＋ 添加标签</button>
             <span class="muted small">点击标签弹窗查看全部表达；每个标签 8 条，均为 T4 级，按考研核心 / 进阶 / 雅思可借鉴标注难度</span>
           </div>
@@ -417,25 +423,32 @@
             <div class="toolbar"><input id="expr-topic-input" placeholder="例如：环境保护、挫折成长、建议信开头"><button class="btn primary" id="expr-add-confirm">调用模型整理并添加</button><button class="btn ghost" id="expr-add-cancel">取消</button></div>
             <p class="muted small" id="expr-add-status">由外部模型实时整理，结果标注来源；不会覆盖已有标签。</p>
           </div>
-          <div class="tag-cloud" id="expr-tags"><p class="muted">加载中…</p></div>
-          <div class="section-title" style="margin-top:18px">通用句型库（大小作文功能句 · 含既往对话与作文讲义）</div>
-          <div class="sp-split" id="sp-split">
-            <aside class="sp-nav" id="sp-nav"></aside>
-            <div class="sp-main">
-              <div class="sp-head">
-                <div>
-                  <h3 id="sp-title">全部句型</h3>
-                  <p class="muted small" id="sp-desc">按左侧分类浏览，或用搜索定位</p>
+          <div class="seg-nav" id="expr-segnav" style="margin:12px 0">
+            <button class="seg-btn active" data-esub="big">大作文表达</button>
+            <button class="seg-btn" data-esub="small">小作文表达</button>
+            <button class="seg-btn" data-esub="sentences">通用句型库</button>
+          </div>
+          <div id="expr-big"><div id="expr-tags-big"><p class="muted">加载中…</p></div></div>
+          <div id="expr-small" class="hidden"><div id="expr-tags-small"><p class="muted">加载中…</p></div></div>
+          <div id="expr-sentences" class="hidden">
+            <div class="sp-split" id="sp-split">
+              <aside class="sp-nav" id="sp-nav"></aside>
+              <div class="sp-main">
+                <div class="sp-head">
+                  <div>
+                    <h3 id="sp-title">全部句型</h3>
+                    <p class="muted small" id="sp-desc">按左侧分类浏览，或用搜索定位</p>
+                  </div>
+                  <span class="badge" id="sp-count">…</span>
                 </div>
-                <span class="badge" id="sp-count">…</span>
+                <div class="toolbar">
+                  <input id="sp-search" type="search" placeholder="搜索句型 / 释义 / 场景关键词" style="max-width:220px">
+                  <select id="sp-diff"><option value="">全部难度</option><option value="core">考研核心</option><option value="advanced">进阶表达</option><option value="ielts">雅思可借鉴</option></select>
+                  <label class="sp-check"><input type="checkbox" id="sp-fav-only"> 只看收藏</label>
+                  <button class="btn ghost small" id="sp-clear">清空筛选</button>
+                </div>
+                <div id="sentence-patterns"><p class="muted">加载中…</p></div>
               </div>
-              <div class="toolbar">
-                <input id="sp-search" type="search" placeholder="搜索句型 / 释义 / 场景关键词" style="max-width:220px">
-                <select id="sp-diff"><option value="">全部难度</option><option value="core">考研核心</option><option value="advanced">进阶表达</option><option value="ielts">雅思可借鉴</option></select>
-                <label class="sp-check"><input type="checkbox" id="sp-fav-only"> 只看收藏</label>
-                <button class="btn ghost small" id="sp-clear">清空筛选</button>
-              </div>
-              <div id="sentence-patterns"><p class="muted">加载中…</p></div>
             </div>
           </div>
         </div>

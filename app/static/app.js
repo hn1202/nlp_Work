@@ -590,6 +590,78 @@ $('c-file').onchange = async () => {
   }
 };
 $('c-clear').onclick = () => { ['c-prompt','c-essay'].forEach(i => $(i).value = ''); $('c-status').textContent = ''; $('c-results').innerHTML = '<div class="empty-state"><div class="e-icon">✍️</div><p style="margin:0 0 6px;font-weight:650">还没有批改结果</p><p class="muted small" style="margin:0">提交作文后，这里依次显示 STAGE A 合规校验 → STAGE B 多维批改 → STAGE C 档次与升档路径。</p></div>'; localStorage.removeItem('wb_draft_essay'); const wcEl = $('c-wordcount'); if (wcEl) wcEl.textContent = ''; };
+let lastCorrection = null;
+let correctionTab = 'diagnosis';
+function renderCorrectionResult() {
+  if (!lastCorrection) return;
+  const {essay, s, r, d, qid} = lastCorrection;
+  const errs = s.B.error_list || [], hi = s.B.highlights || [];
+  const DIMS = ['grammar', 'lexis', 'syntax', 'cohesion', 'content'];
+  const DIM_ZH = {grammar: '语法', lexis: '词汇', syntax: '句法', cohesion: '衔接', content: '内容'};
+  const dimCount = {grammar: 0, lexis: 0, syntax: 0, cohesion: 0, content: 0};
+  errs.forEach(e => { if (dimCount[e.dimension] !== undefined) dimCount[e.dimension]++; });
+  const sortedDims = DIMS.map(x => ({d: x, n: dimCount[x]})).sort((a, b) => b.n - a.n);
+  const insight = sortedDims[0].n > 0
+    ? `主要问题集中在「${DIM_ZH[sortedDims[0].d]}」${sortedDims[1].n > 0 ? `，其次「${DIM_ZH[sortedDims[1].d]}」` : ''}。`
+    : '本次未发现明显问题，整体较稳定。';
+
+  let html = `<div class="card"><div class="card-head"><h3>批改结果</h3><span class="badge">${esc(r.engine)} · 记录 ${esc(d.label || ('#' + d.submission_id))}</span></div>`;
+  html += `<div class="stage ${s.A.compliant ? '' : 'halt'}"><h4>STAGE A · 合规校验 ${s.A.compliant ? '✓ 通过' : '✕ 未通过'}</h4>
+    <p>${esc(s.A.reason_zh)}</p><p class="muted small">词数 ${s.A.word_count} · 相关性 ${esc(s.A.relevance)} · 照搬片段 ${s.A.copied_spans.length} 处</p>
+    ${s.A.issues.length ? '<ul>' + s.A.issues.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : ''}</div>`;
+  if (r.halted) { html += '</div>'; $('c-results').innerHTML = html; return; }
+
+  // 总评条（横向紧凑）
+  html += `<div class="verdict-strip">
+    <div class="verdict-band">${s.C.band}<span class="verdict-unit">档</span></div>
+    <div class="verdict-strip-body">
+      <div class="muted small">${esc(s.C.score_range)} · ${esc(s.C.within_band)}</div>
+      <p class="verdict-insight">${esc(insight)}</p>
+    </div>
+    <div class="verdict-radar">${radar(DIMS.map(x => DIM_ZH[x]), DIMS.map(x => dimCount[x]), {size: 150})}</div>
+  </div>`;
+  // 分段 tab
+  html += `<div class="seg-nav" style="margin:14px 0" id="corr-tabs">
+    <button class="seg-btn ${correctionTab === 'diagnosis' ? 'active' : ''}" data-ctab="diagnosis">错误诊断（${errs.length}）</button>
+    <button class="seg-btn ${correctionTab === 'upgrade' ? 'active' : ''}" data-ctab="upgrade">升档路径</button>
+  </div>`;
+  if (correctionTab === 'diagnosis') {
+    html += `<div class="section-title">原文标注（按问题类型分色）</div>${legendHtml()}
+      <div class="compare-grid">
+        <div class="pane"><h4>我的作文</h4><div class="body" id="c-annotated">${highlightAll(essay, [...highlightRules(errs), ...highlightRulesGood(hi)])}</div></div>
+        <div class="pane"><h4>错题本式建议（点击可定位原文）</h4>
+          ${errs.map(e => `<div class="err" data-locate="${esc(e.span)}" role="button" tabindex="0" title="点击定位到原文"><span class="span">${esc(e.span)}</span> ${dimTag(e)} <span class="tag">${esc(etypeZh(e.error_type))}</span><div>建议：${esc(e.correction)}</div><div class="reason">${esc(e.reason_zh)}</div></div>`).join('') || '<p class="muted small">本次未发现需要修改的错误。</p>'}
+        </div>
+      </div>
+      ${hi.length ? `<div class="section-title">本篇亮点</div>${hi.map(h => `<div class="err"><span class="span" style="background:var(--good-bg);color:var(--good)">${esc(h.span)}</span> <span class="tag">${esc(h.label)}</span><div class="reason">${esc(h.reason_zh)}</div></div>`).join('')}` : ''}`;
+  } else {
+    html += `<div class="section-title">评分档次原文（先引用）</div><div class="rubric">${esc(s.C.rubric_quote)}</div>
+      <div class="section-title">作文证据句（可回溯）</div><ul>${s.C.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('')}</ul>
+      <div class="section-title">升档路径</div><ul>${s.C.upgrade_paths.map(u => `<li>${esc(u.action_zh)} → ${esc(u.expected_effect)}</li>`).join('')}</ul>
+      <p class="muted small">错误仅来自 STAGE B：${s.C.cross_check.errors_used_only_from_stage_b ? '是' : '否'}${r.fallback_reason ? ' · 回退原因：' + esc(r.fallback_reason) : ''}</p>`;
+  }
+  html += `<div class="toolbar" style="margin-top:14px"><button class="btn ghost" id="to-compare">去独立对比页</button>
+    <button class="btn ghost" onclick="window.print()">打印/导出标注页</button>
+    ${qid ? '<button class="btn primary" id="modal-compare">在弹窗中对比范文</button>' : ''}</div></div>`;
+  $('c-results').innerHTML = html;
+
+  document.querySelectorAll('#c-results [data-locate]').forEach(el => {
+    const go = () => locateSpan(el.dataset.locate);
+    el.onclick = go;
+    el.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } };
+  });
+  document.querySelectorAll('#corr-tabs .seg-btn').forEach(b => b.onclick = () => {
+    correctionTab = b.dataset.ctab;
+    renderCorrectionResult();
+  });
+  const btn = $('to-compare');
+  if (btn) btn.onclick = () => { navigate('compare'); loadSubmissionOptions(d.submission_id); };
+  const mb = $('modal-compare');
+  if (mb) mb.onclick = () => { navigate('questions'); showQuestion(qid).then(() => {
+    const first = currentQuestion.essays[0]; if (first) openEssayModal(first.id); else toast('该题暂无范文');
+  }); };
+}
+
 $('c-run').onclick = async () => {
   const essay = $('c-essay').value.trim(), prompt = $('c-prompt').value.trim();
   if (!essay || !prompt) { $('c-status').textContent = '请先填入题目与作文。'; return; }
@@ -600,81 +672,11 @@ $('c-run').onclick = async () => {
     const d = await post('/api/analyze', {
       essay_text: essay, prompt_text: prompt, task_type: $('c-type').value, question_id: qid,
     });
-    const r = d.result, s = r.stages;
-    let html = `<div class="card"><div class="card-head"><h3>批改结果</h3><span class="badge">${esc(r.engine)} · 记录 ${esc(d.label || ('#' + d.submission_id))}</span></div>`;
-    html += `<div class="stage ${s.A.compliant ? '' : 'halt'}"><h4>STAGE A · 合规校验 ${s.A.compliant ? '✓ 通过' : '✕ 未通过'}</h4>
-      <p>${esc(s.A.reason_zh)}</p><p class="muted small">词数 ${s.A.word_count} · 相关性 ${esc(s.A.relevance)} · 照搬片段 ${s.A.copied_spans.length} 处</p>
-      ${s.A.issues.length ? '<ul>' + s.A.issues.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : ''}</div>`;
-    if (!r.halted) {
-      const errs = s.B.error_list, grouped = {};
-      errs.forEach(e => { const k = e.paragraph_index || 1; (grouped[k] = grouped[k] || []).push(e); });
-      const hi = s.B.highlights || [];
-      // 总评卡（洞察优先：档次 + 一句话洞察 + 维度雷达图）
-      const DIMS = ['grammar', 'lexis', 'syntax', 'cohesion', 'content'];
-      const DIM_ZH = {grammar: '语法', lexis: '词汇', syntax: '句法', cohesion: '衔接', content: '内容'};
-      const dimCount = {grammar: 0, lexis: 0, syntax: 0, cohesion: 0, content: 0};
-      errs.forEach(e => { if (dimCount[e.dimension] !== undefined) dimCount[e.dimension]++; });
-      const sortedDims = DIMS.map(d => ({d, n: dimCount[d]})).sort((a, b) => b.n - a.n);
-      const insight = sortedDims[0].n > 0
-        ? `主要问题集中在「${DIM_ZH[sortedDims[0].d]}」${sortedDims[1].n > 0 ? `，其次「${DIM_ZH[sortedDims[1].d]}」` : ''}。`
-        : '本次未发现明显问题，整体较稳定。';
-      html += `<div class="verdict-card motion-enter">
-        <div class="verdict-main">
-          <div class="verdict-band">${s.C.band}<span class="verdict-unit">档</span></div>
-          <div class="muted small">${esc(s.C.score_range)} · ${esc(s.C.within_band)}</div>
-          <p class="verdict-insight">${esc(insight)}</p>
-        </div>
-        <div class="verdict-radar">${radar(DIMS.map(d => DIM_ZH[d]), DIMS.map(d => dimCount[d]), {size: 190})}</div>
-      </div>`;
-      html += `<div class="stage"><h4>逐条错误与建议（${errs.length} 条错误/建议 · ${hi.length} 处亮点）</h4>
-        <div class="section-title">原文标注（按问题类型分色）</div>
-        ${legendHtml()}
-        <div class="compare-grid">
-          <div class="pane"><h4>我的作文 · 模型评价处已着色</h4>
-            <div class="body" id="c-annotated">${highlightAll(essay, [...highlightRules(errs), ...highlightRulesGood(hi)])}</div></div>
-          <div class="pane"><h4>错题本式建议（点击可定位原文）</h4>
-            ${errs.map(e => `<div class="err" data-locate="${esc(e.span)}" role="button" tabindex="0" title="点击定位到原文">
-              <span class="span">${esc(e.span)}</span>
-              ${dimTag(e)}
-              <span class="tag">${esc(etypeZh(e.error_type))}</span>
-              <div>建议：${esc(e.correction)}</div><div class="reason">${esc(e.reason_zh)}</div></div>`).join('') || '<p class="muted small">本次未发现需要修改的错误。</p>'}
-          </div>
-        </div>
-        ${hi.length ? `<div class="section-title">本篇亮点（已达最高档水准）</div>
-          ${hi.map(h => `<div class="err"><span class="span" style="background:var(--good-bg);color:var(--good)">${esc(h.span)}</span>
-            <span class="tag">${esc(h.label)}</span><div class="reason">${esc(h.reason_zh)}</div></div>`).join('')}` : ''}
-        <div class="section-title">按段落分组</div>`;
-      for (const [p, list] of Object.entries(grouped)) {
-        html += `<div class="section-title">第 ${p} 段</div>` + list.map(e => `
-          <div class="err"><span class="span">${esc(e.span)}</span> ${dimTag(e)}
-          <span class="tag">${esc(etypeZh(e.error_type))}</span>
-          <div>建议：${esc(e.correction)}</div><div class="reason">${esc(e.reason_zh)}</div></div>`).join('');
-      }
-      html += `</div><div class="stage"><h4>STAGE C · 档次判定</h4>
-        <div class="section-title">评分档次原文（先引用）</div><div class="rubric">${esc(s.C.rubric_quote)}</div>
-        <div class="section-title">作文证据句（可回溯）</div><ul>${s.C.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('')}</ul>
-        <div class="band">${s.C.band} 档 <span class="muted small">${esc(s.C.score_range)} · ${esc(s.C.within_band)}</span></div>
-        <div class="section-title">升档路径</div><ul>${s.C.upgrade_paths.map(u => `<li>${esc(u.action_zh)} → ${esc(u.expected_effect)}</li>`).join('')}</ul>
-        <p class="muted small">错误仅来自 STAGE B：${s.C.cross_check.errors_used_only_from_stage_b ? '是' : '否'}${r.fallback_reason ? ' · 回退原因：' + esc(r.fallback_reason) : ''}</p>
-        <div class="toolbar"><button class="btn ghost" id="to-compare">去独立对比页</button>
-        <button class="btn ghost" onclick="window.print()">打印/导出标注页</button>
-        ${qid ? '<button class="btn primary" id="modal-compare">在弹窗中对比范文</button>' : ''}</div></div>`;
-    }
-    html += '</div>';
-    $('c-results').innerHTML = html;
+    lastCorrection = {essay, s: d.result.stages, r: d.result, d, qid};
+    correctionTab = 'diagnosis';
+    renderCorrectionResult();
     $('c-status').textContent = '完成';
     bumpToday('corrections');
-    document.querySelectorAll('#c-results [data-locate]').forEach(el => {
-      const go = () => locateSpan(el.dataset.locate);
-      el.onclick = go;
-      el.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } };
-    });
-    const btn = $('to-compare');
-    if (btn) btn.onclick = () => { navigate('compare'); loadSubmissionOptions(d.submission_id); };
-    const mb = $('modal-compare');
-    if (mb) mb.onclick = () => { navigate('questions'); showQuestion(qid).then(() => {
-      const first = currentQuestion.essays[0]; if (first) openEssayModal(first.id); else toast('该题暂无范文');
-    }); };
   } catch (e) { $('c-status').textContent = '失败：' + e.message; }
 };
 
@@ -742,11 +744,19 @@ async function renderDeconstruct() {
 
 function renderDeconstructHtml(d) {
   const roleZh = {opening: '开头', body: '主体', closing: '结尾'};
-  return `<div class="card"><div class="card-head"><h3>范文拆解</h3><span class="badge">${esc(d.essay_id)}</span></div>
-    ${d.paragraphs.map(p => `<div class="section-title">第 ${p.index} 段 · ${roleZh[p.role] || p.role}</div>
+  const review = d.review || {};
+  const highlights = review.highlights || [];
+  return `<div class="card"><div class="card-head"><h3>范文拆解</h3><span class="badge">${esc(d.essay_id)} · ${esc(review.engine || 'local-rule')}</span></div>
+    ${review.structure_zh ? `<div class="analyze-strip" style="margin-bottom:14px"><div class="analyze-body">
+      <div class="insight-title">结构点评</div><div class="muted small">${esc(review.structure_zh)}</div></div></div>` : ''}
+    ${highlights.length ? `<div class="section-title">亮点表达（可迁移）</div>${highlights.map(h => `<div class="err"><span class="span" style="background:var(--good-bg);color:var(--good)">${esc(h.span)}</span> <span class="tag">${esc(h.label || '')}</span><div class="reason">${esc(h.reason_zh || '')}</div></div>`).join('')}` : ''}
+    <div class="section-title">段落结构（功能 · 衔接）</div>
+    ${d.paragraphs.map(p => `<div class="section-title">第 ${p.index} 段 · ${roleZh[p.role] || p.role}${p.sentences.length ? ` · ${p.sentences.length} 句` : ''}</div>
       ${p.sentences.map(s => `<div class="err"><div>${esc(s.text)}</div>
         <div class="reason">${s.features.length ? '功能：' + s.features.map(esc).join(' · ') : ''}${s.cohesive.length ? ' ｜ 衔接：' + s.cohesive.map(esc).join(' · ') : ''}</div>
       </div>`).join('')}`).join('')}
+    ${review.learnable_zh ? `<div class="section-title">可迁移写法</div><div class="insight-plan">${esc(review.learnable_zh)}</div>` : ''}
+    ${review.note_zh ? `<p class="muted small">${esc(review.note_zh)}</p>` : ''}
     <div class="notice">范文仅供拆解学习，不可整篇套用。</div></div>`;
 }
 function renderComparePara(d) {
@@ -777,23 +787,25 @@ function renderCompare(d) {
   const _sorted = Object.entries(_dim).sort((a, b) => b[1] - a[1]);
   const _gapDim = _sorted[0][1] > 0 ? _dimZh[_sorted[0][0]] : null;
   const _bestExpr = modelHi[0] || null;
+  const _myParas = (d.submission.essay_text || '').split(/\n\s*\n/).filter(s => s.trim()).length;
+  const _mdParas = (d.model_essay.essay_text || '').split(/\n\s*\n/).filter(s => s.trim()).length;
+  const _myWords = (d.submission.essay_text || '').split(/\s+/).filter(Boolean).length;
+  const _mdWords = (d.model_essay.essay_text || '').split(/\s+/).filter(Boolean).length;
   return `
-    <div class="card"><div class="card-head"><h3>评分依据（先于对比展示）</h3><span class="badge">${d.band ?? '-'} 档</span></div>
-      <div class="rubric">${esc(d.rubric_quote || '（该记录未通过合规校验，暂无档次判定）')}</div>
-      ${d.evidence.length ? '<div class="section-title">证据句</div><ul>' + d.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('') + '</ul>' : ''}
-      ${(d.submission && d.submission.fallback_reason) ? `<div class="notice">该记录由本地规则引擎生成（模型结果未通过校验）：${esc(d.submission.fallback_reason)}</div>` : ''}
-    </div>
-    <div class="insight-card">
-      <div class="insight-icon">${icon('compare', 24)}</div>
-      <div class="insight-body">
-        <div class="insight-title">差距洞察</div>
-        ${_gapDim ? `<div class="muted small">你的主要差距在「${_gapDim}」维度（${_sorted[0][1]} 处问题），优先对照范文该维度的写法。</div>` : '<div class="muted small">本次未发现明显维度差距。</div>'}
-        ${_bestExpr ? `<div class="insight-plan">最值得迁移的表达：${esc(_bestExpr.span)}</div>` : ''}
+    <div class="analyze-strip">
+      <div class="analyze-band">${d.band ?? '-'}<span class="verdict-unit">档</span></div>
+      <div class="analyze-body">
+        <div class="muted small">${esc(d.score_range || '')} · ${esc(d.within_band || '')}</div>
+        <div class="analyze-insight">${_gapDim ? `主要差距在「${_gapDim}」维度（${_sorted[0][1]} 处问题）` : '未发现明显维度差距'} · 你 ${_myParas} 段/${_myWords} 词，范文 ${_mdParas} 段/${_mdWords} 词</div>
+        ${_bestExpr ? `<div class="insight-plan">最值得迁移：${esc(_bestExpr.span)}</div>` : ''}
       </div>
+      <details class="analyze-rubric"><summary>评分依据 · rubric 原文</summary>
+        <div class="rubric">${esc(d.rubric_quote || '（该记录未通过合规校验，暂无档次判定）')}</div>
+        ${d.evidence.length ? '<div class="section-title">证据句</div><ul>' + d.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('') + '</ul>' : ''}
+      </details>
     </div>
-    ${(d.priority_actions || []).length ? `<div class="card"><div class="card-head"><h3>优先行动（本次只做 3 件）</h3></div>
-      <ol style="margin:6px 0 0 18px;padding:0">${d.priority_actions.map(a => `<li>${esc(a.action_zh)}</li>`).join('')}</ol>
-      ${d.gap_fallback_note ? `<p class="muted small" style="margin:8px 0 0">${esc(d.gap_fallback_note)}</p>` : ''}</div>` : ''}
+    ${(d.submission && d.submission.fallback_reason) ? `<div class="notice">该记录由本地规则引擎生成（模型结果未通过校验）：${esc(d.submission.fallback_reason)}</div>` : ''}
+    ${(d.priority_actions || []).length ? `<div class="analyze-actions">${d.priority_actions.map(a => `<span class="tag">${esc(a.action_zh)}</span>`).join('')}</div>` : ''}
     ${legendHtml()}
     <div class="compare-grid">
       <div class="pane"><h4>我的作文 <span class="badge warn">按问题类型分色</span></h4>
@@ -839,13 +851,14 @@ async function loadWeakness() {
   const top = (d.summary.top_weaknesses || [])[0];
   // 核心结论（固定可见）
   $('weak-verdict').innerHTML = top
-    ? `<div class="insight-card" style="margin:0">
-        <div class="insight-icon">${icon('target', 24)}</div>
-        <div class="insight-body">
-          <div class="insight-title">最该改进：${esc(zh(top.error_type))}</div>
+    ? `<div class="weak-verdict-strip">
+        <div class="weak-verdict-icon">${icon('target', 26)}</div>
+        <div class="weak-verdict-body">
+          <div class="weak-verdict-title">最该改进：<b>${esc(zh(top.error_type))}</b></div>
           <div class="muted small">${esc(top.advice_zh)}</div>
         </div>
-      </div>${d.summary.summary_zh ? `<p class="muted small" style="margin:12px 0 0">${esc(d.summary.summary_zh)}</p>` : ''}`
+        ${(d.summary.top_weaknesses || []).length ? `<div class="weak-verdict-tags">${d.summary.top_weaknesses.slice(0, 3).map(w => `<span class="badge">${esc(zh(w.error_type))}</span>`).join('')}</div>` : ''}
+      </div>${d.summary.summary_zh ? `<p class="muted small" style="margin:10px 0 0">${esc(d.summary.summary_zh)}</p>` : ''}`
     : '<div class="empty-state"><div class="e-icon">🌱</div>还没有批改记录，弱项会在批改后自动归纳。</div>';
   // 错误频次视图（每个规范类型一条，含原始类型）
   $('weak-ranking').innerHTML = ranking.length
@@ -1116,7 +1129,8 @@ $('quiz-submit').onclick = async () => {
       f = d.feedback;
     }
     const refs = (f.references && f.references.length) ? f.references : (quizCurrent && quizCurrent.reference_en ? [quizCurrent.reference_en] : []);
-    $('quiz-result').innerHTML = `<div class="result-box"><b>${f.verdict === 'ok' ? '通过' : '需要改写'}</b> <span class="badge">${esc(f.engine || 'local-rule')} · 不打分</span>
+    const verdictOk = f.verdict === 'ok';
+    $('quiz-result').innerHTML = `<div class="result-box" style="border-left-color:${verdictOk ? 'var(--good)' : 'var(--warn)'}"><b style="color:${verdictOk ? 'var(--good)' : 'var(--warn)'}">${verdictOk ? '通过' : '需要改写'}</b> <span class="badge">${esc(f.engine || 'local-rule')} · 不打分</span>
       ${(f.issues || []).length ? '<div class="section-title">发现的问题</div><ul>' + f.issues.map(i => `<li>${esc(i)}</li>`).join('') + '</ul>' : ''}
       <p>${esc(f.suggestions_zh || '')}</p>
       ${f.improved_en ? `<div class="section-title">参考改法</div><div class="prompt-box">${esc(f.improved_en)}</div>` : ''}
@@ -1288,28 +1302,30 @@ $('sp-diff').onchange = renderSentencePatterns;
 $('sp-fav-only').onchange = renderSentencePatterns;
 $('sp-clear').onclick = spClearFilters;
 function renderTags() {
-  const groups = knowledge.expression_groups || [];
-  // v1.9.0：按大作文 / 小作文 / 我的标签 三区展示；scope 由 expression_notes schema 3.0 提供
-  const parts = { B: [], A: [], mine: [] };
-  groups.forEach((g, i) => {
-    if (g.scope === 'B') parts.B.push([g, i]);
-    else if (g.scope === 'A') parts.A.push([g, i]);
-    else parts.mine.push([g, i]);
-  });
-  const block = (title, note, list) => list.length ? `<div class="expr-scope">
-    <div class="expr-scope-h"><b>${title}</b><span class="muted small">${note}</span></div>
-    <div class="tag-cloud">${list.map(([g, i]) => {
-      const c = TAG_COLORS[i % TAG_COLORS.length];
-      return `<button class="expr-tag" data-group="${i}" style="--tag-color:${c[0]};--tag-soft:${c[1]}">
-        <b>${esc(g.topic_zh)}</b><small>${g.llm_generated ? '模型整理' : (g.source && g.source.indexOf('项目补充') === 0 ? '项目整理' : '对话沉淀')}</small><br>
-        <span class="expr-count">${(g.items || []).length} 条 · T4</span></button>`;
-    }).join('')}</div></div>` : '';
-  const html = block('大作文表达', '图画图表 · 论证 · 建议升华', parts.B)
-    + block('小作文表达', '各类信件与通知', parts.A)
-    + block('我的标签', '模型整理生成', parts.mine);
-  $('expr-tags').innerHTML = html || '<p class="muted">暂无标签，可点「添加标签」由模型整理。</p>';
-  document.querySelectorAll('#expr-tags .expr-tag').forEach(el => el.onclick = () => openExprModal(groups[Number(el.dataset.group)]));
+  const allGroups = knowledge.expression_groups || [];
+  const q = ($('expr-search') && $('expr-search').value || '').trim().toLowerCase();
+  const filtered = q ? allGroups.filter(g => (g.topic_zh || '').toLowerCase().includes(q)) : allGroups;
+  const indexOf = (g) => allGroups.indexOf(g);
+  const renderBlock = (list) => list.length ? `<div class="tag-cloud">${list.map(g => {
+    const i = indexOf(g);
+    const c = TAG_COLORS[i % TAG_COLORS.length];
+    return `<button class="expr-tag" data-group="${i}" style="--tag-color:${c[0]};--tag-soft:${c[1]}">
+      <b>${esc(g.topic_zh)}</b><small>${g.llm_generated ? '模型整理' : (g.source && g.source.indexOf('项目补充') === 0 ? '项目整理' : '对话沉淀')}</small><br>
+      <span class="expr-count">${(g.items || []).length} 条 · T4</span></button>`;
+  }).join('')}</div>` : '<p class="muted">暂无标签，可点「添加标签」由模型整理。</p>';
+  const elBig = $('expr-tags-big'); if (elBig) elBig.innerHTML = renderBlock(filtered.filter(g => g.scope === 'B'));
+  const elSmall = $('expr-tags-small'); if (elSmall) elSmall.innerHTML = renderBlock(filtered.filter(g => g.scope === 'A'));
+  document.querySelectorAll('#expr-big .expr-tag, #expr-small .expr-tag').forEach(el => el.onclick = () => openExprModal(allGroups[Number(el.dataset.group)]));
 }
+document.querySelectorAll('#expr-segnav .seg-btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#expr-segnav .seg-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  const v = b.dataset.esub;
+  $('expr-big').classList.toggle('hidden', v !== 'big');
+  $('expr-small').classList.toggle('hidden', v !== 'small');
+  $('expr-sentences').classList.toggle('hidden', v !== 'sentences');
+  if (v === 'sentences') { spRenderNav(); renderSentencePatterns(); }
+});
 function openExprModal(g) {
   if (!g) return;
   openModal('高级表达 · ' + g.topic_zh, `<div class="tagrow"><span class="tag">${(g.items || []).length} 条</span><span class="tag">${esc(g.source || (g.llm_generated ? 'llm_generated' : '项目标签库'))}</span><button class="btn ghost small" id="expr-recite-toggle">背诵卡：隐藏英文</button></div>
@@ -1326,6 +1342,7 @@ function openExprModal(g) {
     btn.textContent = hidden ? '背诵卡：显示英文' : '背诵卡：隐藏英文';
   };
 }
+$('expr-search').oninput = renderTags;
 $('expr-add-toggle').onclick = () => { $('expr-add-form').classList.toggle('hidden'); if (!$('expr-add-form').classList.contains('hidden')) $('expr-topic-input').focus(); };
 $('expr-add-cancel').onclick = () => { $('expr-add-form').classList.add('hidden'); $('expr-add-status').textContent = '由外部模型实时整理，结果标注来源；不会覆盖已有标签。'; };
 $('expr-add-confirm').onclick = async () => {
@@ -1518,6 +1535,7 @@ function renderBuildStep(blocks) {
   const posMeta = {opening: '点题 · 表明立场', body: '论证 · 展开细节', closing: '总结 · 升华'};
   if (!group.length) {
     $('build-slots').innerHTML = `<div class="empty-state"><div class="e-icon">◌</div><p style="margin:0 0 6px;font-weight:650">${BUILD_POS[pos]}段暂无候选句</p><p class="muted small" style="margin:0">切换题型或段落再试。</p></div>`;
+    $('build-library').innerHTML = '';
     return;
   }
   const selectedId = buildState.selected[pos] || '';
@@ -1531,12 +1549,11 @@ function renderBuildStep(blocks) {
   $('build-slots').innerHTML = `<div class="build-slot" data-pos="${pos}" id="slot-${pos}">
     <div class="card-head" style="margin-bottom:8px"><h4><span class="slot-drag" title="段落步骤">⠿</span>${BUILD_POS[pos]}</h4><span class="badge info">${group.length} 种候选</span></div>
     <p class="muted small" style="margin:0 0 4px">${meta}</p><p class="muted small" style="margin:0 0 8px">${guide}</p>${detail}
-    <div class="builder-candidates">
-      <details class="build-library build-choice-panel" open><summary><span><b>选择${BUILD_POS[pos]}骨架</b><small>先确定段落结构，点击填入，可拖动排序</small></span><span class="badge info">${group.length} 种</span></summary><div class="tagrow" data-chipgroup="${pos}">${cands}</div></details>
-      ${expressions}
-    </div>
-    <textarea class="build-fill" data-pos="${pos}" rows="7" placeholder="点击上方候选句填入，或直接改写">${esc(buildState.slots[pos] || '')}</textarea>
+    <textarea class="build-fill" data-pos="${pos}" rows="12" placeholder="点击左侧候选句填入，或直接改写">${esc(buildState.slots[pos] || '')}</textarea>
   </div>`;
+  $('build-library').innerHTML = `<div class="build-library-head"><b>${BUILD_POS[pos]}组件</b><span class="muted small">${group.length} 种骨架</span></div>
+    <details class="build-library build-choice-panel" open><summary><span><b>选择${BUILD_POS[pos]}骨架</b><small>点击填入 · 拖动排序</small></span><span class="badge info">${group.length} 种</span></summary><div class="tagrow" data-chipgroup="${pos}">${cands}</div></details>
+    ${expressions}`;
   bindBuildChips();
   bindExpressionChoices();
   const ta = $('build-slots').querySelector('.build-fill');
