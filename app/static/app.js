@@ -1547,7 +1547,12 @@ function renderBuildStep(blocks) {
   const group = blocks.filter(b => b.position === pos);
   const posMeta = {opening: '点题 · 表明立场', body: '论证 · 展开细节', closing: '总结 · 升华'};
   if (!group.length) {
-    $('build-slots').innerHTML = `<div class="empty-state"><div class="e-icon">◌</div><p style="margin:0 0 6px;font-weight:650">${BUILD_POS[pos]}段暂无候选句</p><p class="muted small" style="margin:0">切换题型或段落再试。</p></div>`;
+    $('build-slots').innerHTML = `<div class="empty-state">
+      <div class="e-icon">❄</div>
+      <p style="margin:0 0 6px;font-weight:650">${BUILD_POS[pos]}段暂无候选句</p>
+      <p class="muted small" style="margin:0 0 4px">试试切换「题型变体」，或直接改写当前段为自定义骨架。</p>
+      <p class="muted small" style="margin:0">占位符 <code>___</code> 表示可替换槽位，填成你自己的话题内容。</p>
+    </div>`;
     return;
   }
   const selectedId = buildState.selected[pos] || '';
