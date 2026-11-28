@@ -542,6 +542,13 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); box-sh
 .verdict-strip { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 18px 22px; border-radius: 16px; background: var(--primary-soft); border: 1px solid var(--line); margin-bottom: 4px; }
 .verdict-strip-body { flex: 1 1 240px; min-width: 200px; }
 .verdict-strip .verdict-band { font-size: 48px; }
+.analyze-strip { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 16px 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+.analyze-band { font-family: var(--font-editorial); font-size: 44px; font-weight: 600; line-height: 1; color: var(--primary); }
+.analyze-body { flex: 1 1 260px; min-width: 220px; }
+.analyze-insight { margin: 6px 0 0; font-size: var(--fs-sub); color: var(--ink); }
+.analyze-rubric { flex: 0 0 auto; }
+.analyze-rubric summary { cursor: pointer; font-size: var(--fs-aux); color: var(--muted); font-weight: 600; }
+.analyze-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .verdict-card {
   display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
   margin: 16px 0 18px; padding: 20px 24px; border-radius: 18px;

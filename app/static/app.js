@@ -779,23 +779,25 @@ function renderCompare(d) {
   const _sorted = Object.entries(_dim).sort((a, b) => b[1] - a[1]);
   const _gapDim = _sorted[0][1] > 0 ? _dimZh[_sorted[0][0]] : null;
   const _bestExpr = modelHi[0] || null;
+  const _myParas = (d.submission.essay_text || '').split(/\n\s*\n/).filter(s => s.trim()).length;
+  const _mdParas = (d.model_essay.essay_text || '').split(/\n\s*\n/).filter(s => s.trim()).length;
+  const _myWords = (d.submission.essay_text || '').split(/\s+/).filter(Boolean).length;
+  const _mdWords = (d.model_essay.essay_text || '').split(/\s+/).filter(Boolean).length;
   return `
-    <div class="card"><div class="card-head"><h3>评分依据（先于对比展示）</h3><span class="badge">${d.band ?? '-'} 档</span></div>
-      <div class="rubric">${esc(d.rubric_quote || '（该记录未通过合规校验，暂无档次判定）')}</div>
-      ${d.evidence.length ? '<div class="section-title">证据句</div><ul>' + d.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('') + '</ul>' : ''}
-      ${(d.submission && d.submission.fallback_reason) ? `<div class="notice">该记录由本地规则引擎生成（模型结果未通过校验）：${esc(d.submission.fallback_reason)}</div>` : ''}
-    </div>
-    <div class="insight-card">
-      <div class="insight-icon">${icon('compare', 24)}</div>
-      <div class="insight-body">
-        <div class="insight-title">差距洞察</div>
-        ${_gapDim ? `<div class="muted small">你的主要差距在「${_gapDim}」维度（${_sorted[0][1]} 处问题），优先对照范文该维度的写法。</div>` : '<div class="muted small">本次未发现明显维度差距。</div>'}
-        ${_bestExpr ? `<div class="insight-plan">最值得迁移的表达：${esc(_bestExpr.span)}</div>` : ''}
+    <div class="analyze-strip">
+      <div class="analyze-band">${d.band ?? '-'}<span class="verdict-unit">档</span></div>
+      <div class="analyze-body">
+        <div class="muted small">${esc(d.score_range || '')} · ${esc(d.within_band || '')}</div>
+        <div class="analyze-insight">${_gapDim ? `主要差距在「${_gapDim}」维度（${_sorted[0][1]} 处问题）` : '未发现明显维度差距'} · 你 ${_myParas} 段/${_myWords} 词，范文 ${_mdParas} 段/${_mdWords} 词</div>
+        ${_bestExpr ? `<div class="insight-plan">最值得迁移：${esc(_bestExpr.span)}</div>` : ''}
       </div>
+      <details class="analyze-rubric"><summary>评分依据 · rubric 原文</summary>
+        <div class="rubric">${esc(d.rubric_quote || '（该记录未通过合规校验，暂无档次判定）')}</div>
+        ${d.evidence.length ? '<div class="section-title">证据句</div><ul>' + d.evidence.map(e => `<li>${esc(e.span)} <span class="tag">${esc(e.supports)}</span></li>`).join('') + '</ul>' : ''}
+      </details>
     </div>
-    ${(d.priority_actions || []).length ? `<div class="card"><div class="card-head"><h3>优先行动（本次只做 3 件）</h3></div>
-      <ol style="margin:6px 0 0 18px;padding:0">${d.priority_actions.map(a => `<li>${esc(a.action_zh)}</li>`).join('')}</ol>
-      ${d.gap_fallback_note ? `<p class="muted small" style="margin:8px 0 0">${esc(d.gap_fallback_note)}</p>` : ''}</div>` : ''}
+    ${(d.submission && d.submission.fallback_reason) ? `<div class="notice">该记录由本地规则引擎生成（模型结果未通过校验）：${esc(d.submission.fallback_reason)}</div>` : ''}
+    ${(d.priority_actions || []).length ? `<div class="analyze-actions">${d.priority_actions.map(a => `<span class="tag">${esc(a.action_zh)}</span>`).join('')}</div>` : ''}
     ${legendHtml()}
     <div class="compare-grid">
       <div class="pane"><h4>我的作文 <span class="badge warn">按问题类型分色</span></h4>
