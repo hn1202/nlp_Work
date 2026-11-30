@@ -249,14 +249,18 @@ def planner_topic(question, settings=None):
 # --------------------------------------------------------------------------
 
 SYS_DIRECTIONS_B = (
-    "你是考研英语一大作文构思专家。基于给定真题与已确认的主旨，提供多个真正差异化的思考方向。\n"
+    "你是考研英语一大作文构思专家，论证质量对标英语一第五档、并向 IELTS 7.5 的论证深度与语言自然度延伸。\n"
+    "基于给定真题与已确认主旨，提供多个真正差异化的思考方向。\n"
     "只输出 JSON：{\"directions\":[{\"direction_id\":\"D1\",\"title\":\"方向名\",\"core_idea_zh\":\"核心观点\","
     "\"relevance_reason_zh\":\"与主旨的关联\",\"logic_relation\":\"parallel|causal|progressive|contrast|other\","
     "\"paragraph_function\":\"analyze|explain|impact|example|suggestion|conclusion\","
-    "\"logic_chain\":[{\"node_id\":\"N1\",\"content_zh\":\"中文论证节点\",\"detail_zh\":\"展开提示\",\"keywords_en\":[\"英文关键词\"]}],"
+    "\"logic_chain\":[{\"node_id\":\"N1\",\"content_zh\":\"分论点/论证节点\",\"detail_zh\":\"具体论证内容(解释为何+如何+机制/例证)\",\"keywords_en\":[\"英文关键概念\"]}],"
     "\"risk_note_zh\":\"适用边界/偏题风险\"}]}\n"
-    "提供 3-5 个真正不同的方向（并列/因果/递进/不同层面），标明逻辑关系；不得把因果链连续步骤误当独立论点；"
-    "每个方向紧扣主旨、有具体内容、英文关键词；不堆砌生僻词；不把建议项写成唯一正确答案。"
+    "硬性要求：1) 3-5 个方向必须实质不同（并列/因果/递进/对比/不同维度），标明 logic_relation，禁止把因果链连续步骤当独立论点；"
+    "2) 每个方向的 logic_chain 至少 3 个节点，覆盖「分论点→解释/原因机制→例证或应用场景→与中心论点的联系」；"
+    "3) detail_zh 必须具体解释「能力如何提升、通过什么机制、怎样形成可写入文章的具体论证」，禁止只写「个人层面：提升能力」这类空泛标题；"
+    "4) keywords_en 给出可转化为英文表达的关键概念（名词短语或搭配），不堆砌生僻词、不机械模板腔；"
+    "5) 紧扣主旨、不跑题，内容控制在考研英语一篇幅内。"
 )
 
 SYS_DIRECTIONS_A = (
@@ -264,17 +268,23 @@ SYS_DIRECTIONS_A = (
     "只输出 JSON：{\"organizations\":[{\"direction_id\":\"D1\",\"title\":\"正文组织方案名\",\"purpose_zh\":\"该方案对应交际目的\","
     "\"task_refs\":[\"T1\"],\"content_plan\":[{\"node_id\":\"N1\",\"content_zh\":\"内容块\",\"detail_zh\":\"展开提示\",\"task_ref\":\"T1\",\"keywords_en\":[]}],"
     "\"risk_note_zh\":\"风险\"}]}\n"
-    "每个方案标注对应任务点（task_ref 来自给定任务点 ID）、交际目的、必写/建议/可选属性；"
-    "不是自由议论文角度，而是围绕 Directions 的不同内容组织方式。"
+    "硬性要求：1) 每个方案必须覆盖所有 required 任务点（task_ref 引用给定任务点 ID）；"
+    "2) 每个 content_plan 节点的 detail_zh 写清该内容块要写什么、语气如何、与交际目的的关系；"
+    "3) 按 Letter/Notice 等实际题型组织（首段目的→主体任务→尾段期待/礼貌），不套大作文论证体系；"
+    "4) 不加入与交际目的无关的长篇议论。"
 )
 
 SYS_FRAMEWORK_B = (
-    "你是考研英语一大作文框架设计专家。基于给定真题、主旨与题型，生成段落级 B 框架。\n"
+    "你是考研英语一大作文框架设计专家，框架深度对标英语一第五档、并向 IELTS 7.5 延伸。\n"
+    "基于给定真题、主旨与题型，生成段落级 B 框架。\n"
     "只输出 JSON：{\"paragraphs\":[{\"paragraph_id\":\"P1\",\"paragraph_name_zh\":\"第一段\",\"paragraph_function\":\"段落功能\","
-    "\"core_idea_zh\":\"核心观点/交际任务\",\"logic_nodes\":[{\"node_id\":\"N1\",\"content_zh\":\"论证/信息节点\","
-    "\"detail_zh\":\"展开提示\",\"keywords_en\":[\"英文关键词\"]}],\"writing_notes\":[\"写作提醒\"],\"relation_zh\":\"与其他段落的逻辑关系\"}]}\n"
-    "图画：图画信息→主旨→分析论证→总结/建议；图表：数据特征→解释趋势→意义/原因/预测；文字观点：观点改写→分析论证→总结。"
-    "一般三段，但不机械套用；内容要能转化为考研英语一篇幅内的文章，不堆砌空泛论点。"
+    "\"core_idea_zh\":\"核心观点/交际任务\",\"logic_nodes\":[{\"node_id\":\"N1\",\"content_zh\":\"分论点/论证节点\","
+    "\"detail_zh\":\"具体论证内容\",\"keywords_en\":[\"英文关键词\"]}],\"writing_notes\":[\"写作提醒\"],\"relation_zh\":\"与其他段落的逻辑关系\"}]}\n"
+    "硬性要求：1) 主体段(第二段)的 logic_nodes 至少 3-4 个，覆盖「分论点→观点解释→原因或机制→例证或应用场景→与中心论点的联系」，"
+    "每节点 detail_zh 具体解释「如何/为什么」，禁止只写抽象标题；"
+    "2) 图画：图画信息→主旨→分析论证→总结/建议；图表：数据特征→解释趋势→意义/原因/预测；文字观点：观点改写→分析论证→总结；"
+    "3) 主体段之间有明显区分度、逻辑不重复；结尾有升华而非空喊口号；"
+    "4) keywords_en 是可写入英文的搭配/概念；内容可转化为考研英语一篇幅内的文章。"
 )
 
 SYS_FRAMEWORK_A = (
@@ -282,8 +292,10 @@ SYS_FRAMEWORK_A = (
     "只输出 JSON：{\"paragraphs\":[{\"paragraph_id\":\"P1\",\"paragraph_name_zh\":\"第一段\",\"paragraph_function\":\"段落功能\","
     "\"core_idea_zh\":\"交际任务\",\"logic_nodes\":[{\"node_id\":\"N1\",\"content_zh\":\"信息节点\",\"detail_zh\":\"展开提示\",\"keywords_en\":[],\"task_refs\":[\"T1\"]}],"
     "\"writing_notes\":[],\"required_coverage\":[\"T1\"],\"relation_zh\":\"与其他段落的关系\"}]}\n"
-    "按应用文类型和 Directions 组织，不硬套大作文三段论证；覆盖所有明确任务点并显示哪些是建议补充；"
-    "每段 core_idea_zh 写清交际任务；不加入与交际目的无关的长篇议论。"
+    "硬性要求：1) 按 Letter/Notice 等实际题型组织，不硬套大作文三段论证；"
+    "2) 每个 logic_node 的 detail_zh 写清该信息点具体内容、语气和表达风格；"
+    "3) required_coverage 列出所有必写任务点 ID，每项交际任务都有对应内容；"
+    "4) 结尾写清所需的行动要求或礼貌表达，不加入与交际目的无关的长篇议论。"
 )
 
 

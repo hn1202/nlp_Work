@@ -909,15 +909,36 @@ async function renderMyOutlines() {
   $('mo-list').innerHTML = rows.length ? rows.map(o => `<div class="list-item" data-mo="${o.id}">
     <div class="title">${esc(o.name || '未命名提纲')} <span class="tag">${o.year || '—'}</span> <span class="tag">${o.essay_type === 'A' ? '小作文' : '大作文'}</span></div>
     <div class="meta">${esc((o.updated_at || '').slice(0, 16))}</div>
-    <div class="toolbar" style="margin:6px 0 0"><button class="btn small primary" data-mo-open="${o.id}">查看</button><button class="btn small ghost" data-mo-copy="${o.id}">复制</button><button class="btn small ghost" data-mo-del="${o.id}">删除</button></div></div>`).join('')
+    <div class="toolbar" style="margin:6px 0 0"><button class="btn small primary" data-mo-open="${o.id}">查看</button><button class="btn small ghost" data-mo-edit="${o.id}">编辑</button><button class="btn small ghost" data-mo-copy="${o.id}">复制</button><button class="btn small ghost" data-mo-del="${o.id}">删除</button></div></div>`).join('')
     : '<div class="empty-state"><div class="e-icon">📋</div><p style="margin:0 0 6px;font-weight:650">还没有保存过提纲</p><p class="muted small" style="margin:0">在写作构思第三步整理并保存第一份提纲。</p></div>';
   document.querySelectorAll('[data-mo-open]').forEach(b => b.onclick = () => openOutlineModal(b.dataset.moOpen));
+  document.querySelectorAll('[data-mo-edit]').forEach(b => b.onclick = () => editOutline(b.dataset.moEdit));
   document.querySelectorAll('[data-mo-copy]').forEach(b => b.onclick = () => copyOutlineById(b.dataset.moCopy));
   document.querySelectorAll('[data-mo-del]').forEach(b => b.onclick = () => deleteOutlineById(b.dataset.moDel));
 }
 async function openOutlineModal(id) {
   const d = await api('/api/outlines/' + id); const o = d.outline; if (!o) return;
   openModal('提纲 · ' + esc(o.name || ''), `<div class="tagrow" style="margin-bottom:10px"><span class="tag">${o.year || '—'}</span><span class="tag">${o.essay_type === 'A' ? '小作文' : '大作文'}</span></div><div class="prompt-box">${esc(o.outline_content || '')}</div>`);
+}
+async function editOutline(id) {
+  const d = await api('/api/outlines/' + id); const o = d.outline; if (!o) return;
+  openModal('编辑提纲', `
+    <label class="label">年份 <select id="oe-year">${[...Array(22)].map((_, i) => `<option value="${2005 + i}"${o.year === 2005 + i ? ' selected' : ''}>${2005 + i}</option>`).join('')}</select></label>
+    <label class="label">作文类型 <select id="oe-type"><option value="B"${o.essay_type === 'B' ? ' selected' : ''}>大作文</option><option value="A"${o.essay_type === 'A' ? ' selected' : ''}>小作文</option></select></label>
+    <label class="label">提纲名称 <input id="oe-name" value="${esc(o.name || '')}"></label>
+    <label class="label">提纲内容 <textarea id="oe-content" rows="8">${esc(o.outline_content || '')}</textarea></label>
+    <p class="muted small" id="oe-status"></p>
+    <div class="toolbar"><button class="btn primary" id="oe-save">保存更新</button><button class="btn ghost" id="oe-save-as">另存为新提纲</button></div>`);
+  $('oe-save').onclick = async () => {
+    const name = $('oe-name').value.trim(); if (!name) { $('oe-status').textContent = '请输入名称'; return; }
+    try { await post('/api/outlines', { id, year: parseInt($('oe-year').value), essay_type: $('oe-type').value, name, outline_content: $('oe-content').value }); $('oe-status').textContent = '已更新'; closeModal(); renderMyOutlines(); }
+    catch (e) { $('oe-status').textContent = '失败：' + e.message; }
+  };
+  $('oe-save-as').onclick = async () => {
+    const name = $('oe-name').value.trim(); if (!name) { $('oe-status').textContent = '请输入名称'; return; }
+    try { await post('/api/outlines', { year: parseInt($('oe-year').value), essay_type: $('oe-type').value, name, outline_content: $('oe-content').value }); $('oe-status').textContent = '已另存为新提纲'; closeModal(); renderMyOutlines(); }
+    catch (e) { $('oe-status').textContent = '失败：' + e.message; }
+  };
 }
 async function copyOutlineById(id) {
   const d = await api('/api/outlines/' + id); const o = d.outline;
@@ -1026,7 +1047,9 @@ async function renderRefCenter(qid) {
     </div>
     <div id="ref-archive-result"><p class="muted small">选择年份与类型查看参考</p></div>
     <div class="section-title">我的提纲</div>
-    <div id="ref-outlines"><p class="muted small">加载中…</p></div>`);
+    <div id="ref-outlines"><p class="muted small">加载中…</p></div>
+    <div class="section-title">构思笔记</div>
+    <textarea id="ref-notes" rows="5" placeholder="参考资料点「插入」后到这里，可整理成自己的笔记…"></textarea>`);
   const loadArchive = async () => {
     const y = $('ref-year').value, s = $('ref-section').value, k = $('ref-kind').value;
     const d = await api('/api/questions?year=' + y + '&section=' + s);
@@ -1046,8 +1069,13 @@ async function renderRefCenter(qid) {
   loadArchive();
   const ol = await api('/api/outlines');
   const rows = (ol.outlines || []).slice(0, 8);
-  $('ref-outlines').innerHTML = rows.length ? rows.map(o => `<div class="list-item" data-refol="${o.id}" style="cursor:pointer"><div class="title">${esc(o.name)}</div><div class="meta">${o.year || '—'} · ${o.essay_type === 'A' ? '小作文' : '大作文'}</div></div>`).join('') : '<div class="empty-state"><div class="e-icon">📋</div>还没有提纲，可在写作构思第三步保存</div>';
-  document.querySelectorAll('[data-refol]').forEach(b => b.onclick = () => openOutlineModal(b.dataset.refol));
+  $('ref-outlines').innerHTML = rows.length ? rows.map(o => `<div class="list-item" data-refol="${o.id}"><div class="title">${esc(o.name)}</div><div class="meta">${o.year || '—'} · ${o.essay_type === 'A' ? '小作文' : '大作文'}</div><div class="toolbar" style="margin:4px 0 0"><button class="btn small ghost" data-refol-view="${o.id}">查看</button><button class="btn small primary" data-refol-insert="${o.id}">插入笔记</button></div></div>`).join('') : '<div class="empty-state"><div class="e-icon">📋</div>还没有提纲，可在写作构思第三步保存</div>';
+  document.querySelectorAll('[data-refol-view]').forEach(b => b.onclick = () => openOutlineModal(b.dataset.refolView));
+  document.querySelectorAll('[data-refol-insert]').forEach(b => b.onclick = async () => {
+    const d = await api('/api/outlines/' + b.dataset.refolInsert);
+    const o = d.outline;
+    if (o && $('ref-notes')) { $('ref-notes').value = ($('ref-notes').value ? $('ref-notes').value + '\n\n' : '') + o.outline_content; toast('已插入构思笔记'); }
+  });
 }
 
 function updateWritingCount() {

@@ -116,7 +116,8 @@ def static_checks():
                "outline-check", "outline-copy", "outline-back", "outline-status", "outline-check-result",
                "outline-write", "outline-myessays", "outline-save-lib",
                "ol-year", "ol-type", "ol-name", "ol-status", "ol-confirm",
-               "ref-year", "ref-section", "ref-kind", "ref-archive-result", "ref-outlines",
+               "oe-year", "oe-type", "oe-name", "oe-content", "oe-status", "oe-save", "oe-save-as",
+               "ref-year", "ref-section", "ref-kind", "ref-archive-result", "ref-outlines", "ref-notes",
                "to-compare", "expr-recite-toggle", "sp-more", "sp-reset-empty", "quiz-reset-empty"}
     missing = sorted(refs - ids - dynamic)
     check("前端 ID 引用完整", not missing, missing)
