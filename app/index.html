@@ -209,6 +209,10 @@
             <label class="label inline">类型 <select id="writing-section"><option value="A">A 小作文</option><option value="B">B 大作文</option></select></label>
             <label class="label inline">真题 <select id="writing-qid"><option value="">自由练习</option></select></label>
           </div>
+          <div class="seg-nav" id="writing-status-select" role="radiogroup" aria-label="作文状态" style="margin-bottom:8px">
+            <button class="seg-btn active" data-wstatus="writing" role="radio" aria-checked="true">仅草稿，未完成</button>
+            <button class="seg-btn" data-wstatus="pending" role="radio" aria-checked="false">已完成，未批改</button>
+          </div>
           <input id="writing-title" placeholder="作文名称" style="width:100%;margin-bottom:10px">
           <textarea id="writing-content" rows="18" placeholder="在此写作…（自动保存）"></textarea>
           <div class="toolbar" style="margin-top:12px">

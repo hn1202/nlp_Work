@@ -887,6 +887,8 @@ $('planner-myessays').onclick = () => navigate('myessays');
 
 // ---------- 作文写作工作台 + 我的作文（阶段2）----------
 let writingDraftId = null;
+let writingReturnTo = 'questions';
+let writingStatus = 'writing';
 let writingTimer = null;
 let writingQuestion = null;
 
@@ -912,13 +914,13 @@ async function renderWriting() {
     try {
       const dd = await api('/api/essay-drafts/' + writingDraftId);
       const dr = dd.draft;
-      if (dr) { $('writing-title').value = dr.title || ''; $('writing-content').value = dr.content || ''; $('writing-status').textContent = '已加载草稿'; }
+      if (dr) { $('writing-title').value = dr.title || ''; $('writing-content').value = dr.content || ''; setWritingStatusUI(dr.status); $('writing-status').textContent = '已加载草稿'; }
     } catch (e) { writingDraftId = null; }
   } else if (qid) {
     try {
       const drafts = await api('/api/essay-drafts');
       const mine = (drafts.drafts || []).filter(x => x.question_id === qid)[0];
-      if (mine) { writingDraftId = mine.id; $('writing-title').value = mine.title || ''; $('writing-content').value = mine.content || ''; $('writing-status').textContent = '已加载草稿'; }
+      if (mine) { writingDraftId = mine.id; $('writing-title').value = mine.title || ''; $('writing-content').value = mine.content || ''; setWritingStatusUI(mine.status); $('writing-status').textContent = '已加载草稿'; }
       else { $('writing-title').value = (writingQuestion ? writingQuestion.topic_zh : '') + '作文'; }
     } catch (e) {}
   }
@@ -932,14 +934,16 @@ function updateWritingCount() {
 
 let saveQueue = Promise.resolve();
 function saveWriting(status) {
+  const targetStatus = status || writingStatus || 'writing';
   saveQueue = saveQueue.then(async () => {
+    $('writing-status').textContent = '正在保存…';
     const title = $('writing-title').value || '未命名作文';
     const content = $('writing-content').value || '';
     const qid = ($('writing-qid') && $('writing-qid').value) || null;
     const section = ($('writing-section') && $('writing-section').value) || '';
     const year = ($('writing-year') && $('writing-year').value) ? parseInt($('writing-year').value) : null;
     try {
-      const body = { title, content, status: status || 'writing', question_id: qid, section, year };
+      const body = { title, content, status: targetStatus, question_id: qid, section, year };
       if (writingDraftId) body.id = writingDraftId;
       const r = await post('/api/essay-drafts', body);
       if (!writingDraftId) writingDraftId = r.draft_id;
@@ -962,20 +966,25 @@ function syncWritingInfo() {
   if (opt && opt.value) { $('writing-year').value = opt.dataset.year || ''; $('writing-section').value = opt.dataset.section || ''; }
 }
 $('writing-qid').addEventListener('change', syncWritingInfo);
+function setWritingStatusUI(status) {
+  writingStatus = (status === 'pending') ? 'pending' : 'writing';
+  document.querySelectorAll('#writing-status-select .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.wstatus === writingStatus));
+}
 
 async function submitWriting() {
   const content = $('writing-content').value || '';
   if (!content.trim()) { toast('正文为空，请先写作'); return; }
+  $('writing-status').textContent = '正在保存作文…';
   await saveWriting('pending');
-  const st = writingContext();
+  const qid = ($('writing-qid') && $('writing-qid').value) || null;
   navigate('correction');
   await loadQuestionOptions();
-  if (st.questionId) { $('c-question').value = st.questionId; await fillPrompt(); }
+  if (qid) { $('c-question').value = qid; await fillPrompt(); }
   $('c-essay').value = content;
-  toast('已填入批改页，请确认后开始批改');
+  $('c-status').textContent = '已从写作工作台带入，请点「开始三阶段批改」';
 }
 
-function openWriting() { navigate('writing'); }
+function openWriting() { writingReturnTo = 'planner'; writingStatus = 'writing'; navigate('writing'); }
 
 async function renderMyEssays() {
   const kw = $('me-search').value.trim();
@@ -997,6 +1006,8 @@ async function openEssayDraft(id) {
   const dr = d.draft;
   if (!dr) return;
   writingDraftId = dr.id;
+  writingReturnTo = 'myessays';
+  writingStatus = (dr.status === 'pending') ? 'pending' : 'writing';
   if (dr.question_id) plannerSaveState(Object.assign({}, plannerState(), { questionId: dr.question_id }));
   navigate('writing');
 }
@@ -1007,11 +1018,16 @@ async function deleteEssayDraft(id) {
   renderMyEssays();
 }
 
-$('writing-back').onclick = () => navigate('questions');
-$('writing-save').onclick = () => saveWriting('writing');
-$('writing-save-exit').onclick = async () => { await saveWriting('pending'); navigate('myessays'); };
+$('writing-back').onclick = async () => { await saveWriting(writingStatus); navigate(writingReturnTo || 'questions'); };
+$('writing-save').onclick = () => saveWriting(writingStatus);
+$('writing-save-exit').onclick = async () => { await saveWriting(writingStatus); navigate('myessays'); };
 $('writing-submit').onclick = submitWriting;
-$('writing-content').addEventListener('input', () => { updateWritingCount(); clearTimeout(writingTimer); writingTimer = setTimeout(() => saveWriting('writing'), 1500); });
+$('writing-content').addEventListener('input', () => { updateWritingCount(); clearTimeout(writingTimer); writingTimer = setTimeout(() => saveWriting(writingStatus), 1500); });
+document.querySelectorAll('#writing-status-select .seg-btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#writing-status-select .seg-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  writingStatus = b.dataset.wstatus;
+});
 $('writing-ref-toggle').onclick = () => { $('writing-ref-body').classList.toggle('hidden'); };
 $('me-search').addEventListener('input', renderMyEssays);
 $('me-status').addEventListener('change', renderMyEssays);
