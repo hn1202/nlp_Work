@@ -6,22 +6,22 @@
   "f1_analysis": {
     "task_type": "Postgrad1A_Notice",
     "type_zh": "通知",
-    "letter_type_zh": "通知",
+    "letter_type_zh": "通知（招募志愿者）",
     "recipient_zh": "全体研究生（Postgraduates’ Association 发布对象）",
-    "purpose_zh": "以研究生会名义发布通知，为全球化国际会议招募志愿者，告知申请基本条件及相关信息。",
-    "tone_zh": "正式、简洁、信息性强（通知体）",
+    "purpose_zh": "以研究生会名义发布通知，为全球化国际会议招募志愿者，说明申请基本条件及其他相关信息。",
+    "tone_zh": "正式、简洁、信息型通知语气",
     "task_points": [
       {
         "task_id": "T1",
         "source_text": "write for the Postgraduates’ Association a notice",
         "requirement_level": "required",
-        "content_goal_zh": "以研究生会（Postgraduates’ Association）名义撰写一份通知，明确发布主体。"
+        "content_goal_zh": "以研究生会（Postgraduates’ Association）名义撰写一则通知，明确发布主体。"
       },
       {
         "task_id": "T2",
         "source_text": "to recruit volunteers for an international conference on globalization",
         "requirement_level": "required",
-        "content_goal_zh": "说明招募事由：为全球化国际会议招募志愿者。"
+        "content_goal_zh": "说明通知目的：为全球化国际会议招募志愿者。"
       },
       {
         "task_id": "T3",
@@ -39,56 +39,47 @@
         "task_id": "T5",
         "source_text": "You should write about 100 words on ANSWER SHEET 2",
         "requirement_level": "required",
-        "content_goal_zh": "篇幅约100词，写在答题卡2上。"
+        "content_goal_zh": "控制篇幅约100词，并写在答题卡2上。"
       },
       {
         "task_id": "T6",
         "source_text": "Do not sign your own name at the end of the notice. Use “Postgraduates’ Association” instead.",
         "requirement_level": "required",
-        "content_goal_zh": "落款不得署个人姓名，须以“Postgraduates’ Association”署名。"
+        "content_goal_zh": "落款不得使用个人姓名，须以“Postgraduates’ Association”署名。"
       }
     ],
     "format_risks": [
-      "通知应有标题（如 Notice / Volunteers Wanted），标题缺失或与正文混写属格式风险。",
-      "落款必须为“Postgraduates’ Association”，不得出现考生本人姓名（Li Ming 等）。",
-      "通知体一般不写个人称呼（如 Dear Sir/Madam），误用书信称呼会偏离通知格式。",
-      "日期可写可不写，但若写日期不应与落款主体冲突；避免在落款处同时出现个人签名。"
+      "通知应有标题（如 Notice / Volunteers Wanted），缺失标题会显得格式不完整。",
+      "落款必须使用“Postgraduates’ Association”，不得签个人姓名（如 Li Ming）。",
+      "通知通常不需要私人称呼（如 Dear Sir/Madam），误用书信称呼会造成格式偏差。",
+      "日期可写可不写，但若写日期应与通知格式协调，避免与个人书信落款混淆。"
     ],
     "omission_risks": [
-      "遗漏“为全球化国际会议招募志愿者”的会议背景与招募目的。",
-      "遗漏申请者基本条件（qualifications），仅写报名方式。",
-      "遗漏“其他相关信息”（如报名截止时间、报名邮箱/地点、面试安排等），导致信息不完整。",
-      "遗漏发布主体“Postgraduates’ Association”，或误写为个人署名。"
+      "遗漏发布主体“Postgraduates’ Association”，未体现研究生会名义。",
+      "遗漏会议性质“international conference on globalization”，招募背景不完整。",
+      "遗漏申请基本条件（basic qualifications），核心任务点缺失。",
+      "遗漏“其他相关信息”（如报名方式、截止日期、联系人等），导致通知可操作性不足。"
     ]
   },
   "mode_a": {
     "organizations": [
       {
         "direction_id": "D1",
-        "title": "标题-事由-条件-报名-落款（标准通知式）",
-        "purpose_zh": "以研究生会名义发布正式通知，先点明招募事由，再集中列出申请条件，最后补充报名方式与截止时间，便于读者快速获取关键信息。",
+        "title": "标准三段式通知：目的—条件—报名信息",
+        "purpose_zh": "以研究生会名义清晰发布招募通知，先点明会议与招募目的，再列基本条件，最后给出报名方式与截止时间，便于申请者快速获取关键信息。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
           "T4",
+          "T5",
           "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "标题：Volunteers Needed for International Conference on Globalization",
-            "detail_zh": "居中或首行写标题，直接点明招募事由，对应T2。",
-            "keywords_en": [
-              "Volunteers Needed",
-              "International Conference",
-              "Globalization"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "发布主体与事由：以研究生会名义说明为全球化国际会议招募志愿者。",
-            "detail_zh": "用“The Postgraduates’ Association is recruiting volunteers for...”句式，明确发布主体和招募事由，对应T1和T2。",
+            "content_zh": "标题与发布主体：Notice；正文首句以Postgraduates’ Association名义说明为全球化国际会议招募志愿者。",
+            "detail_zh": "标题居中写Notice；首段用“The Postgraduates’ Association is recruiting volunteers for an international conference on globalization.”直接点明发布主体与招募目的，语气正式、简洁，让读者一眼明确通知来源与核心事项。",
             "keywords_en": [
               "Postgraduates’ Association",
               "recruiting volunteers",
@@ -96,169 +87,156 @@
             ]
           },
           {
-            "node_id": "N3",
-            "content_zh": "基本条件：列出申请者资格要求。",
-            "detail_zh": "用“Applicants should...”或“Basic qualifications include...”分条或并列列出2-3项条件，如英语能力、沟通能力、责任心、时间保障等，对应T3。",
+            "node_id": "N2",
+            "content_zh": "基本条件：英语沟通能力、责任心、团队合作、会议期间可全程参与。",
+            "detail_zh": "用“Applicants are expected to”或“Basic qualifications include”引出条件，分点或并列列出：良好英语口语、责任心强、善于团队合作、能全程参与会议。语气客观、明确，便于申请者自我对照，满足招募通知的筛选功能。",
             "keywords_en": [
               "basic qualifications",
-              "fluent English",
-              "communication skills",
+              "good command of English",
               "sense of responsibility",
-              "available time"
+              "teamwork",
+              "full attendance"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "其他相关信息：报名方式（发送简历至邮箱）、截止时间、联系人/咨询方式。",
+            "detail_zh": "用“Those interested please send your resume to volunteer@pa.edu.cn before May 20.”给出报名邮箱与截止日期，可补充“For further information, contact...”提供咨询渠道。语气礼貌、务实，确保通知具备可操作性。",
+            "keywords_en": [
+              "send your resume",
+              "before May 20",
+              "volunteer@pa.edu.cn",
+              "for further information"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "其他相关信息：报名方式、截止时间、联系方式。",
-            "detail_zh": "用“Those interested please...”说明报名方式（如发送简历至邮箱）、截止日期和联系人，对应T4。",
+            "content_zh": "尾段礼貌期待与落款：欢迎踊跃报名，落款Postgraduates’ Association。",
+            "detail_zh": "尾句用“We look forward to your active participation.”表达期待，语气友好；落款固定为“Postgraduates’ Association”，不出现个人姓名，符合通知署名要求。",
             "keywords_en": [
-              "send resume",
-              "email",
-              "deadline",
-              "contact"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "落款：Postgraduates’ Association",
-            "detail_zh": "结尾右下方署名“Postgraduates’ Association”，不得出现个人姓名，对应T6。",
-            "keywords_en": [
+              "look forward to your participation",
               "Postgraduates’ Association"
             ]
           }
         ],
-        "risk_note_zh": "标题和正文事由可能重复，需控制篇幅；条件与报名信息要简洁，避免超过100词。"
+        "risk_note_zh": "注意控制总词数约100词，条件与报名信息不宜展开过多；落款切勿出现个人姓名。"
       },
       {
         "direction_id": "D2",
-        "title": "事由-条件-报名-落款（无标题紧凑式）",
-        "purpose_zh": "以研究生会名义直接发布招募通知，省略标题，开篇即说明招募事由，随后列出条件与报名信息，适合字数紧张时使用。",
+        "title": "条件前置式通知：先列资格再补目的与报名",
+        "purpose_zh": "以研究生会名义发布招募通知，开篇即列申请条件以快速筛选读者，再说明会议背景与报名安排，适合条件明确的招募场景。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
           "T4",
+          "T5",
           "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "开篇发布主体与事由：研究生会为全球化国际会议招募志愿者。",
-            "detail_zh": "首句用“The Postgraduates’ Association is recruiting volunteers for an international conference on globalization.”同时覆盖T1和T2，不另写标题。",
+            "content_zh": "标题与首段：Notice；以Postgraduates’ Association名义说明为全球化国际会议招募志愿者。",
+            "detail_zh": "标题写Notice；首段用“Volunteers are needed for an international conference on globalization, organized by the Postgraduates’ Association.”点明发布主体与会议招募目的，语气正式，为后续条件铺垫。",
             "keywords_en": [
+              "Notice",
               "Postgraduates’ Association",
-              "recruiting volunteers",
               "international conference on globalization"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "基本条件：分条列出申请者资格。",
-            "detail_zh": "用“Qualifications required are as follows:”引出2-3项条件，如英语流利、沟通能力强、有责任心、会议期间可全程参与，对应T3。",
+            "content_zh": "基本条件分点列出：英语能力、责任心、团队合作、全程参与。",
+            "detail_zh": "用“Qualifications required are as follows:”引出分点条件，逐条写清英语口语良好、有责任心、善于合作、能全程参与。语气直接、条理清晰，便于申请者快速判断是否符合，体现招募通知的筛选功能。",
             "keywords_en": [
-              "qualifications",
+              "qualifications required",
               "fluent English",
-              "communication ability",
-              "responsibility",
-              "full-time availability"
+              "responsible",
+              "cooperative",
+              "available for the whole conference"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "其他相关信息：报名方式与截止时间。",
-            "detail_zh": "用“Interested students should send...”说明报名邮箱、截止日期，可加“For further information, contact...”对应T4。",
+            "content_zh": "其他相关信息：报名邮箱、截止日期、咨询方式。",
+            "detail_zh": "用“Please email your resume to volunteer@pa.edu.cn by May 20.”给出报名方式与截止时间，可补充“Contact us at the same email for inquiries.”语气务实、礼貌，确保通知可执行。",
             "keywords_en": [
-              "send application",
-              "email",
-              "before",
-              "contact"
+              "email your resume",
+              "by May 20",
+              "volunteer@pa.edu.cn",
+              "for inquiries"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "落款：Postgraduates’ Association",
-            "detail_zh": "结尾右下方署名“Postgraduates’ Association”，对应T6。",
+            "content_zh": "尾段期待与落款：欢迎报名，落款Postgraduates’ Association。",
+            "detail_zh": "尾句用“Your contribution will be highly appreciated.”表达期待与感谢，语气友好；落款固定为“Postgraduates’ Association”，不出现个人姓名。",
             "keywords_en": [
+              "highly appreciated",
               "Postgraduates’ Association"
             ]
           }
         ],
-        "risk_note_zh": "无标题可能显得不够正式，但通知文体可接受；需确保首句同时明确发布主体和招募事由。"
+        "risk_note_zh": "条件前置可能使首段信息密度较高，需控制每点用词简洁；总词数仍须约100词，避免条件展开过细。"
       },
       {
         "direction_id": "D3",
-        "title": "标题-事由-条件-报名-呼吁-落款（含呼吁式结尾）",
-        "purpose_zh": "以研究生会名义发布通知，在标准结构基础上增加一句呼吁性结尾，增强招募感染力，同时完整覆盖所有任务点。",
+        "title": "会议信息驱动式通知：先介绍会议再列条件与报名",
+        "purpose_zh": "以研究生会名义发布通知，先简要介绍全球化国际会议的背景与志愿者角色，再列基本条件与报名信息，增强招募吸引力。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
           "T4",
+          "T5",
           "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "标题：Volunteers Wanted for International Conference on Globalization",
-            "detail_zh": "首行写标题，点明招募事由，对应T2。",
+            "content_zh": "标题与首段：Notice；以Postgraduates’ Association名义说明为全球化国际会议招募志愿者，并简述会议意义。",
+            "detail_zh": "标题写Notice；首段用“The Postgraduates’ Association is recruiting volunteers for an international conference on globalization, which will bring together scholars worldwide.”点明发布主体、招募目的，并用一句话说明会议背景，语气正式且略带号召力",
             "keywords_en": [
-              "Volunteers Wanted",
-              "International Conference",
-              "Globalization"
+              "Postgraduates’ Association",
+              "recruiting volunteers",
+              "international conference on globalization",
+              "scholars worldwide"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "发布主体与事由：研究生会为全球化国际会议招募志愿者。",
-            "detail_zh": "用“The Postgraduates’ Association is recruiting volunteers for...”明确发布主体和事由，对应T1和T2。",
+            "content_zh": "基本条件：英语沟通能力、责任心、团队合作、全程参与。",
+            "detail_zh": "用“Applicants should meet the following basic qualifications:”引出条件，并列写清英语口语良好、责任心强、善于团队合作、能全程参与。语气客观、明确，与首段会议背景衔接，说明志愿者需具备的能力。",
             "keywords_en": [
-              "Postgraduates’ Association",
-              "recruiting volunteers",
-              "international conference on globalization"
+              "basic qualifications",
+              "English communication skills",
+              "responsibility",
+              "teamwork",
+              "full attendance"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "基本条件：列出申请者资格要求。",
-            "detail_zh": "用“Applicants are expected to...”列出2-3项条件，如英语口语流利、沟通协调能力强、有志愿服务经验者优先，对应T3。",
+            "content_zh": "其他相关信息：报名方式、截止时间、咨询邮箱。",
+            "detail_zh": "用“Interested students please send your resume to volunteer@pa.edu.cn before May 20.”给出报名邮箱与截止日期，可补充“For more details, contact the same email.”语气礼貌、务实，确保通知可操作。",
             "keywords_en": [
-              "applicants",
-              "fluent spoken English",
-              "communication skills",
-              "volunteer experience preferred"
+              "send your resume",
+              "before May 20",
+              "volunteer@pa.edu.cn",
+              "for more details"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "其他相关信息：报名方式、截止时间、联系方式。",
-            "detail_zh": "用“Please send your application to... before...”说明报名邮箱和截止日期，对应T4。",
+            "content_zh": "尾段期待与落款：欢迎踊跃报名，落款Postgraduates’ Association。",
+            "detail_zh": "尾句用“We warmly welcome your application.”表达期待，语气友好；落款固定为“Postgraduates’ Association”，不出现个人姓名。",
             "keywords_en": [
-              "send application",
-              "email",
-              "deadline",
-              "contact"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "呼吁式结尾：欢迎踊跃报名。",
-            "detail_zh": "用“We look forward to your active participation.”或“Your contribution will be highly appreciated.”增强号召力，属于可选补充，不单独对应任务点。",
-            "keywords_en": [
-              "look forward to",
-              "active participation",
-              "highly appreciated"
-            ]
-          },
-          {
-            "node_id": "N6",
-            "content_zh": "落款：Postgraduates’ Association",
-            "detail_zh": "结尾右下方署名“Postgraduates’ Association”，对应T6。",
-            "keywords_en": [
+              "warmly welcome your application",
               "Postgraduates’ Association"
             ]
           }
         ],
-        "risk_note_zh": "呼吁句会增加字数，需压缩条件或报名信息，确保总词数约100词；呼吁句不宜过长。"
+        "risk_note_zh": "会议背景介绍须控制在一句话内，避免挤占条件与报名信息的篇幅；总词数约100词，落款不得出现个人姓名。"
       }
     ]
   },
@@ -267,13 +245,13 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "通知标题与发布主体、招募事由",
-        "core_idea_zh": "以研究生会名义发布通知，为全球化国际会议招募志愿者",
+        "paragraph_function": "通知标题与发布主体",
+        "core_idea_zh": "以研究生会名义发布招募全球化国际会议志愿者的通知",
         "logic_nodes": [
           {
             "node_id": "N1",
             "content_zh": "通知标题：Volunteers Needed for International Conference on Globalization",
-            "detail_zh": "标题应简洁明了，点明招募事由，可居中书写",
+            "detail_zh": "采用简洁醒目的标题，直接点明招募事由，语气正式、客观，符合通知文体特征。",
             "keywords_en": [
               "Volunteers Needed",
               "International Conference on Globalization"
@@ -285,92 +263,105 @@
           {
             "node_id": "N2",
             "content_zh": "发布主体：Postgraduates’ Association",
-            "detail_zh": "在标题下方或正文开头明确通知由研究生会发布",
+            "detail_zh": "在标题下方或正文开头明确以研究生会名义发布，使用正式机构名称，不出现个人姓名。",
             "keywords_en": [
               "Postgraduates’ Association"
             ],
             "task_refs": [
               "T1"
             ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "招募事由：为全球化国际会议招募志愿者",
-            "detail_zh": "说明会议名称及招募目的，引出下文",
-            "keywords_en": [
-              "recruit volunteers",
-              "international conference on globalization"
-            ],
-            "task_refs": [
-              "T2"
-            ]
           }
         ],
         "writing_notes": [
-          "通知标题可居中，首字母大写",
-          "发布主体可在标题下或正文首句出现"
+          "通知标题应居中或左对齐，首字母大写",
+          "发布主体可置于标题下方或正文首句"
         ],
         "required_coverage": [
           "T1",
           "T2"
         ],
-        "relation_zh": "本段为通知的开头，交代发布主体和招募事由，为下文具体条件与信息做铺垫"
+        "relation_zh": "作为通知的开头，点明发布主体和招募目的，为后续具体信息做铺垫。"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "申请者基本条件与相关补充信息",
-        "core_idea_zh": "列出申请者基本资格要求，并补充报名方式、截止时间等必要信息",
+        "paragraph_function": "招募目的与基本条件",
+        "core_idea_zh": "说明为全球化国际会议招募志愿者，并列出申请者基本资格要求",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "基本条件：良好的英语能力、沟通能力、团队合作精神、责任心等",
-            "detail_zh": "用列表或分句形式列出2-3项核心要求，符合会议志愿者实际需要",
+            "content_zh": "招募目的：为全球化国际会议招募志愿者",
+            "detail_zh": "用一句话说明会议背景和招募需求，语气正式、信息明确，如“We are recruiting volunteers for an international conference on globalization.”",
             "keywords_en": [
-              "good command of English",
-              "communication skills",
-              "team spirit",
-              "sense of responsibility"
+              "recruiting volunteers",
+              "international conference on globalization"
             ],
             "task_refs": [
-              "T3"
+              "T2"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "补充信息：报名方式（如发送简历至邮箱）、截止时间、面试安排等",
-            "detail_zh": "提供1-2项可操作信息，如“send your resume to volunteers@example.com before June 30th”",
+            "content_zh": "基本条件：良好的英语沟通能力、团队合作精神、责任心、相关经验者优先",
+            "detail_zh": "以条目或分句形式列出2-3项核心资格要求，语气客观、具体，避免模糊表述，如“Applicants should have good English communication skills, a strong sense of responsibility, and teamwork spirit.”",
             "keywords_en": [
-              "send your resume to",
-              "before June 30th",
-              "interview"
+              "English communication skills",
+              "responsibility",
+              "teamwork spirit",
+              "relevant experience preferred"
             ],
             "task_refs": [
-              "T4"
+              "T3"
             ]
           }
         ],
         "writing_notes": [
-          "条件与补充信息可合并为一段，用分号或连接词衔接",
-          "补充信息应具体可行，避免空泛"
+          "条件表述应简洁、具体，避免冗长",
+          "可使用“should have”或“are expected to”等正式表达"
         ],
         "required_coverage": [
-          "T3",
-          "T4"
+          "T2",
+          "T3"
         ],
-        "relation_zh": "本段承接第一段，具体说明申请者需具备的条件及报名相关事宜，完成通知的核心信息传递"
+        "relation_zh": "承接第一段，具体说明招募目的和申请者需满足的基本条件，是通知的核心内容。"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "落款与署名",
-        "core_idea_zh": "以研究生会名义署名，不出现个人姓名",
+        "paragraph_function": "其他相关信息与行动要求",
+        "core_idea_zh": "补充报名方式、截止时间、联系方式等信息，并提出行动要求",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "落款：Postgraduates’ Association",
-            "detail_zh": "在正文右下方署名，不得使用个人姓名",
+            "content_zh": "报名方式与截止时间：发送简历至指定邮箱，截止日期为某月某日",
+            "detail_zh": "明确说明申请方式（如发送简历至邮箱）和截止时间，语气清晰、具体，如“Those interested please send your resume to volunteers@example.com before June 30th.”",
             "keywords_en": [
+              "send your resume",
+              "before June 30th",
+              "volunteers@example.com"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "联系方式或进一步咨询途径",
+            "detail_zh": "提供联系人电话或邮箱等咨询方式，语气礼貌、周到，如“For further information, please contact us at 123-4567.”",
+            "keywords_en": [
+              "For further information",
+              "contact us at"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "礼貌结束语与落款：Postgraduates’ Association",
+            "detail_zh": "以礼貌的期待性语句结束，如“We look forward to your participation.”，并署名“Postgraduates’ Association”，不出现个人姓名。",
+            "keywords_en": [
+              "We look forward to your participation",
               "Postgraduates’ Association"
             ],
             "task_refs": [
@@ -379,13 +370,15 @@
           }
         ],
         "writing_notes": [
-          "落款单独成行，右对齐",
-          "确保无个人签名"
+          "报名方式应具体可操作",
+          "落款必须使用指定机构名称，不得使用个人姓名",
+          "整体篇幅控制在约100词"
         ],
         "required_coverage": [
+          "T4",
           "T6"
         ],
-        "relation_zh": "本段为通知的结尾，完成署名要求，确保通知格式完整"
+        "relation_zh": "在前两段基础上补充操作细节和行动要求，并以规范落款结束通知，确保信息完整、格式正确。"
       }
     ]
   },
@@ -399,7 +392,7 @@
           "function_type": "claim",
           "english": "Volunteers Needed for International Conference on Globalization",
           "meaning_zh": "为全球化国际会议招募志愿者",
-          "logic_explanation_zh": "作为通知标题，简洁点明招募事由，使读者一眼把握通知主题，对应标题节点。",
+          "logic_explanation_zh": "作为通知标题，直接点明招募事由，简洁醒目，符合通知文体特征，对应逻辑节点N1。",
           "maps_to_node_ids": [
             "N1"
           ],
@@ -417,11 +410,10 @@
           "function_label_zh": "发布主体说明",
           "function_type": "claim",
           "english": "The Postgraduates' Association is now recruiting volunteers for the upcoming International Conference on Globalization.",
-          "meaning_zh": "研究生会现为即将召开的全球化国际会议招募志愿者。",
-          "logic_explanation_zh": "在标题之后交代发布主体与招募事由，把标题信息扩展为完整句子，自然引出下文的条件说明。",
+          "meaning_zh": "研究生会现为即将举行的全球化国际会议招募志愿者。",
+          "logic_explanation_zh": "以研究生会名义正式发布招募信息，明确发布主体和招募目的，对应逻辑节点N2，并为后续申请条件做铺垫。",
           "maps_to_node_ids": [
-            "N2",
-            "N3"
+            "N2"
           ],
           "relation_to_previous": "explanation",
           "source_type": "library_adapted",
@@ -440,120 +432,81 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "引出申请条件",
+          "function_label_zh": "招募目的说明",
           "function_type": "claim",
-          "english": "Applicants are expected to meet the following basic qualifications.",
-          "meaning_zh": "申请者需满足以下基本条件。",
-          "logic_explanation_zh": "以总起句引出本段核心内容——申请者资格要求，使条件列举有明确的引导句，衔接第一段的招募目的。",
+          "english": "We are now recruiting volunteers for an international conference on globalization to be held on our campus next month.",
+          "meaning_zh": "我们现在为下个月将在我校举办的全球化国际会议招募志愿者。",
+          "logic_explanation_zh": "开篇直接点明招募目的和会议背景，回应N1节点，让读者第一时间了解通知的核心事项。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "notice_recruitment_purpose"
+          ],
           "replaceable_parts": [
-            "the following basic qualifications"
+            "an international conference on globalization",
+            "on our campus next month"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "列出核心条件一（英语能力）",
+          "function_label_zh": "基本条件引出",
           "function_type": "claim",
-          "english": "First, a good command of English is essential, since the conference will involve international participants.",
-          "meaning_zh": "首先，良好的英语能力必不可少，因为会议将涉及国际参会者。",
-          "logic_explanation_zh": "具体落实N1中“良好英语能力”这一核心要求，并用原因状语说明其必要性，使条件要求有理有据。",
+          "english": "Applicants are expected to meet the following basic qualifications.",
+          "meaning_zh": "申请者需满足以下基本条件。",
+          "logic_explanation_zh": "作为过渡句，从招募目的自然引出N2节点的资格要求，使通知结构清晰、层次分明。",
           "maps_to_node_ids": [
-            "N1"
+            "N2"
           ],
-          "relation_to_previous": "explanation",
-          "source_type": "library_adapted",
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
           "source_refs": [
-            "good command of English"
+            "notice_qualification_lead"
           ],
           "replaceable_parts": [
-            "a good command of English",
-            "international participants"
+            "basic qualifications"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "列出核心条件二（沟通与团队合作）",
+          "function_label_zh": "核心资格要求",
           "function_type": "claim",
-          "english": "In addition, strong communication skills and a strong team spirit are highly valued.",
-          "meaning_zh": "此外，出色的沟通能力和强烈的团队合作精神也备受重视。",
-          "logic_explanation_zh": "补充N1中沟通能力与团队精神两项要求，用“In addition”与前一句形成并列递进，完善条件列举。",
+          "english": "Specifically, applicants should have good English communication skills, a strong sense of responsibility, and teamwork spirit.",
+          "meaning_zh": "具体而言，申请者应具备良好的英语沟通能力、较强的责任心和团队合作精神。",
+          "logic_explanation_zh": "具体列出N2节点要求的核心资格，用“should have”正式表达，信息具体明确，避免模糊。",
           "maps_to_node_ids": [
-            "N1"
+            "N2"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "explanation",
           "source_type": "library_adapted",
           "source_refs": [
-            "communication skills",
-            "team spirit"
+            "notice_qualification_core"
           ],
           "replaceable_parts": [
-            "strong communication skills",
-            "a strong team spirit"
+            "good English communication skills",
+            "a strong sense of responsibility",
+            "teamwork spirit"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "列出核心条件三（责任心）",
+          "function_label_zh": "优先条件补充",
           "function_type": "claim",
-          "english": "A sense of responsibility is also required, as volunteers must complete their assigned tasks on time.",
-          "meaning_zh": "责任心同样被要求，因为志愿者必须按时完成分配的任务。",
-          "logic_explanation_zh": "落实N1中“责任心”这一要求，并以原因从句说明其在志愿服务中的实际意义，收束条件部分。",
-          "maps_to_node_ids": [
-            "N1"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "sense of responsibility"
-          ],
-          "replaceable_parts": [
-            "A sense of responsibility",
-            "complete their assigned tasks on time"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "补充报名方式",
-          "function_type": "claim",
-          "english": "Those who are interested should send their resume to volunteers@example.com.",
-          "meaning_zh": "有意者请将简历发送至volunteers@example.com。",
-          "logic_explanation_zh": "由条件要求自然过渡到N2的报名方式，给出具体可操作的联系渠道，完成通知的信息传递功能。",
+          "english": "Those with relevant experience in conference services will be given priority.",
+          "meaning_zh": "有会议服务相关经验者优先考虑。",
+          "logic_explanation_zh": "补充N2节点中“相关经验者优先”的要求，完善资格条件，同时为申请者提供额外参考信息。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "result",
+          "relation_to_previous": "addition",
           "source_type": "library_matched",
           "source_refs": [
-            "send your resume to"
+            "notice_priority_condition"
           ],
           "replaceable_parts": [
-            "volunteers@example.com"
-          ]
-        },
-        {
-          "sentence_id": "S06",
-          "function_label_zh": "补充截止时间与面试安排",
-          "function_type": "claim",
-          "english": "Please submit your application before June 30th, and shortlisted candidates will be invited for an interview.",
-          "meaning_zh": "请于6月30日前提交申请，入围者将获邀参加面试。",
-          "logic_explanation_zh": "补充N2中的截止时间与面试安排两项关键信息，使报名流程完整清晰，便于申请者据此行动。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "before June 30th",
-            "interview"
-          ],
-          "replaceable_parts": [
-            "June 30th",
-            "shortlisted candidates"
+            "relevant experience in conference services"
           ]
         }
       ]
@@ -563,13 +516,69 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "署名落款",
-          "function_type": "claim",
-          "english": "Postgraduates' Association",
-          "meaning_zh": "研究生会",
-          "logic_explanation_zh": "在通知正文之后单独成行、右对齐写出署名，以研究生会名义发布通知，满足题目不得使用个人姓名的要求，使通知格式完整。",
+          "function_label_zh": "报名方式与截止时间说明",
+          "function_type": "instruction",
+          "english": "Those interested are kindly requested to send your resume to volunteers@example.com before June 30th.",
+          "meaning_zh": "有意者请于6月30日前将简历发送至volunteers@example.com。",
+          "logic_explanation_zh": "本句落实N1，明确告知申请方式（发送简历至指定邮箱）和截止时间，使报名操作具体可执行，是通知的核心行动信息。",
           "maps_to_node_ids": [
             "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "notice_recruit_volunteers_template"
+          ],
+          "replaceable_parts": [
+            "volunteers@example.com",
+            "June 30th"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "进一步咨询途径",
+          "function_type": "instruction",
+          "english": "For further information, please contact us at 123-4567.",
+          "meaning_zh": "如需进一步了解相关信息，请致电123-4567与我们联系。",
+          "logic_explanation_zh": "本句落实N2，在报名方式之后补充咨询渠道，语气礼貌周到，方便申请者获取更多信息，体现通知的服务性。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "notice_contact_info_template"
+          ],
+          "replaceable_parts": [
+            "123-4567"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "礼貌期待性结束语",
+          "function_type": "closing",
+          "english": "We look forward to your participation.",
+          "meaning_zh": "我们期待您的参与。",
+          "logic_explanation_zh": "本句落实N3的前半部分，以礼貌的期待性语句收束全文，营造友好氛围，符合通知的正式而热情的语气。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "notice_closing_template"
+          ],
+          "replaceable_parts": []
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "规范落款署名",
+          "function_type": "signature",
+          "english": "Postgraduates' Association",
+          "meaning_zh": "研究生会",
+          "logic_explanation_zh": "本句落实N3的后半部分，以指定机构名称落款，确保格式规范、不出现个人姓名，完成通知的正式署名要求。",
+          "maps_to_node_ids": [
+            "N3"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
@@ -581,7 +590,7 @@
       ]
     }
   },
-  "generated_at": "2026-11-30 18:41:48",
+  "generated_at": "2026-11-30 23:19:10",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

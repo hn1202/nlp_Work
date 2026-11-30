@@ -6,67 +6,67 @@
   "f1_analysis": {
     "task_type": "Postgrad1A_Letter",
     "type_zh": "书信",
-    "letter_type_zh": "欢迎信（兼建议信）",
+    "letter_type_zh": "欢迎信（含建议）",
     "recipient_zh": "即将来校的国际学生",
     "purpose_zh": "以学生会名义给即将来校的国际学生写邮件，表示欢迎并就其校园生活提出建议。",
-    "tone_zh": "友好热情、礼貌正式（学生会对外邮件，适度正式而亲切）",
+    "tone_zh": "友好热情、礼貌正式（学生会对外邮件，适度正式）",
     "task_points": [
       {
         "task_id": "T1",
-        "source_text": "Some international students are coming to your university. Write them an email",
+        "source_text": "Write them an email in the name of the Students' Union",
         "requirement_level": "required",
-        "content_goal_zh": "以邮件形式写给即将来校的国际学生，明确写作对象与场景。"
+        "content_goal_zh": "以学生会（Students' Union）名义撰写邮件，明确发信主体身份。"
       },
       {
         "task_id": "T2",
-        "source_text": "in the name of the Students' Union",
+        "source_text": "extend your welcome",
         "requirement_level": "required",
-        "content_goal_zh": "以学生会（Students' Union）的名义发出，体现发信人身份。"
+        "content_goal_zh": "向国际学生表达欢迎。"
       },
       {
         "task_id": "T3",
-        "source_text": "extend your welcome",
+        "source_text": "provide some suggestions for their campus life here",
         "requirement_level": "required",
-        "content_goal_zh": "向国际学生表达欢迎之意。"
+        "content_goal_zh": "就他们在此的校园生活提出若干建议（复数，需给出多条）。"
       },
       {
         "task_id": "T4",
-        "source_text": "provide some suggestions for their campus life here",
+        "source_text": "You should write about 100 words on ANSWER SHEET 2",
         "requirement_level": "required",
-        "content_goal_zh": "就他们在此的校园生活提出若干建议（如学习、生活、交流等方面）。"
+        "content_goal_zh": "篇幅约100词，写在答题卡2上。"
       },
       {
         "task_id": "T5",
-        "source_text": "You should write about 100 words on ANSWER SHEET 2",
+        "source_text": "Do not sign your name at the end of the letter. Use “Li Ming” instead.",
         "requirement_level": "required",
-        "content_goal_zh": "控制篇幅约100词，写在答题卡2上。"
+        "content_goal_zh": "结尾不得署真实姓名，统一署名为“Li Ming”。"
       },
       {
         "task_id": "T6",
-        "source_text": "Do not sign your name at the end of the letter. Use “Li Ming” instead.",
+        "source_text": "Do not write the address.",
         "requirement_level": "required",
-        "content_goal_zh": "结尾不得签真实姓名，统一署名为“Li Ming”。"
+        "content_goal_zh": "不写地址。"
       }
     ],
     "format_risks": [
-      "缺少称呼（如 Dear International Students,）或称呼不当。",
-      "结尾署名未使用“Li Ming”而写真实姓名或漏署名。",
-      "误写地址（Directions 明确要求不写地址）。",
-      "未体现“以学生会名义”的身份标识（如未出现 Students' Union）。"
+      "缺少称呼（如 Dear International Students,）",
+      "结尾署名未使用“Li Ming”或误署真实姓名",
+      "误写地址（Directions 明确要求不写地址）",
+      "未体现发信主体为学生会（Students' Union），或与个人署名 Li Ming 的身份关系处理不清"
     ],
     "omission_risks": [
-      "遗漏“表达欢迎”这一必写要点。",
-      "遗漏“就校园生活提出建议”这一必写要点，或建议过于笼统、数量不足。",
-      "未以学生会名义写作，发信人身份缺失。",
-      "篇幅明显偏离约100词（过短或过长）。"
+      "遗漏“欢迎”这一必写要点",
+      "遗漏“建议”这一必写要点，或只给一条建议而未体现“some suggestions”",
+      "未以学生会名义发信",
+      "篇幅明显偏离约100词"
     ]
   },
   "mode_a": {
     "organizations": [
       {
         "direction_id": "D1",
-        "title": "先欢迎后建议的直线型结构",
-        "purpose_zh": "以学生会名义先表达欢迎，再分条给出校园生活建议，符合邮件常规交际顺序。",
+        "title": "标准三段式：欢迎→建议→期待",
+        "purpose_zh": "以学生会名义正式欢迎国际学生，并给出三条具体校园生活建议，结尾表达期待见面。",
         "task_refs": [
           "T1",
           "T2",
@@ -78,50 +78,42 @@
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "邮件称呼与身份说明：以学生会名义向即将来校的国际学生致意。",
-            "detail_zh": "开头使用通用称呼（如Dear international students），并说明写信人代表Students' Union。",
+            "content_zh": "邮件开头：表明学生会身份并表达欢迎",
+            "detail_zh": "首句以'On behalf of the Students' Union'点明发信主体（T1），随后用'We are writing to extend our warmest welcome to you'直接表达欢迎（T2）。语气热情友好，体现学生组织的关怀，为后续建议铺垫积极基调。",
             "keywords_en": [
-              "Students' Union",
-              "on behalf of"
+              "On behalf of the Students' Union",
+              "extend our warmest welcome"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "表达热烈欢迎。",
-            "detail_zh": "用一至两句表达欢迎之意，可提及期待他们到来。",
+            "content_zh": "主体建议：分条给出校园生活建议",
+            "detail_zh": "用'To help you settle in smoothly, we would like to offer some suggestions'引出建议（T3）。建议需复数，可写：①尽快办理校园卡和图书馆卡；②参加学生会组织的迎新活动（orientation activities）以结识朋友；③熟悉食堂和周边生活设施。每条建议用简短祈使句或'It is advisable to...'句式，语",
             "keywords_en": [
-              "welcome",
-              "look forward to"
+              "settle in smoothly",
+              "campus card",
+              "orientation activities",
+              "canteen"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "提出校园生活建议（2-3条）。",
-            "detail_zh": "建议可涵盖学习（利用图书馆、选课咨询）、生活（食堂、住宿）、交流（参加社团、语言伙伴）等方面，用firstly/secondly等衔接。",
+            "content_zh": "结尾：表达期待与礼貌收尾",
+            "detail_zh": "用'We look forward to meeting you on campus'表达期待，并加上'If you have any questions, please feel free to contact us'提供后续帮助，语气开放热情。最后以'Yours sincerely, Li Ming'署名（T5），不写地址（T6）。整体篇幅控制在约100词（T4）。",
             "keywords_en": [
-              "suggest",
-              "recommend",
-              "campus life",
-              "library",
-              "club"
-            ]
-          },
-          {
-            "node_id": "N4",
-            "content_zh": "结尾礼貌收束并署名Li Ming。",
-            "detail_zh": "表达愿意提供帮助，署名Li Ming，不写真实姓名和地址。",
-            "keywords_en": [
-              "help",
+              "look forward to meeting you",
+              "feel free to contact us",
+              "Yours sincerely",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "需控制总词数约100词，避免建议过多导致超词；署名必须用Li Ming。"
+        "risk_note_zh": "建议部分若只写一条则未满足'复数'要求；署名若误写真实姓名或添加地址则违反T5/T6；篇幅若超过120词可能偏离T4。"
       },
       {
         "direction_id": "D2",
-        "title": "建议前置、欢迎后置的倒装型结构",
-        "purpose_zh": "先以实用建议吸引注意，再表达欢迎，突出学生会的服务导向。",
+        "title": "建议前置式：先给实用贴士再表欢迎",
+        "purpose_zh": "以学生会名义先给出校园生活建议以体现务实帮助，再表达欢迎，结尾期待见面。",
         "task_refs": [
           "T1",
           "T2",
@@ -133,47 +125,41 @@
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "称呼并说明身份。",
-            "detail_zh": "以学生会名义开头，点明写信对象。",
+            "content_zh": "邮件开头：表明身份并直接切入建议",
+            "detail_zh": "首句以'This is Li Ming from the Students' Union'表明发信主体（T1），紧接着用'We are writing to offer some practical suggestions for your campus life'引出建议（T3），语气务实、直接，体现学生会主动服务意识。",
             "keywords_en": [
-              "Students' Union"
+              "Students' Union",
+              "practical suggestions"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "直接给出校园生活建议。",
-            "detail_zh": "用两至三条建议展开，如提前了解选课系统、参加迎新活动、注意住宿登记等。",
+            "content_zh": "主体建议：三条具体贴士",
+            "detail_zh": "分条列出：①'Get your campus card as soon as possible'；②'Join the orientation activities to make friends'；③'Explore the canteen and nearby shops'。每条用简短祈使句，语气亲切实用，体现建议的复数性（T3），同时为后文欢迎做铺垫。",
             "keywords_en": [
-              "suggest",
-              "orientation",
-              "registration"
+              "campus card",
+              "orientation activities",
+              "canteen"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "表达欢迎并说明建议目的。",
-            "detail_zh": "在建议之后表达欢迎，说明这些建议是为了帮助他们更快适应。",
+            "content_zh": "欢迎与结尾：表达欢迎并期待见面",
+            "detail_zh": "用'Once again, we extend our warmest welcome to you'再次表达欢迎（T2），随后用'We look forward to seeing you soon'表达期待，并以'Yours sincerely, Li Ming'署名（T5），不写地址（T6）。整体篇幅约100词（T4）。",
             "keywords_en": [
-              "welcome",
-              "adapt"
-            ]
-          },
-          {
-            "node_id": "N4",
-            "content_zh": "结尾提供帮助并署名Li Ming。",
-            "detail_zh": "表示学生会可提供进一步帮助，署名Li Ming。",
-            "keywords_en": [
-              "contact",
+              "warmest welcome",
+              "look forward to seeing you",
+              "Yours sincerely",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "欢迎后置可能显得略晚，需确保欢迎语句明确；建议部分不宜过长。"
+        "risk_note_zh": "建议前置可能弱化欢迎语气，需在结尾用'warmest welcome'强化T2；若建议条数不足三条则未充分满足T3；署名和地址须严格遵守T5/T6。"
       },
       {
         "direction_id": "D3",
-        "title": "欢迎与建议融合的段落式结构",
-        "purpose_zh": "将欢迎和建议自然融合在一至两段中，语气亲切，适合邮件文体。",
+        "title": "欢迎-建议-帮助闭环式：强调后续支持",
+        "purpose_zh": "以学生会名义欢迎国际学生，给出建议后强调学生会可提供持续帮助，形成关怀闭环。",
         "task_refs": [
           "T1",
           "T2",
@@ -185,41 +171,37 @@
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "称呼并代表学生会致意。",
-            "detail_zh": "开头点明身份和对象。",
+            "content_zh": "邮件开头：表明身份并热烈欢迎",
+            "detail_zh": "以'On behalf of the Students' Union, I am writing to extend a hearty welcome to you'开篇，同时点明发信主体（T1）和欢迎意图（T2），语气热烈真诚，奠定友好基调。",
             "keywords_en": [
-              "Students' Union"
+              "On behalf of the Students' Union",
+              "hearty welcome"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "欢迎中嵌入建议。",
-            "detail_zh": "先表达欢迎，随即用“To help you settle in, we suggest...”等过渡句引出建议，建议可包括学习资源、社团活动、生活服务。",
+            "content_zh": "主体建议：三条校园生活建议",
+            "detail_zh": "用'Here are some suggestions to help you adapt to campus life'引出建议（T3），分条写：①'Apply for your campus card early'；②'Take part in orientation activities'；③'Try the canteen and learn about nearby facilities",
             "keywords_en": [
-              "welcome",
-              "suggest",
-              "settle in"
+              "adapt to campus life",
+              "campus card",
+              "orientation activities",
+              "canteen"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "补充建议并表达支持。",
-            "detail_zh": "再补充一至两条建议，并说明学生会愿意提供帮助。",
+            "content_zh": "结尾：强调后续帮助并期待见面",
+            "detail_zh": "用'If you need any further help, the Students' Union is always here for you'强调持续支持，再用'We look forward to meeting you soon'表达期待，最后以'Yours sincerely, Li Ming'署名（T5），不写地址（T6）。整体篇幅约100词（T4）。",
             "keywords_en": [
-              "support",
-              "help"
-            ]
-          },
-          {
-            "node_id": "N4",
-            "content_zh": "结尾署名Li Ming。",
-            "detail_zh": "简短收束，署名Li Ming。",
-            "keywords_en": [
+              "always here for you",
+              "look forward to meeting you",
+              "Yours sincerely",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "融合式结构需注意层次清晰，避免建议与欢迎混杂导致逻辑不清；词数控制需谨慎。"
+        "risk_note_zh": "结尾若过度展开'帮助'内容可能超出100词限制（T4）；建议部分需确保三条且具体，避免空泛；署名和地址须严格遵守T5/T6。"
       }
     ]
   },
@@ -228,15 +210,99 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "开头段：表明写信目的，代表学生会表达欢迎",
-        "core_idea_zh": "以学生会名义向即将来校的国际学生表示热烈欢迎，并说明邮件目的",
+        "paragraph_function": "表明发信主体身份并表达欢迎",
+        "core_idea_zh": "以学生会名义向国际学生致以热烈欢迎",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "表明发信人身份（学生会）",
-            "detail_zh": "在开头明确以学生会名义发出，可使用 On behalf of the Students' Union 等表达",
+            "content_zh": "表明邮件来自学生会",
+            "detail_zh": "在邮件开头使用 'On behalf of the Students' Union' 或类似表达，明确发信主体身份，语气正式且友好。",
             "keywords_en": [
-              "On behalf of the Students' Union"
+              "On behalf of",
+              "Students' Union"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "向国际学生表达欢迎",
+            "detail_zh": "使用 'extend our warmest welcome' 或 'warmly welcome' 等表达，直接传递欢迎之情，语气热情真诚。",
+            "keywords_en": [
+              "extend",
+              "warm welcome"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "开头可使用 'Dear International Students,' 作为称呼",
+          "避免冗长自我介绍，直接点明身份和欢迎"
+        ],
+        "required_coverage": [
+          "T1",
+          "T2"
+        ],
+        "relation_zh": "第一段为邮件开头，确立发信主体并表达欢迎，为第二段提出建议做铺垫。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "就校园生活提出具体建议",
+        "core_idea_zh": "给出若干条实用的校园生活建议",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "建议一：积极参与校园活动或社团",
+            "detail_zh": "建议国际学生参加学生会组织的活动或加入社团，以更快融入校园生活，语气鼓励且实用。",
+            "keywords_en": [
+              "participate in",
+              "campus activities",
+              "clubs"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "建议二：利用学校设施或寻求帮助",
+            "detail_zh": "建议他们利用图书馆、体育设施等资源，或遇到困难时向学生会寻求帮助，语气关切且支持。",
+            "keywords_en": [
+              "take advantage of",
+              "facilities",
+              "feel free to"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "使用 'First'、'Second' 或 'Moreover' 等衔接词使建议条理清晰",
+          "建议需具体可行，避免空泛"
+        ],
+        "required_coverage": [
+          "T3"
+        ],
+        "relation_zh": "第二段承接第一段的欢迎，具体落实建议任务，是邮件的核心内容。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "表达期待并礼貌结尾",
+        "core_idea_zh": "表示期待见面并署名",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表达期待与祝愿",
+            "detail_zh": "使用 'look forward to meeting you' 或 'wish you a pleasant journey' 等表达，传递友好期待，语气温暖。",
+            "keywords_en": [
+              "look forward to",
+              "meeting you"
             ],
             "task_refs": [
               "T2"
@@ -244,133 +310,28 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "向国际学生表达欢迎",
-            "detail_zh": "使用 welcome 相关表达，如 extend our warm welcome to you",
-            "keywords_en": [
-              "extend our warm welcome",
-              "international students"
-            ],
-            "task_refs": [
-              "T3"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "说明邮件目的（提供校园生活建议）",
-            "detail_zh": "自然过渡到建议部分，如 we would like to offer some suggestions",
-            "keywords_en": [
-              "offer some suggestions",
-              "campus life"
-            ],
-            "task_refs": [
-              "T4"
-            ]
-          }
-        ],
-        "writing_notes": [
-          "开头段应简洁，避免冗长背景介绍",
-          "注意语气热情友好，符合学生会身份"
-        ],
-        "required_coverage": [
-          "T2",
-          "T3",
-          "T4"
-        ],
-        "relation_zh": "第一段为总起，引出后续建议段落；与第二段构成总分关系"
-      },
-      {
-        "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段",
-        "paragraph_function": "主体段：提出校园生活建议",
-        "core_idea_zh": "就国际学生在我校的校园生活提出若干具体建议，涵盖学习、生活、交流等方面",
-        "logic_nodes": [
-          {
-            "node_id": "N1",
-            "content_zh": "建议一：积极参与校园活动或社团",
-            "detail_zh": "如参加社团、活动，有助于融入校园和结交朋友",
-            "keywords_en": [
-              "join clubs",
-              "take part in campus activities"
-            ],
-            "task_refs": [
-              "T4"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "建议二：利用学校资源（图书馆、语言中心等）",
-            "detail_zh": "如利用图书馆、语言辅导等资源提升学习",
-            "keywords_en": [
-              "make use of the library",
-              "language center"
-            ],
-            "task_refs": [
-              "T4"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "建议三：主动与本地学生交流，适应文化",
-            "detail_zh": "鼓励与中国学生交流，了解当地文化",
-            "keywords_en": [
-              "communicate with local students",
-              "adapt to the culture"
-            ],
-            "task_refs": [
-              "T4"
-            ]
-          }
-        ],
-        "writing_notes": [
-          "建议应具体可行，避免空泛",
-          "可使用 first, second, also 等衔接词使条理清晰",
-          "控制建议数量在2-3条，确保篇幅约100词"
-        ],
-        "required_coverage": [
-          "T4"
-        ],
-        "relation_zh": "第二段承接第一段，具体展开建议内容；与第三段构成建议与总结的关系"
-      },
-      {
-        "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段",
-        "paragraph_function": "结尾段：表达期待并署名",
-        "core_idea_zh": "表达对国际学生到来的期待，并以 Li Ming 署名",
-        "logic_nodes": [
-          {
-            "node_id": "N1",
-            "content_zh": "表达期待与祝愿",
-            "detail_zh": "如 we look forward to your arrival，祝愿校园生活愉快",
-            "keywords_en": [
-              "look forward to your arrival",
-              "wish you a pleasant stay"
-            ],
-            "task_refs": [
-              "T3"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "以 Li Ming 署名",
-            "detail_zh": "结尾使用 Yours sincerely, Li Ming，不得签真实姓名",
+            "content_zh": "署名 Li Ming",
+            "detail_zh": "结尾使用 'Yours sincerely,' 后另起一行写 'Li Ming'，不得写真实姓名或地址。",
             "keywords_en": [
               "Yours sincerely",
               "Li Ming"
             ],
             "task_refs": [
+              "T5",
               "T6"
             ]
           }
         ],
         "writing_notes": [
-          "结尾应简洁，避免重复欢迎语",
-          "署名格式规范，不写地址"
+          "结尾保持简洁，不添加长篇议论",
+          "确保署名符合要求，不写地址"
         ],
         "required_coverage": [
-          "T3",
+          "T2",
+          "T5",
           "T6"
         ],
-        "relation_zh": "第三段总结全文，呼应第一段的欢迎，并完成署名要求"
+        "relation_zh": "第三段收束全文，重申友好态度并规范署名，完成邮件交际任务。"
       }
     ]
   },
@@ -380,62 +341,23 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "表明发信人身份",
+          "function_label_zh": "表明发信主体身份",
           "function_type": "claim",
-          "english": "On behalf of the Students' Union, I am writing to you in connection with your upcoming arrival at our university.",
-          "meaning_zh": "我谨代表学生会，就你们即将到校一事写信给你们。",
-          "logic_explanation_zh": "开篇以 On behalf of the Students' Union 明确发信主体是学生会，符合题干身份要求，同时点明写信与对方即将来校相关，为下文欢迎和建议做铺垫。",
+          "english": "On behalf of the Students' Union, I am writing to extend our warmest welcome to you.",
+          "meaning_zh": "我谨代表学生会写信向你们致以最热烈的欢迎。",
+          "logic_explanation_zh": "开篇点明邮件来自学生会，并同时表达欢迎，完成N1和N2两个节点，为后续建议做铺垫。",
           "maps_to_node_ids": [
-            "N1"
-          ],
-          "relation_to_previous": "none",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "On behalf of the Students' Union"
-          ],
-          "replaceable_parts": [
-            "your upcoming arrival at our university"
-          ]
-        },
-        {
-          "sentence_id": "S02",
-          "function_label_zh": "向国际学生表达欢迎",
-          "function_type": "claim",
-          "english": "We would like to extend our warmest welcome to all international students joining our campus community.",
-          "meaning_zh": "我们想向所有加入我们校园社区的国际学生致以最热烈的欢迎。",
-          "logic_explanation_zh": "紧接身份说明后直接表达欢迎，落实题干第一个要点，语气热情友好，体现学生会的东道主姿态。",
-          "maps_to_node_ids": [
+            "N1",
             "N2"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "none",
           "source_type": "library_matched",
           "source_refs": [
-            "extend our warmest welcome",
-            "international students"
+            "library_letter_welcome_01"
           ],
           "replaceable_parts": [
-            "all international students joining our campus community"
-          ]
-        },
-        {
-          "sentence_id": "S03",
-          "function_label_zh": "说明邮件目的（提供校园生活建议）",
-          "function_type": "claim",
-          "english": "To help you settle in smoothly, we would like to offer some practical suggestions on campus life.",
-          "meaning_zh": "为帮助你们顺利适应，我们想就校园生活提出一些实用建议。",
-          "logic_explanation_zh": "用 To help you settle in smoothly 自然过渡，点明邮件另一目的即提供校园生活建议，引出后续建议段落，形成总分结构。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "result",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "offer some practical suggestions",
-            "campus life"
-          ],
-          "replaceable_parts": [
-            "settle in smoothly",
-            "practical suggestions"
+            "Students' Union",
+            "warmest welcome"
           ]
         }
       ]
@@ -447,49 +369,81 @@
           "sentence_id": "S01",
           "function_label_zh": "引出建议",
           "function_type": "claim",
-          "english": "To help you settle in smoothly, I would like to offer a few practical suggestions for your campus life here.",
-          "meaning_zh": "为了帮助你们顺利适应，我想就你们在这里的校园生活提出几条切实可行的建议。",
-          "logic_explanation_zh": "作为主体段开头，自然引出下文的具体建议，起到总起和过渡作用。",
+          "english": "To help you settle in more smoothly, I would like to offer a few practical suggestions for your campus life here.",
+          "meaning_zh": "为了帮助你们更顺利地适应，我想就这里的校园生活提出几条实用建议。",
+          "logic_explanation_zh": "本句作为第二段的总起句，承接第一段的欢迎，自然过渡到建议任务，为后续两条建议做铺垫。",
           "maps_to_node_ids": [
             "N1",
-            "N2",
-            "N3"
+            "N2"
           ],
           "relation_to_previous": "none",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "settle in smoothly",
+            "settle in more smoothly",
             "a few practical suggestions"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "建议一：参与校园活动",
+          "function_label_zh": "建议一：参与活动与社团",
           "function_type": "claim",
-          "english": "First, I suggest that you join student clubs and take part in campus activities, which will help you make friends and fit into campus life more quickly.",
-          "meaning_zh": "首先，我建议你们加入学生社团并参加校园活动，这将帮助你们结交朋友并更快融入校园生活。",
-          "logic_explanation_zh": "落实第一个逻辑节点，提出参与社团和活动的具体建议，并说明其融入校园和交友的好处。",
+          "english": "First, I strongly encourage you to participate in campus activities and join clubs that interest you.",
+          "meaning_zh": "首先，我强烈建议你们积极参与校园活动，并加入自己感兴趣的社团。",
+          "logic_explanation_zh": "用 First 引出第一条建议，直接落实 N1 中“积极参与校园活动或社团”的内容，语气鼓励。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "addition",
-          "source_type": "library_adapted",
+          "source_type": "library_matched",
           "source_refs": [],
           "replaceable_parts": [
-            "join student clubs",
-            "take part in campus activities",
-            "make friends",
-            "fit into campus life"
+            "campus activities",
+            "clubs that interest you"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "建议二：利用学校资源",
+          "function_label_zh": "说明建议一的理由",
+          "function_type": "explanation",
+          "english": "This is an effective way to make new friends and adapt to the new environment more quickly.",
+          "meaning_zh": "这是结交新朋友、更快适应新环境的有效方式。",
+          "logic_explanation_zh": "解释上一条建议的原因，说明参与活动与社团的实际好处，增强建议的说服力，服务于 N1 的融入目的。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "make new friends",
+            "adapt to the new environment"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "建议二：利用学校设施",
           "function_type": "claim",
-          "english": "Second, you are advised to make full use of the library and the language center to improve your study and language skills.",
-          "meaning_zh": "其次，建议你们充分利用图书馆和语言中心，以提高学习和语言能力。",
-          "logic_explanation_zh": "落实第二个逻辑节点，提出利用图书馆和语言中心等学校资源的具体建议。",
+          "english": "Second, you may take advantage of the library and sports facilities on campus.",
+          "meaning_zh": "其次，你们可以充分利用校园里的图书馆和体育设施。",
+          "logic_explanation_zh": "用 Second 引出第二条建议，落实 N2 中“利用学校设施”的内容，条理清晰。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "the library and sports facilities"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "建议二：寻求帮助",
+          "function_type": "claim",
+          "english": "Moreover, please feel free to turn to the Students' Union whenever you run into difficulties.",
+          "meaning_zh": "此外，遇到困难时请随时向学生会寻求帮助。",
+          "logic_explanation_zh": "用 Moreover 补充 N2 中“遇到困难时向学生会寻求帮助”的内容，语气关切且支持，完善第二条建议。",
           "maps_to_node_ids": [
             "N2"
           ],
@@ -497,28 +451,27 @@
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "make full use of the library",
-            "the language center",
-            "improve your study and language skills"
+            "turn to the Students' Union",
+            "run into difficulties"
           ]
         },
         {
-          "sentence_id": "S04",
-          "function_label_zh": "建议三：主动与本地学生交流",
-          "function_type": "claim",
-          "english": "Also, please communicate with local students actively, which will help you adapt to the local culture and enrich your experience here.",
-          "meaning_zh": "另外，请主动与本地学生交流，这将帮助你们适应当地文化并丰富在这里的经历。",
-          "logic_explanation_zh": "落实第三个逻辑节点，鼓励与本地学生交流以适应当地文化，完成建议内容的展开。",
+          "sentence_id": "S06",
+          "function_label_zh": "收束建议",
+          "function_type": "conclusion",
+          "english": "We sincerely hope these suggestions will prove helpful and that you will enjoy your stay here.",
+          "meaning_zh": "我们真诚希望这些建议对你们有所帮助，并祝愿你们在这里过得愉快。",
+          "logic_explanation_zh": "总结本段两条建议，表达良好祝愿，收束第二段并为结尾段做过渡。",
           "maps_to_node_ids": [
-            "N3"
+            "N1",
+            "N2"
           ],
-          "relation_to_previous": "addition",
-          "source_type": "library_adapted",
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "communicate with local students actively",
-            "adapt to the local culture",
-            "enrich your experience"
+            "prove helpful",
+            "enjoy your stay here"
           ]
         }
       ]
@@ -530,43 +483,96 @@
           "sentence_id": "S01",
           "function_label_zh": "表达期待",
           "function_type": "claim",
-          "english": "We are all looking forward to your arrival and wish you a pleasant stay on our campus.",
-          "meaning_zh": "我们都期待你们的到来，并祝愿你们在校园里生活愉快。",
-          "logic_explanation_zh": "本句对应逻辑节点N1，在结尾段表达学生会对国际学生到来的期待与祝愿，呼应首段欢迎，收束全文。",
+          "english": "We are all looking forward to meeting you on campus soon.",
+          "meaning_zh": "我们都期待很快在校园里见到你们。",
+          "logic_explanation_zh": "承接前文建议，自然过渡到结尾，表达学生会对国际学生到来的热切期待，落实N1的友好期待功能。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "conclusion",
-          "source_type": "library_adapted",
+          "source_type": "library_matched",
           "source_refs": [
-            "library:letter_closing_expectation"
+            "look forward to meeting you"
           ],
           "replaceable_parts": [
-            "looking forward to your arrival",
-            "a pleasant stay"
+            "on campus soon"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "规范署名",
+          "function_label_zh": "祝愿旅途",
           "function_type": "claim",
-          "english": "Yours sincerely, Li Ming",
-          "meaning_zh": "您真诚的，李明。",
-          "logic_explanation_zh": "本句对应逻辑节点N2，按题目要求以Li Ming署名，采用规范结尾敬语格式，不写地址、不签真实姓名。",
+          "english": "We wish you a pleasant journey and a smooth arrival.",
+          "meaning_zh": "祝你们旅途愉快、顺利抵达。",
+          "logic_explanation_zh": "在表达期待之后补充对旅途的祝愿，进一步传递温暖友好的语气，强化N1的祝愿功能。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "wish you a pleasant journey"
+          ],
+          "replaceable_parts": [
+            "a smooth arrival"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "礼貌结束语",
+          "function_type": "claim",
+          "english": "If you have any questions before you arrive, please feel free to contact us.",
+          "meaning_zh": "如果你们抵达前有任何问题，请随时联系我们。",
+          "logic_explanation_zh": "以提供帮助的方式收束正文，体现学生会的支持态度，使结尾礼貌而周到，服务于N1的友好收尾。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "before you arrive",
+            "contact us"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "署名敬语",
+          "function_type": "claim",
+          "english": "Yours sincerely,",
+          "meaning_zh": "谨启，",
+          "logic_explanation_zh": "使用标准英文邮件敬语开启署名部分，符合正式书信规范，落实N2的署名要求。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "none",
+          "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [
-            "library:letter_signoff"
+            "Yours sincerely"
+          ],
+          "replaceable_parts": []
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "署名",
+          "function_type": "claim",
+          "english": "Li Ming",
+          "meaning_zh": "李明",
+          "logic_explanation_zh": "按题目要求以Li Ming署名，不写真实姓名或地址，完成N2的署名任务并收束全文。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "Li Ming"
           ],
           "replaceable_parts": []
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:45:41",
+  "generated_at": "2026-11-30 23:23:34",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

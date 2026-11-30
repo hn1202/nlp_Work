@@ -6,12 +6,12 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "两位身体有残疾的人互相支撑、彼此依靠着向前行走；画面突出两人协作前行的动作与相互扶持的关系。",
-    "core_message_zh": "合作与团队精神能让人克服自身局限、共同前行。",
-    "message_reason_zh": "画面中两位残疾人单靠自身难以顺利前行，却通过互相支撑实现共同移动，直观体现合作互补的力量。",
+    "visual_info_zh": "画面中两位身体有残疾的人相互支撑、并肩前行，彼此借力保持平衡并共同移动。",
+    "core_message_zh": "合作与团队精神能帮助个体克服自身局限，实现共同前行。",
+    "message_reason_zh": "两位残疾人单独行动可能困难，但通过相互支撑形成合力，直观体现了合作互助的价值。",
     "alternative_angles_zh": [
-      "面对困境时互帮互助、彼此扶持的善意与责任。",
-      "残疾人自强不息、在他人支持下积极前行的精神。"
+      "残疾人自强不息、身残志坚的奋斗精神。",
+      "社会应给予弱势群体更多关爱与支持。"
     ],
     "requirements_zh": [
       "简要描述图画内容。",
@@ -20,16 +20,12 @@
     ],
     "deviation_traps": [
       {
-        "direction": "只谈残疾人社会保障与政策福利",
-        "reason": "图画重点在两人互相支撑的行为关系，而非制度安排或社会福利。"
+        "direction": "仅泛泛谈论残疾人权益保障政策。",
+        "reason": "偏离图画核心的相互支撑行为，未突出合作与团队精神。"
       },
       {
-        "direction": "泛谈个人奋斗与独立自强",
-        "reason": "画面核心是相互依赖与合作，单讲独立奋斗会忽略互相支撑这一关键信息。"
-      },
-      {
-        "direction": "停留在描述两人残疾的外表特征",
-        "reason": "表层描述不是主旨，需从互相支撑前行的行为推导合作与团队精神。"
+        "direction": "只强调个人奋斗、独立自强。",
+        "reason": "与画面中两人互助协作的关键信息相悖。"
       }
     ],
     "confidence": "high",
@@ -39,208 +35,262 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "互补优势：合作把个体短板变成集体长板",
-        "core_idea_zh": "合作的价值不在于同情式帮助，而在于承认每个人都有局限，通过优势互补形成超越个体能力总和的合力。",
-        "relevance_reason_zh": "图中两位残疾人各自缺少一条腿，却通过相互支撑获得行走能力，正是“短板互补”的直观呈现，直接支撑主旨。",
+        "title": "互补性合作：差异转化为集体优势",
+        "core_idea_zh": "合作的核心价值在于将个体差异转化为集体优势，而非简单叠加力量。",
+        "relevance_reason_zh": "图画中两位残疾人各有所缺，但通过相互支撑弥补了对方的不足，直接体现了合作如何将差异转化为共同前行的能力。",
         "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "个体能力天然有限，单打独斗难以走远",
-            "detail_zh": "从图画中单人无法独立前行的状态切入，说明局限是普遍事实而非个别缺陷",
+            "content_zh": "分论点：合作通过互补机制将个体差异转化为集体优势。",
+            "detail_zh": "当个体在能力、资源或视角上存在差异时，合作能够识别并匹配这些差异，使一方之所长补另一方之所短，从而形成超越个体简单相加的整体效能。",
             "keywords_en": [
-              "individual limitation",
-              "stand alone",
-              "personal weakness"
+              "complementary cooperation",
+              "turn differences into collective strengths",
+              "mutual supplementation"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "合作让一方的优势恰好补足另一方的短板",
-            "detail_zh": "两人各缺一腿却互为支撑，说明互补不是简单相加而是结构重组",
+            "content_zh": "解释机制：互补合作如何提升个体能力并实现共同目标。",
+            "detail_zh": "在合作中，个体通过分工承担自己擅长的任务，同时借助他人的优势弥补自身局限，从而在整体上完成单靠个人无法实现的目标。这种机制不仅提升了任务效率，也增强了个体在合作中的学习与成长。",
             "keywords_en": [
-              "complementary strengths",
-              "mutual support",
-              "make up for"
+              "division of labor",
+              "leverage each other's strengths",
+              "overcome individual limitations",
+              "synergistic effect"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "互补形成整体合力，实现单方无法完成的目标",
-            "detail_zh": "落脚到“共同前行”的结果，强调合作产生增量而非仅分摊困难",
+            "content_zh": "例证：职场中的跨专业团队通过互补合作解决复杂问题。",
+            "detail_zh": "例如，在跨专业团队中，工程师、设计师与市场人员各自发挥专长，通过协作将技术可行性、用户体验与市场需求整合，最终推出成功的产品。若各自为战，则难以兼顾多方需求。",
             "keywords_en": [
-              "joint strength",
-              "go further together",
-              "synergy"
+              "cross-functional team",
+              "integrate expertise",
+              "complex problem-solving"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点的联系：互补合作使个体克服局限，实现共同前行。",
+            "detail_zh": "正如画中两人相互支撑，互补合作让每个个体在团队中找到了弥补自身短板的力量，从而共同克服困难、实现目标，这正是团队精神的本质体现。",
+            "keywords_en": [
+              "collective progress",
+              "team spirit",
+              "overcome weaknesses together"
             ]
           }
         ],
-        "risk_note_zh": "需避免写成“弱者需要被照顾”的慈善叙事，否则会偏离“合作产生合力”的主旨。"
+        "risk_note_zh": "需避免将互补合作泛化为一般合作，应紧扣“差异转化”这一机制，否则易与并列方向混淆。"
       },
       {
         "direction_id": "D2",
-        "title": "信任机制：合作的前提是彼此托付",
-        "core_idea_zh": "合作能否成立，关键不在于能力是否足够，而在于双方是否愿意把自身的薄弱环节交给对方支撑。",
-        "relevance_reason_zh": "图中两人必须相互倚靠才能迈步，任何一方退缩都会导致共同跌倒，这揭示了信任是合作得以运转的隐性前提。",
-        "logic_relation": "progressive",
-        "paragraph_function": "explain",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "合作意味着暴露自己的不足",
-            "detail_zh": "把身体重心交给对方，等于承认自己无法独立完成，这需要心理上的开放",
-            "keywords_en": [
-              "expose weakness",
-              "rely on others",
-              "vulnerability"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "相互托付降低协作成本，使行动成为可能",
-            "detail_zh": "若彼此猜疑、各留后手，支撑关系无法建立，前进更无从谈起",
-            "keywords_en": [
-              "mutual trust",
-              "take the risk",
-              "coordination cost"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "信任使合作从一次性互助变为可持续的同行",
-            "detail_zh": "从图画中的一步延伸到长期团队关系，说明信任是团队精神的黏合剂",
-            "keywords_en": [
-              "lasting partnership",
-              "team spirit",
-              "stick together"
-            ]
-          }
-        ],
-        "risk_note_zh": "不要泛化为“诚信是美德”的道德说教，须始终围绕“合作如何可能”展开。"
-      },
-      {
-        "direction_id": "D3",
-        "title": "共同目标：让不同处境的人走到一起",
-        "core_idea_zh": "两位残疾人之所以能相互支撑，是因为他们朝向同一个方向；共同目标是合作得以启动并维持的黏合剂。",
-        "relevance_reason_zh": "图画中两人步调一致、方向相同，若目标分歧，支撑关系立刻瓦解，这补充了主旨中“共同前行”的目标维度。",
+        "title": "心理支持：合作中的情感赋能与韧性构建",
+        "core_idea_zh": "合作不仅提供工具性支持，更通过情感赋能增强个体心理韧性，从而更有效地应对挑战。",
+        "relevance_reason_zh": "图画中两人相互扶持，不仅是物理上的支撑，更传递出情感上的鼓励与信任，这种心理支持是合作克服局限的重要维度。",
         "logic_relation": "parallel",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "处境不同的人本无天然合作理由",
-            "detail_zh": "两人身体条件相似但仍是独立个体，合作并非自动发生",
+            "content_zh": "分论点：合作通过情感支持提升个体的心理韧性。",
+            "detail_zh": "在合作中，成员之间的鼓励、信任与共情能够缓解个体面对困难时的焦虑与孤独感，增强其坚持到底的信心与动力。",
             "keywords_en": [
-              "different backgrounds",
-              "no natural alliance",
-              "separate individuals"
+              "emotional support",
+              "psychological resilience",
+              "mutual encouragement"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "共同目标把差异转化为分工依据",
-            "detail_zh": "朝向同一终点时，谁支撑谁不再重要，重要的是如何一起抵达",
+            "content_zh": "解释机制：情感赋能如何转化为应对挑战的能力。",
+            "detail_zh": "当个体感受到团队的支持时，其心理安全感提升，更愿意尝试新方法、承担风险，并在挫折后更快恢复。这种心理韧性使个体能够更持久地投入目标，并更有效地克服自身局限。",
             "keywords_en": [
-              "shared goal",
-              "common direction",
-              "pull together"
+              "psychological safety",
+              "risk-taking",
+              "recover from setbacks",
+              "persistence"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "目标一致使合作稳定并可复制到团队场景",
-            "detail_zh": "联系到学习小组、项目团队，说明目标共识是团队精神的内核",
+            "content_zh": "例证：体育团队中的老将带新秀，情感支持促进新秀成长。",
+            "detail_zh": "在体育团队中，经验丰富的队员通过鼓励和指导帮助新秀克服紧张情绪，新秀在信任的氛围中更快提升技能，最终团队整体表现提升。",
             "keywords_en": [
-              "shared purpose",
+              "mentorship",
               "team cohesion",
-              "move forward as one"
+              "confidence building"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点的联系：情感支持是合作克服局限的内在动力。",
+            "detail_zh": "画中两人相互支撑前行，正是情感赋能的生动写照：合作不仅提供外在帮助，更激发内在力量，使个体在团队中更有勇气面对自身局限并共同前进。",
+            "keywords_en": [
+              "inner strength",
+              "shared journey",
+              "collective resilience"
             ]
           }
         ],
-        "risk_note_zh": "避免写成“目标要远大”的空泛励志，重点应落在“共同”而非“宏大”。"
+        "risk_note_zh": "需明确情感支持是合作的一种机制，而非独立于合作之外，避免偏离“合作与团队精神”的主旨。"
       },
       {
-        "direction_id": "D4",
-        "title": "从个体互助到社会包容：合作精神的外部效应",
-        "core_idea_zh": "两位残疾人相互支撑不仅是个人层面的互助，更提示社会应以协作而非隔离的方式对待差异与局限。",
-        "relevance_reason_zh": "图画以残疾人为载体，若只谈抽象团队精神会浪费这一形象；将其延伸到社会包容层面，是对主旨的合理深化。",
+        "direction_id": "D3",
+        "title": "协同效应：合作实现1+1>2的增值效果",
+        "core_idea_zh": "真正的合作能够产生协同效应，使整体效能大于个体之和，从而更有效地克服局限。",
+        "relevance_reason_zh": "图画中两人相互支撑，其前行能力远超各自单独行动，直观体现了合作带来的增值效果，这是团队精神的重要体现。",
         "logic_relation": "progressive",
         "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "图画中的互助发生在被边缘化的个体之间",
-            "detail_zh": "残疾人常被视为需要被帮助的对象，而图中他们是彼此的行动主体",
+            "content_zh": "分论点：合作能够产生协同效应，实现整体大于部分之和。",
+            "detail_zh": "当个体以协调的方式共同行动时，其产生的整体效果并非个体能力的简单相加，而是通过相互激发与配合形成新的、更强大的合力。",
             "keywords_en": [
-              "people with disabilities",
-              "help each other",
-              "act on their own"
+              "synergy",
+              "the whole is greater than the sum of its parts",
+              "collective efficacy"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "这种互助揭示真正的支持是赋权而非替代",
-            "detail_zh": "不是替他们走路，而是创造条件让他们自己走",
+            "content_zh": "解释机制：协同效应如何通过互动与整合产生增值。",
+            "detail_zh": "合作中的互动促使成员分享知识、技能与创意，通过整合不同视角产生创新解决方案；同时，协调行动减少了重复劳动与冲突，提升了整体效率。这种增值效果使团队能够完成个体无法独立完成的任务。",
             "keywords_en": [
-              "empowerment",
-              "rather than replacement",
-              "enable"
+              "knowledge sharing",
+              "creative integration",
+              "efficiency gains",
+              "innovative solutions"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "社会层面的合作精神体现为包容性制度与环境",
-            "detail_zh": "从无障碍设施到团队用人观念，说明合作精神可外化为社会安排",
+            "content_zh": "例证：开源社区通过全球协作开发出复杂软件。",
+            "detail_zh": "例如，开源软件项目汇集了全球开发者的智慧，通过协作不断优化代码，最终开发出功能强大、影响深远的软件产品，这是任何个体无法独立完成的。",
             "keywords_en": [
-              "social inclusion",
-              "supportive environment",
-              "equal participation"
+              "open-source community",
+              "global collaboration",
+              "crowdsourcing"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点的联系：协同效应使合作成为克服局限的强大途径。",
+            "detail_zh": "画中两人相互支撑，其共同前行的能力远大于各自单独行动，这正是协同效应的体现。合作通过增值效果帮助个体突破自身局限，实现共同目标。",
+            "keywords_en": [
+              "break through limitations",
+              "achieve common goals",
+              "value-added cooperation"
             ]
           }
         ],
-        "risk_note_zh": "此方向易滑向政策议论，需控制篇幅，始终回扣“合作与团队精神”这一主旨，避免写成残疾人保障专论。"
+        "risk_note_zh": "需强调协同效应是合作的结果而非合作本身，避免与“合作重要性”这一主旨脱节。"
       },
       {
-        "direction_id": "D5",
-        "title": "对照反思：为何现实中合作常常失败",
-        "core_idea_zh": "以图画中成功的相互支撑为镜，反观现实中因自我中心、怕吃亏而难以合作的现象，从而凸显团队精神的稀缺与可贵。",
-        "relevance_reason_zh": "通过正反对比强化主旨：图画展示合作之可能，现实中的合作困境则说明这种可能并非自动实现。",
+        "direction_id": "D4",
+        "title": "对比视角：孤立奋斗的局限与合作的必要性",
+        "core_idea_zh": "通过对比孤立奋斗的局限与合作的优势，凸显合作在克服个体局限中的必要性。",
+        "relevance_reason_zh": "图画中两位残疾人若各自孤立则难以顺利前行，而相互支撑则能共同前进，这种对比直接揭示了合作对于克服局限的关键作用。",
         "logic_relation": "contrast",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "现实中许多人倾向独自承担或各自为战",
-            "detail_zh": "担心被拖累、害怕失去主导权，导致合作意愿低",
+            "content_zh": "分论点：孤立奋斗往往受限于个体能力与资源，难以应对复杂挑战。",
+            "detail_zh": "个体在孤立状态下，其知识、技能与资源有限，面对超出个人能力的任务时容易陷入停滞或失败，且缺乏外部支持与反馈，难以持续进步。",
             "keywords_en": [
-              "self-centered",
-              "work alone",
-              "fear of being dragged down"
+              "isolated effort",
+              "individual limitations",
+              "lack of resources"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "缺乏合作使个体局限被放大而非被弥补",
-            "detail_zh": "与图画形成反差：无人支撑时，短板成为无法逾越的障碍",
+            "content_zh": "解释机制：合作如何弥补孤立奋斗的不足。",
+            "detail_zh": "合作通过整合多方资源与能力，提供情感支持与知识共享，使个体能够借助团队力量突破自身局限，完成孤立状态下无法实现的目标。",
             "keywords_en": [
-              "limitations magnified",
-              "miss opportunities",
-              "isolated effort"
+              "pool resources",
+              "collective support",
+              "overcome individual constraints"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "图画提示的出路是主动放下防备、建立支撑关系",
-            "detail_zh": "以对比收束，强调合作需要主动选择而非等待安排",
+            "content_zh": "例证：科研领域中跨学科合作团队比独立研究者更易取得突破。",
+            "detail_zh": "例如，重大科研突破往往来自跨学科团队的协作，独立研究者受限于单一领域的知识，难以解决复杂问题，而合作团队能够整合多学科方法，加速创新。",
             "keywords_en": [
-              "take the initiative",
-              "build support",
-              "choose to cooperate"
+              "interdisciplinary collaboration",
+              "research breakthrough",
+              "integrate diverse methods"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点的联系：对比凸显合作是克服局限的必由之路。",
+            "detail_zh": "画中两人若各自孤立则寸步难行，而相互支撑则能共同前进，这一对比鲜明地表明合作是克服个体局限、实现共同目标的必要途径。",
+            "keywords_en": [
+              "necessity of cooperation",
+              "contrast with isolation",
+              "path to common progress"
             ]
           }
         ],
-        "risk_note_zh": "对比部分不宜过长，否则会喧宾夺主；须在结尾回到图画正面示范，避免通篇批判。"
+        "risk_note_zh": "对比需适度，避免过度强调孤立奋斗的负面而忽视合作的正向价值，应保持论证平衡。"
+      },
+      {
+        "direction_id": "D5",
+        "title": "建议路径：培育合作精神的具体措施",
+        "core_idea_zh": "要充分发挥合作与团队精神的作用，需从教育、组织文化等多方面培育合作意识与能力。",
+        "relevance_reason_zh": "图画揭示了合作的重要性，但合作精神并非与生俱来，需要主动培养，因此提出具体建议是对主旨的深化与落实。",
+        "logic_relation": "other",
+        "paragraph_function": "suggestion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "分论点：合作精神需要通过教育与文化建设来培育。",
+            "detail_zh": "合作意识与能力并非天生，而是通过教育引导、团队实践与文化熏陶逐步形成，因此需要系统性的培养措施。",
+            "keywords_en": [
+              "cultivate cooperative spirit",
+              "education and culture",
+              "systematic training"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "解释机制：具体措施如何提升合作能力。",
+            "detail_zh": "在学校教育中引入团队项目，可让学生在实践中学会沟通、分工与冲突解决；在组织中建立合作激励机制，鼓励知识分享与协作，可强化团队凝聚力；在社會层面宣传合作典范，可营造崇尚合作的文化氛围。",
+            "keywords_en": [
+              "team projects",
+              "incentive mechanisms",
+              "knowledge sharing",
+              "collaborative culture"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "例证：企业通过团队建设培训提升协作效率。",
+            "detail_zh": "例如，许多企业定期开展团队建设培训，通过模拟任务与反思讨论增强员工的合作意识与技能，从而提升团队整体绩效。",
+            "keywords_en": [
+              "team-building training",
+              "collaboration skills",
+              "performance improvement"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点的联系：培育合作精神是克服局限、实现共同前行的保障。",
+            "detail_zh": "通过教育与实践培育合作精神，能使更多个体在团队中相互支撑，正如画中两人，从而更有效地克服自身局限，实现共同进步。",
+            "keywords_en": [
+              "foster team spirit",
+              "mutual support",
+              "common progress"
+            ]
+          }
+        ],
+        "risk_note_zh": "建议需具体可行，避免空泛口号，且应紧扣“合作与团队精神”的主旨，不偏离到其他话题。"
       }
     ]
   },
@@ -249,129 +299,158 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "描述图画并点明主旨",
-        "core_idea_zh": "简要描述两位残疾人互相支撑前行的画面，并引出合作与团队精神的主旨。",
+        "paragraph_function": "图画描述与主旨引出",
+        "core_idea_zh": "简要描述两位残疾人互相支撑前行的画面，点明合作与团队精神的主旨。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "描述图画主体：两位残疾人各自缺失一条腿，但互相搀扶、共同前行。",
-            "detail_zh": "用现在时描述画面，突出两人相互支撑的动作和神态，避免过度细节。",
+            "content_zh": "图画信息：两位残疾人互相支撑前行",
+            "detail_zh": "描述图画中两位残疾人（如一位失明、一位腿脚不便）彼此搀扶、共同行走的场景，突出他们相互依赖、协同前进的动作。",
             "keywords_en": [
-              "disabled",
-              "missing one leg",
+              "disabled individuals",
               "support each other",
-              "walk together"
+              "walk forward together",
+              "lean on"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "点明图画寓意：合作与团队精神能让人克服自身局限、共同前行。",
-            "detail_zh": "用一句话概括主旨，为下文分析做铺垫。",
+            "content_zh": "主旨引出：合作与团队精神的重要性",
+            "detail_zh": "从画面中提炼出合作与团队精神能帮助个体克服自身局限、实现共同前行的寓意。",
             "keywords_en": [
               "cooperation",
               "team spirit",
               "overcome limitations",
-              "move forward together"
+              "mutual support"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "描述图画时使用一般现在时，语言简洁。",
-          "避免逐字翻译，用概括性语言。",
-          "主旨句要明确，与第二段分析衔接。"
+          "描述图画时使用一般现在时，语言简洁，避免细节堆砌。",
+          "主旨句应自然过渡，为下文分析做铺垫。"
         ],
         "required_coverage": [],
-        "relation_zh": "第一段为引入段，描述图画并点明主旨，为第二段的分析论证提供基础。"
+        "relation_zh": "本段为全文引入，描述图画并点明主旨，为第二段的分析论证提供基础。"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
         "paragraph_function": "分析论证合作与团队精神的重要性",
-        "core_idea_zh": "从个人局限和团队协作两个角度论证合作与团队精神如何帮助人克服困难、实现共同目标。",
+        "core_idea_zh": "通过分论点、原因机制和例证，论证合作与团队精神如何帮助个体克服局限、实现共同目标。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "个人能力有限，合作能弥补不足。",
-            "detail_zh": "举例说明任何人都有局限，通过合作可以取长补短。",
+            "content_zh": "分论点：合作能弥补个体不足",
+            "detail_zh": "每个人都有自己的短板，合作使个体能够借助他人的优势弥补自身缺陷，从而完成单凭个人无法完成的任务。",
             "keywords_en": [
-              "individual limitations",
-              "complement each other",
-              "strengths"
+              "compensate for weaknesses",
+              "leverage strengths",
+              "individual shortcomings"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "团队精神促进共同进步，实现双赢。",
-            "detail_zh": "强调团队协作能产生协同效应，使整体大于部分之和。",
+            "content_zh": "观点解释：团队精神促进协同效应",
+            "detail_zh": "团队精神强调共同目标与相互信任，能激发成员间的协同效应，使整体效能大于个体之和。",
             "keywords_en": [
-              "team spirit",
-              "mutual benefit",
               "synergy",
-              "common goal"
+              "shared goals",
+              "mutual trust",
+              "collective efficacy"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "反面论证：缺乏合作难以成功。",
-            "detail_zh": "简要对比孤立无援的困境，强化合作必要性。",
+            "content_zh": "原因或机制：合作如何克服局限",
+            "detail_zh": "通过分工协作与资源互补，个体能专注于自身优势领域，同时依靠团队支持应对挑战，从而突破个人能力边界。",
             "keywords_en": [
-              "lack of cooperation",
-              "fail",
-              "isolated"
+              "division of labor",
+              "resource complementarity",
+              "break through limits"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "例证或应用场景：现实中的合作案例",
+            "detail_zh": "例如在科研团队或体育比赛中，成员各展所长、相互配合，最终取得个人无法企及的成就。",
+            "keywords_en": [
+              "scientific research team",
+              "sports competition",
+              "collaborative achievements"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：合作是共同前行的关键",
+            "detail_zh": "上述分析表明，合作与团队精神不仅帮助个体克服自身局限，更是实现共同进步和社会和谐的重要途径。",
+            "keywords_en": [
+              "key to common progress",
+              "social harmony",
+              "collective advancement"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "论证要具体，避免空泛说教。",
-          "可使用因果、对比等逻辑连接词。",
-          "控制篇幅，确保在160-200词内完成全文。"
+          "主体段需层次分明，每个节点用过渡词衔接，避免逻辑跳跃。",
+          "例证应简洁具体，紧扣论点，避免冗长叙述。",
+          "注意使用英文写作中的论证表达，如“for instance”“this is because”等。"
         ],
         "required_coverage": [],
-        "relation_zh": "第二段承接第一段的主旨，展开分析论证，为第三段的总结建议提供依据。"
+        "relation_zh": "本段承接第一段的主旨，通过多角度论证深化主题，为第三段的总结与建议提供依据。"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "总结并给出建议",
-        "core_idea_zh": "总结合作与团队精神的价值，并建议在日常生活和工作中培养合作意识。",
+        "paragraph_function": "总结与建议",
+        "core_idea_zh": "总结合作与团队精神的价值，并提出个人和社会层面的建议，升华主题。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "重申合作与团队精神的重要性。",
-            "detail_zh": "用一句话概括全文观点，呼应主旨。",
+            "content_zh": "总结观点：合作与团队精神至关重要",
+            "detail_zh": "重申合作与团队精神在帮助个体克服局限、实现共同目标中的核心作用。",
             "keywords_en": [
-              "in conclusion",
-              "cooperation",
-              "team spirit",
-              "essential"
+              "indispensable",
+              "overcome limitations",
+              "achieve shared goals"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "提出建议：个人应主动培养合作意识，社会应倡导团队精神。",
-            "detail_zh": "从个人和社会两个层面给出具体建议，避免泛泛而谈。",
+            "content_zh": "建议：培养合作意识与团队精神",
+            "detail_zh": "从教育、职场和社会层面提出建议，如加强团队合作训练、倡导互助文化，以促进更广泛的社会协作。",
             "keywords_en": [
-              "cultivate",
-              "awareness of cooperation",
-              "advocate",
-              "teamwork"
+              "cultivate cooperative awareness",
+              "team-building training",
+              "culture of mutual assistance"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "升华：合作推动社会和谐与进步",
+            "detail_zh": "强调合作不仅是个体发展的需要，更是社会和谐与文明进步的动力，呼吁共同践行团队精神。",
+            "keywords_en": [
+              "social harmony",
+              "civilizational progress",
+              "embrace team spirit"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "总结句要简洁有力。",
-          "建议要具体可行，避免空话。",
-          "注意与第二段逻辑衔接，形成完整闭环。"
+          "结尾段应避免空喊口号，建议需具体可行，升华自然。",
+          "使用总结性词汇如“in conclusion”“to sum up”等，保持段落连贯。"
         ],
         "required_coverage": [],
-        "relation_zh": "第三段总结全文，提出建议，与第一段主旨和第二段论证形成呼应，完成文章闭环。"
+        "relation_zh": "本段总结全文，呼应第一段主旨，并通过建议与升华增强文章的现实意义。"
       }
     ]
   },
@@ -383,56 +462,57 @@
           "sentence_id": "S01",
           "function_label_zh": "图画描述：引入画面主体",
           "function_type": "claim",
-          "english": "As is vividly depicted in the drawing, two disabled men, each missing one leg, are supporting each other and walking forward together.",
-          "meaning_zh": "正如图画中生动描绘的那样，两位残疾人各自缺失一条腿，却互相搀扶、共同前行。",
-          "logic_explanation_zh": "开篇直接描述图画主体，用现在时呈现画面，交代人物身份与核心动作，为引出寓意做铺垫。",
+          "english": "As is vividly depicted in the drawing, two disabled individuals are walking forward together, supporting each other along the way.",
+          "meaning_zh": "正如图画中生动描绘的那样，两位残疾人互相搀扶，一起向前行走。",
+          "logic_explanation_zh": "开篇直接点明图画的主体内容，用一般现在时客观描述画面，完成对图画信息的初步呈现，为后续细节描写和主旨提炼奠定基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
           "source_refs": [
-            "library:cartoon_description_opening"
+            "考研图画描述常用句式 As is vividly depicted in the drawing"
           ],
           "replaceable_parts": [
-            "two disabled men",
-            "each missing one leg",
-            "supporting each other and walking forward together"
+            "two disabled individuals",
+            "walking forward together",
+            "supporting each other"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "图画细节：突出相互支撑的神态",
-          "function_type": "claim",
-          "english": "With their arms around each other's shoulders, they move steadily ahead, showing no sign of giving up.",
-          "meaning_zh": "他们搂着彼此的肩膀，稳步向前，丝毫没有放弃的迹象。",
-          "logic_explanation_zh": "补充动作与神态细节，强化“相互支撑”的画面感，避免过度细节，同时为下文点明寓意蓄势。",
+          "function_label_zh": "图画细节：突出相互依赖的动作",
+          "function_type": "explanation",
+          "english": "Specifically, one of them appears to be blind while the other has difficulty walking, yet they lean on each other and move ahead in step.",
+          "meaning_zh": "具体来说，其中一人似乎双目失明，另一人腿脚不便，但他们彼此依靠，步调一致地向前行进。",
+          "logic_explanation_zh": "对S01进行细节补充，具体说明两人各自的局限以及他们如何相互依赖、协同前进，使画面描述更加具体可感，同时为引出合作主旨做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "explanation",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "With their arms around each other's shoulders",
-            "move steadily ahead",
-            "showing no sign of giving up"
+            "blind",
+            "difficulty walking",
+            "lean on each other",
+            "move ahead in step"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "点明寓意：合作与团队精神",
+          "function_label_zh": "主旨引出：点明合作与团队精神",
           "function_type": "claim",
-          "english": "The intended message of the picture is that cooperation and team spirit can help people overcome their own limitations and move forward together.",
-          "meaning_zh": "这幅图画的寓意在于，合作与团队精神能帮助人们克服自身局限、共同前行。",
-          "logic_explanation_zh": "由画面描述自然过渡到寓意概括，用一句话点明主旨，为第二段的分析论证提供基础。",
+          "english": "The intended message of the picture is that cooperation and team spirit can help individuals overcome their own limitations and move forward together.",
+          "meaning_zh": "这幅图想传达的信息是，合作与团队精神能够帮助个体克服自身局限，实现共同前行。",
+          "logic_explanation_zh": "从画面描述自然过渡到寓意提炼，点明本段主旨，即合作与团队精神的重要性，为第二段的分析论证提供明确的论述方向。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [
-            "library:meaning_statement_cooperation"
+            "考研主旨句常用句式 The intended message of the picture is that..."
           ],
           "replaceable_parts": [
             "cooperation and team spirit",
@@ -447,115 +527,128 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "提出分论点一",
+          "function_label_zh": "分论点提出",
           "function_type": "claim",
-          "english": "To begin with, no individual is blessed with all-round abilities, so cooperation serves as an effective way to make up for personal limitations.",
-          "meaning_zh": "首先，没有一个人天生具备全方位的能力，因此合作是弥补个人局限的有效方式。",
-          "logic_explanation_zh": "本段第一个逻辑节点，直接提出“个人能力有限、合作弥补不足”的分论点，为后续举例论证奠定基础。",
+          "english": "Cooperation enables individuals to compensate for their own weaknesses by leveraging the strengths of others.",
+          "meaning_zh": "合作使个体能够借助他人的优势来弥补自身的不足。",
+          "logic_explanation_zh": "作为本段第一个分论点，直接回应段落核心“合作弥补个体不足”，为后续解释和例证提供论点起点。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "ai_generated",
+          "source_type": "library_matched",
           "source_refs": [],
           "replaceable_parts": [
-            "no individual is blessed with all-round abilities",
-            "make up for personal limitations"
+            "compensate for their own weaknesses",
+            "leveraging the strengths of others"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "举例说明取长补短",
-          "function_type": "example",
-          "english": "For instance, in a study group, one student may excel at mathematics while another is skilled at language, and by complementing each other's strengths they can solve problems that neither could handle alone.",
-          "meaning_zh": "例如，在学习小组中，一个学生可能擅长数学，另一个擅长语言，通过取长补短，他们能解决任何一人单独无法解决的问题。",
-          "logic_explanation_zh": "用具体的学习小组例子落实N1中“取长补短”的抽象主张，使论证具体可感，避免空泛说教。",
+          "function_label_zh": "分论点展开解释",
+          "function_type": "explanation",
+          "english": "Since everyone has shortcomings in certain areas, working with others allows one to draw on their advantages and thus accomplish tasks that would be impossible alone.",
+          "meaning_zh": "由于每个人在某些领域都有短板，与他人合作使人能够利用他人的优势，从而完成单凭个人无法完成的任务。",
+          "logic_explanation_zh": "对S01的分论点进行因果展开，说明“为什么合作能弥补不足”，使论点更具说服力。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "example",
-          "source_type": "ai_generated",
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "in a study group",
-            "mathematics",
-            "language"
+            "in certain areas",
+            "draw on their advantages",
+            "accomplish tasks that would be impossible alone"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "提出分论点二",
+          "function_label_zh": "观点解释：团队精神与协同效应",
           "function_type": "claim",
-          "english": "Furthermore, team spirit generates a synergy that enables all members to move toward a common goal and enjoy mutual benefit.",
-          "meaning_zh": "此外，团队精神能产生协同效应，使所有成员朝着共同目标前进并实现互利共赢。",
-          "logic_explanation_zh": "从个人层面推进到团队层面，提出第二个逻辑节点“团队精神促进共同进步、实现双赢”，使论证递进。",
+          "english": "Beyond individual compensation, team spirit emphasizes shared goals and mutual trust, which generates synergy and makes the whole greater than the sum of its parts.",
+          "meaning_zh": "除了个体层面的弥补之外，团队精神强调共同目标与相互信任，能激发协同效应，使整体大于个体之和。",
+          "logic_explanation_zh": "从个体层面推进到团队层面，引入“团队精神促进协同效应”这一观点，深化论证层次。",
           "maps_to_node_ids": [
             "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "shared goals and mutual trust",
+            "makes the whole greater than the sum of its parts"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "原因机制：合作如何克服局限",
+          "function_type": "cause",
+          "english": "This is because division of labor and resource complementarity allow individuals to focus on their strengths while relying on team support to tackle challenges, thereby breaking through personal limits.",
+          "meaning_zh": "这是因为分工协作与资源互补使个体能够专注于自身优势，同时依靠团队支持应对挑战，从而突破个人能力边界。",
+          "logic_explanation_zh": "解释协同效应产生的具体机制，回答“合作如何克服局限”，使论证从观点走向机制分析。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "cause",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "division of labor and resource complementarity",
+            "breaking through personal limits"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "例证引入",
+          "function_type": "example",
+          "english": "For instance, in a scientific research team, members specialize in different fields and support one another, ultimately achieving results that no single researcher could reach.",
+          "meaning_zh": "例如，在一个科研团队中，成员各有所长、相互支持，最终取得任何单个研究者都无法企及的成果。",
+          "logic_explanation_zh": "用科研团队的具体例子印证前文的机制分析，使抽象论证落地，增强说服力。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "example",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "in a scientific research team",
+            "no single researcher could reach"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "例证补充",
+          "function_type": "example",
+          "english": "Similarly, in sports competitions, players coordinate their respective skills and cover for each other's gaps, which often leads to collaborative achievements beyond individual capacity.",
+          "meaning_zh": "同样，在体育比赛中，队员协调各自技能、互相补位，往往取得超越个人能力的协作成就。",
+          "logic_explanation_zh": "补充第二个例证，从科研扩展到体育，使例证更全面，进一步支撑“合作克服局限”的论点。",
+          "maps_to_node_ids": [
+            "N4"
           ],
           "relation_to_previous": "addition",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "generates a synergy",
-            "a common goal",
-            "mutual benefit"
+            "in sports competitions",
+            "cover for each other's gaps"
           ]
         },
         {
-          "sentence_id": "S04",
-          "function_label_zh": "解释协同效应",
-          "function_type": "explanation",
-          "english": "In other words, when people work together with a shared purpose, the whole can be greater than the sum of its parts.",
-          "meaning_zh": "换言之，当人们怀着共同目标一起努力时，整体可以大于部分之和。",
-          "logic_explanation_zh": "对S03中的“synergy”作通俗解释，说明团队协作为何能产生1+1>2的效果，增强说服力。",
+          "sentence_id": "S07",
+          "function_label_zh": "与中心论点联系",
+          "function_type": "conclusion",
+          "english": "These examples demonstrate that cooperation and team spirit not only help individuals overcome their limitations but also serve as a key to common progress and social harmony.",
+          "meaning_zh": "这些例子表明，合作与团队精神不仅帮助个体克服自身局限，更是实现共同进步与社会和谐的关键。",
+          "logic_explanation_zh": "总结本段论证，将分论点、机制与例证收束到中心论点，并为第三段的评论与建议做铺垫。",
           "maps_to_node_ids": [
-            "N2"
+            "N5"
           ],
-          "relation_to_previous": "explanation",
+          "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [],
           "replaceable_parts": [
-            "with a shared purpose",
-            "greater than the sum of its parts"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "反面论证",
-          "function_type": "contrast",
-          "english": "By contrast, those who lack cooperation tend to find themselves isolated and are more likely to fail when facing complex challenges.",
-          "meaning_zh": "相反，缺乏合作的人往往会陷入孤立，在面对复杂挑战时更容易失败。",
-          "logic_explanation_zh": "从反面强化论点，通过对比孤立无援的困境突出合作的必要性，完成第三个逻辑节点。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "contrast",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "lack cooperation",
-            "isolated",
-            "complex challenges"
-          ]
-        },
-        {
-          "sentence_id": "S06",
-          "function_label_zh": "本段小结",
-          "function_type": "conclusion",
-          "english": "Therefore, it is through cooperation and team spirit that individuals can overcome their own limitations and move forward together.",
-          "meaning_zh": "因此，正是通过合作与团队精神，个人才能克服自身局限、共同前行。",
-          "logic_explanation_zh": "收束第二段论证，回扣段落核心观点，并为第三段的总结建议作铺垫。",
-          "maps_to_node_ids": [
-            "N1",
-            "N2",
-            "N3"
-          ],
-          "relation_to_previous": "conclusion",
-          "source_type": "library_adapted",
-          "source_refs": [],
-          "replaceable_parts": [
-            "overcome their own limitations",
-            "move forward together"
+            "a key to common progress and social harmony"
           ]
         }
       ]
@@ -565,89 +658,102 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "总结重申",
+          "function_label_zh": "总结观点",
           "function_type": "claim",
-          "english": "In conclusion, cooperation and team spirit are essential to overcoming individual limitations and moving forward together.",
-          "meaning_zh": "总之，合作与团队精神对于克服个人局限、共同前行至关重要。",
-          "logic_explanation_zh": "用一句话概括全文观点，呼应首段主旨与第二段论证，完成总结功能。",
+          "english": "In conclusion, cooperation and team spirit are indispensable for individuals to overcome their limitations and achieve shared goals.",
+          "meaning_zh": "总之，合作与团队精神对于个人克服自身局限、实现共同目标而言不可或缺。",
+          "logic_explanation_zh": "用总结性短语收束全文，重申合作与团队精神的核心价值，直接呼应第一段主旨并落实N1节点。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
-          "source_refs": [
-            "cooperation and team spirit are essential"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
             "cooperation and team spirit",
-            "overcoming individual limitations",
-            "moving forward together"
+            "overcome their limitations",
+            "achieve shared goals"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "个人层面建议",
+          "function_label_zh": "建议：教育层面",
           "function_type": "recommendation",
-          "english": "Therefore, individuals should take the initiative to cultivate a strong awareness of cooperation in both study and work.",
-          "meaning_zh": "因此，个人应主动在学习与工作中培养强烈的合作意识。",
-          "logic_explanation_zh": "在总结之后从个人层面提出具体可行的建议，使论证落地。",
+          "english": "To cultivate cooperative awareness, schools should incorporate team-building training into their curricula so that students learn to work with others from an early age.",
+          "meaning_zh": "为培养合作意识，学校应将团队建设训练纳入课程，使学生从小学习与他人协作。",
+          "logic_explanation_zh": "从教育层面提出具体可行的建议，承接上句的价值总结，落实N2节点中“培养合作意识”与“团队合作训练”的要求。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "result",
-          "source_type": "library_matched",
-          "source_refs": [
-            "cultivate awareness of cooperation"
-          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "individuals",
-            "in both study and work"
+            "schools",
+            "team-building training",
+            "curricula"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "社会层面建议",
+          "function_label_zh": "建议：职场与社会层面",
           "function_type": "recommendation",
-          "english": "Meanwhile, society as a whole should advocate teamwork and create an environment where joint efforts are valued and encouraged.",
-          "meaning_zh": "与此同时，整个社会应倡导团队合作，营造重视并鼓励共同努力的环境。",
-          "logic_explanation_zh": "从社会层面补充建议，与个人层面形成呼应，使建议更全面。",
+          "english": "Likewise, employers and communities should foster a culture of mutual assistance, encouraging people to support one another in both work and daily life.",
+          "meaning_zh": "同样，雇主与社区应培育互助文化，鼓励人们在工作和日常生活中相互支持。",
+          "logic_explanation_zh": "将建议从学校扩展到职场与社区，用Likewise保持衔接，落实N2节点中“互助文化”的层面，使建议更全面。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "advocate teamwork"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "society as a whole",
-            "create an environment",
-            "joint efforts"
+            "employers and communities",
+            "a culture of mutual assistance",
+            "in both work and daily life"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "收束展望",
-          "function_type": "conclusion",
-          "english": "Only in this way can we fully tap our potential and achieve goals that would be difficult to reach alone.",
-          "meaning_zh": "只有这样，我们才能充分挖掘自身潜力，实现单凭个人难以达成的目标。",
-          "logic_explanation_zh": "以展望式收束强化合作价值，回扣主旨，完成文章闭环。",
+          "function_label_zh": "升华：社会和谐与进步",
+          "function_type": "claim",
+          "english": "Ultimately, cooperation is not merely a personal virtue but a driving force behind social harmony and civilizational progress.",
+          "meaning_zh": "归根结底，合作不仅是一种个人美德，更是推动社会和谐与文明进步的动力。",
+          "logic_explanation_zh": "由个人层面上升到社会层面，用not merely...but...结构自然升华，落实N3节点中“社会和谐”与“文明进步”的关键词。",
           "maps_to_node_ids": [
-            "N1",
-            "N2"
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a personal virtue",
+            "a driving force",
+            "social harmony and civilizational progress"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "呼吁践行",
+          "function_type": "call_to_action",
+          "english": "Therefore, let us all embrace team spirit and contribute to a more cooperative and harmonious society.",
+          "meaning_zh": "因此，让我们共同践行团队精神，为建设一个更加合作、和谐的社会贡献力量。",
+          "logic_explanation_zh": "以Therefore引出呼吁，将前文的建议与升华转化为行动号召，收束全段并呼应N3节点“呼吁共同践行团队精神”。",
+          "maps_to_node_ids": [
+            "N3"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "tap our potential",
-            "achieve goals"
+            "embrace team spirit",
+            "a more cooperative and harmonious society"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:38:49",
+  "generated_at": "2026-11-30 23:15:51",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

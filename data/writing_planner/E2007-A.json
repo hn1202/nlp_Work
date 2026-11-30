@@ -7,7 +7,7 @@
     "task_type": "Postgrad1A_Letter",
     "type_zh": "书信",
     "letter_type_zh": "建议信",
-    "recipient_zh": "大学图书馆（负责人）",
+    "recipient_zh": "大学图书馆（图书馆负责人/管理部门）",
     "purpose_zh": "就改善大学图书馆服务提出建议。",
     "tone_zh": "正式、礼貌、建设性",
     "task_points": [
@@ -15,7 +15,7 @@
         "task_id": "T1",
         "source_text": "Write a letter to you university library",
         "requirement_level": "required",
-        "content_goal_zh": "以书信形式写给大学图书馆，明确收信对象。"
+        "content_goal_zh": "以书信形式写给大学图书馆（明确收信对象为图书馆）。"
       },
       {
         "task_id": "T2",
@@ -27,7 +27,7 @@
         "task_id": "T3",
         "source_text": "about 100 words",
         "requirement_level": "required",
-        "content_goal_zh": "控制篇幅在约100词。"
+        "content_goal_zh": "篇幅控制在约100词。"
       },
       {
         "task_id": "T4",
@@ -45,222 +45,225 @@
         "task_id": "T6",
         "source_text": "making suggestions for improving its service",
         "requirement_level": "recommended",
-        "content_goal_zh": "建议内容可涉及延长开放时间、增加图书/电子资源、改善自习环境、优化借阅流程等具体服务方面。"
+        "content_goal_zh": "建议应具体、可操作，并说明其有助于改善图书馆服务。"
       }
     ],
     "format_risks": [
       "缺少称呼（如 Dear Library Director / Dear Sir or Madam）。",
-      "落款未使用“Li Ming”或使用了考生真实姓名。",
-      "书信格式不完整（缺少结尾敬语如 Yours sincerely）。",
-      "误写地址（Directions 明确要求不写地址）。"
+      "缺少结束语与落款（如 Yours sincerely, Li Ming）。",
+      "落款误用本人真实姓名而非“Li Ming”。",
+      "在信头或落款处写入地址。"
     ],
     "omission_risks": [
-      "未明确写给大学图书馆，收信对象模糊。",
-      "只泛泛而谈，未提出具体可操作的服务改进建议。",
-      "遗漏建议信应有的礼貌语气或期待回复的表达。",
-      "未体现“改善服务”这一核心交际目的。"
+      "未明确写给大学图书馆。",
+      "只泛泛而谈而未提出具体改善服务的建议。",
+      "建议与“改善图书馆服务”无关。",
+      "遗漏署名“Li Ming”或误写真实姓名。"
     ]
   },
   "mode_a": {
     "organizations": [
       {
         "direction_id": "D1",
-        "title": "问题-建议对应式",
-        "purpose_zh": "先指出图书馆服务中的具体不足，再逐条提出对应改进建议，使建议有理有据。",
+        "title": "问题导向型建议信",
+        "purpose_zh": "先指出图书馆现有服务中的具体不足，再针对性地提出改进建议，使建议有理有据、易于接受。",
         "task_refs": [
           "T1",
           "T2",
+          "T3",
+          "T4",
+          "T5",
           "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "开门见山表明写信目的：对图书馆服务提出改进建议。",
-            "detail_zh": "用一句话点明身份（本校学生）和写信意图，避免冗长。",
+            "content_zh": "表明写信目的：作为图书馆使用者，写信就改善服务提出建议。",
+            "detail_zh": "首段直接点明身份（本校学生/读者）和写信意图，语气礼貌、简洁，避免冗长寒暄，为下文建议做铺垫。",
             "keywords_en": [
-              "write to",
-              "suggest",
-              "improve",
-              "library service"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "指出第一个问题并给出对应建议：开放时间较短，建议延长。",
-            "detail_zh": "可提及晚间或周末闭馆过早，建议延长开放时间以满足学习需求。",
-            "keywords_en": [
-              "opening hours",
-              "extend",
-              "evening",
-              "weekend"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "指出第二个问题并给出对应建议：电子资源不足，建议增加数据库或电子书。",
-            "detail_zh": "可提及某些专业数据库缺乏或电子书更新慢，建议增加采购。",
-            "keywords_en": [
-              "electronic resources",
-              "databases",
-              "e-books",
-              "update"
-            ]
-          },
-          {
-            "node_id": "N4",
-            "content_zh": "指出第三个问题并给出对应建议：自习环境嘈杂或座位不足，建议改善。",
-            "detail_zh": "可提及增加座位、设置安静区或加强管理。",
-            "keywords_en": [
-              "study environment",
-              "seats",
-              "quiet zone",
-              "noise"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "结尾表达希望建议被考虑，并感谢阅读。",
-            "detail_zh": "礼貌收尾，不写地址，署名Li Ming。",
-            "keywords_en": [
-              "consider",
-              "thank you",
-              "Li Ming"
-            ]
-          }
-        ],
-        "risk_note_zh": "需控制每个问题与建议的篇幅，避免超过100词；三个问题可能过多，可精简为两个。"
-      },
-      {
-        "direction_id": "D2",
-        "title": "建议清单式",
-        "purpose_zh": "直接列出若干条具体改进建议，条理清晰，重点突出建议内容。",
-        "task_refs": [
-          "T1",
-          "T2",
-          "T6"
-        ],
-        "content_plan": [
-          {
-            "node_id": "N1",
-            "content_zh": "表明写信目的：就改善图书馆服务提出几点建议。",
-            "detail_zh": "简洁说明身份和意图，引出下文建议清单。",
-            "keywords_en": [
-              "write to",
-              "offer suggestions",
+              "I am writing to",
+              "suggestions",
               "improve",
               "service"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "建议一：延长开放时间，尤其是考试期间。",
-            "detail_zh": "可具体说明延长晚间或周末开放时间。",
+            "content_zh": "指出当前服务中的一两个具体问题（如开放时间短、座位不足、图书更新慢等）。",
+            "detail_zh": "用客观、委婉的语气描述问题，避免指责，体现建议的针对性，为后续建议提供依据。",
             "keywords_en": [
-              "extend opening hours",
-              "exam period",
-              "evening"
+              "I have noticed that",
+              "short",
+              "insufficient",
+              "outdated"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "建议二：增加图书和电子资源，更新数据库。",
-            "detail_zh": "可提及增加新书采购、扩充电子数据库。",
+            "content_zh": "提出具体可操作的建议（如延长开放时间、增加座位预约系统、定期更新图书等），并简要说明其益处。",
+            "detail_zh": "建议要具体、可行，每条建议后可用一句话说明如何改善服务，语气诚恳、建设性，体现对图书馆发展的关心。",
             "keywords_en": [
-              "more books",
-              "electronic resources",
-              "databases",
-              "purchase"
+              "I suggest that",
+              "extend",
+              "increase",
+              "update",
+              "would be helpful"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "建议三：优化借阅流程，如延长借阅期限或简化续借手续。",
-            "detail_zh": "可提及在线续借、自助借还等便利措施。",
+            "content_zh": "结尾表达希望建议被考虑，并表示感谢。",
+            "detail_zh": "尾段礼貌收束，表达对图书馆工作的感谢和期待回复，语气友好，符合书信交际习惯。",
             "keywords_en": [
-              "borrowing process",
-              "renew",
-              "self-service",
-              "loan period"
+              "I hope",
+              "take into consideration",
+              "thank you"
             ]
           },
           {
             "node_id": "N5",
-            "content_zh": "结尾希望建议被采纳，表示感谢。",
-            "detail_zh": "礼貌收尾，署名Li Ming，不写地址。",
+            "content_zh": "落款使用“Li Ming”，不写地址。",
+            "detail_zh": "按题目要求署名Li Ming，不写地址，格式规范。",
             "keywords_en": [
-              "adopt",
-              "thank you",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "清单式容易显得生硬，需用连接词使行文连贯；三条建议需简洁，避免超词数。"
+        "risk_note_zh": "问题描述不宜过多或过于负面，以免显得抱怨；建议需具体，避免空泛。"
       },
       {
-        "direction_id": "D3",
-        "title": "重点建议展开式",
-        "purpose_zh": "聚焦一至两个核心建议并稍作展开说明理由，使建议更具说服力。",
+        "direction_id": "D2",
+        "title": "直接建议型书信",
+        "purpose_zh": "开门见山提出具体改进建议，以积极建设性的语气说明建议内容及预期效果，突出建议的可行性和服务改善价值。",
         "task_refs": [
           "T1",
           "T2",
+          "T3",
+          "T4",
+          "T5",
           "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "表明写信目的：对图书馆服务提出改进建议。",
-            "detail_zh": "简洁说明身份和意图。",
+            "content_zh": "表明写信目的：就改善图书馆服务提出若干建议。",
+            "detail_zh": "首段直接说明写信意图，语气礼貌、积极，不绕弯子，迅速进入主题。",
             "keywords_en": [
-              "write to",
-              "suggest",
+              "I am writing to",
+              "offer some suggestions",
               "improve",
-              "library"
+              "service"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "重点建议一：延长开放时间，并说明理由（学生晚间学习需求大）。",
-            "detail_zh": "可提及期末考试期间图书馆座位紧张、闭馆早影响复习。",
+            "content_zh": "提出第一条具体建议（如延长开放时间）并说明其如何改善服务。",
+            "detail_zh": "建议明确、可操作，用一句话解释益处（如方便学生复习备考），语气诚恳、建设性。",
             "keywords_en": [
+              "First",
               "extend opening hours",
-              "students",
-              "study",
-              "exam"
+              "would benefit",
+              "students"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "重点建议二：增加电子资源，并说明理由（方便远程访问和学术研究）。",
-            "detail_zh": "可提及某些专业数据库缺乏，影响论文写作。",
+            "content_zh": "提出第二条具体建议（如增加座位预约系统或更新图书资源）并说明其服务改善作用。",
+            "detail_zh": "第二条建议与第一条并列，具体可行，说明预期效果，体现对图书馆服务的关心。",
             "keywords_en": [
-              "electronic resources",
-              "databases",
-              "research",
-              "access"
+              "Second",
+              "seat reservation system",
+              "update",
+              "resources",
+              "improve efficiency"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "简要提及另一条建议（如改善自习环境）作为补充。",
-            "detail_zh": "一句话带过，不展开，保持篇幅。",
+            "content_zh": "结尾表达希望建议被采纳，并感谢图书馆的工作。",
+            "detail_zh": "尾段礼貌收束，表达期待和感谢，语气友好，符合书信交际目的。",
             "keywords_en": [
-              "study environment",
-              "quiet",
-              "seats"
+              "I hope",
+              "consider",
+              "thank you for"
             ]
           },
           {
             "node_id": "N5",
-            "content_zh": "结尾希望建议被考虑，表示感谢。",
-            "detail_zh": "礼貌收尾，署名Li Ming，不写地址。",
+            "content_zh": "落款使用“Li Ming”，不写地址。",
+            "detail_zh": "按题目要求署名Li Ming，不写地址，格式规范。",
             "keywords_en": [
-              "consider",
-              "thank you",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "展开理由时需控制字数，避免超过100词；重点建议不宜过多，否则失去重点。"
+        "risk_note_zh": "建议需具体，避免泛泛而谈；两条建议即可，不宜过多导致篇幅超限。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "感谢+建议型书信",
+        "purpose_zh": "先肯定图书馆现有服务，再以友好、合作的态度提出改进建议，使建议更易被接受，体现读者与图书馆的良性互动。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明写信目的：感谢图书馆服务，并就进一步改善提出建议。",
+            "detail_zh": "首段先表达对图书馆现有服务的认可和感谢，再自然过渡到建议，语气友好、尊重，营造积极沟通氛围。",
+            "keywords_en": [
+              "I am writing to",
+              "express my appreciation",
+              "suggestions",
+              "further improve"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出具体建议一（如延长周末开放时间），并说明其如何进一步改善服务。",
+            "detail_zh": "建议具体可行，语气委婉（如“It would be great if...”），说明益处，体现建设性。",
+            "keywords_en": [
+              "It would be great if",
+              "extend weekend hours",
+              "more convenient"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "提出具体建议二（如增加电子资源或改善自习环境），并说明其服务改善价值。",
+            "detail_zh": "第二条建议与第一条并列，具体可操作，说明预期效果，语气诚恳。",
+            "keywords_en": [
+              "Additionally",
+              "more electronic resources",
+              "study environment",
+              "benefit"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "结尾再次感谢，并表达希望建议被考虑。",
+            "detail_zh": "尾段礼貌收束，重申感谢和期待，语气友好，符合书信交际习惯。",
+            "keywords_en": [
+              "Thank you again",
+              "hope",
+              "take into consideration"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "落款使用“Li Ming”，不写地址。",
+            "detail_zh": "按题目要求署名Li Ming，不写地址，格式规范。",
+            "keywords_en": [
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "感谢部分不宜过长，以免挤占建议篇幅；建议仍需具体，避免空泛。"
       }
     ]
   },
@@ -269,74 +272,34 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "称呼与写信目的",
-        "core_idea_zh": "以书信形式向大学图书馆明确表达改善服务的建议意图",
+        "paragraph_function": "表明写信目的并提出建议",
+        "core_idea_zh": "向大学图书馆提出改善服务的具体建议",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "使用恰当称呼（如Dear Library Director/To the University Library）",
-            "detail_zh": "直接点明收信对象为大学图书馆，符合书信格式",
+            "content_zh": "表明写信人身份和写信目的",
+            "detail_zh": "以礼貌正式的语气说明自己是本校学生，写信目的是就改善图书馆服务提出建议。",
             "keywords_en": [
-              "Dear Library Director",
-              "To the University Library"
-            ],
-            "task_refs": [
-              "T1"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "表明写信目的：就改善图书馆服务提出建议",
-            "detail_zh": "用一句话说明建议意图，不展开具体内容",
-            "keywords_en": [
-              "I am writing to",
-              "make suggestions",
+              "student",
+              "write to",
+              "suggestions",
               "improve",
               "service"
             ],
             "task_refs": [
+              "T1",
               "T2"
-            ]
-          }
-        ],
-        "writing_notes": [
-          "称呼后使用逗号或冒号，符合英文书信习惯",
-          "首句直接点明目的，避免冗长背景"
-        ],
-        "required_coverage": [
-          "T1",
-          "T2"
-        ],
-        "relation_zh": "作为书信开头，引出下文具体建议"
-      },
-      {
-        "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段",
-        "paragraph_function": "提出具体建议",
-        "core_idea_zh": "围绕改善图书馆服务提出若干具体可行的建议",
-        "logic_nodes": [
-          {
-            "node_id": "N1",
-            "content_zh": "建议一：延长开放时间（如周末或考试季）",
-            "detail_zh": "可提及具体时段或原因，如方便学生复习",
-            "keywords_en": [
-              "extend opening hours",
-              "weekends",
-              "exam periods"
-            ],
-            "task_refs": [
-              "T2",
-              "T6"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "建议二：增加图书或电子资源",
-            "detail_zh": "可提及更新专业书籍或扩充数据库",
+            "content_zh": "提出具体建议一：延长开放时间",
+            "detail_zh": "建议延长图书馆开放时间，尤其是考试期间，以满足学生复习需求。语气诚恳、具体。",
             "keywords_en": [
-              "update books",
-              "electronic resources",
-              "databases"
+              "extend",
+              "opening hours",
+              "exam period",
+              "students"
             ],
             "task_refs": [
               "T2",
@@ -345,12 +308,13 @@
           },
           {
             "node_id": "N3",
-            "content_zh": "建议三：改善自习环境或优化借阅流程",
-            "detail_zh": "可提及增加座位、降低噪音或简化借还书手续",
+            "content_zh": "提出具体建议二：增加座位和电源插座",
+            "detail_zh": "建议增加自习座位和电源插座，方便学生使用电子设备学习。表达清晰、可操作。",
             "keywords_en": [
-              "study environment",
-              "more seats",
-              "borrowing process"
+              "increase",
+              "seats",
+              "power outlets",
+              "study"
             ],
             "task_refs": [
               "T2",
@@ -359,27 +323,30 @@
           }
         ],
         "writing_notes": [
-          "建议数量2-3条即可，每条用一句话简洁表达",
-          "使用情态动词（could/should）使语气委婉",
-          "避免展开论证，只陈述建议内容"
+          "使用正式书信语气，避免口语化表达",
+          "建议应具体、可操作，并简要说明其益处",
+          "控制篇幅，避免冗长议论"
         ],
         "required_coverage": [
-          "T2"
+          "T1",
+          "T2",
+          "T6"
         ],
-        "relation_zh": "承接第一段，具体落实建议内容，是全文核心"
+        "relation_zh": "作为书信正文主体，直接完成提出建议的核心交际任务，为结尾礼貌收束做铺垫。"
       },
       {
-        "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段",
-        "paragraph_function": "结尾与落款",
-        "core_idea_zh": "表达感谢与期待，并按规定署名",
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "礼貌收尾并表达感谢与期待",
+        "core_idea_zh": "表达感谢并期待建议被采纳",
         "logic_nodes": [
           {
             "node_id": "N1",
             "content_zh": "表达感谢并期待回复",
-            "detail_zh": "用礼貌用语结束，如感谢考虑建议、期待改进",
+            "detail_zh": "礼貌地感谢图书馆工作人员，并表示希望建议能被考虑，期待回复。语气礼貌、简洁。",
             "keywords_en": [
-              "Thank you for your consideration",
+              "thank",
+              "consider",
               "look forward to",
               "reply"
             ],
@@ -389,10 +356,9 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "落款署名“Li Ming”",
-            "detail_zh": "使用指定署名，不写真实姓名，不写地址",
+            "content_zh": "落款署名",
+            "detail_zh": "使用“Li Ming”作为署名，不写地址，符合题目要求。",
             "keywords_en": [
-              "Yours sincerely",
               "Li Ming"
             ],
             "task_refs": [
@@ -402,14 +368,17 @@
           }
         ],
         "writing_notes": [
-          "结尾礼貌用语简洁，不重复建议内容",
-          "署名严格使用“Li Ming”，不添加地址"
+          "结尾礼貌表达感谢和期待，不加入无关议论",
+          "严格使用“Li Ming”署名，不写地址",
+          "控制整体字数在100词左右"
         ],
         "required_coverage": [
+          "T2",
+          "T3",
           "T4",
           "T5"
         ],
-        "relation_zh": "收束全文，完成书信交际礼仪"
+        "relation_zh": "承接第一段的建议，以礼貌收束完成书信格式要求，确保篇幅和署名符合题目规定。"
       }
     ]
   },
@@ -419,37 +388,65 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "书信称呼",
+          "function_label_zh": "表明身份与写信目的",
           "function_type": "claim",
-          "english": "Dear Library Director,",
-          "meaning_zh": "尊敬的图书馆馆长：",
-          "logic_explanation_zh": "作为书信开头的称呼，直接点明收信对象为大学图书馆负责人，符合英文书信格式，为下文提出建议奠定正式、礼貌的基调。",
+          "english": "I am a student of our university, and I am writing to offer some suggestions on improving the service of our library.",
+          "meaning_zh": "我是本校的一名学生，写信是想就改善图书馆服务提出一些建议。",
+          "logic_explanation_zh": "开篇点明写信人身份和写信目的，直接对应N1，为后文具体建议建立合理的交际语境。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_matched",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library_letter_opening_identity_purpose"
+          ],
           "replaceable_parts": [
-            "Library Director"
+            "a student of our university",
+            "offer some suggestions",
+            "improving the service of our library"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "表明写信目的",
-          "function_type": "claim",
-          "english": "I am writing to make suggestions for improving the service of our university library.",
-          "meaning_zh": "我写信是为了就改善我们大学图书馆的服务提出建议。",
-          "logic_explanation_zh": "紧接称呼之后用一句话直接点明写信意图，即就图书馆服务提出建议，不展开具体内容，起到总领全文、引出下文具体建议的作用。",
+          "function_label_zh": "提出建议一：延长开放时间",
+          "function_type": "suggestion",
+          "english": "I would like to suggest that the library extend its opening hours, especially during the exam period, so that students can have more time to prepare for their exams.",
+          "meaning_zh": "我建议图书馆延长开放时间，尤其是在考试期间，以便学生有更多时间备考。",
+          "logic_explanation_zh": "承接写信目的，提出第一条具体建议并说明其益处，对应N2，使建议具体可操作。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "none",
-          "source_type": "library_matched",
-          "source_refs": [],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library_suggestion_extend_hours"
+          ],
           "replaceable_parts": [
-            "make suggestions",
-            "improving the service of our university library"
+            "extend its opening hours",
+            "during the exam period",
+            "prepare for their exams"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "提出建议二：增加座位和电源插座",
+          "function_type": "suggestion",
+          "english": "In addition, it would be helpful if more seats and power outlets could be provided in the study areas, which would make it more convenient for students to study with their electronic devices.",
+          "meaning_zh": "此外，如果在自习区增加更多座位和电源插座将会很有帮助，这会让学生使用电子设备学习更加方便。",
+          "logic_explanation_zh": "在第一条建议基础上补充第二条具体建议并说明其便利之处，对应N3，使建议内容更完整。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library_suggestion_seats_outlets"
+          ],
+          "replaceable_parts": [
+            "more seats and power outlets",
+            "in the study areas",
+            "study with their electronic devices"
           ]
         }
       ]
@@ -459,161 +456,84 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "引出建议",
+          "function_label_zh": "表达感谢",
           "function_type": "claim",
-          "english": "I would like to put forward several practical suggestions regarding the improvement of our library services.",
-          "meaning_zh": "我想就改善图书馆服务提出几条切实可行的建议。",
-          "logic_explanation_zh": "作为第二段的总起句，自然承接第一段，引出下文的具体建议，使段落结构清晰。",
+          "english": "I would like to express my sincere gratitude to the library staff for their daily efforts in serving students.",
+          "meaning_zh": "我想对图书馆工作人员日常服务学生的付出表达诚挚的感谢。",
+          "logic_explanation_zh": "先致谢，为后文提出期待作礼貌铺垫，符合书信收尾的客气语气。",
           "maps_to_node_ids": [
-            "N1",
-            "N2",
-            "N3"
+            "N1"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "none",
           "source_type": "library_adapted",
-          "source_refs": [],
+          "source_refs": [
+            "library_thanks_expression"
+          ],
           "replaceable_parts": [
-            "several practical suggestions",
-            "the improvement of our library services"
+            "the library staff",
+            "serving students"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "建议一：延长开放时间",
+          "function_label_zh": "表达希望建议被考虑",
           "function_type": "claim",
-          "english": "First, it would be helpful if the library could extend its opening hours on weekends and during exam periods.",
-          "meaning_zh": "首先，如果图书馆能在周末和考试期间延长开放时间，将会很有帮助。",
-          "logic_explanation_zh": "落实第一个逻辑节点N1，用委婉语气提出延长开放时间的具体建议，并点明周末与考试季两个时段。",
+          "english": "I hope my suggestions will be taken into consideration, as they are intended to benefit all readers.",
+          "meaning_zh": "我希望我的建议能被考虑，因为它们的初衷是惠及所有读者。",
+          "logic_explanation_zh": "承接致谢，明确表达希望建议被采纳，点明建议的公益出发点，增强说服力。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "addition",
           "source_type": "library_matched",
-          "source_refs": [],
+          "source_refs": [
+            "library_hope_consider"
+          ],
           "replaceable_parts": [
-            "on weekends and during exam periods"
+            "my suggestions",
+            "all readers"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "建议二：增加图书与电子资源",
+          "function_label_zh": "期待回复",
           "function_type": "claim",
-          "english": "Second, I suggest that more professional books be updated and the electronic databases be expanded.",
-          "meaning_zh": "其次，我建议更新更多专业书籍并扩充电子数据库。",
-          "logic_explanation_zh": "落实第二个逻辑节点N2，提出更新专业书籍和扩充数据库两条具体措施，与前一条建议形成并列。",
+          "english": "I am looking forward to your reply at your earliest convenience.",
+          "meaning_zh": "期待您尽早回复。",
+          "logic_explanation_zh": "以期待回复收束正文，完成书信礼貌结尾，呼应题目要求。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [],
+          "relation_to_previous": "result",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library_look_forward_reply"
+          ],
           "replaceable_parts": [
-            "professional books",
-            "electronic databases"
+            "at your earliest convenience"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "建议三：改善自习环境与借阅流程",
-          "function_type": "claim",
-          "english": "Finally, it would be appreciated if the study environment could be improved with more seats and the borrowing process simplified.",
-          "meaning_zh": "最后，如果能增加座位以改善自习环境并简化借阅流程，我们将不胜感激。",
-          "logic_explanation_zh": "落实第三个逻辑节点N3，同时涵盖自习环境和借阅流程两方面，完成三条建议的并列陈述。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [],
-          "replaceable_parts": [
-            "more seats",
-            "the borrowing process simplified"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "收束建议",
-          "function_type": "conclusion",
-          "english": "I hope these suggestions will be taken into consideration.",
-          "meaning_zh": "希望这些建议能被予以考虑。",
-          "logic_explanation_zh": "作为第二段的收尾句，概括上述建议并表达期待，使段落完整收束。",
-          "maps_to_node_ids": [
-            "N1",
-            "N2",
-            "N3"
-          ],
-          "relation_to_previous": "conclusion",
-          "source_type": "library_matched",
-          "source_refs": [],
-          "replaceable_parts": [
-            "these suggestions"
-          ]
-        }
-      ]
-    },
-    "P3": {
-      "paragraph_id": "P3",
-      "sentences": [
-        {
-          "sentence_id": "S01",
-          "function_label_zh": "礼貌致谢",
-          "function_type": "claim",
-          "english": "Thank you for your time and consideration of my suggestions.",
-          "meaning_zh": "感谢您抽出时间并考虑我的建议。",
-          "logic_explanation_zh": "以礼貌致谢收束正文，回应建议信应具备的交际礼仪，为期待回复作铺垫。",
-          "maps_to_node_ids": [
-            "N1"
-          ],
-          "relation_to_previous": "conclusion",
-          "source_type": "library_matched",
-          "source_refs": [
-            "library:letter_closing_thanks"
-          ],
-          "replaceable_parts": [
-            "my suggestions"
-          ]
-        },
-        {
-          "sentence_id": "S02",
-          "function_label_zh": "期待改进与回复",
-          "function_type": "claim",
-          "english": "I would be grateful if the library could take these proposals into account, and I look forward to your reply.",
-          "meaning_zh": "如果图书馆能考虑这些建议，我将不胜感激，并期待您的回复。",
-          "logic_explanation_zh": "在致谢基础上进一步表达期待，明确希望建议被采纳并得到回复，完成结尾的交际功能。",
-          "maps_to_node_ids": [
-            "N1"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library:look_forward_to_reply"
-          ],
-          "replaceable_parts": [
-            "these proposals",
-            "your reply"
-          ]
-        },
-        {
-          "sentence_id": "S03",
-          "function_label_zh": "书信落款",
+          "function_label_zh": "落款署名",
           "function_type": "claim",
           "english": "Yours sincerely, Li Ming",
-          "meaning_zh": "您真诚的，李明。",
-          "logic_explanation_zh": "按题目要求使用指定署名结束书信，不写地址与真实姓名，完成书信格式规范。",
+          "meaning_zh": "谨启，李明。",
+          "logic_explanation_zh": "按题目要求使用“Li Ming”署名，不写地址，完成书信格式收尾。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [
-            "library:letter_signature"
+            "letter_closing_signature"
           ],
           "replaceable_parts": []
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:35:58",
+  "generated_at": "2026-11-30 23:12:27",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

@@ -6,12 +6,12 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "图画对比两种习惯：一人提前完成任务，另一人拖延到最后；画面呈现时间安排与任务进度的差异，可能配有'习惯'相关图注。",
-    "core_message_zh": "良好习惯（提前规划、及时行动）带来掌控感与能力提升，拖延则导致被动与差距。",
-    "message_reason_zh": "画面通过提前完成与拖延至最后的对比，直观呈现不同习惯下的行为与结果差异；图注'习惯'提示应从习惯养成角度阐释。",
+    "visual_info_zh": "两幅对比图：左图人物提前完成任务，神态从容；右图人物拖延到最后期限，神情紧张、手忙脚乱。图注为“习惯”。",
+    "core_message_zh": "习惯决定掌控感与能力差距：提前行动、自律管理时间的人更从容高效，拖延则导致被动与低效。",
+    "message_reason_zh": "画面通过“提前完成”与“拖延到最后”的行为对比及人物神态差异，直观呈现不同习惯带来的掌控感与效率差距；图注“习惯”点明主题。",
     "alternative_angles_zh": [
-      "时间管理能力对个人效率与成长的关键作用。",
-      "自律与延迟满足是长期竞争力形成的基础。"
+      "好习惯是长期竞争力：自律与时间管理习惯比临时冲刺更能积累优势。",
+      "行动节奏与心理状态：提前规划带来从容心态，拖延引发焦虑，习惯影响心理健康与表现。"
     ],
     "requirements_zh": [
       "简要描述图画内容。",
@@ -20,12 +20,16 @@
     ],
     "deviation_traps": [
       {
-        "direction": "仅泛泛谈论'努力'或'成功'，脱离习惯与拖延的对比。",
-        "reason": "未抓住图画核心对比——习惯差异导致的结果差距。"
+        "direction": "只谈“拖延症”的危害，忽略“习惯”这一核心对比。",
+        "reason": "图画重点在于两种习惯的对比及其带来的掌控感差异，而非单纯批判拖延。"
       },
       {
-        "direction": "将图画解读为道德品质（如勤奋与懒惰）的褒贬。",
-        "reason": "偏离题目'习惯'主题，弱化时间管理与行为模式的分析。"
+        "direction": "泛泛讨论“时间管理技巧”，脱离图画中习惯与能力差距的寓意。",
+        "reason": "题目要求基于图画阐释隐含意义，应紧扣习惯带来的掌控感与能力差距，而非罗列技巧。"
+      },
+      {
+        "direction": "将图画解读为“任务难度不同”或“个人能力天生差异”。",
+        "reason": "画面人物行为对比指向习惯差异，而非任务难度或先天能力。"
       }
     ],
     "confidence": "high",
@@ -35,208 +39,271 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "习惯塑造时间感知与心理优势",
-        "core_idea_zh": "提前行动的习惯让人获得对时间的掌控感，从而形成心理优势；拖延则使人被时间追赶，陷入焦虑与被动。",
-        "relevance_reason_zh": "直接对应主旨中“掌控感”这一核心，从时间心理角度解释习惯如何影响人的状态。",
+        "title": "习惯作为自我调节的自动化机制",
+        "core_idea_zh": "习惯的本质是将需要意志努力的行为转化为自动化的心理程序，从而释放认知资源，使人在任务中保持从容与高效。",
+        "relevance_reason_zh": "直接解释为何提前行动者更从容：自动化减少了决策疲劳和拖延诱因，从而形成掌控感。",
         "logic_relation": "causal",
-        "paragraph_function": "explain",
+        "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "提前规划者主动划分时间，将大任务分解为可管理的小步骤。",
-            "detail_zh": "描述图中人物提前完成任务时的从容状态，对比拖延者的手忙脚乱。",
+            "content_zh": "习惯形成后，行为由环境线索自动触发，无需每次消耗意志力。",
+            "detail_zh": "心理学研究表明，习惯回路（线索- routine-奖励）使行为自动化，降低对前额叶控制资源的依赖。提前行动者将‘开始做’变成条件反射，避免在‘做还是不做’上纠结。",
             "keywords_en": [
-              "plan ahead",
-              "break down tasks",
-              "sense of control"
+              "automaticity",
+              "habit loop",
+              "cognitive resources",
+              "self-regulation"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "这种主动安排带来对时间的掌控感，减少不确定性带来的焦虑。",
-            "detail_zh": "解释掌控感如何转化为心理优势，如自信、冷静。",
+            "content_zh": "自动化释放的认知资源可用于任务规划和深度思考，提升效率与质量。",
+            "detail_zh": "当启动任务不再消耗心理能量，个体能将注意力集中于任务本身，而非内耗。例如，每天固定时间写作的人，无需每天重新决定何时开始，直接进入创作状态。",
             "keywords_en": [
-              "time management",
-              "reduce anxiety",
-              "psychological advantage"
+              "decision fatigue",
+              "mental energy",
+              "deep work",
+              "cognitive load"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "拖延者则被截止日期驱赶，长期处于被动应付状态，心理压力累积。",
-            "detail_zh": "对比拖延者的被动与压力，强调习惯对心理状态的塑造。",
+            "content_zh": "这种机制使提前行动者积累小胜，强化掌控感，形成正向循环。",
+            "detail_zh": "每次自动启动并完成任务，都会带来‘我能控制’的体验，增强自我效能感，进一步巩固习惯。拖延者则因反复失败陷入失控感。",
             "keywords_en": [
-              "procrastination",
-              "passive",
-              "stress accumulation"
+              "self-efficacy",
+              "sense of control",
+              "positive feedback loop",
+              "mastery"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "因此，习惯通过自动化机制直接决定了个体在时间压力下的从容程度与能力表现。",
+            "detail_zh": "这解释了图画中提前完成任务者的从容与拖延者的狼狈：前者依靠习惯的自动化节省心理资源，后者在最后时刻耗尽意志力仍难以高效。",
+            "keywords_en": [
+              "composure under pressure",
+              "performance gap",
+              "willpower depletion"
             ]
           }
         ],
-        "risk_note_zh": "需避免过度强调心理感受而忽略能力差距，应点明心理优势最终转化为行动效率。"
+        "risk_note_zh": "需避免过度技术化心理学概念，应结合图画场景简要说明，否则可能偏离‘描述图画-解释寓意’的作文要求。"
       },
       {
         "direction_id": "D2",
-        "title": "习惯是能力积累的复利效应",
-        "core_idea_zh": "良好习惯通过持续的小行动产生复利效应，使能力差距随时间拉大；拖延则中断积累，导致能力停滞。",
-        "relevance_reason_zh": "紧扣主旨中“能力差距”，从长期积累角度解释习惯如何造成能力分化。",
+        "title": "时间管理习惯与拖延的恶性循环",
+        "core_idea_zh": "提前行动的习惯通过规划与缓冲减少时间压力，而拖延则引发焦虑与低效的恶性循环，两者在时间维度上形成鲜明对比。",
+        "relevance_reason_zh": "直接对应图画中‘提前完成任务’与‘拖延到最后’的对比，揭示习惯如何通过时间管理影响掌控感。",
+        "logic_relation": "contrast",
+        "paragraph_function": "explain",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "提前行动者将大任务分解为小步骤，并设置缓冲时间，降低任务难度感知。",
+            "detail_zh": "例如，写论文时提前两周每天写一段，比最后一天赶工更轻松。分解任务减少了启动阻力，缓冲时间吸收了意外干扰。",
+            "keywords_en": [
+              "task breakdown",
+              "buffer time",
+              "start early",
+              "chunking"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "拖延者则陷入‘最后期限恐慌-低质量完成-自责’的循环，进一步削弱自我效能感。",
+            "detail_zh": "拖延往往源于对任务难度的回避，但拖延后时间压力剧增，导致焦虑和认知资源被情绪占用，产出质量下降，又强化了‘我不行’的自我认知。",
+            "keywords_en": [
+              "procrastination cycle",
+              "deadline panic",
+              "avoidance coping",
+              "self-doubt"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "两种习惯模式在时间压力下产生截然不同的情绪体验与绩效结果。",
+            "detail_zh": "提前行动者在截止日期前有余力检查和完善，体验掌控感；拖延者则在最后时刻疲于应付，体验失控感。这种差异日积月累，形成能力差距。",
+            "keywords_en": [
+              "time pressure",
+              "emotional experience",
+              "performance outcome",
+              "cumulative advantage"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "因此，时间管理习惯的差异是造成图画中两种状态的核心机制，习惯通过时间维度塑造了掌控感与能力。",
+            "detail_zh": "图画中提前完成任务者的从容与拖延者的焦虑，正是时间管理习惯长期作用的结果。",
+            "keywords_en": [
+              "time management",
+              "sense of control",
+              "habitual patterns"
+            ]
+          }
+        ],
+        "risk_note_zh": "对比需平衡，避免只批判拖延而忽略习惯的可塑性；应强调习惯可以改变，以符合评论部分的建设性。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "习惯作为身份认同与自我叙事",
+        "core_idea_zh": "习惯不仅是行为模式，更是自我认同的体现：提前行动者通过重复行为建构‘我是负责、高效的人’的身份叙事，从而强化内在动机与掌控感。",
+        "relevance_reason_zh": "从身份层面解释为何习惯能带来持久的掌控感，超越单纯的行为层面，深化主旨。",
         "logic_relation": "progressive",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "提前完成任务的人有更多时间反思和改进，形成“行动-反馈-优化”的良性循环。",
-            "detail_zh": "举例说明提前完成带来的额外学习机会。",
+            "content_zh": "重复的行为会内化为自我概念的一部分，形成‘我就是这样的人’的认知。",
+            "detail_zh": "社会心理学指出，人们倾向于保持行为与自我形象的一致性。当一个人反复提前完成任务，他会将自己定义为‘自律者’，并以此指导未来行为。",
             "keywords_en": [
-              "early completion",
-              "feedback loop",
-              "continuous improvement"
+              "self-concept",
+              "identity",
+              "consistency",
+              "self-perception"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "这种循环每次只带来微小进步，但长期积累形成显著的能力优势。",
-            "detail_zh": "用复利概念类比，强调微小差距的累积效应。",
+            "content_zh": "这种身份认同提供内在动机，使人在缺乏外部监督时仍能坚持提前行动。",
+            "detail_zh": "与依赖外部奖励不同，身份认同驱动的行为更持久。例如，认为自己‘守时’的人会自然提前赴约，无需他人提醒。",
             "keywords_en": [
-              "compound effect",
-              "small gains",
-              "skill gap"
+              "intrinsic motivation",
+              "self-determination",
+              "internalized values"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "拖延者因时间紧迫只能应付最低要求，错失改进机会，能力差距逐渐扩大。",
-            "detail_zh": "对比拖延者缺乏反思和优化环节。",
+            "content_zh": "拖延者也可能形成‘我是拖延者’的负面身份，进一步固化拖延行为。",
+            "detail_zh": "当个体反复拖延并给自己贴上‘拖延症’标签，会降低改变的动力，形成自我实现的预言。",
             "keywords_en": [
-              "last-minute rush",
-              "missed opportunities",
-              "widening gap"
-            ]
-          }
-        ],
-        "risk_note_zh": "避免将复利效应绝对化，需承认其他因素（如天赋、资源）的影响，但强调习惯是可控变量。"
-      },
-      {
-        "direction_id": "D3",
-        "title": "习惯差异反映并强化自我管理能力",
-        "core_idea_zh": "提前规划与及时行动的习惯本质上是自我管理能力的体现，而拖延则暴露并加剧自我管理的缺失。",
-        "relevance_reason_zh": "从自我管理角度解释习惯背后的能力差异，呼应主旨中“能力差距”的深层原因。",
-        "logic_relation": "parallel",
-        "paragraph_function": "analyze",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "提前规划需要设定目标、评估资源、制定步骤，这些都是自我管理的核心技能。",
-            "detail_zh": "列举自我管理的具体表现，如目标设定、优先级排序。",
-            "keywords_en": [
-              "self-management",
-              "goal setting",
-              "prioritization"
+              "self-fulfilling prophecy",
+              "negative identity",
+              "labeling effect"
             ]
           },
           {
-            "node_id": "N2",
-            "content_zh": "及时行动需要克服惰性、抵制诱惑，体现意志力和执行力。",
-            "detail_zh": "强调行动环节的自我控制。",
+            "node_id": "N4",
+            "content_zh": "因此，习惯通过身份建构影响长期行为与心理状态，这解释了图画中两种习惯带来的深层差异。",
+            "detail_zh": "提前行动者的从容源于其身份认同与行为的一致，拖延者的被动则源于负面身份的束缚。习惯改变本质上是身份重塑。",
             "keywords_en": [
-              "self-discipline",
-              "willpower",
-              "execution"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "拖延者往往缺乏这些技能，且拖延行为进一步削弱自我效能感，形成恶性循环。",
-            "detail_zh": "说明自我管理缺失如何被拖延强化。",
-            "keywords_en": [
-              "lack of self-control",
-              "vicious cycle",
-              "low self-efficacy"
+              "identity shift",
+              "long-term behavior",
+              "psychological state"
             ]
           }
         ],
-        "risk_note_zh": "需避免将自我管理能力视为天生特质，应强调习惯可以培养，自我管理能力可通过训练提升。"
+        "risk_note_zh": "身份认同概念较抽象，需用具体例子（如‘守时的人’）落地，避免空洞说理；考研作文中不宜过度展开理论。"
       },
       {
         "direction_id": "D4",
-        "title": "习惯决定机会成本与人生轨迹",
-        "core_idea_zh": "提前行动的习惯让人抓住更多机会，而拖延则因时间紧迫错失良机，习惯差异最终导致人生轨迹的分化。",
-        "relevance_reason_zh": "从机会成本角度解释习惯的长期影响，深化主旨中“差距”的内涵。",
+        "title": "习惯的复利效应：小行动累积成能力差距",
+        "core_idea_zh": "习惯通过每日微小行动的复利效应，在长期积累中放大为显著的能力差距与掌控感差异。",
+        "relevance_reason_zh": "解释为何习惯能造成图画中明显的差距：不是一次行为，而是长期累积的结果。",
         "logic_relation": "causal",
         "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "提前完成任务的人拥有时间冗余，可以探索新机会、应对突发情况。",
-            "detail_zh": "举例说明时间冗余带来的灵活性。",
+            "content_zh": "每天提前行动一点点，长期积累产生巨大的时间与心理优势。",
+            "detail_zh": "例如，每天提前半小时开始任务，一年就多出180小时，相当于多出22个工作日。这种累积优势在学业和工作中逐渐显现。",
             "keywords_en": [
-              "time buffer",
-              "flexibility",
-              "seize opportunities"
+              "compound effect",
+              "marginal gains",
+              "cumulative advantage",
+              "time investment"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "拖延者时间紧迫，只能专注于最低要求，无法顾及额外机会。",
-            "detail_zh": "对比拖延者因时间压力而放弃的机会。",
+            "content_zh": "复利效应不仅体现在时间上，更体现在能力和信心的指数增长上。",
+            "detail_zh": "提前完成带来的从容允许深度反思和迭代改进，使能力提升更快；而拖延者重复低质量赶工，能力停滞甚至倒退。",
             "keywords_en": [
-              "time pressure",
-              "missed chances",
-              "limited options"
+              "exponential growth",
+              "skill development",
+              "iterative improvement",
+              "stagnation"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "长期来看，机会的累积差异导致能力、资源、成就的差距不断扩大。",
-            "detail_zh": "强调习惯对人生轨迹的深远影响。",
+            "content_zh": "这种累积差异在关键节点（如考试、项目截止）被放大，形成图画中的鲜明对比。",
+            "detail_zh": "平时积累的习惯在压力情境下显现：提前准备者能从容应对，拖延者则手忙脚乱。差距不是突然出现，而是长期习惯的必然结果。",
             "keywords_en": [
-              "cumulative advantage",
-              "life trajectory",
-              "divergence"
+              "critical moment",
+              "pressure situation",
+              "visible gap",
+              "inevitable outcome"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "因此，习惯的复利效应是造成能力差距与掌控感分化的核心机制，强调习惯的长期价值。",
+            "detail_zh": "这提醒我们，不要低估每日小习惯的力量，它们通过复利效应最终决定人生的高度。",
+            "keywords_en": [
+              "long-term value",
+              "habitual accumulation",
+              "life trajectory"
             ]
           }
         ],
-        "risk_note_zh": "避免过度夸大习惯的决定作用，需承认外部环境因素，但强调习惯是个人可控的关键变量。"
+        "risk_note_zh": "复利概念需用简单例子说明，避免数学化；重点应落在习惯的长期影响，而非具体数字计算。"
       },
       {
         "direction_id": "D5",
-        "title": "习惯培养需从认知到行动的系统训练",
-        "core_idea_zh": "良好习惯并非天生，需要通过认知调整、行为设计和环境支持的系统训练来培养，从而缩小能力差距。",
-        "relevance_reason_zh": "针对主旨提出可操作的解决路径，强调习惯的可塑性，避免仅停留在批判拖延。",
-        "logic_relation": "progressive",
-        "paragraph_function": "suggestion",
+        "title": "习惯与压力应对：提前行动作为焦虑缓冲器",
+        "core_idea_zh": "提前行动的习惯通过减少最后时刻的压力峰值，降低焦虑水平，从而保护认知资源，维持高效与从容。",
+        "relevance_reason_zh": "从情绪与压力视角解释习惯如何影响掌控感，补充因果链中的心理机制。",
+        "logic_relation": "causal",
+        "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "认知上，应认识到习惯的长期价值，将提前行动视为投资而非负担。",
-            "detail_zh": "改变对任务的认知框架，强调长远收益。",
+            "content_zh": "拖延导致任务堆积在最后期限，引发高强度压力反应，消耗认知资源。",
+            "detail_zh": "压力激素（如皮质醇）升高会损害前额叶功能，降低工作记忆和决策质量，使人更易出错和情绪化。",
             "keywords_en": [
-              "mindset shift",
-              "long-term investment",
-              "awareness"
+              "stress response",
+              "cortisol",
+              "cognitive impairment",
+              "pressure peak"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "行为上，采用小步骤启动、设定明确截止时间等策略，降低行动阻力。",
-            "detail_zh": "提供具体可操作的方法，如番茄工作法、任务分解。",
+            "content_zh": "提前行动者将任务分散，避免压力峰值，保持情绪稳定和思维清晰。",
+            "detail_zh": "通过提前启动，任务压力被均匀分布，个体能在中等压力下保持最佳绩效（耶克斯-多德森定律），并有余力应对意外。",
             "keywords_en": [
-              "small steps",
-              "clear deadlines",
-              "action triggers"
+              "stress distribution",
+              "optimal performance",
+              "emotional stability",
+              "Yerkes-Dodson law"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "环境上，减少干扰、建立监督机制，利用外部支持巩固习惯。",
-            "detail_zh": "强调环境设计对习惯养成的促进作用。",
+            "content_zh": "长期提前行动的习惯增强心理韧性，形成应对压力的积极模式。",
+            "detail_zh": "每次成功提前完成任务，都积累‘我能应对’的信心，使个体面对未来压力时更从容，形成良性循环。",
             "keywords_en": [
-              "environment design",
-              "accountability",
-              "support system"
+              "resilience",
+              "coping mechanism",
+              "positive pattern",
+              "confidence"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "因此，习惯通过压力管理机制影响掌控感与能力表现，解释了图画中两种状态的心理根源。",
+            "detail_zh": "提前行动者的从容源于压力缓冲，拖延者的被动源于压力过载。习惯是压力管理的第一道防线。",
+            "keywords_en": [
+              "stress management",
+              "psychological buffer",
+              "sense of control"
             ]
           }
         ],
-        "risk_note_zh": "建议需具体可行，避免空泛说教；同时应承认习惯培养的长期性，不承诺立竿见影的效果。"
+        "risk_note_zh": "压力生理机制不宜过深，点到为止；重点应放在习惯如何缓冲压力，而非纯生理学解释。"
       }
     ]
   },
@@ -245,162 +312,172 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "简要描述图画内容，点明对比性细节，为揭示寓意做铺垫",
-        "core_idea_zh": "图画呈现两种截然不同的做事习惯：一人提前规划、从容推进；另一人拖延至最后、手忙脚乱，形成鲜明反差",
+        "paragraph_function": "图画描述与主旨引出",
+        "core_idea_zh": "通过对比图中两人面对相同任务时的不同状态，揭示习惯差异导致掌控感与效率的分化。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "总体场景与人物设置",
-            "detail_zh": "用一句话交代画面中有两个人物/两种状态，避免逐笔罗列细节",
+            "content_zh": "描述图画核心对比：一人提前规划、从容推进；另一人拖延至截止日期前手忙脚乱。",
+            "detail_zh": "先整体呈现画面布局（如左右或上下对比），再聚焦关键细节：提前行动者桌面整洁、神情自若，拖延者桌面凌乱、表情焦虑，形成视觉反差。",
             "keywords_en": [
-              "depicted in the cartoon",
-              "two contrasting figures",
-              "scene"
+              "contrast",
+              "well-organized desk",
+              "calm expression",
+              "messy workspace",
+              "anxious look"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "提前行动者的状态",
-            "detail_zh": "描述其提前完成任务、有条不紊、神情从容，突出“掌控感”",
+            "content_zh": "点明图画隐含主旨：习惯决定掌控感与能力差距。",
+            "detail_zh": "用一句话将画面反差上升为习惯议题，指出提前行动与自律管理时间带来从容高效，拖延则导致被动低效。",
             "keywords_en": [
-              "plan ahead",
-              "accomplish tasks in advance",
-              "well-organized",
-              "sense of control"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "拖延者的状态",
-            "detail_zh": "描述其临近截止日期才匆忙应对、焦虑被动，与前者形成对照",
-            "keywords_en": [
-              "put off until the last minute",
-              "rush",
-              "anxious",
-              "passive"
+              "habit",
+              "sense of control",
+              "competence gap",
+              "procrastination",
+              "self-discipline"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "描述要简练，2-3句即可，不堆砌无关细节",
-          "使用对比性词汇（in contrast, while）强化反差",
-          "避免直接评论，把分析留给第二段"
+          "描述图画时使用一般现在时，突出对比性形容词和副词。",
+          "避免逐字翻译画面，用概括性语言提炼核心反差。",
+          "主旨句需明确点出“习惯”与“掌控感/能力差距”的关联。"
         ],
         "required_coverage": [],
-        "relation_zh": "为第二段揭示寓意提供事实依据，图画描述中的对比直接引出“习惯差异”这一分析对象"
+        "relation_zh": "为第二段的分析论证提供现象基础，并引出核心议题。"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "揭示图画寓意，分析良好习惯与拖延习惯分别带来的后果，论证主旨",
-        "core_idea_zh": "提前规划与及时行动培养掌控感与能力提升，拖延则导致被动应付与能力差距扩大",
+        "paragraph_function": "分析论证：习惯如何塑造掌控感与能力差距",
+        "core_idea_zh": "提前行动与自律管理时间的习惯通过心理机制与行为循环，持续放大掌控感与能力优势；拖延则形成被动与低效的恶性循环。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "点明寓意：习惯决定状态",
-            "detail_zh": "由图画过渡到抽象论点，指出两种习惯本质上是时间管理与自我管理能力的差异",
+            "content_zh": "分论点一：提前行动的习惯增强心理掌控感。",
+            "detail_zh": "提前规划并分步执行任务，能减少不确定性带来的焦虑，使人在截止日期前拥有缓冲时间，从而更从容地应对突发问题，形成“行动—掌控—信心”的正向循环。",
             "keywords_en": [
-              "implied meaning",
-              "habit",
-              "time management",
-              "self-discipline"
+              "proactive action",
+              "psychological control",
+              "buffer time",
+              "reduce anxiety",
+              "positive cycle"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "分析良好习惯的积极机制",
-            "detail_zh": "提前规划使人有余裕反思与改进，及时行动积累掌控感与能力提升",
+            "content_zh": "分论点二：自律管理时间促进能力积累与效率提升。",
+            "detail_zh": "自律者将大任务拆解为每日可完成的小目标，持续投入并定期复盘，使技能在重复实践中逐步精进；同时避免多任务切换的认知损耗，单位时间产出更高。",
             "keywords_en": [
-              "planning in advance",
-              "sense of mastery",
-              "competence",
-              "room for improvement"
+              "self-discipline",
+              "time management",
+              "task decomposition",
+              "deliberate practice",
+              "cognitive load"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "分析拖延的消极机制",
-            "detail_zh": "拖延导致仓促应付、质量下降、被动焦虑，长期形成能力差距",
+            "content_zh": "原因或机制：拖延如何导致被动与低效的恶性循环。",
+            "detail_zh": "拖延者将任务积压至最后期限，被迫在高压下仓促应对，错误率上升、质量下降；长期如此会削弱自我效能感，进一步诱发逃避行为，形成“拖延—被动—更低效”的负向循环。",
             "keywords_en": [
               "procrastination",
-              "passive",
-              "quality suffers",
-              "widening gap"
+              "last-minute rush",
+              "self-efficacy",
+              "avoidance behavior",
+              "vicious cycle"
             ],
             "task_refs": []
           },
           {
             "node_id": "N4",
-            "content_zh": "归纳因果逻辑",
-            "detail_zh": "用一句话收束：习惯差异经由时间积累转化为能力与心态的差距",
+            "content_zh": "例证或应用场景：学习与工作中的典型表现。",
+            "detail_zh": "例如备考研究生入学考试时，提前制定复习计划并每日执行的学生能系统掌握知识、从容应考；而拖延至考前突击的学生则陷入焦虑、知识碎片化，最终成绩差距显著。",
             "keywords_en": [
-              "accumulate over time",
-              "translate into",
-              "gap in competence"
+              "exam preparation",
+              "study plan",
+              "daily execution",
+              "cramming",
+              "performance gap"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：习惯差异是掌控感与能力差距的根源。",
+            "detail_zh": "上述正反机制表明，习惯并非无关紧要的日常细节，而是通过心理状态与行为模式持续塑造个体的掌控感与能力水平，最终拉大人与人之间的差距。",
+            "keywords_en": [
+              "root cause",
+              "habitual patterns",
+              "competence development",
+              "long-term impact"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "分析要具体，避免空泛说“习惯很重要”",
-          "可用因果链（planning→control→competence）组织论证",
-          "控制篇幅，2-3个逻辑节点展开即可，不堆砌论点"
+          "每个分论点需用具体机制解释“如何/为什么”，避免空泛说理。",
+          "正反对比论证时注意逻辑衔接词的使用（如 conversely, by contrast）。",
+          "例证应简洁且贴合考研语境，避免冗长叙事。"
         ],
         "required_coverage": [],
-        "relation_zh": "承接第一段的图画对比，将具体画面上升为抽象论证；同时为第三段的评论与建议提供分析基础"
+        "relation_zh": "承接第一段的现象描述，深入剖析习惯差异背后的心理与行为机制，为第三段的总结建议提供论证支撑。"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "给出个人评论与建议，回应题目要求，收束全文",
-        "core_idea_zh": "良好习惯可以后天培养，应从小事做起提前规划、及时行动，以赢得主动与成长",
+        "paragraph_function": "总结建议与升华",
+        "core_idea_zh": "习惯是可塑的，主动培养提前行动与自律管理时间的习惯，方能赢得对生活的掌控感与持续成长的能力。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "表明个人立场",
-            "detail_zh": "明确肯定良好习惯的价值，呼应主旨",
+            "content_zh": "总结前文核心观点：习惯差异导致掌控感与能力差距。",
+            "detail_zh": "用一句话回扣第二段的正反机制，强调习惯不是天生特质，而是可通过刻意练习改变的行为模式。",
             "keywords_en": [
-              "in my view",
-              "cultivate good habits",
-              "of great value"
+              "habit is malleable",
+              "deliberate practice",
+              "behavioral pattern"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "提出可行建议",
-            "detail_zh": "从制定计划、分解任务、立即行动等具体做法入手，避免空喊口号",
+            "content_zh": "提出具体建议：从微小行动开始培养自律习惯。",
+            "detail_zh": "建议读者将大任务拆解为每日可执行的小步骤，设定明确的时间节点并定期复盘，用行动本身替代焦虑，逐步建立“提前行动—获得掌控—增强信心”的正向循环。",
             "keywords_en": [
-              "make a schedule",
-              "break tasks down",
-              "take action promptly"
+              "small steps",
+              "clear deadlines",
+              "regular review",
+              "action over anxiety"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "收束升华",
-            "detail_zh": "指出习惯塑造掌控感与能力，以一句话总结全文",
+            "content_zh": "升华：习惯塑造的不仅是效率，更是对人生的掌控力。",
+            "detail_zh": "将习惯提升至人生掌控力的高度，指出在快速变化的环境中，自律与提前行动的习惯使人从被动应对转向主动规划，从而在长期竞争中赢得从容与优势。",
             "keywords_en": [
-              "shape one's competence",
-              "take the initiative",
-              "grow"
+              "lifelong control",
+              "proactive planning",
+              "long-term advantage",
+              "personal growth"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "建议要具体可操作，不写“我们应该努力”之类空话",
-          "结尾句简洁有力，回扣“掌控感与能力提升”的主旨",
-          "全文控制在160-200词，本段约3-4句"
+          "建议需具体可操作，避免空喊口号。",
+          "升华部分应自然衔接前文论证，不突兀拔高。",
+          "结尾句可呼应图画中的对比场景，形成首尾照应。"
         ],
         "required_coverage": [],
-        "relation_zh": "在前两段描述与分析的基础上给出评论与建议，完成“描述—分析—评论”的完整论证链条"
+        "relation_zh": "在第二段论证基础上提出行动建议，并将习惯议题升华至人生掌控力的层面，完成“描述—分析—总结”的完整逻辑闭环。"
       }
     ]
   },
@@ -410,64 +487,81 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "总体场景引入",
+          "function_label_zh": "图画整体对比描述",
           "function_type": "claim",
-          "english": "As is vividly depicted in the cartoon, two contrasting figures are presented in the same scene.",
-          "meaning_zh": "正如漫画中生动描绘的那样，同一场景中呈现了两个形成鲜明对比的人物。",
-          "logic_explanation_zh": "开篇用一句话交代画面中有两个人物/两种状态，完成总体场景与人物设置，避免逐笔罗列细节，为下文对比描述做铺垫。",
+          "english": "In the cartoon, two people are shown working on the same task, yet their situations form a striking contrast.",
+          "meaning_zh": "漫画中，两个人正在完成同一项任务，但他们的情形形成了鲜明的对比。",
+          "logic_explanation_zh": "先整体呈现画面布局，点明两人面对相同任务却状态迥异，为后续细节对比做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library: cartoon description opening"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "two contrasting figures",
-            "the same scene"
+            "two people",
+            "the same task",
+            "a striking contrast"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "提前行动者状态描述",
+          "function_label_zh": "提前行动者细节描写",
           "function_type": "evidence",
-          "english": "One of them plans ahead and accomplishes his tasks in advance, looking well-organized and calm.",
-          "meaning_zh": "其中一人提前规划、提前完成任务，看起来有条不紊、从容不迫。",
-          "logic_explanation_zh": "具体描述提前行动者的状态，突出其“掌控感”，与后文拖延者形成对照，为揭示寓意提供事实依据。",
+          "english": "The one on the left has a well-organized desk and a calm expression, clearly having planned ahead and progressed smoothly.",
+          "meaning_zh": "左边的人桌面整洁、神情自若，显然提前做了规划并顺利推进。",
+          "logic_explanation_zh": "聚焦左侧人物细节，用整洁桌面和从容表情体现提前行动带来的掌控感，与右侧形成反差。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "addition",
-          "source_type": "library_matched",
-          "source_refs": [
-            "library: plan ahead / accomplish tasks in advance"
-          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "plans ahead",
-            "accomplishes his tasks in advance",
-            "well-organized and calm"
+            "well-organized desk",
+            "calm expression",
+            "planned ahead",
+            "progressed smoothly"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "拖延者状态描述与反差强化",
-          "function_type": "contrast",
-          "english": "In contrast, the other puts off his work until the last minute and rushes through it in anxiety and passivity.",
-          "meaning_zh": "相比之下，另一人把工作拖延到最后一刻，在焦虑与被动中匆忙应付。",
-          "logic_explanation_zh": "用 in contrast 强化反差，描述拖延者临近截止日期才匆忙应对、焦虑被动的状态，与前者形成鲜明对照，直接引出“习惯差异”这一分析对象。",
+          "function_label_zh": "拖延者细节描写",
+          "function_type": "evidence",
+          "english": "By contrast, the one on the right sits in a messy workspace with an anxious look, evidently having put things off until the deadline approaches.",
+          "meaning_zh": "相比之下，右边的人坐在凌乱的工作区里，表情焦虑，显然把事情拖延到了截止日期临近。",
+          "logic_explanation_zh": "聚焦右侧人物细节，用凌乱桌面和焦虑表情体现拖延导致的被动与低效，强化视觉反差。",
           "maps_to_node_ids": [
-            "N3"
+            "N1"
           ],
           "relation_to_previous": "contrast",
-          "source_type": "library_matched",
-          "source_refs": [
-            "library: put off until the last minute / rush"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "puts off his work until the last minute",
-            "rushes through it",
-            "in anxiety and passivity"
+            "messy workspace",
+            "anxious look",
+            "put things off",
+            "the deadline approaches"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "主旨句：习惯决定掌控感与能力差距",
+          "function_type": "claim",
+          "english": "This contrast reveals that habits largely determine one's sense of control and competence gap: proactive action and self-disciplined time management bring ease and efficiency, while procrastination leads to passivity and low efficiency.",
+          "meaning_zh": "这一对比揭示，习惯在很大程度上决定了一个人的掌控感与能力差距：提前行动和自律的时间管理带来从容与高效，而拖延则导致被动与低效。",
+          "logic_explanation_zh": "将画面反差上升为习惯议题，明确点出习惯与掌控感、能力差距的关联，完成主旨引出。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "habits",
+            "sense of control",
+            "competence gap",
+            "proactive action"
           ]
         }
       ]
@@ -477,11 +571,11 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "点明寓意",
+          "function_label_zh": "分论点一提出",
           "function_type": "claim",
-          "english": "The implied meaning of the drawing is that our habits largely determine the state we are in.",
-          "meaning_zh": "这幅图的寓意在于，我们的习惯在很大程度上决定了我们所处的状态。",
-          "logic_explanation_zh": "由第一段的画面描述过渡到抽象论点，直接点出“习惯决定状态”这一核心寓意，为后文分析两种习惯的后果奠定基础。",
+          "english": "To begin with, the habit of taking proactive action substantially strengthens one's psychological sense of control.",
+          "meaning_zh": "首先，提前行动的习惯能显著增强人的心理掌控感。",
+          "logic_explanation_zh": "本句直接提出第一个分论点，点明“提前行动”与“心理掌控感”之间的因果关系，为后续机制解释奠定基础。",
           "maps_to_node_ids": [
             "N1"
           ],
@@ -489,34 +583,54 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "our habits",
-            "the state we are in"
+            "taking proactive action",
+            "psychological sense of control"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "揭示本质差异",
-          "function_type": "claim",
-          "english": "In essence, the contrast reflects a difference in time management and self-discipline.",
-          "meaning_zh": "本质上，这种对比反映了时间管理与自律能力上的差异。",
-          "logic_explanation_zh": "将图画中的具体对比上升为抽象的能力差异，明确两种习惯的本质区别，使论点更具分析深度。",
+          "function_label_zh": "机制解释：减少焦虑与缓冲时间",
+          "function_type": "explanation",
+          "english": "Specifically, planning ahead and executing tasks step by step can reduce the anxiety caused by uncertainty and leave sufficient buffer time before deadlines.",
+          "meaning_zh": "具体而言，提前规划并分步执行任务能够减少不确定性带来的焦虑，并在截止日期前留出充足的缓冲时间。",
+          "logic_explanation_zh": "本句解释分论点一“如何”起作用：通过规划与分步执行减少焦虑、创造缓冲时间，使论证具体化。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "ai_generated",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "time management and self-discipline"
+            "planning ahead",
+            "step by step",
+            "buffer time"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "分析良好习惯的积极机制",
+          "function_label_zh": "正向循环总结",
+          "function_type": "result",
+          "english": "As a result, people are better positioned to handle unexpected problems calmly, thus forming a positive cycle of action, control and confidence.",
+          "meaning_zh": "因此，人们能更从容地应对突发问题，从而形成“行动—掌控—信心”的正向循环。",
+          "logic_explanation_zh": "本句承接上句的机制，总结出正向循环的结果，完成分论点一的完整论证链条。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "positive cycle",
+            "action, control and confidence"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "分论点二提出",
           "function_type": "claim",
-          "english": "Planning in advance gives people room to reflect and improve, while acting promptly builds a sense of mastery and steadily enhances competence.",
-          "meaning_zh": "提前规划使人有余裕反思与改进，而及时行动则积累掌控感并稳步提升能力。",
-          "logic_explanation_zh": "具体展开良好习惯的因果链（规划→余裕→反思改进；及时行动→掌控感→能力提升），论证积极机制。",
+          "english": "In addition, self-discipline in time management promotes the accumulation of competence and higher efficiency.",
+          "meaning_zh": "此外，时间管理上的自律能够促进能力积累与效率提升。",
+          "logic_explanation_zh": "本句提出第二个分论点，从“心理掌控感”转向“能力与效率”，与前一分论点形成并列递进关系。",
           "maps_to_node_ids": [
             "N2"
           ],
@@ -524,46 +638,82 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "Planning in advance",
-            "acting promptly",
-            "a sense of mastery"
-          ]
-        },
-        {
-          "sentence_id": "S04",
-          "function_label_zh": "分析拖延的消极机制",
-          "function_type": "claim",
-          "english": "By contrast, procrastination forces people to work under pressure, so quality suffers and they become passive and anxious.",
-          "meaning_zh": "相比之下，拖延迫使人们在压力下工作，于是质量受损，人也变得被动焦虑。",
-          "logic_explanation_zh": "与上一句形成对比，展开拖延的因果链（拖延→仓促应付→质量下降→被动焦虑），论证消极机制。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "contrast",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "procrastination",
-            "quality suffers",
-            "passive and anxious"
+            "self-discipline in time management",
+            "accumulation of competence"
           ]
         },
         {
           "sentence_id": "S05",
-          "function_label_zh": "归纳因果逻辑",
-          "function_type": "conclusion",
-          "english": "Over time, such differences accumulate and translate into a widening gap in both competence and mindset.",
-          "meaning_zh": "久而久之，这些差异不断累积，转化为能力与心态上日益扩大的差距。",
-          "logic_explanation_zh": "用一句话收束本段因果逻辑，指出习惯差异经由时间积累转化为能力与心态差距，为第三段评论与建议提供分析基础。",
+          "function_label_zh": "机制解释：任务拆解与刻意练习",
+          "function_type": "explanation",
+          "english": "Disciplined individuals break large tasks into small daily goals and review their progress regularly, so that their skills are gradually refined through repeated practice.",
+          "meaning_zh": "自律者将大任务拆解为每日可完成的小目标并定期复盘，使技能在重复实践中逐步精进。",
+          "logic_explanation_zh": "本句解释分论点二的作用机制：任务拆解、定期复盘与重复练习如何促进能力积累。",
           "maps_to_node_ids": [
-            "N4"
+            "N2"
           ],
-          "relation_to_previous": "conclusion",
-          "source_type": "ai_generated",
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "accumulate",
-            "a widening gap in both competence and mindset"
+            "break large tasks into small daily goals",
+            "review their progress regularly",
+            "repeated practice"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "效率机制补充",
+          "function_type": "explanation",
+          "english": "Meanwhile, they avoid the cognitive cost of frequent task switching, which enables them to produce more within the same amount of time.",
+          "meaning_zh": "同时，他们避免了频繁切换任务带来的认知损耗，从而能在相同时间内产出更多。",
+          "logic_explanation_zh": "本句从认知负荷角度补充说明自律如何提升单位时间产出，使分论点二的论证更加完整。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "cognitive cost of frequent task switching",
+            "produce more within the same amount of time"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "反面机制：拖延的恶性循环",
+          "function_type": "cause",
+          "english": "Conversely, procrastination traps people in a vicious cycle of passivity and inefficiency.",
+          "meaning_zh": "相反，拖延会使人陷入被动与低效的恶性循环。",
+          "logic_explanation_zh": "本句以“conversely”引出反面论证，提出拖延导致的负向循环，与前面的正向机制形成鲜明对比。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "procrastination",
+            "vicious cycle of passivity and inefficiency"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "拖延机制解释",
+          "function_type": "explanation",
+          "english": "Those who put off tasks until the last minute are forced to rush under heavy pressure, which inevitably raises error rates and lowers quality.",
+          "meaning_zh": "将任务积压至最后期限的人被迫在高压下仓促应对，这不可避免地导致错误率上升、质量下降。",
+          "logic_explanation_zh": "本句具体解释拖延如何导致低效：最后期限前的仓促应对带来错误率上升与质量下降。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "put off tasks until the last minute",
+            "rush under heavy pressure",
+            "error rates"
           ]
         }
       ]
@@ -573,83 +723,104 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "表明个人立场",
+          "function_label_zh": "总结观点",
           "function_type": "claim",
-          "english": "In my view, it is of great value to cultivate good habits such as planning ahead and acting on time.",
-          "meaning_zh": "在我看来，培养提前规划和按时行动等良好习惯具有很大价值。",
-          "logic_explanation_zh": "本段开篇直接表明个人立场，明确肯定良好习惯的价值，呼应全文主旨，为后文建议奠定基调。",
+          "english": "In conclusion, the contrast in the pictures reminds us that the gap in control and competence stems from our daily habits, which are not fixed traits but malleable behavioral patterns.",
+          "meaning_zh": "总之，图片中的对比提醒我们，掌控感与能力的差距源于日常习惯，而习惯并非固定特质，而是可塑的行为模式。",
+          "logic_explanation_zh": "回扣第二段的核心论证，总结习惯差异导致掌控感与能力差距，并强调习惯的可塑性，为下文建议铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "none",
-          "source_type": "library_adapted",
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "planning ahead and acting on time",
-            "of great value"
+            "the contrast in the pictures",
+            "the gap in control and competence",
+            "malleable behavioral patterns"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "提出可行建议",
+          "function_label_zh": "提出建议",
           "function_type": "recommendation",
-          "english": "To build such habits, we should make a realistic schedule, break large tasks down into small steps, and take action promptly instead of waiting.",
-          "meaning_zh": "为了养成这样的习惯，我们应当制定切实可行的计划，把大任务分解成小步骤，并立即行动而不是等待。",
-          "logic_explanation_zh": "紧承立场句，给出具体可操作的做法（制定计划、分解任务、立即行动），避免空喊口号，落实建议节点。",
+          "english": "Therefore, it is advisable to start with small steps: break large tasks into daily actionable items, set clear deadlines, and review progress regularly.",
+          "meaning_zh": "因此，建议从微小行动开始：将大任务拆解为每日可执行的小步骤，设定明确的时间节点，并定期复盘进展。",
+          "logic_explanation_zh": "基于习惯可塑的结论，提出具体可操作的建议，指导读者如何培养自律习惯。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "explanation",
-          "source_type": "library_adapted",
+          "relation_to_previous": "result",
+          "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "make a realistic schedule",
-            "break large tasks down into small steps",
-            "take action promptly"
+            "small steps",
+            "daily actionable items",
+            "clear deadlines",
+            "review progress regularly"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "补充建议",
-          "function_type": "recommendation",
-          "english": "Even small daily choices, once repeated, can gradually turn into habits that keep us in control of our study and work.",
-          "meaning_zh": "即便是日常的小选择，一旦重复，也能逐渐变成让我们掌控学习和工作的习惯。",
-          "logic_explanation_zh": "进一步补充建议的可操作性，强调从小事做起、重复成习惯，衔接建议与收束，使论证更完整。",
+          "function_label_zh": "解释建议",
+          "function_type": "explanation",
+          "english": "By replacing anxiety with action, we can gradually build a positive cycle of acting early, gaining control, and boosting confidence.",
+          "meaning_zh": "通过用行动替代焦虑，我们可以逐步建立“提前行动—获得掌控—增强信心”的正向循环。",
+          "logic_explanation_zh": "解释上述建议的作用机制，说明微小行动如何形成正向循环，增强建议的说服力。",
           "maps_to_node_ids": [
-            "N2",
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "replacing anxiety with action",
+            "positive cycle",
+            "acting early, gaining control, and boosting confidence"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "升华主题",
+          "function_type": "claim",
+          "english": "Ultimately, the habits we cultivate shape not only our efficiency but also our lifelong control over life.",
+          "meaning_zh": "最终，我们培养的习惯不仅塑造效率，更塑造我们对人生的终身掌控力。",
+          "logic_explanation_zh": "将习惯议题从效率提升升华至人生掌控力的高度，实现段落主旨的深化。",
+          "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "addition",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "small daily choices",
-            "keep us in control of our study and work"
+            "lifelong control over life",
+            "efficiency"
           ]
         },
         {
-          "sentence_id": "S04",
-          "function_label_zh": "收束升华",
+          "sentence_id": "S05",
+          "function_label_zh": "总结升华",
           "function_type": "conclusion",
-          "english": "In short, good habits shape one's competence and help us take the initiative, so that we can grow steadily instead of being pushed along by deadlines.",
-          "meaning_zh": "总之，良好习惯塑造人的能力，帮助我们赢得主动，从而稳步成长，而不是被截止日期推着走。",
-          "logic_explanation_zh": "以一句话总结全文，回扣“掌控感与能力提升”的主旨，完成“描述—分析—评论”的论证链条并收束全文。",
+          "english": "In a rapidly changing world, those who plan proactively and act with self-discipline will gain a long-term advantage and achieve personal growth.",
+          "meaning_zh": "在快速变化的世界中，主动规划且自律行动的人将赢得长期优势并实现个人成长。",
+          "logic_explanation_zh": "进一步阐述习惯在长期竞争中的价值，呼应图画中的对比场景，完成从具体建议到人生掌控力的升华。",
           "maps_to_node_ids": [
             "N3"
           ],
-          "relation_to_previous": "conclusion",
-          "source_type": "library_adapted",
+          "relation_to_previous": "result",
+          "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "shape one's competence",
-            "take the initiative",
-            "being pushed along by deadlines"
+            "rapidly changing world",
+            "plan proactively",
+            "act with self-discipline",
+            "long-term advantage"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 19:00:12",
+  "generated_at": "2026-11-30 23:42:41",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

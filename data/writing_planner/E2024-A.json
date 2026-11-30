@@ -7,247 +7,233 @@
     "task_type": "Postgrad1A_Letter",
     "type_zh": "书信",
     "letter_type_zh": "建议信",
-    "recipient_zh": "留学生 Paul",
+    "recipient_zh": "国际学生 Paul",
     "purpose_zh": "回复 Paul 的邮件，就如何准备关于中国古代科学家的口头报告给出建议。",
-    "tone_zh": "友好、礼貌、非正式（朋友间邮件）",
+    "tone_zh": "友好、礼貌、非正式偏中性（同学间邮件）",
     "task_points": [
       {
         "task_id": "T1",
         "source_text": "Read the following email from an international student and write a reply.",
         "requirement_level": "required",
-        "content_goal_zh": "以回信形式回应 Paul 的邮件。"
+        "content_goal_zh": "以回信形式回应 Paul 的邮件，建立书信交际框架。"
       },
       {
         "task_id": "T2",
         "source_text": "I've got a class assignment to make an oral report on an ancient Chinese scientist, but I'm not sure how to prepare for ",
         "requirement_level": "required",
-        "content_goal_zh": "针对准备关于中国古代科学家的口头报告提出具体建议。"
+        "content_goal_zh": "针对“准备关于中国古代科学家的口头报告”这一具体任务给出建议。"
       },
       {
         "task_id": "T3",
-        "source_text": "Thank you for your help.",
-        "requirement_level": "recommended",
-        "content_goal_zh": "表达对 Paul 感谢的回应或友好祝愿。"
+        "source_text": "Can you give me some advice?",
+        "requirement_level": "required",
+        "content_goal_zh": "提供若干条具体、可操作的建议（如选题、查资料、组织结构、练习演讲等）。"
       },
       {
         "task_id": "T4",
-        "source_text": "Write your answer in about 100 words on the ANSWER SHEET.",
-        "requirement_level": "required",
-        "content_goal_zh": "控制字数在约100词，并写在答题卡上。"
+        "source_text": "Thank you for your help.",
+        "requirement_level": "recommended",
+        "content_goal_zh": "表达愿意帮助/鼓励的态度，呼应对方的感谢。"
       },
       {
         "task_id": "T5",
-        "source_text": "Do not use your own name in the letter. Use“Li Ming”instead.",
+        "source_text": "Write your answer in about 100 words on the ANSWER SHEET.",
         "requirement_level": "required",
-        "content_goal_zh": "署名使用 Li Ming，不使用真实姓名。"
+        "content_goal_zh": "控制篇幅约 100 词，并写在答题卡指定位置。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "Do not use your own name in the letter. Use “Li Ming” instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "署名使用 Li Ming，不得使用考生本人真实姓名。"
       }
     ],
     "format_risks": [
-      "缺少称呼（如 Dear Paul,）",
-      "缺少落款（如 Yours, Li Ming）",
-      "署名未使用 Li Ming 或误用真实姓名",
-      "未采用邮件/书信格式（如无开头问候或结尾）"
+      "缺少称呼（如 Dear Paul,）或称呼不当。",
+      "缺少结尾敬语与署名（如 Yours, Li Ming），或署名未按要求使用 Li Ming。",
+      "误用考生本人真实姓名署名。",
+      "篇幅明显偏离约 100 词（过短或过长）。"
     ],
     "omission_risks": [
-      "未回应 Paul 关于准备口头报告的具体请求",
-      "未给出任何关于如何准备口头报告的建议",
-      "遗漏对 Paul 邮件中感谢的礼貌回应",
-      "字数明显偏离约100词要求"
+      "只泛泛安慰而未给出具体准备建议，未回应“how to prepare”。",
+      "建议脱离“中国古代科学家的口头报告”这一具体情境。",
+      "未以回信形式回应 Paul 的邮件（缺少交际针对性）。",
+      "遗漏署名或称呼等书信格式要素。"
     ]
   },
   "mode_a": {
     "organizations": [
       {
         "direction_id": "D1",
-        "title": "先共情后分步建议式",
-        "purpose_zh": "先回应Paul的困惑，再按准备步骤给出具体建议，最后表达祝愿。",
+        "title": "三段式建议信：目的—分条建议—鼓励收尾",
+        "purpose_zh": "以标准建议信结构回复Paul，先表明收到邮件并愿意帮助，再分条给出准备口头报告的具体建议，最后表达鼓励和期待。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
           "T4",
-          "T5"
+          "T5",
+          "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "感谢来信并表达理解",
-            "detail_zh": "开头回应Paul的邮件，表示理解他准备口头报告的困惑。",
+            "content_zh": "称呼与首段目的：感谢来信，表示愿意就口头报告准备提供建议。",
+            "detail_zh": "用Dear Paul开头，首句感谢来信并点明写信目的——就如何准备关于中国古代科学家的口头报告给出建议。语气友好、直接，建立回信交际框架，呼应T1。",
             "keywords_en": [
+              "Dear Paul",
               "thank you for your email",
-              "understand your concern"
+              "I'm glad to give you some advice"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "建议选择具体科学家",
-            "detail_zh": "建议Paul先选定一位古代中国科学家，如张衡或祖冲之，聚焦其一项主要成就。",
+            "content_zh": "主体建议一：选题与资料收集。",
+            "detail_zh": "建议Paul先确定一位具体的中国古代科学家（如张衡、祖冲之等），然后查阅可靠资料，如图书馆书籍或权威网站。语气具体、可操作，直接回应T2和T3。",
             "keywords_en": [
               "choose a specific scientist",
               "Zhang Heng",
-              "focus on one achievement"
+              "reliable sources",
+              "library books"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "建议组织报告结构",
-            "detail_zh": "建议报告分为引言、主体和结论，主体部分介绍生平与贡献，并准备视觉辅助材料。",
+            "content_zh": "主体建议二：组织结构与练习演讲。",
+            "detail_zh": "建议报告按“生平—主要贡献—影响”结构组织，并提前练习演讲，注意时间控制和表达清晰。语气实用、鼓励，继续落实T3。",
             "keywords_en": [
-              "structure",
-              "introduction",
-              "body",
-              "conclusion",
-              "visual aids"
+              "structure your report",
+              "life story",
+              "major contributions",
+              "practice your speech"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "建议练习与时间控制",
-            "detail_zh": "提醒Paul提前练习，控制时间，并准备可能的问题。",
+            "content_zh": "尾段礼貌收尾：表达鼓励与期待，署名Li Ming。",
+            "detail_zh": "用I hope these suggestions are helpful等句表达鼓励，呼应Paul的感谢（T4），并以Yours, Li Ming署名（T6）。语气温暖、简洁，控制全文约100词（T5）。",
             "keywords_en": [
-              "practice",
-              "time control",
-              "prepare for questions"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "友好祝愿",
-            "detail_zh": "回应感谢，表达祝愿，署名Li Ming。",
-            "keywords_en": [
+              "I hope these suggestions help",
               "good luck",
+              "Yours",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "需控制字数，避免建议过于冗长；确保署名正确。"
+        "risk_note_zh": "分条建议时注意不要展开过长，每条建议用一句话概括即可，避免超出100词；署名务必用Li Ming。"
       },
       {
         "direction_id": "D2",
-        "title": "问题-解决方案对应式",
-        "purpose_zh": "针对Paul提到的“不确定如何准备”逐一给出解决方案，结构清晰。",
+        "title": "问题—方案式建议信：先共情再给步骤",
+        "purpose_zh": "先对Paul的不确定表示理解，再以步骤化方式给出准备口头报告的建议，最后表达支持。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
           "T4",
-          "T5"
+          "T5",
+          "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "开头回应并点明将提供建议",
-            "detail_zh": "感谢来信，表示乐意帮助，并说明将针对准备过程给出建议。",
+            "content_zh": "称呼与首段：理解Paul的困难，表明写信目的。",
+            "detail_zh": "用Dear Paul开头，先说我理解准备口头报告不容易，再表明愿意提供建议。语气共情、友好，建立回信框架并回应T1。",
             "keywords_en": [
-              "glad to help",
-              "advice on preparation"
+              "Dear Paul",
+              "I understand it's not easy",
+              "I'd like to offer some advice"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "解决选题问题",
-            "detail_zh": "建议选择一位有代表性的古代科学家，如沈括，并聚焦其一项贡献。",
+            "content_zh": "主体步骤一：确定主题与查找资料。",
+            "detail_zh": "建议Paul先选定一位中国古代科学家，再通过图书馆和可靠网站收集资料。语气清晰、步骤化，直接回应T2和T3。",
             "keywords_en": [
-              "select a representative scientist",
-              "Shen Kuo",
-              "one contribution"
+              "first",
+              "choose a scientist",
+              "collect information",
+              "library and websites"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "解决资料收集问题",
-            "detail_zh": "建议利用图书馆和可靠网站收集资料，并做笔记。",
+            "content_zh": "主体步骤二：列提纲与练习。",
+            "detail_zh": "建议Paul列出报告提纲（引言、主体、结论），并多次练习演讲以控制时间。语气实用、鼓励，继续落实T3。",
             "keywords_en": [
-              "library",
-              "reliable websites",
-              "take notes"
+              "make an outline",
+              "introduction, body and conclusion",
+              "practice several times"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "解决报告呈现问题",
-            "detail_zh": "建议制作提纲和幻灯片，练习演讲，注意语速和眼神交流。",
+            "content_zh": "尾段：鼓励与期待，署名Li Ming。",
+            "detail_zh": "用I'm sure you'll do a good job等句表达鼓励，呼应感谢（T4），以Yours, Li Ming署名（T6）。语气积极、简洁，控制篇幅约100词（T5）。",
             "keywords_en": [
-              "outline",
-              "slides",
-              "practice",
-              "eye contact"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "结尾祝愿",
-            "detail_zh": "回应感谢，表达祝愿，署名Li Ming。",
-            "keywords_en": [
-              "wish you success",
+              "I'm sure you'll do well",
+              "feel free to ask",
+              "Yours",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "需确保建议具体且不重复，字数控制在100词左右。"
+        "risk_note_zh": "步骤化建议容易写成清单，注意用连接词自然衔接，避免生硬；全文控制在100词左右。"
       },
       {
         "direction_id": "D3",
-        "title": "推荐资源与步骤结合式",
-        "purpose_zh": "在给出准备步骤的同时推荐具体资源，增强建议的实用性。",
+        "title": "简洁直接型建议信：开门见山给三条建议",
+        "purpose_zh": "以最简洁的方式回复Paul，首段直接点明建议，主体用三条精炼建议覆盖任务，尾段礼貌收尾。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
           "T4",
-          "T5"
+          "T5",
+          "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "开头回应并表达帮助意愿",
-            "detail_zh": "感谢来信，表示理解准备口头报告的挑战，愿意提供建议。",
+            "content_zh": "称呼与首段：直接表明就口头报告准备给出建议。",
+            "detail_zh": "用Dear Paul开头，首句感谢来信并直接说Here are some suggestions for your oral report。语气干脆、友好，建立回信框架并回应T1。",
             "keywords_en": [
-              "thank you for your email",
-              "willing to help"
+              "Dear Paul",
+              "thanks for your email",
+              "here are some suggestions"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "推荐选题与资源",
-            "detail_zh": "建议选择张衡或祖冲之，并推荐查阅百科或相关书籍。",
+            "content_zh": "建议一：选一位具体科学家并查资料。",
+            "detail_zh": "用一句话建议Paul选择具体人物（如张衡）并查阅可靠资料。语气直接、可操作，回应T2和T3。",
             "keywords_en": [
+              "choose a specific scientist",
               "Zhang Heng",
-              "encyclopedia",
-              "books"
+              "reliable sources"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "建议报告结构",
-            "detail_zh": "建议报告包括生平简介、主要成就和影响三部分。",
+            "content_zh": "建议二：按逻辑结构组织并练习。",
+            "detail_zh": "用一句话建议按“生平—贡献—影响”组织报告并提前练习。语气实用，继续落实T3。",
             "keywords_en": [
-              "biography",
-              "achievements",
-              "impact"
+              "organize by life, contributions and influence",
+              "practice beforehand"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "建议练习与呈现",
-            "detail_zh": "建议提前练习，使用幻灯片辅助，并注意时间。",
-            "keywords_en": [
-              "practice",
-              "slides",
-              "time management"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "结尾祝愿",
-            "detail_zh": "回应感谢，表达祝愿，署名Li Ming。",
+            "content_zh": "尾段：简短鼓励与署名。",
+            "detail_zh": "用Good luck with your report等句简短鼓励，呼应感谢（T4），以Yours, Li Ming署名（T6）。语气简洁、温暖，确保全文约100词（T5）。",
             "keywords_en": [
               "good luck",
+              "Yours",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "推荐资源需简洁，避免占用过多字数；确保署名正确。"
+        "risk_note_zh": "三条建议若过于简略可能显得内容单薄，需确保每条建议包含具体动作；注意不要遗漏署名Li Ming。"
       }
     ]
   },
@@ -256,111 +242,154 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "回信开头：回应来信并表明写信目的",
-        "core_idea_zh": "确认收到 Paul 的邮件，表达愿意就口头报告准备提供建议。",
+        "paragraph_function": "书信开头：问候并表明收到邮件、愿意提供帮助",
+        "core_idea_zh": "回应 Paul 的邮件，建立友好回信框架，表达帮助意愿",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "感谢来信并回应请求",
-            "detail_zh": "用简洁礼貌的语句表示已收到邮件，并乐意提供帮助。",
+            "content_zh": "问候 Paul 并确认收到其关于口头报告准备的邮件",
+            "detail_zh": "用友好、自然的书信开头，如“Dear Paul, I'm glad to receive your email.”，语气亲切，体现同学间的互助关系。",
             "keywords_en": [
-              "glad to receive your email",
-              "happy to help"
+              "glad",
+              "receive",
+              "email"
             ],
             "task_refs": [
               "T1"
             ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "表达愿意就口头报告准备提供建议",
+            "detail_zh": "直接回应对方的请求，如“I'm writing to give you some advice on how to prepare for your oral report.”，语气热情、支持。",
+            "keywords_en": [
+              "writing",
+              "give advice",
+              "prepare",
+              "oral report"
+            ],
+            "task_refs": [
+              "T1",
+              "T4"
+            ]
           }
         ],
         "writing_notes": [
-          "称呼使用 Dear Paul，署名使用 Li Ming（T5）。",
-          "开头不宜过长，直接进入建议主题。"
+          "开头简洁，避免冗长寒暄",
+          "明确回信目的，自然过渡到建议部分"
         ],
         "required_coverage": [
-          "T1"
+          "T1",
+          "T4"
         ],
-        "relation_zh": "作为回信的开头，为第二段提出具体建议做铺垫。"
+        "relation_zh": "作为回信开头，建立交际框架，为第二段具体建议做铺垫"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "主体建议：针对口头报告准备给出具体可操作的建议",
-        "core_idea_zh": "就如何准备关于中国古代科学家的口头报告提出若干具体建议。",
+        "paragraph_function": "主体段：给出具体、可操作的建议",
+        "core_idea_zh": "针对准备中国古代科学家口头报告给出若干条具体建议",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "建议选定一位代表性科学家并收集资料",
-            "detail_zh": "推荐选择如张衡、祖冲之等人物，并查阅可靠来源。",
+            "content_zh": "建议选择一位有代表性的中国古代科学家并查阅相关资料",
+            "detail_zh": "如“First, choose a famous ancient Chinese scientist, such as Zhang Heng or Shen Kuo, and collect information from books or reliable websites.”，语气建议性、具体。",
             "keywords_en": [
-              "choose a representative scientist",
-              "collect reliable materials"
+              "choose",
+              "ancient Chinese scientist",
+              "collect information",
+              "books",
+              "websites"
             ],
             "task_refs": [
-              "T2"
+              "T2",
+              "T3"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "建议组织报告结构",
-            "detail_zh": "按生平、主要贡献、历史影响等板块整理内容，突出关键成就。",
+            "content_zh": "建议组织报告结构，包括生平、主要成就和贡献",
+            "detail_zh": "如“Then, organize your report into three parts: his life, his major achievements, and his contributions.”，语气清晰、有条理。",
             "keywords_en": [
-              "organize the structure",
-              "life story",
-              "major contributions"
+              "organize",
+              "report",
+              "life",
+              "achievements",
+              "contributions"
             ],
             "task_refs": [
-              "T2"
+              "T2",
+              "T3"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "建议准备视觉辅助和练习口头表达",
-            "detail_zh": "制作简洁 PPT 或图片，并提前演练以控制时间。",
+            "content_zh": "建议提前练习演讲并注意表达清晰",
+            "detail_zh": "如“Finally, practice your report several times and speak clearly and confidently.”，语气鼓励、实用。",
             "keywords_en": [
-              "prepare visual aids",
-              "practice the delivery"
+              "practice",
+              "speak clearly",
+              "confidently"
             ],
             "task_refs": [
-              "T2"
-            ]
-          }
-        ],
-        "writing_notes": [
-          "建议要具体、可操作，避免空泛议论。",
-          "控制字数，建议用 2-3 条即可，每条一句话左右。"
-        ],
-        "required_coverage": [
-          "T2"
-        ],
-        "relation_zh": "承接第一段，具体落实回信的核心交际任务；为第三段友好结尾做过渡。"
-      },
-      {
-        "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段",
-        "paragraph_function": "结尾：回应感谢并表达祝愿",
-        "core_idea_zh": "回应 Paul 的感谢，表达友好祝愿并期待报告成功。",
-        "logic_nodes": [
-          {
-            "node_id": "N1",
-            "content_zh": "回应感谢并表达祝愿",
-            "detail_zh": "用礼貌语句表示不必客气，并祝愿口头报告顺利。",
-            "keywords_en": [
-              "you are welcome",
-              "wish you success"
-            ],
-            "task_refs": [
+              "T2",
               "T3"
             ]
           }
         ],
         "writing_notes": [
-          "结尾简洁，符合书信礼貌习惯。",
-          "署名使用 Li Ming（T5）。"
+          "建议分点展开，使用 First, Then, Finally 等衔接词",
+          "每条建议具体可操作，避免空泛议论",
+          "控制篇幅，每条建议一句话左右"
         ],
         "required_coverage": [
+          "T2",
           "T3"
         ],
-        "relation_zh": "收束全文，完成友好回信的交际功能。"
+        "relation_zh": "承接第一段的帮助意愿，具体落实建议内容，是全文核心"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "结尾段：表达鼓励并礼貌收尾",
+        "core_idea_zh": "鼓励 Paul 并表达愿意继续帮助，礼貌结束回信",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "鼓励 Paul 并表达愿意继续提供帮助",
+            "detail_zh": "如“I hope these suggestions are helpful. If you need further help, just let me know.”，语气友好、支持。",
+            "keywords_en": [
+              "hope",
+              "helpful",
+              "further help",
+              "let me know"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "礼貌结束语并使用指定署名 Li Ming",
+            "detail_zh": "如“Yours, Li Ming”，语气礼貌、规范，符合书信格式。",
+            "keywords_en": [
+              "Yours",
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T6"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "结尾简洁，不加入无关议论",
+          "署名严格使用 Li Ming，不得使用真实姓名"
+        ],
+        "required_coverage": [
+          "T4",
+          "T6"
+        ],
+        "relation_zh": "总结全文，呼应开头帮助意愿，完成书信交际闭环"
       }
     ]
   },
@@ -370,40 +399,36 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "感谢来信并回应请求",
+          "function_label_zh": "问候并确认收到邮件",
           "function_type": "claim",
-          "english": "I am glad to receive your email asking for advice on preparing your oral report on an ancient Chinese scientist.",
-          "meaning_zh": "很高兴收到你的邮件，你在信中询问如何准备关于中国古代科学家的口头报告。",
-          "logic_explanation_zh": "开门见山确认收到来信并点明对方请求的具体内容，完成回信开头的回应功能，为下文给出建议做铺垫。",
+          "english": "Dear Paul, I'm glad to receive your email about preparing an oral report on an ancient Chinese scientist.",
+          "meaning_zh": "亲爱的Paul，很高兴收到你关于准备中国古代科学家口头报告的邮件。",
+          "logic_explanation_zh": "作为回信开头，先问候对方并确认收到来信，点明邮件主题，建立友好自然的交际框架。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
-          "source_refs": [
-            "library:letter_opening_acknowledge_request"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "asking for advice on preparing your oral report on an ancient Chinese scientist"
+            "about preparing an oral report on an ancient Chinese scientist"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "表达愿意提供帮助",
+          "function_label_zh": "表达提供建议的意愿",
           "function_type": "claim",
-          "english": "I am more than happy to offer you some practical suggestions.",
-          "meaning_zh": "我非常乐意为你提供一些切实可行的建议。",
-          "logic_explanation_zh": "在确认来信后表明乐于相助的态度，呼应请求并自然过渡到第二段的具体建议。",
+          "english": "I'm writing to give you some advice on how to prepare for it.",
+          "meaning_zh": "我写这封信是想就如何准备这个报告给你一些建议。",
+          "logic_explanation_zh": "直接回应Paul的请求，表明回信目的，语气热情支持，自然过渡到第二段的具体建议。",
           "maps_to_node_ids": [
-            "N1"
+            "N2"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "explanation",
           "source_type": "library_matched",
-          "source_refs": [
-            "library:letter_offer_help"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "some practical suggestions"
+            "on how to prepare for it"
           ]
         }
       ]
@@ -413,88 +438,62 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "建议引入句",
+          "function_label_zh": "建议一：选择代表性科学家并查阅资料",
           "function_type": "claim",
-          "english": "As for how to prepare for your oral report, I would like to offer a few practical suggestions.",
-          "meaning_zh": "关于如何准备你的口头报告，我想提供几条实用的建议。",
-          "logic_explanation_zh": "本句作为第二段的总起句，承接第一段对Paul问题的回应，自然引出下文的具体建议，使段落结构清晰。",
+          "english": "First, choose a well-known ancient Chinese scientist, such as Zhang Heng or Shen Kuo, and collect information from books and reliable websites.",
+          "meaning_zh": "首先，选择一位著名的中国古代科学家，比如张衡或沈括，并从书籍和可靠网站收集信息。",
+          "logic_explanation_zh": "作为主体段第一条建议，直接回应Paul不知如何准备的困惑，给出选人和查资料这一最基础的起步动作，使建议具体可操作。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
-          "source_refs": [],
+          "source_refs": [
+            "N1_detail"
+          ],
           "replaceable_parts": [
-            "how to prepare for your oral report"
+            "Zhang Heng or Shen Kuo",
+            "books and reliable websites"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "具体建议一：选定人物并收集资料",
+          "function_label_zh": "建议二：组织报告结构",
           "function_type": "claim",
-          "english": "First, it is advisable to choose a representative scientist such as Zhang Heng or Zu Chongzhi and collect reliable materials from books and academic websites.",
-          "meaning_zh": "首先，建议选择一位代表性科学家，如张衡或祖冲之，并从书籍和学术网站收集可靠资料。",
-          "logic_explanation_zh": "本句落实N1节点，给出第一条具体可操作的建议，明确人物选择与资料来源，避免空泛。",
-          "maps_to_node_ids": [
-            "N1"
-          ],
-          "relation_to_previous": "explanation",
-          "source_type": "library_adapted",
-          "source_refs": [],
-          "replaceable_parts": [
-            "Zhang Heng or Zu Chongzhi",
-            "books and academic websites"
-          ]
-        },
-        {
-          "sentence_id": "S03",
-          "function_label_zh": "具体建议二：组织报告结构",
-          "function_type": "claim",
-          "english": "Second, you should organize the structure of your report around his life story, major contributions and historical influence, highlighting the key achievements.",
-          "meaning_zh": "其次，你应围绕他的生平、主要贡献和历史影响来组织报告结构，突出关键成就。",
-          "logic_explanation_zh": "本句落实N2节点，提出第二条建议，说明报告应按板块组织并突出重点，使内容有条理。",
+          "english": "Then, organize your report into three parts: his life, his major achievements, and his contributions.",
+          "meaning_zh": "然后，把你的报告组织成三个部分：他的生平、主要成就和贡献。",
+          "logic_explanation_zh": "在选好人物和资料之后，进一步给出报告框架，帮助Paul把零散信息整理成有条理的演讲结构，体现建议的层次递进。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [],
+          "source_type": "library_matched",
+          "source_refs": [
+            "N2_detail"
+          ],
           "replaceable_parts": [
-            "his life story, major contributions and historical influence"
+            "his life, his major achievements, and his contributions"
           ]
         },
         {
-          "sentence_id": "S04",
-          "function_label_zh": "具体建议三：视觉辅助与演练",
+          "sentence_id": "S03",
+          "function_label_zh": "建议三：提前练习并注意表达",
           "function_type": "claim",
-          "english": "Finally, preparing concise visual aids and practicing your delivery in advance will help you control the time and speak with confidence.",
-          "meaning_zh": "最后，制作简洁的视觉辅助材料并提前练习演讲，将有助于你控制时间并自信表达。",
-          "logic_explanation_zh": "本句落实N3节点，给出第三条建议，强调视觉辅助与提前演练，使建议完整且可操作。",
+          "english": "Finally, practice your report several times and speak clearly and confidently.",
+          "meaning_zh": "最后，把你的报告多练习几遍，并清晰自信地表达。",
+          "logic_explanation_zh": "作为最后一条建议，从内容准备转向现场表达，提醒Paul通过练习提升演讲效果，使建议覆盖准备到呈现的完整过程。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [],
-          "replaceable_parts": [
-            "concise visual aids",
-            "practicing your delivery in advance"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "过渡收束句",
-          "function_type": "conclusion",
-          "english": "I hope these suggestions will be of some help to you.",
-          "meaning_zh": "希望这些建议对你有所帮助。",
-          "logic_explanation_zh": "本句收束第二段建议内容，表达对Paul的祝愿，并为第三段的友好结尾做自然过渡。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "conclusion",
           "source_type": "library_matched",
-          "source_refs": [],
-          "replaceable_parts": []
+          "source_refs": [
+            "N3_detail"
+          ],
+          "replaceable_parts": [
+            "several times",
+            "clearly and confidently"
+          ]
         }
       ]
     },
@@ -503,47 +502,83 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "回应感谢",
+          "function_label_zh": "表达祝愿与帮助意愿",
           "function_type": "claim",
-          "english": "You are welcome, and I am glad that my advice is of some help to you.",
-          "meaning_zh": "不用客气，很高兴我的建议对你有所帮助。",
-          "logic_explanation_zh": "先礼貌回应对方的感谢，完成回信结尾的交际礼节，为后面的祝愿做铺垫。",
+          "english": "I hope these suggestions will be helpful for your report.",
+          "meaning_zh": "希望这些建议对你的报告有所帮助。",
+          "logic_explanation_zh": "承接前文建议，用祝愿句收束主体内容，呼应对方求助的初衷，体现友好支持。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "none",
-          "source_type": "library_adapted",
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
           "source_refs": [
-            "library:letter_closing_thanks"
+            "hope_helpful"
           ],
           "replaceable_parts": [
-            "my advice",
-            "of some help to you"
+            "these suggestions",
+            "your report"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "表达祝愿",
+          "function_label_zh": "表达继续提供帮助的意愿",
           "function_type": "claim",
-          "english": "I wish you every success in your oral report.",
-          "meaning_zh": "祝你口头报告圆满成功。",
-          "logic_explanation_zh": "在回应感谢之后自然过渡到对 Paul 报告成功的祝愿，收束全文并体现友好。",
+          "english": "If you need any further help, please feel free to let me know.",
+          "meaning_zh": "如果你还需要任何进一步的帮助，请随时告诉我。",
+          "logic_explanation_zh": "在祝愿之后补充开放式的帮助承诺，强化支持态度，完成对 N1 中“愿意继续帮助”的表达。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "addition",
           "source_type": "library_matched",
           "source_refs": [
-            "library:wish_success"
+            "further_help_let_me_know"
           ],
           "replaceable_parts": [
-            "your oral report"
+            "any further help"
           ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "礼貌结束语",
+          "function_type": "claim",
+          "english": "Looking forward to your good news.",
+          "meaning_zh": "期待你的好消息。",
+          "logic_explanation_zh": "以期待对方报告顺利的客套语自然过渡到署名，使结尾礼貌得体。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "looking_forward"
+          ],
+          "replaceable_parts": [
+            "your good news"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "署名",
+          "function_type": "claim",
+          "english": "Yours, Li Ming",
+          "meaning_zh": "你的，李明。",
+          "logic_explanation_zh": "使用题目指定的署名 Li Ming 和规范结束语，符合书信格式要求，完成交际闭环。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "yours_li_ming"
+          ],
+          "replaceable_parts": []
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 19:07:09",
+  "generated_at": "2026-11-30 23:50:07",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

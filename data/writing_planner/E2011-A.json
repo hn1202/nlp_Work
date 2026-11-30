@@ -9,25 +9,25 @@
     "letter_type_zh": "推荐信",
     "recipient_zh": "朋友",
     "purpose_zh": "向朋友推荐一部自己最喜欢的电影并说明推荐理由。",
-    "tone_zh": "非正式、亲切友好",
+    "tone_zh": "非正式、友好、亲切（朋友间书信语气）",
     "task_points": [
       {
         "task_id": "T1",
         "source_text": "Write a letter to a friend of yours",
         "requirement_level": "required",
-        "content_goal_zh": "以书信形式写给一位朋友，使用恰当的非正式称呼与友好语气。"
+        "content_goal_zh": "以书信形式写给一位朋友，使用恰当的朋友间称呼与友好语气。"
       },
       {
         "task_id": "T2",
         "source_text": "recommend one of your favorite movies",
         "requirement_level": "required",
-        "content_goal_zh": "明确推荐一部自己喜爱的电影（只推荐一部）。"
+        "content_goal_zh": "明确推荐一部自己最喜欢的电影（只推荐一部，需点出电影名称）。"
       },
       {
         "task_id": "T3",
         "source_text": "give reasons for your recommendation",
         "requirement_level": "required",
-        "content_goal_zh": "给出推荐该电影的理由。"
+        "content_goal_zh": "给出推荐该电影的理由（如剧情、表演、主题等，需具体可感）。"
       },
       {
         "task_id": "T4",
@@ -39,210 +39,173 @@
         "task_id": "T5",
         "source_text": "Do not sign your own name at the end of the letter. Use “Li Ming” instead.",
         "requirement_level": "required",
-        "content_goal_zh": "落款署名使用“Li Ming”，不得署自己的真实姓名。"
+        "content_goal_zh": "结尾不得署真实姓名，须以“Li Ming”署名。"
       },
       {
         "task_id": "T6",
         "source_text": "Do not write the address.",
         "requirement_level": "required",
-        "content_goal_zh": "不写地址。"
+        "content_goal_zh": "不写地址（不写收信人地址，也不写发信人地址）。"
       }
     ],
     "format_risks": [
-      "缺少书信称呼（如 Dear ...）或称呼过于正式，不符合写给朋友的非正式语境。",
-      "落款未使用“Li Ming”或误署自己的真实姓名。",
-      "在书信中写入地址（Directions 明确要求不写地址）。",
-      "篇幅明显偏离约100词，或未按书信格式分段。"
+      "缺少称呼（如 Dear friend / Dear [Name]），或称呼过于正式不符合朋友关系。",
+      "结尾缺少署名或署名错误：不得署考生真实姓名，必须署“Li Ming”。",
+      "误写地址（收信人或发信人地址），违反“Do not write the address”。",
+      "篇幅明显偏离约100词（过短或过长）。"
     ],
     "omission_risks": [
-      "只泛泛谈论电影而未明确推荐“一部”具体电影。",
-      "推荐了电影但未给出推荐理由，或理由过于笼统。",
-      "遗漏“favorite”这一限定，推荐了并非自己喜爱的电影。",
-      "遗漏落款署名“Li Ming”。"
+      "未明确点出只推荐“一部”电影，或推荐了多部导致任务偏离。",
+      "只给电影名称而未给出推荐理由，遗漏“give reasons”。",
+      "理由空泛（如只说“很好看”）而缺乏具体内容支撑。",
+      "未体现“favorite”这一限定，推荐了并非自己最喜欢的电影。"
     ]
   },
   "mode_a": {
     "organizations": [
       {
         "direction_id": "D1",
-        "title": "情感共鸣式推荐",
-        "purpose_zh": "通过分享个人观影感受引发朋友兴趣，自然引出推荐理由",
+        "title": "直接推荐式：开门见山点明片名，理由分点简述，结尾期待反馈",
+        "purpose_zh": "以朋友间轻松直接的口吻，快速完成推荐并给出清晰理由，符合约100词篇幅要求。",
         "task_refs": [
           "T1",
           "T2",
-          "T3"
+          "T3",
+          "T4",
+          "T5",
+          "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "亲切问候并说明写信目的",
-            "detail_zh": "用How is everything going等非正式问候开头，直接表明想推荐一部电影",
+            "content_zh": "朋友间问候并直接点明推荐电影名称",
+            "detail_zh": "用'Dear [Friend's Name]'开头，语气亲切自然；首句即表明'我写信是想向你推荐我最喜欢的电影《XXX》'，直接覆盖T2，避免绕弯子，符合朋友间交流习惯。",
             "keywords_en": [
-              "How is everything going",
-              "I'm writing to recommend"
+              "recommend",
+              "favorite movie",
+              "title"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "明确推荐电影名称",
-            "detail_zh": "给出电影英文名，可加一句个人喜爱程度",
+            "content_zh": "给出两到三条具体推荐理由",
+            "detail_zh": "用'First... Besides...'等连接词分点说明理由，如剧情扣人心弦、演员表演出色、主题引发思考等；每条理由需具体可感，避免空泛，语气保持友好分享感，直接服务T3。",
             "keywords_en": [
-              "The movie I'd like to recommend is",
-              "my favorite"
+              "plot",
+              "performance",
+              "theme",
+              "touching",
+              "thought-provoking"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "理由一：剧情或主题打动人心",
-            "detail_zh": "简述电影主题或情节如何引起情感共鸣，如励志、温情等",
+            "content_zh": "结尾表达期待对方观看并反馈，署名Li Ming",
+            "detail_zh": "用'I hope you will enjoy it'或'Let me know what you think'等友好期待语收尾，体现朋友间互动；最后另起一行署名'Li Ming'，不写地址，覆盖T5和T6，同时整体控制篇幅约100词（T4）。",
             "keywords_en": [
-              "touching",
-              "inspiring",
+              "hope",
+              "enjoy",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "理由若过于笼统（如只说'很好看'）会削弱推荐说服力；需确保只推荐一部电影，避免提及多部片名造成偏题。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "分享体验式：以个人观影感受引入，理由融入叙事，结尾邀请共赏",
+        "purpose_zh": "通过分享个人观影体验自然带出推荐理由，增强朋友间的情感共鸣和推荐可信度。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "朋友间问候并分享最近观影感受，引出推荐电影",
+            "detail_zh": "用'How is everything going?'等朋友间问候开场，然后说'我最近又看了一遍我最喜欢的电影《XXX》，想和你分享'，以个人体验自然引出片名，覆盖T2，语气亲切真诚。",
+            "keywords_en": [
+              "recently watched",
+              "favorite movie",
+              "share"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "结合个人感受说明推荐理由",
+            "detail_zh": "以'What impressed me most is...'等句式，将理由融入个人感受中，如'剧情让我全程屏息''主角的表演让我深受触动''主题让我思考良久'；理由具体且带情感色彩，增强说服力，覆盖T3。",
+            "keywords_en": [
+              "impressed",
+              "moved",
               "plot",
+              "acting",
               "theme"
             ]
           },
           {
-            "node_id": "N4",
-            "content_zh": "理由二：视觉或音乐等艺术表现",
-            "detail_zh": "提及画面、配乐或演员表演等亮点，增强推荐说服力",
-            "keywords_en": [
-              "visual effects",
-              "soundtrack",
-              "acting"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "结尾表达期待并署名",
-            "detail_zh": "希望朋友观看并分享感受，用Li Ming署名",
-            "keywords_en": [
-              "looking forward to",
-              "Yours",
-              "Li Ming"
-            ]
-          }
-        ],
-        "risk_note_zh": "避免过度抒情导致篇幅超限；需确保只推荐一部电影，理由具体不空泛"
-      },
-      {
-        "direction_id": "D2",
-        "title": "问题解决式推荐",
-        "purpose_zh": "针对朋友可能的需求（如放松、启发）推荐电影，突出实用性",
-        "task_refs": [
-          "T1",
-          "T2",
-          "T3"
-        ],
-        "content_plan": [
-          {
-            "node_id": "N1",
-            "content_zh": "问候并关联朋友近况",
-            "detail_zh": "提及朋友最近压力大或需要放松，自然引出推荐",
-            "keywords_en": [
-              "I heard you've been",
-              "why not watch"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "推荐电影并点明适合场景",
-            "detail_zh": "给出电影名，说明它适合朋友当前状态",
-            "keywords_en": [
-              "I highly recommend",
-              "perfect for"
-            ]
-          },
-          {
             "node_id": "N3",
-            "content_zh": "理由一：电影能带来放松或启发",
-            "detail_zh": "解释电影如何缓解压力或提供新视角",
+            "content_zh": "结尾邀请对方一起观看或交流感受，署名Li Ming",
+            "detail_zh": "用'Maybe we can watch it together sometime'或'Tell me your thoughts after watching'等邀请式结尾，体现朋友间互动期待；署名'Li Ming'，不写地址，覆盖T5和T6，整体篇幅控制在约100词（T4）。",
             "keywords_en": [
-              "relaxing",
-              "eye-opening",
-              "escape"
-            ]
-          },
-          {
-            "node_id": "N4",
-            "content_zh": "理由二：电影口碑或获奖情况",
-            "detail_zh": "提及电影的高评分或奖项，增加可信度",
-            "keywords_en": [
-              "highly rated",
-              "award-winning"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "结尾鼓励观看并署名",
-            "detail_zh": "建议朋友周末观看，署名Li Ming",
-            "keywords_en": [
-              "Give it a try",
-              "Best",
+              "watch together",
+              "thoughts",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "需确保推荐理由与朋友需求关联自然，避免生硬；控制字数在100词左右"
+        "risk_note_zh": "个人感受叙述若过长会挤占理由空间，需精简；确保理由仍清晰可辨，避免变成纯影评而偏离推荐目的。"
       },
       {
         "direction_id": "D3",
-        "title": "对比突出式推荐",
-        "purpose_zh": "通过与其他电影简要对比，突出所推荐电影的独特之处",
+        "title": "对比推荐式：简要对比其他电影突出首选，理由紧扣朋友兴趣，结尾礼貌收束",
+        "purpose_zh": "通过简要对比凸显推荐电影的独特之处，理由贴合朋友可能喜欢的类型，体现为朋友着想的交际策略。",
         "task_refs": [
           "T1",
           "T2",
-          "T3"
+          "T3",
+          "T4",
+          "T5",
+          "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "问候并引出电影话题",
-            "detail_zh": "用轻松语气开头，提到最近看了不少电影",
+            "content_zh": "朋友间问候并点明在众多电影中首选推荐一部",
+            "detail_zh": "用'Dear [Friend's Name]'开头，说'我看过不少电影，但最想推荐给你的是《XXX》'，以对比方式突出首选，直接覆盖T2，语气自然友好。",
             "keywords_en": [
-              "Recently I've seen",
-              "among them"
+              "among many movies",
+              "recommend",
+              "favorite"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "推荐电影并强调其与众不同",
-            "detail_zh": "给出电影名，指出它比其他电影更打动你",
+            "content_zh": "给出紧扣朋友兴趣的具体理由",
+            "detail_zh": "用'Since you are interested in...'等句式，将理由与朋友可能喜欢的元素挂钩，如'既然你喜欢悬疑片，它的剧情反转会让你惊喜''它的配乐和画面也很出色'；理由具体且体现为朋友考虑，覆盖T3。",
             "keywords_en": [
-              "stands out",
-              "unique"
+              "since you like",
+              "plot twist",
+              "music",
+              "visuals"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "理由一：情节新颖不落俗套",
-            "detail_zh": "对比常见套路，说明该电影情节的独特设计",
+            "content_zh": "结尾礼貌期待对方喜欢并署名Li Ming",
+            "detail_zh": "用'I am sure you will like it'或'Looking forward to your comments'等礼貌期待语收尾；署名'Li Ming'，不写地址，覆盖T5和T6，全文约100词（T4）。",
             "keywords_en": [
-              "unpredictable plot",
-              "refreshing"
-            ]
-          },
-          {
-            "node_id": "N4",
-            "content_zh": "理由二：角色塑造深刻",
-            "detail_zh": "对比其他电影角色单薄，强调本片人物立体",
-            "keywords_en": [
-              "well-developed characters",
-              "memorable"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "结尾总结推荐并署名",
-            "detail_zh": "重申值得一看，署名Li Ming",
-            "keywords_en": [
-              "You won't regret",
-              "Yours",
+              "sure",
+              "like",
+              "looking forward",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "对比需简洁，避免展开过多导致偏离推荐重点；确保只推荐一部电影"
+        "risk_note_zh": "对比若提及过多其他电影名称可能偏离'只推荐一部'的要求；理由需具体，避免因对比而分散对首选电影理由的阐述。"
       }
     ]
   },
@@ -251,16 +214,16 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "书信开头：称呼朋友并直接点明推荐一部电影",
-        "core_idea_zh": "以非正式称呼问候朋友，并明确推荐一部自己最喜欢的电影。",
+        "paragraph_function": "书信开头：称呼朋友并直接点明推荐意图",
+        "core_idea_zh": "以朋友间友好称呼开头，明确推荐一部最喜欢的电影并点出电影名称",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "使用非正式称呼（如Dear [Friend's Name]）并问候朋友。",
-            "detail_zh": "称呼应亲切自然，体现朋友关系；可加一句简短问候。",
+            "content_zh": "使用朋友间恰当称呼（如Dear [Friend's Name]）",
+            "detail_zh": "称呼应亲切自然，使用朋友的名字或昵称，语气友好，体现朋友关系。",
             "keywords_en": [
               "Dear",
-              "How is everything going"
+              "friend"
             ],
             "task_refs": [
               "T1"
@@ -268,12 +231,12 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "明确推荐一部自己最喜欢的电影（只推荐一部）。",
-            "detail_zh": "直接说出电影名称，可用I'd like to recommend...或I highly recommend...等句式。",
+            "content_zh": "直接说明写信目的：推荐一部自己最喜欢的电影，并点出电影名称",
+            "detail_zh": "开门见山表达推荐意图，用自然友好的口吻说出电影名称（如The Shawshank Redemption），避免冗长铺垫。",
             "keywords_en": [
               "recommend",
               "favorite movie",
-              "film"
+              "The Shawshank Redemption"
             ],
             "task_refs": [
               "T2"
@@ -281,8 +244,8 @@
           }
         ],
         "writing_notes": [
-          "称呼后可用逗号，语气友好非正式。",
-          "电影名称需明确，只推荐一部，避免列举多部。"
+          "称呼后可用逗号或冒号，首句直接切入主题，不写地址。",
+          "电影名称需明确，只推荐一部。"
         ],
         "required_coverage": [
           "T1",
@@ -293,18 +256,18 @@
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "书信主体：说明推荐该电影的理由",
-        "core_idea_zh": "给出推荐该电影的具体理由，使朋友理解推荐的价值。",
+        "paragraph_function": "书信主体：具体说明推荐理由",
+        "core_idea_zh": "给出推荐该电影的具体理由，如剧情、表演、主题等，使推荐有说服力",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "给出推荐理由一（如情节引人入胜、主题深刻等）。",
-            "detail_zh": "用具体理由支撑推荐，可提及剧情、演员、导演、主题或视觉效果等。",
+            "content_zh": "理由一：剧情引人入胜或主题深刻",
+            "detail_zh": "用具体可感的描述说明剧情如何吸引人，或主题如何发人深省，语气热情真诚，体现个人感受。",
             "keywords_en": [
               "plot",
-              "moving",
-              "theme",
-              "acting"
+              "touching",
+              "thought-provoking",
+              "theme"
             ],
             "task_refs": [
               "T3"
@@ -312,13 +275,13 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "给出推荐理由二（如情感共鸣、教育意义或娱乐性等）。",
-            "detail_zh": "补充另一条理由，使推荐更有说服力；理由应简洁，避免长篇议论。",
+            "content_zh": "理由二：演员表演出色或制作精良",
+            "detail_zh": "提及演员的精彩表演或影片的制作水准，用简洁生动的语言表达赞赏，增强推荐说服力。",
             "keywords_en": [
-              "touching",
-              "inspiring",
-              "entertaining",
-              "worth watching"
+              "performance",
+              "acting",
+              "impressive",
+              "well-made"
             ],
             "task_refs": [
               "T3"
@@ -326,29 +289,28 @@
           }
         ],
         "writing_notes": [
-          "理由应具体、简洁，符合约100词的总篇幅要求。",
-          "可使用First, ... Second, ...等连接词使逻辑清晰。",
-          "避免展开与推荐理由无关的议论。"
+          "理由需具体，避免空泛评价；可结合个人观影感受。",
+          "控制篇幅，约2-3句，保持书信简洁。"
         ],
         "required_coverage": [
           "T3"
         ],
-        "relation_zh": "承接第一段推荐的电影，具体阐述推荐理由，完成核心交际任务。"
+        "relation_zh": "承接第一段的推荐，具体展开理由，是书信的核心内容。"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "书信结尾：表达希望对方观看并署名",
-        "core_idea_zh": "表达希望朋友观看该电影，并以“Li Ming”署名结束书信。",
+        "paragraph_function": "书信结尾：表达期待与礼貌收尾，规范署名",
+        "core_idea_zh": "表达希望对方观看的期待，以礼貌友好的方式收尾，并以“Li Ming”署名",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "表达希望朋友观看该电影或期待对方反馈。",
-            "detail_zh": "用一句友好话语收尾，如I hope you will enjoy it.或Let me know what you think.",
+            "content_zh": "表达期待对方观看并分享感受",
+            "detail_zh": "用友好语气表达希望朋友观看后交流感想，如“I hope you'll enjoy it”或“Let me know what you think”，体现朋友间的互动。",
             "keywords_en": [
               "hope",
               "enjoy",
-              "look forward to"
+              "let me know"
             ],
             "task_refs": [
               "T1"
@@ -356,10 +318,10 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "使用“Li Ming”署名，不写地址。",
-            "detail_zh": "结尾落款写Yours, Li Ming或Best wishes, Li Ming；不写自己的真实姓名，不写地址。",
+            "content_zh": "礼貌结束语并以“Li Ming”署名",
+            "detail_zh": "使用恰当结束语（如Best wishes），署名必须为“Li Ming”，不得署真实姓名，不写地址。",
             "keywords_en": [
-              "Yours",
+              "Best wishes",
               "Li Ming"
             ],
             "task_refs": [
@@ -369,16 +331,15 @@
           }
         ],
         "writing_notes": [
-          "署名必须为Li Ming，不得使用真实姓名。",
-          "不写地址，包括发件人地址和收件人地址。",
-          "结尾语气保持友好非正式。"
+          "结束语与署名之间空一行，署名不加地址。",
+          "整体语气保持友好亲切，不加入长篇议论。"
         ],
         "required_coverage": [
           "T1",
           "T5",
           "T6"
         ],
-        "relation_zh": "总结全文，以友好期待和规范署名结束书信，确保格式任务点完成。"
+        "relation_zh": "收束全文，呼应开头推荐，完成书信交际任务。"
       }
     ]
   },
@@ -388,18 +349,18 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "非正式称呼与问候",
+          "function_label_zh": "称呼朋友",
           "function_type": "claim",
-          "english": "Dear Alex, How is everything going?",
-          "meaning_zh": "亲爱的亚历克斯，一切都好吗？",
-          "logic_explanation_zh": "使用非正式称呼并问候朋友，建立亲切友好的书信开头，符合朋友间通信的语气。",
+          "english": "Dear Alex,",
+          "meaning_zh": "亲爱的亚历克斯，",
+          "logic_explanation_zh": "使用朋友的名字作为称呼，建立亲切友好的书信开头，符合朋友间通信的惯例。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_matched",
           "source_refs": [
-            "library_letter_opening_01"
+            "letter_salutation_friend"
           ],
           "replaceable_parts": [
             "Alex"
@@ -407,18 +368,18 @@
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "明确推荐一部最喜欢的电影",
+          "function_label_zh": "点明推荐意图并给出电影名称",
           "function_type": "claim",
-          "english": "I'm writing to recommend one of my favorite movies, The Shawshank Redemption.",
-          "meaning_zh": "我写信是想推荐我最喜欢的电影之一——《肖申克的救赎》。",
-          "logic_explanation_zh": "直接点明写信目的，推荐一部具体电影，完成题目要求的推荐任务，并为第二段说明理由做铺垫。",
+          "english": "I'm writing to recommend one of my favorite movies to you—The Shawshank Redemption.",
+          "meaning_zh": "我写信是想向你推荐我最喜欢的电影之一——《肖申克的救赎》。",
+          "logic_explanation_zh": "直接说明写信目的，点出推荐电影的名称，开门见山，为第二段说明理由做铺垫。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "addition",
           "source_type": "library_adapted",
           "source_refs": [
-            "library_recommendation_02"
+            "recommend_letter_opening"
           ],
           "replaceable_parts": [
             "The Shawshank Redemption"
@@ -431,29 +392,29 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "引出第一条推荐理由",
+          "function_label_zh": "理由一：剧情引人入胜",
           "function_type": "claim",
-          "english": "First, the plot is so gripping that you can hardly tear yourself away from the screen.",
-          "meaning_zh": "首先，情节引人入胜，你几乎无法把目光从屏幕上移开。",
-          "logic_explanation_zh": "用First引出推荐理由一，对应N1中“情节引人入胜”的具体理由，为推荐提供第一条支撑。",
+          "english": "What impressed me most is its touching plot, which keeps you engaged from beginning to end.",
+          "meaning_zh": "最打动我的是它动人的剧情，从头到尾都让你沉浸其中。",
+          "logic_explanation_zh": "承接第一段的推荐，直接给出第一个推荐理由（剧情），用个人感受增强真诚感，开启本段理由展开。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "ai_generated",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "the plot",
-            "gripping"
+            "touching plot",
+            "from beginning to end"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "补充理由一的细节",
+          "function_label_zh": "理由一深化：主题深刻",
           "function_type": "explanation",
-          "english": "The story unfolds in such an unexpected way that it keeps you guessing until the very end.",
-          "meaning_zh": "故事以出人意料的方式展开，让你一直猜测到最后一刻。",
-          "logic_explanation_zh": "对S01的情节理由作具体说明，解释“引人入胜”体现在何处，增强说服力，仍服务于N1。",
+          "english": "Beyond the story itself, its thought-provoking theme about friendship and courage is well worth pondering.",
+          "meaning_zh": "除了故事本身，它关于友谊与勇气的深刻主题也很值得深思。",
+          "logic_explanation_zh": "对理由一进行深化，从剧情层面上升到主题层面，使推荐理由更具体、更有说服力。",
           "maps_to_node_ids": [
             "N1"
           ],
@@ -461,61 +422,44 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "unexpected way",
-            "keeps you guessing"
+            "friendship and courage",
+            "well worth pondering"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "引出第二条推荐理由",
+          "function_label_zh": "理由二：表演出色",
           "function_type": "claim",
-          "english": "Second, the theme is deeply moving and speaks to anyone who has ever faced a difficult choice.",
-          "meaning_zh": "其次，主题深刻动人，能打动任何曾经面临艰难选择的人。",
-          "logic_explanation_zh": "用Second引出推荐理由二，对应N2中“情感共鸣/主题深刻”的理由，使推荐更有层次。",
+          "english": "In addition, the actors' impressive performance makes every character vivid and believable.",
+          "meaning_zh": "此外，演员出色的表演让每个角色都生动可信。",
+          "logic_explanation_zh": "用递进连接词引出第二个推荐理由（表演），与理由一形成并列补充，增强推荐的整体说服力。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "addition",
-          "source_type": "ai_generated",
+          "source_type": "library_matched",
           "source_refs": [],
           "replaceable_parts": [
-            "the theme",
-            "deeply moving"
+            "impressive performance",
+            "vivid and believable"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "补充理由二的效果",
-          "function_type": "explanation",
-          "english": "After watching it, you will find yourself reflecting on your own life for days.",
-          "meaning_zh": "看完之后，你会发现自己一连几天都在反思自己的生活。",
-          "logic_explanation_zh": "具体说明S03主题动人的效果，即引发情感共鸣与思考，落实N2的“情感共鸣”细节。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "result",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "reflecting on your own life"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "收束推荐理由",
+          "function_label_zh": "理由二收束：制作精良",
           "function_type": "conclusion",
-          "english": "For these reasons, I am confident that this movie is well worth your time.",
-          "meaning_zh": "基于这些理由，我相信这部电影非常值得你花时间一看。",
-          "logic_explanation_zh": "用For these reasons总结N1和N2两条理由，收束本段并强化推荐态度，完成核心交际任务。",
+          "english": "The film is also so well made that you will find it a real visual treat.",
+          "meaning_zh": "这部电影制作也十分精良，你会觉得它是一场真正的视觉盛宴。",
+          "logic_explanation_zh": "补充制作水准并收束本段理由，用真诚热情的语气强化推荐，为结尾的期待表达作铺垫。",
           "maps_to_node_ids": [
-            "N1",
             "N2"
           ],
           "relation_to_previous": "conclusion",
-          "source_type": "library_adapted",
+          "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "well worth your time"
+            "well made",
+            "a real visual treat"
           ]
         }
       ]
@@ -525,46 +469,64 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "表达希望对方观看并期待反馈",
+          "function_label_zh": "表达期待与邀请反馈",
           "function_type": "claim",
-          "english": "I hope you will watch it and let me know what you think.",
-          "meaning_zh": "我希望你会看这部电影，并告诉我你的想法。",
-          "logic_explanation_zh": "本句作为书信结尾的友好收尾，直接表达希望朋友观看电影并期待反馈，完成逻辑节点N1的要求。",
+          "english": "I do hope you will give it a try and let me know what you think after watching it.",
+          "meaning_zh": "我真心希望你能看一看，看完之后告诉我你的想法。",
+          "logic_explanation_zh": "承接前文推荐与理由，用友好的语气表达希望对方观看并交流感受，呼应开头推荐，完成朋友间互动的交际目的。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "none",
+          "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
           "source_refs": [
-            "I hope you will enjoy it.",
-            "Let me know what you think."
+            "library:letter_closing_hope"
           ],
           "replaceable_parts": [
-            "watch it",
+            "give it a try",
             "let me know what you think"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "署名",
+          "function_label_zh": "礼貌结束语",
           "function_type": "conclusion",
-          "english": "Yours, Li Ming",
-          "meaning_zh": "你的，李明",
-          "logic_explanation_zh": "本句使用指定署名“Li Ming”结束书信，不写地址，完成逻辑节点N2的格式要求。",
+          "english": "Best wishes to you, and I'm looking forward to your reply.",
+          "meaning_zh": "向你致以最美好的祝愿，期待你的回信。",
+          "logic_explanation_zh": "以恰当的结束语收束全文，保持友好亲切的语气，符合书信结尾的礼貌规范。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [
-            "Yours, Li Ming"
+            "library:letter_closing_best_wishes"
+          ],
+          "replaceable_parts": [
+            "Best wishes to you"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "规范署名",
+          "function_type": "conclusion",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "你真诚的，李明。",
+          "logic_explanation_zh": "按题目要求以“Li Ming”署名，不写地址、不署真实姓名，完成书信的规范收尾。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:letter_signature_li_ming"
           ],
           "replaceable_parts": []
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:43:42",
+  "generated_at": "2026-11-30 23:21:21",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

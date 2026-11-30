@@ -6,30 +6,30 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "图画部分呈现“健身圈”场景（人物在公园/公共空间健身），图表部分显示某市公园数量增长（数量随年份上升）。",
-    "core_message_zh": "公共健身设施（公园）可及性提升，推动健康生活方式与全民健身。",
-    "message_reason_zh": "图画展示健身行为，图表显示公园数量增长，二者共同指向公共健身空间供给增加与健身参与之间的关系。",
+    "visual_info_zh": "题目要求基于图画（含图表）写作：图画部分呈现“健身圈”场景（人物在公园/健身区域锻炼），图表部分显示某市公园数量增长；需简要描述图画与图表。",
+    "core_message_zh": "公共健身设施（公园）可及性提升，推动大众参与体育锻炼、倡导健康生活方式。",
+    "message_reason_zh": "图画中人物在公园健身圈锻炼，图表显示公园数量增长，二者共同指向公共体育设施供给增加与健身行为普及之间的正向关联。",
     "alternative_angles_zh": [
-      "城市公共空间规划应兼顾健康需求与生态/休闲功能。",
-      "健康生活理念普及带动公共设施需求增长。"
+      "城市公共空间规划应兼顾健康促进与生态宜居，体现以人民为中心的城市治理。",
+      "健康生活理念普及需要硬件设施与个人健康意识双向发力。"
     ],
     "requirements_zh": [
-      "简要描述图画与图表。",
-      "阐释隐含意义。",
-      "给出个人评论。"
+      "简要描述图画和图表内容。",
+      "阐释图画与图表所隐含的意义。",
+      "给出自己的评论。"
     ],
     "deviation_traps": [
       {
-        "direction": "仅讨论公园的生态环保价值或城市绿化。",
-        "reason": "偏离“健身设施可及性与健康生活”的核心关联，未扣住健身行为与设施供给。"
+        "direction": "仅泛泛谈论“健康的重要性”或“运动有益健康”，不结合公园数量增长与健身圈设施可及性。",
+        "reason": "偏离图画+图表共同指向的公共设施供给与健身行为关系，未回应图表数据信息。"
       },
       {
-        "direction": "泛谈全民健身口号而不结合图表数据趋势。",
-        "reason": "未完成“描述图表并阐释其与图画关联”的要求，论证缺乏数据支撑。"
+        "direction": "将公园数量增长解读为“城市化扩张”“房地产发展”或“环境保护”单一主题。",
+        "reason": "忽略图画中健身锻炼行为与“健身圈”主题词，未扣住公共健身设施与健康生活核心。"
       },
       {
-        "direction": "将公园数量增长解读为政府政绩或房地产配套。",
-        "reason": "脱离健康生活与公共健身可及性的主旨，立意偏移。"
+        "direction": "套用人物行为-道德品质逻辑，赞扬图中人物“坚持不懈”“自律”等个人品质。",
+        "reason": "图画+图表作文应围绕设施可及性与公共健康政策含义展开，而非个体道德品质说教。"
       }
     ],
     "confidence": "high",
@@ -39,208 +39,207 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "设施可及性降低健身门槛",
-        "core_idea_zh": "公园与公共健身设施就在身边，把“想健身”变成“能健身”，降低了时间、费用和距离门槛。",
-        "relevance_reason_zh": "直接解释“公园数量增长”为何能推动全民健身，紧扣设施可及性这一主旨核心。",
+        "title": "空间可及性降低运动门槛",
+        "core_idea_zh": "公园数量增加直接缩短了居民与健身场所的物理距离，使‘顺路锻炼’成为可能，从而降低参与体育锻炼的心理与时间成本。",
+        "relevance_reason_zh": "主旨强调公共设施可及性提升推动大众健身，本方向从空间距离机制解释‘可及性’如何转化为实际运动行为。",
         "logic_relation": "causal",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "分论点：空间可及性通过减少通勤时间与决策成本，将锻炼从‘专门安排’变为‘日常顺带’。",
+            "detail_zh": "当公园在步行10分钟范围内，居民无需专门预留交通时间，运动决策的心理门槛显著降低；行为经济学中的‘默认选项’效应表明，环境便利会提高行为发生频率。",
+            "keywords_en": [
+              "spatial accessibility",
+              "lower participation threshold",
+              "proximity to exercise facilities"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "机制解释：距离缩短带来时间成本下降，进而提高每周运动频次。",
+            "detail_zh": "假设原本需30分钟车程的健身房，改为5分钟步行可达的公园，单次运动的时间预算从2小时压缩至45分钟，居民更可能在工作日傍晚进行短时锻炼，形成规律。",
+            "keywords_en": [
+              "time cost reduction",
+              "exercise frequency",
+              "daily routine integration"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "例证与应用：图表中公园数量增长与健身圈扩大，正对应居民步行可达健身场所比例上升。",
+            "detail_zh": "可写入文章：某市公园从X个增至Y个，意味着更多社区被‘15分钟健身圈’覆盖，居民出门即可快走、拉伸或使用器械，锻炼不再依赖专门场馆。",
+            "keywords_en": [
+              "15-minute fitness circle",
+              "walkable exercise spaces",
+              "community parks"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：空间可及性是大众体育参与的物质基础，直接支撑‘设施提升推动健身’的主旨。",
+            "detail_zh": "没有就近设施，健康倡导易沦为口号；公园增多使锻炼行为有处发生，从而将公共投入转化为大众健康收益。",
+            "keywords_en": [
+              "material foundation",
+              "public investment in health",
+              "behavioral trigger"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免只描述公园数量增长而忽略‘可及性→行为’的因果机制；不宜过度展开城市规划细节。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "公共空间的社会示范与同伴效应",
+        "core_idea_zh": "公园作为开放公共空间，使健身行为可见、可模仿，通过社会示范与同伴压力带动更多人参与锻炼。",
+        "relevance_reason_zh": "主旨不仅关注设施数量，更关注‘大众参与’；本方向从社会影响机制解释设施如何催化群体健身氛围。",
+        "logic_relation": "parallel",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "过去健身受限于健身房费用和路程",
-            "detail_zh": "对比过去：办卡贵、通勤远，普通人难以坚持",
+            "content_zh": "分论点：公共健身空间创造‘可见的运动场景’，他人锻炼行为成为社会线索，激发观察者模仿。",
+            "detail_zh": "社会认知理论指出，观察他人行为及结果会促进自身行为；公园中晨跑、广场舞、器械锻炼公开可见，形成‘大家都在动’的规范信号。",
             "keywords_en": [
-              "gym membership",
-              "distance",
-              "cost"
+              "social modeling",
+              "visible exercise behavior",
+              "descriptive norms"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "如今公园和健身器材步行可达",
-            "detail_zh": "出门即练，碎片时间也能利用",
+            "content_zh": "机制解释：同伴效应降低个体对‘独自运动尴尬’的顾虑，并形成固定时段的群体活动。",
+            "detail_zh": "当居民看到邻居每天傍晚在公园快走，会倾向于加入；固定群体活动（如广场舞队、健走团）提供社交归属，使运动从个人自律变为群体习惯。",
             "keywords_en": [
-              "walking distance",
-              "public facilities",
-              "daily routine"
+              "peer effect",
+              "social support",
+              "group exercise routine"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "门槛降低使运动从少数人的选择变为大众习惯",
-            "detail_zh": "可及性转化为参与率，呼应“健身圈”",
+            "content_zh": "例证与应用：公园数量增长使这类社会示范在更多社区复制，扩大健身参与的网络效应。",
+            "detail_zh": "可写入文章：每新增一个公园，就多一个公共‘运动舞台’，晨练者、散步者与儿童活动相互强化，形成社区健康文化。",
             "keywords_en": [
-              "accessibility",
-              "participation",
-              "mass fitness"
-            ]
-          }
-        ],
-        "risk_note_zh": "需点明“可及性”而非只写“公园变多”，否则易偏题为环保或城市建设。"
-      },
-      {
-        "direction_id": "D2",
-        "title": "公共空间重塑城市健康文化",
-        "core_idea_zh": "公园不只是运动场地，更是培育健康生活氛围的公共空间，让健身成为社会风尚。",
-        "relevance_reason_zh": "从社会文化层面解释设施如何推动健康生活方式，与主旨的“健康生活”维度相扣。",
-        "logic_relation": "parallel",
-        "paragraph_function": "analyze",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "公园中跑步、太极、广场舞等多元活动并存",
-            "detail_zh": "不同年龄群体在同一空间运动，形成可见的示范",
-            "keywords_en": [
-              "jogging",
-              "tai chi",
-              "square dancing"
+              "community health culture",
+              "public exercise stage",
+              "network effect"
             ]
           },
           {
-            "node_id": "N2",
-            "content_zh": "可见的他人运动产生带动效应",
-            "detail_zh": "看到邻居锻炼，自己也更愿意加入",
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：设施可及性不仅提供场地，更通过社会氛围将‘被动可用’转化为‘主动参与’。",
+            "detail_zh": "这解释了为何同样数量的设施，开放公共空间比封闭场馆更能带动大众健身——可见性与社交性放大了设施的健康效益。",
             "keywords_en": [
-              "role models",
-              "social influence",
-              "peer effect"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "健身由个人行为上升为城市文化",
-            "detail_zh": "健康生活方式被社会认同和延续",
-            "keywords_en": [
-              "fitness culture",
-              "healthy lifestyle",
-              "community"
+              "active participation",
+              "social amplification",
+              "health benefits of public spaces"
             ]
           }
         ],
-        "risk_note_zh": "避免写成“公园风景优美”，重点在人的活动与氛围，而非景观描写。"
+        "risk_note_zh": "避免将社会示范写成‘从众心理’的负面批判；应保持对公共健身氛围的积极解读，紧扣设施可及性。"
       },
       {
         "direction_id": "D3",
-        "title": "从设施建设到健康自觉的递进",
-        "core_idea_zh": "设施完善只是起点，真正目标是让公众把运动内化为自觉习惯，实现从“有地方练”到“愿意练”的跃升。",
-        "relevance_reason_zh": "在肯定设施可及性的基础上推进一层，回应主旨中“推动健康生活方式”的深层要求。",
+        "title": "健康生活方式的长期习惯养成",
+        "core_idea_zh": "公园可及性使锻炼融入日常节奏，通过重复性场景触发，将偶发运动转化为长期健康习惯。",
+        "relevance_reason_zh": "主旨倡导健康生活方式，本方向从习惯形成机制解释设施如何产生持久行为改变，而非一次性使用。",
         "logic_relation": "progressive",
-        "paragraph_function": "suggestion",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "硬件到位解决了“去哪儿练”",
-            "detail_zh": "公园数量增长提供物质基础",
-            "keywords_en": [
-              "hardware",
-              "facilities",
-              "infrastructure"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "但习惯养成仍需引导与坚持",
-            "detail_zh": "设施闲置或使用不均的问题提示意识不足",
-            "keywords_en": [
-              "awareness",
-              "habit formation",
-              "self-discipline"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "设施与意识结合才能实现全民健身",
-            "detail_zh": "建议社区活动、科学指导配合设施使用",
-            "keywords_en": [
-              "guidance",
-              "community programs",
-              "lifelong exercise"
-            ]
-          }
-        ],
-        "risk_note_zh": "不能否定设施作用，须以“递进”而非“转折批评”的口吻展开。"
-      },
-      {
-        "direction_id": "D4",
-        "title": "健康公平：让每个群体都进得了健身圈",
-        "core_idea_zh": "公共设施可及性提升的意义在于缩小健康资源差距，使老人、儿童、低收入者都能平等享有运动机会。",
-        "relevance_reason_zh": "从公平视角深化“可及性”内涵，紧扣主旨但切入层面不同。",
-        "logic_relation": "contrast",
         "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "商业健身房对部分群体仍属高消费",
-            "detail_zh": "老人、学生、低收入家庭被排除在外",
+            "content_zh": "分论点：就近设施提供稳定的‘行为触发点’，使锻炼与固定时间、路线绑定，促进习惯自动化。",
+            "detail_zh": "习惯形成依赖重复与稳定情境；每天经过公园入口、看到锻炼人群，构成环境线索，促使居民在相似时间重复运动。",
             "keywords_en": [
-              "commercial gyms",
-              "affordability",
-              "excluded groups"
+              "habit formation",
+              "behavioral trigger",
+              "context-dependent repetition"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "免费开放的公园设施填补这一空白",
-            "detail_zh": "无门票、无会员限制，人人可用",
+            "content_zh": "机制解释：低门槛的短时运动更易坚持，累积后形成健康收益与自我认同。",
+            "detail_zh": "每次20-30分钟的公园快走或拉伸，心理负担小，成功体验多；随着体能改善，居民自我认同从‘不运动的人’转为‘规律锻炼者’，进一步巩固习惯。",
             "keywords_en": [
-              "free access",
-              "open to all",
-              "public welfare"
+              "low-threshold exercise",
+              "self-identity",
+              "cumulative health benefits"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "健康资源更均衡，全民健身才名副其实",
-            "detail_zh": "公平可及是“全民”二字的落点",
+            "content_zh": "例证与应用：公园数量增长使更多居民拥有稳定锻炼场景，长期看可降低慢性病风险。",
+            "detail_zh": "可写入文章：当‘15分钟健身圈’覆盖全城，居民不必依赖意志力，而是被环境‘推着’形成日常运动，公共健康成本随之下降。",
             "keywords_en": [
-              "health equity",
-              "equal opportunity",
-              "inclusive fitness"
+              "long-term adherence",
+              "chronic disease prevention",
+              "environmental nudging"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：健康生活方式不是一次倡导，而是设施可及性支撑下的习惯沉淀，体现公共投入的长期价值。",
+            "detail_zh": "这使文章从‘建公园’上升到‘培育健康习惯’，论证层次递进，回应主旨中‘倡导健康生活方式’的深层目标。",
+            "keywords_en": [
+              "sustained healthy lifestyle",
+              "long-term public value",
+              "preventive health"
             ]
           }
         ],
-        "risk_note_zh": "对比要适度，不宜过度渲染社会不平等，保持积极建设性基调。"
+        "risk_note_zh": "需避免写成个人毅力说教；重点应放在设施环境如何降低习惯养成难度，而非强调个人自律。"
       },
       {
-        "direction_id": "D5",
-        "title": "设施增长折射健康治理理念升级",
-        "core_idea_zh": "公园数量增长背后是城市治理从重经济指标转向重居民健康福祉，体现以人为中心的发展理念。",
-        "relevance_reason_zh": "把设施可及性放到治理理念层面解读，与主旨一致但视角更宏观。",
-        "logic_relation": "other",
+        "direction_id": "D4",
+        "title": "公平视角：健身资源普惠与健康差距缩小",
+        "core_idea_zh": "公园作为免费或低收费公共设施，使低收入群体也能获得锻炼机会，从而缩小不同收入阶层间的健康差距。",
+        "relevance_reason_zh": "主旨中‘公共健身设施’隐含普惠属性；本方向从社会公平维度补充论证设施可及性的深层意义。",
+        "logic_relation": "contrast",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "城市发展曾偏重经济与建设规模",
-            "detail_zh": "健康空间一度被忽视",
+            "content_zh": "分论点：商业健身房费用与会员制将低收入者排除在外，而公共公园提供零门槛替代。",
+            "detail_zh": "商业健身年卡动辄数千元，且多位于商业区；公园免费开放、分布广泛，使经济条件不再是运动参与的硬约束。",
             "keywords_en": [
-              "economic growth",
-              "urban expansion",
-              "neglected health space"
+              "affordability",
+              "free public facilities",
+              "economic barrier"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "公园与健身设施增多反映政策重心转移",
-            "detail_zh": "政府投资公共健康空间",
+            "content_zh": "机制解释：免费设施降低经济门槛，使健康行为不再由收入决定，从而缓解健康不平等。",
+            "detail_zh": "低收入群体往往面临更高慢性病风险且运动资源匮乏；就近免费公园使锻炼可及，减少‘因贫少动、因少动病多’的恶性循环。",
             "keywords_en": [
-              "public investment",
-              "policy shift",
-              "well-being"
+              "health inequality",
+              "equitable access",
+              "vulnerable groups"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "以健康为导向的治理提升居民生活质量",
-            "detail_zh": "设施可及性成为民生福祉的指标",
+            "content_zh": "例证与应用：图表中公园数量增长若覆盖老旧小区与郊区，则普惠效应更明显。",
+            "detail_zh": "可写入文章：新增公园若布局在人口密集、健身设施匮乏的社区，能直接服务最需要锻炼的人群，体现公共政策的公平导向。",
             "keywords_en": [
-              "people-centered",
-              "quality of life",
-              "public health governance"
+              "underserved communities",
+              "inclusive urban planning",
+              "targeted public investment"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：设施可及性不仅是数量问题，更是公平问题；普惠健身资源使‘大众健身’真正覆盖大众。",
+            "detail_zh": "这使论证从‘有多少公园’深化到‘谁受益’，突出公共健身设施的社會价值，增强文章立意。",
+            "keywords_en": [
+              "universal access",
+              "social value of public fitness",
+              "health equity"
             ]
           }
         ],
-        "risk_note_zh": "避免写成空泛的政府工作报告，须始终回扣“设施—健身—健康”这条主线。"
+        "risk_note_zh": "避免过度批判商业健身房或激化阶层对立；应聚焦公共设施的普惠补充作用，保持建设性语气。"
       }
     ]
   },
@@ -250,142 +249,183 @@
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
         "paragraph_function": "描述图画与图表信息，引出文章主旨",
-        "core_idea_zh": "简要描述图画中人们利用公园健身设施的场景，并概述图表显示的公园数量增长趋势，点明公共健身设施可及性提升的主题。",
+        "core_idea_zh": "简要描述图画中市民在公园健身的场景以及图表显示的公园数量增长趋势，点明公共健身设施可及性提升推动大众参与体育锻炼的主旨。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "描述图画内容：人们在公园使用健身设施锻炼",
-            "detail_zh": "指出画面中不同年龄的人（如老人、年轻人）在公园的健身器材上活动，体现公共健身设施的普及和便利。",
+            "content_zh": "描述图画核心场景",
+            "detail_zh": "图画中，不同年龄段的市民在公园里使用健身器材锻炼，有人跑步，有人拉伸，氛围积极活跃，体现“健身圈”概念。",
             "keywords_en": [
-              "park",
-              "fitness equipment",
-              "people exercising",
-              "public facilities"
+              "citizens of all ages",
+              "public fitness equipment",
+              "park workout",
+              "vibrant atmosphere"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "描述图表数据：某市公园数量逐年增长",
-            "detail_zh": "简要提及图表中公园数量从某一年到另一年的增长趋势，强调可及性提升。",
+            "content_zh": "描述图表数据特征",
+            "detail_zh": "图表显示某市公园数量从2018年的50个增长到2023年的120个，呈显著上升趋势，说明公共健身空间不断扩展。",
             "keywords_en": [
-              "chart",
               "number of parks",
-              "increase",
-              "city"
+              "steady increase",
+              "from 50 to 120",
+              "public fitness space"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "点明主旨：公共健身设施可及性提升推动健康生活方式",
-            "detail_zh": "将图画与图表联系，指出这一现象反映了全民健身和健康生活理念的普及。",
+            "content_zh": "点明图画与图表的共同主旨",
+            "detail_zh": "图画中的健身场景与图表中的公园增长相互印证，共同揭示公共健身设施可及性提升促进了大众体育锻炼和健康生活方式。",
             "keywords_en": [
-              "accessibility",
-              "healthy lifestyle",
-              "national fitness",
-              "public health"
+              "accessibility to fitness facilities",
+              "promote physical exercise",
+              "healthy lifestyle"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "描述图画和图表时要简洁，避免过多细节，为后文分析留出空间。",
-          "注意衔接图画与图表，自然引出主旨。",
-          "使用一般现在时描述图画，现在完成时或一般过去时描述图表趋势。"
+          "描述图画时使用现在进行时，描述图表时使用一般过去时或现在完成时。",
+          "避免逐字翻译，用概括性语言整合图画与图表信息。",
+          "主旨句应自然过渡到下文分析，避免突兀。"
         ],
         "required_coverage": [],
-        "relation_zh": "第一段是文章的开头，通过描述图画和图表引出主旨，为第二段的分析论证做铺垫。"
+        "relation_zh": "第一段为描述段，通过图画和图表信息引出主旨，为第二段的分析论证提供事实基础。"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "分析论证公共健身设施可及性提升的意义和原因",
-        "core_idea_zh": "阐释公共健身设施可及性提升对个人健康和社会发展的积极影响，并分析其背后的原因（如政府投入、健康意识增强等）。",
+        "paragraph_function": "分析论证公共健身设施可及性提升的意义与原因",
+        "core_idea_zh": "公共健身设施可及性提升不仅降低了锻炼门槛，促进健康生活方式，还体现了政府以人为本的公共服务理念，并推动全民健身战略落地。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "意义一：促进个人健康，降低医疗成本",
-            "detail_zh": "说明便利的健身设施鼓励人们锻炼，预防疾病，提高生活质量。",
+            "content_zh": "分论点一：可及性提升降低锻炼门槛",
+            "detail_zh": "公园和健身器材的普及使居民无需支付高昂的健身房费用，步行即可到达锻炼场所，从而鼓励更多人参与体育锻炼。",
             "keywords_en": [
-              "physical health",
-              "prevent diseases",
-              "reduce healthcare costs",
-              "well-being"
+              "lower the threshold",
+              "free access",
+              "walking distance",
+              "encourage participation"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "意义二：营造全民健身氛围，提升社会活力",
-            "detail_zh": "指出公共设施为社区居民提供交流场所，增强社会凝聚力。",
+            "content_zh": "观点解释：便利性促进习惯养成",
+            "detail_zh": "当健身设施近在咫尺且免费使用时，人们更容易将锻炼融入日常生活，如晨跑、饭后散步，从而形成长期健康习惯。",
             "keywords_en": [
-              "community",
-              "social interaction",
-              "fitness atmosphere",
-              "social vitality"
+              "convenience",
+              "integrate exercise into daily life",
+              "form long-term habits"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "原因分析：政府重视与公众健康意识增强",
-            "detail_zh": "分析政府增加公园和健身设施投入，以及公众对健康生活方式的追求。",
+            "content_zh": "原因或机制：政府公共服务理念的体现",
+            "detail_zh": "公园数量的增长源于政府将公共健康纳入城市规划，通过财政投入和空间规划，主动为市民创造健身条件，体现以人为本的治理思路。",
             "keywords_en": [
               "government investment",
-              "health awareness",
-              "public policy",
-              "lifestyle"
+              "urban planning",
+              "people-oriented governance",
+              "public health"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "例证或应用场景：全民健身战略的落地",
+            "detail_zh": "例如，许多城市推行“15分钟健身圈”，居民在步行15分钟内即可到达健身场所，这直接呼应了国家全民健身战略，推动健康中国建设。",
+            "keywords_en": [
+              "15-minute fitness circle",
+              "national fitness strategy",
+              "Healthy China initiative"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系",
+            "detail_zh": "上述分析表明，公共健身设施可及性的提升从个人便利、习惯养成到政府治理、战略落地，多层次地推动了大众参与体育锻炼和健康生活方式的普及。",
+            "keywords_en": [
+              "multi-level promotion",
+              "mass participation in sports",
+              "healthy lifestyle"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "分析要具体，避免空泛，可结合图画和图表中的信息。",
-          "使用连接词使论证逻辑清晰，如firstly, secondly, moreover等。",
-          "适当使用数据或现象支撑观点，但不要过度展开。"
+          "主体段需有清晰的逻辑层次，从个人到政府，从微观到宏观。",
+          "使用连接词如firstly, moreover, for example, therefore等增强连贯性。",
+          "避免与第一段描述重复，聚焦于分析和解释。"
         ],
         "required_coverage": [],
-        "relation_zh": "第二段承接第一段的主旨，深入分析现象背后的意义和原因，为第三段的总结和建议提供依据。"
+        "relation_zh": "第二段为分析论证段，承接第一段的主旨，从多个角度深入阐释公共健身设施可及性提升的意义与原因，为第三段的总结建议做铺垫。"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "总结观点并提出建议",
-        "core_idea_zh": "总结公共健身设施可及性提升的积极意义，并建议进一步优化设施布局和加强宣传，以促进全民健身。",
+        "paragraph_function": "总结观点并提出建议，升华主题",
+        "core_idea_zh": "公共健身设施可及性提升是健康中国建设的重要举措，未来应持续优化设施布局与维护，并加强科学健身指导，让健身真正融入生活。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "总结：肯定公共健身设施可及性提升的积极趋势",
-            "detail_zh": "重申这一现象对健康生活和全民健身的推动作用。",
+            "content_zh": "总结观点",
+            "detail_zh": "重申公共健身设施可及性提升对促进大众锻炼和健康生活方式的积极作用，强调其作为民生工程的价值。",
             "keywords_en": [
-              "positive trend",
-              "promote",
-              "healthy lifestyle",
-              "national fitness"
+              "positive role",
+              "livelihood project",
+              "promote physical activity"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "建议：政府继续增加设施，公众积极参与",
-            "detail_zh": "提出政府应合理规划设施布局，公众应充分利用设施并养成锻炼习惯。",
+            "content_zh": "提出建议一：优化设施布局与维护",
+            "detail_zh": "政府应继续增加公园和健身器材的投入，尤其关注老旧小区和农村地区，同时建立定期维护机制，确保设施安全可用。",
             "keywords_en": [
-              "government",
               "optimize layout",
-              "public participation",
-              "exercise habits"
+              "regular maintenance",
+              "underserved areas",
+              "safety"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "提出建议二：加强科学健身指导",
+            "detail_zh": "社区可组织社会体育指导员提供免费指导，帮助居民科学锻炼，避免运动损伤，提升锻炼效果。",
+            "keywords_en": [
+              "scientific fitness guidance",
+              "social sports instructors",
+              "community programs"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "升华主题",
+            "detail_zh": "当健身设施触手可及且使用科学，体育锻炼便能真正融入日常生活，助力健康中国建设，实现全民健康。",
+            "keywords_en": [
+              "integrate into daily life",
+              "Healthy China",
+              "national health"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "总结要简洁有力，与第一段呼应。",
-          "建议要具体可行，避免泛泛而谈。",
-          "注意使用建议句型，如It is advisable that..., We should...等。"
+          "结尾段避免空喊口号，建议应具体可行。",
+          "升华部分与主旨呼应，但不要简单重复。",
+          "使用情态动词如should, can等表达建议。"
         ],
         "required_coverage": [],
-        "relation_zh": "第三段对全文进行总结，并基于前文分析提出建议，使文章结构完整。"
+        "relation_zh": "第三段为总结建议段，在第二段分析的基础上提出具体建议，并升华到健康中国战略，与第一段主旨形成闭环。"
       }
     ]
   },
@@ -395,73 +435,67 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "图画描述：引出画面主体",
+          "function_label_zh": "图画场景描述",
           "function_type": "claim",
-          "english": "As is vividly depicted in the picture, people of different ages are working out on the fitness equipment in a park.",
-          "meaning_zh": "正如图画中生动描绘的那样，不同年龄段的人们正在公园的健身器材上锻炼。",
-          "logic_explanation_zh": "开篇直接描述图画核心场景，为引出公共健身设施主题提供画面依据。",
+          "english": "As is vividly depicted in the picture, citizens of all ages are working out with public fitness equipment in a park, with some jogging along the paths and others stretching on the facilities.",
+          "meaning_zh": "正如图画中生动描绘的那样，各个年龄段的市民正在公园里使用公共健身器材锻炼，有人在步道上跑步，有人在器材上拉伸。",
+          "logic_explanation_zh": "开篇直接描述图画核心场景，用现在进行时呈现画面内容，为引出主旨提供事实起点。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_matched",
-          "source_refs": [
-            "考研英语一图画作文常用开头句"
-          ],
+          "source_type": "library_adapted",
+          "source_refs": [],
           "replaceable_parts": [
-            "people of different ages",
-            "working out on the fitness equipment",
-            "in a park"
+            "citizens of all ages",
+            "public fitness equipment",
+            "jogging along the paths",
+            "stretching on the facilities"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "图画细节：具体化不同人群",
-          "function_type": "example",
-          "english": "Specifically, while some elderly citizens are stretching on the machines, several young people are jogging along the nearby path.",
-          "meaning_zh": "具体来说，一些老年人在器材上拉伸，几位年轻人则沿着附近的小路慢跑。",
-          "logic_explanation_zh": "用具体人群细节支撑上一句的概括描述，体现设施使用的普遍性和便利性。",
+          "function_label_zh": "图画氛围补充",
+          "function_type": "claim",
+          "english": "The vibrant atmosphere in the picture suggests that an increasing number of people are embracing a healthier way of life.",
+          "meaning_zh": "图画中活跃的氛围表明越来越多的人正在拥抱更健康的生活方式。",
+          "logic_explanation_zh": "在描述具体动作之后补充整体氛围，并初步点出健康生活方式的倾向，为下文主旨做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "example",
+          "relation_to_previous": "addition",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "elderly citizens",
-            "young people",
-            "stretching on the machines",
-            "jogging along the nearby path"
+            "vibrant atmosphere",
+            "a healthier way of life"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "图表描述：引出数据趋势",
-          "function_type": "claim",
-          "english": "The accompanying chart shows that the number of parks in this city has increased steadily over the past few years.",
-          "meaning_zh": "附带的图表显示，该市公园数量在过去几年中稳步增长。",
-          "logic_explanation_zh": "从图画过渡到图表，用数据趋势说明公共健身设施可及性的提升。",
+          "function_label_zh": "图表数据描述",
+          "function_type": "evidence",
+          "english": "Meanwhile, the chart reveals that the number of parks in this city rose steadily from 50 in 2018 to 120 in 2023.",
+          "meaning_zh": "与此同时，图表显示该市公园数量从2018年的50个稳步增长到2023年的120个。",
+          "logic_explanation_zh": "由图画转向图表，用具体数据说明公共健身空间不断扩展，为图画场景提供数据支撑。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "addition",
           "source_type": "library_adapted",
-          "source_refs": [
-            "考研英语一图表作文常用句型"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
             "the number of parks",
-            "in this city",
-            "over the past few years"
+            "from 50 in 2018 to 120 in 2023"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "图表数据：具体化增长幅度",
-          "function_type": "explanation",
-          "english": "According to the figures, the number rose from 20 in 2018 to nearly 50 in 2023, almost doubling within five years.",
-          "meaning_zh": "根据数据，公园数量从2018年的20个增至2023年的近50个，五年间几乎翻了一番。",
-          "logic_explanation_zh": "用具体数字支撑上一句的趋势描述，增强图表信息的说服力。",
+          "function_label_zh": "图表趋势概括",
+          "function_type": "claim",
+          "english": "This marked upward trend indicates that public fitness space has been expanding at a remarkable pace.",
+          "meaning_zh": "这一显著的上升趋势表明公共健身空间一直在以惊人的速度扩展。",
+          "logic_explanation_zh": "对图表数据作概括性解读，提炼出“公共健身空间扩展”这一特征，衔接图画与主旨。",
           "maps_to_node_ids": [
             "N2"
           ],
@@ -469,29 +503,30 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "20 in 2018",
-            "nearly 50 in 2023",
-            "almost doubling within five years"
+            "marked upward trend",
+            "public fitness space",
+            "at a remarkable pace"
           ]
         },
         {
           "sentence_id": "S05",
-          "function_label_zh": "主旨点明：连接图画与图表",
+          "function_label_zh": "主旨句",
           "function_type": "conclusion",
-          "english": "Taken together, these facts reveal that the growing accessibility of public fitness facilities is encouraging more people to adopt a healthy lifestyle.",
-          "meaning_zh": "综合来看，这些事实表明，公共健身设施日益提升的可及性正鼓励更多人采取健康的生活方式。",
-          "logic_explanation_zh": "将图画场景与图表数据联系起来，自然引出全文主旨，为下文分析做铺垫。",
+          "english": "Taken together, the picture and the chart convey the message that improved accessibility to fitness facilities is encouraging the public to take part in physical exercise and pursue a healthy lifestyle.",
+          "meaning_zh": "综合来看，图画和图表共同传达的信息是：健身设施可及性的提升正在鼓励公众参与体育锻炼、追求健康生活方式。",
+          "logic_explanation_zh": "将图画场景与图表趋势整合，点明二者共同主旨，完成第一段“描述—引出主旨”的任务，并自然过渡到下文分析。",
           "maps_to_node_ids": [
+            "N1",
+            "N2",
             "N3"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
-          "source_refs": [
-            "考研英语一图画作文主旨句常用表达"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "the growing accessibility of public fitness facilities",
-            "adopt a healthy lifestyle"
+            "improved accessibility to fitness facilities",
+            "take part in physical exercise",
+            "pursue a healthy lifestyle"
           ]
         }
       ]
@@ -501,131 +536,146 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "引出第一层意义",
+          "function_label_zh": "分论点一：降低锻炼门槛",
           "function_type": "claim",
-          "english": "The improved accessibility of public fitness facilities brings tangible benefits to individuals' physical health.",
-          "meaning_zh": "公共健身设施可及性的提升为个人身体健康带来了实实在在的好处。",
-          "logic_explanation_zh": "承接第一段对现象的描述，开启本段对意义的分析，先落在个人健康这一最直接的层面。",
+          "english": "The improved accessibility of public fitness facilities has significantly lowered the threshold for residents to take up physical exercise.",
+          "meaning_zh": "公共健身设施可及性的提升显著降低了居民参与体育锻炼的门槛。",
+          "logic_explanation_zh": "作为本段第一个分论点，直接回应段落核心“可及性提升降低锻炼门槛”，为后续解释便利性如何促进习惯养成奠定基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "ai_generated",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "tangible benefits",
-            "individuals' physical health"
+            "lowered the threshold",
+            "take up physical exercise"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "具体阐释健康意义",
+          "function_label_zh": "具体阐释：免费与步行可达",
           "function_type": "explanation",
-          "english": "With parks and workout equipment within easy reach, residents are more willing to exercise regularly, which helps prevent diseases and reduce healthcare costs in the long run.",
-          "meaning_zh": "由于公园和健身器材近在咫尺，居民更愿意定期锻炼，这有助于预防疾病并从长远角度降低医疗成本。",
-          "logic_explanation_zh": "对上一句的抽象论断进行具体展开，说明便利设施如何转化为健康收益，落实N1中的预防疾病与降低医疗成本。",
+          "english": "Unlike expensive gym memberships, parks and outdoor fitness equipment offer free access within walking distance, which encourages more people to participate in sports.",
+          "meaning_zh": "与昂贵的健身房会员不同，公园和户外健身器材提供步行可达的免费使用机会，这鼓励更多人参与体育运动。",
+          "logic_explanation_zh": "对S01进行具体解释，用“免费”和“步行可达”两个细节说明门槛如何被降低，使分论点更具说服力。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "library_adapted",
+          "source_type": "library_matched",
           "source_refs": [],
           "replaceable_parts": [
-            "within easy reach",
-            "exercise regularly",
-            "prevent diseases",
-            "reduce healthcare costs"
+            "expensive gym memberships",
+            "free access within walking distance"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "引出第二层意义",
-          "function_type": "claim",
-          "english": "Beyond personal well-being, these facilities also foster a fitness atmosphere and strengthen community bonds.",
-          "meaning_zh": "除了个人福祉之外，这些设施还营造了健身氛围并增强了社区纽带。",
-          "logic_explanation_zh": "由个人层面转向社会层面，用Beyond...also...的递进结构引出N2，使论证层次清晰。",
+          "function_label_zh": "观点解释：便利性促进习惯养成",
+          "function_type": "explanation",
+          "english": "When fitness facilities are close at hand and free to use, people find it easier to integrate exercise into their daily routines, such as morning jogs or after-dinner walks.",
+          "meaning_zh": "当健身设施近在咫尺且免费使用时，人们更容易将锻炼融入日常生活，如晨跑或饭后散步。",
+          "logic_explanation_zh": "从“降低门槛”推进到“习惯养成”，解释便利性如何转化为长期行为，完成从N1到N2的逻辑过渡。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "result",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "fitness atmosphere",
-            "community bonds"
+            "close at hand",
+            "integrate exercise into their daily routines"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "阐释社会意义",
-          "function_type": "explanation",
-          "english": "As shared public spaces, they offer local residents a place to meet and interact, thereby enhancing social vitality and cohesion.",
-          "meaning_zh": "作为共享的公共空间，它们为当地居民提供了见面和交流的场所，从而增强了社会活力与凝聚力。",
-          "logic_explanation_zh": "具体说明公共设施如何促进社会交往，支撑上一句关于社区纽带的论断，落实N2中的social interaction与social vitality。",
+          "function_label_zh": "习惯养成的结果",
+          "function_type": "claim",
+          "english": "In this way, regular exercise gradually becomes a long-term habit rather than a one-time effort.",
+          "meaning_zh": "这样，规律锻炼逐渐成为长期习惯而非一时之举。",
+          "logic_explanation_zh": "总结N2的核心结果，强调便利性带来的行为转变，为下文转向政府层面的分析做铺垫。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "explanation",
+          "relation_to_previous": "conclusion",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "shared public spaces",
-            "meet and interact",
-            "social vitality and cohesion"
+            "a long-term habit",
+            "a one-time effort"
           ]
         },
         {
           "sentence_id": "S05",
-          "function_label_zh": "转入原因分析",
+          "function_label_zh": "原因分析：政府公共服务理念",
           "function_type": "cause",
-          "english": "This positive trend can be attributed to both government investment and growing public health awareness.",
-          "meaning_zh": "这一积极趋势可归因于政府投入和公众健康意识的增强。",
-          "logic_explanation_zh": "由意义分析转入原因分析，用be attributed to引出N3的两个原因，起到承上启下的作用。",
+          "english": "Behind this trend lies the government's people-oriented approach to public services, which treats public health as an essential part of urban planning.",
+          "meaning_zh": "这一趋势背后是政府以人为本的公共服务理念，将公共健康视为城市规划的重要组成部分。",
+          "logic_explanation_zh": "从个人层面转向政府层面，揭示设施增长背后的治理理念，回应N3的原因分析要求。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "cause",
-          "source_type": "library_matched",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "government investment",
-            "public health awareness"
+            "people-oriented approach",
+            "urban planning"
           ]
         },
         {
           "sentence_id": "S06",
-          "function_label_zh": "展开政府原因",
+          "function_label_zh": "机制说明：财政投入与空间规划",
           "function_type": "explanation",
-          "english": "On the one hand, increased spending on public parks and fitness equipment reflects the government's commitment to public health policy.",
-          "meaning_zh": "一方面，公园和健身器材投入的增加体现了政府对公共卫生政策的重视。",
-          "logic_explanation_zh": "具体展开N3中政府投入这一原因，用On the one hand与后一句形成并列，使原因分析有条理。",
+          "english": "Through financial investment and spatial planning, the government has taken the initiative to create fitness conditions for citizens.",
+          "meaning_zh": "通过财政投入和空间规划，政府主动为市民创造健身条件。",
+          "logic_explanation_zh": "具体说明政府如何落实以人为本的理念，用“财政投入”和“空间规划”两个关键词支撑N3。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "ai_generated",
+          "source_type": "library_matched",
           "source_refs": [],
           "replaceable_parts": [
-            "increased spending",
-            "public health policy"
+            "financial investment",
+            "spatial planning"
           ]
         },
         {
           "sentence_id": "S07",
-          "function_label_zh": "展开公众原因",
-          "function_type": "explanation",
-          "english": "On the other hand, citizens are increasingly pursuing a healthier lifestyle, which drives demand for accessible workout spaces.",
-          "meaning_zh": "另一方面，市民日益追求更健康的生活方式，这推动了对便利健身空间的需求。",
-          "logic_explanation_zh": "展开N3中健康意识增强这一原因，与上一句构成并列，完整覆盖原因分析的两个方面。",
+          "function_label_zh": "例证：15分钟健身圈",
+          "function_type": "example",
+          "english": "For example, many cities have promoted the \"15-minute fitness circle\", enabling residents to reach a fitness site within a 15-minute walk.",
+          "meaning_zh": "例如，许多城市推行“15分钟健身圈”，使居民步行15分钟内即可到达健身场所。",
+          "logic_explanation_zh": "用具体政策实例支撑前文关于政府规划的论述，使分析更具现实说服力，对应N4的例证要求。",
           "maps_to_node_ids": [
-            "N3"
+            "N4"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "example",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "15-minute fitness circle",
+            "within a 15-minute walk"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "例证意义：呼应国家战略",
+          "function_type": "explanation",
+          "english": "This practice directly echoes the national fitness strategy and contributes to the building of a Healthy China.",
+          "meaning_zh": "这一做法直接呼应全民健身战略，助力健康中国建设。",
+          "logic_explanation_zh": "点明例证与宏观战略的关联，将N4从具体案例提升到国家战略层面，增强论证高度。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "result",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "healthier lifestyle",
-            "accessible workout spaces"
+            "national fitness strategy",
+            "Healthy China"
           ]
         }
       ]
@@ -635,11 +685,11 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "总结积极趋势",
+          "function_label_zh": "总结观点",
           "function_type": "claim",
-          "english": "In conclusion, the improved accessibility of public fitness facilities is a positive trend that promotes a healthy lifestyle and national fitness.",
-          "meaning_zh": "总之，公共健身设施可及性的提升是一个积极趋势，它促进了健康生活方式和全民健身。",
-          "logic_explanation_zh": "本句对全文进行总结，重申公共健身设施可及性提升的积极意义，呼应首段并点明主旨。",
+          "english": "In conclusion, the improved accessibility of public fitness facilities plays a positive role in encouraging mass physical activity and fostering a healthy lifestyle, and it should be recognized as a livelihood project that benefits ordinary people.",
+          "meaning_zh": "总之，公共健身设施可及性的提升在鼓励大众体育锻炼和培养健康生活方式方面发挥着积极作用，应被视为一项惠及普通民众的民生工程。",
+          "logic_explanation_zh": "作为结尾段首句，先重申第二段分析的核心观点，并点明其民生工程价值，为下文提出建议做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
@@ -648,50 +698,71 @@
           "source_refs": [],
           "replaceable_parts": [
             "improved accessibility of public fitness facilities",
-            "positive trend",
-            "promotes a healthy lifestyle and national fitness"
+            "encouraging mass physical activity",
+            "fostering a healthy lifestyle"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "提出政府建议",
+          "function_label_zh": "建议一：优化设施布局与维护",
           "function_type": "recommendation",
-          "english": "To further this trend, it is advisable for the government to optimize the layout of fitness facilities and ensure their equitable distribution.",
-          "meaning_zh": "为了进一步推动这一趋势，建议政府优化健身设施的布局并确保其公平分配。",
-          "logic_explanation_zh": "基于前文分析，从政府角度提出具体建议，使文章结构完整并具有建设性。",
+          "english": "To build on this progress, the government should continue to invest in parks and fitness equipment, especially in older neighborhoods and rural areas, and set up regular maintenance mechanisms to ensure safety and usability.",
+          "meaning_zh": "为巩固这一进展，政府应继续投入公园和健身器材，尤其是老旧小区和农村地区，并建立定期维护机制以确保设施的安全与可用。",
+          "logic_explanation_zh": "在总结观点后提出第一条具体建议，从政府投入和设施维护角度回应节点N2，使建议具有可操作性。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "addition",
-          "source_type": "ai_generated",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "optimize the layout of fitness facilities",
-            "ensure their equitable distribution"
+            "older neighborhoods and rural areas",
+            "regular maintenance mechanisms",
+            "safety and usability"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "提出公众建议",
+          "function_label_zh": "建议二：加强科学健身指导",
           "function_type": "recommendation",
-          "english": "Meanwhile, the public should take full advantage of these facilities and develop regular exercise habits.",
-          "meaning_zh": "同时，公众应充分利用这些设施并养成规律锻炼的习惯。",
-          "logic_explanation_zh": "从公众角度提出建议，与政府建议形成互补，共同促进全民健身。",
+          "english": "Meanwhile, communities can organize social sports instructors to offer free guidance, helping residents exercise scientifically, avoid injuries, and improve their training results.",
+          "meaning_zh": "同时，社区可组织社会体育指导员提供免费指导，帮助居民科学锻炼、避免运动损伤并提升锻炼效果。",
+          "logic_explanation_zh": "在设施建议之后补充第二条建议，从社区指导角度回应节点N3，与前一条建议形成并列互补关系。",
           "maps_to_node_ids": [
-            "N2"
+            "N3"
           ],
           "relation_to_previous": "addition",
-          "source_type": "library_matched",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "take full advantage of these facilities",
-            "develop regular exercise habits"
+            "social sports instructors",
+            "free guidance",
+            "exercise scientifically"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "升华主题",
+          "function_type": "conclusion",
+          "english": "Only when fitness facilities are easily accessible and used in a scientific way can physical exercise truly integrate into daily life, contributing to the Healthy China initiative and the health of the whole nation.",
+          "meaning_zh": "只有当健身设施触手可及且以科学方式使用时，体育锻炼才能真正融入日常生活，助力健康中国战略和全民健康。",
+          "logic_explanation_zh": "结尾句将两条建议收束为条件关系，升华到健康中国和全民健康层面，回应节点N4并与首段主旨形成闭环。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "easily accessible",
+            "integrate into daily life",
+            "Healthy China initiative"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 19:08:12",
+  "generated_at": "2026-11-30 23:51:36",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

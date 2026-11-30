@@ -33,11 +33,11 @@
         "task_id": "T4",
         "source_text": "You should write about 100 words on the ANSWER SHEET.",
         "requirement_level": "required",
-        "content_goal_zh": "词数约100词，并写在答题卡上。"
+        "content_goal_zh": "词数约100词，写在答题卡上。"
       },
       {
         "task_id": "T5",
-        "source_text": "Do not use your own name. Use “Li Ming” instead.",
+        "source_text": "Do not use your own name. Use “Li Ming,! instead.",
         "requirement_level": "required",
         "content_goal_zh": "不得使用真实姓名，署名使用“Li Ming”。"
       },
@@ -45,203 +45,239 @@
         "task_id": "T6",
         "source_text": "inviting him/her to organize a team for the international innovation contest",
         "requirement_level": "recommended",
-        "content_goal_zh": "可简要说明邀请缘由或赛事意义，使邀请更完整得体。"
+        "content_goal_zh": "可简要说明邀请缘由或赛事意义，以增强邀请的说服力。"
       }
     ],
     "format_risks": [
-      "缺少邮件称呼（如Dear Professor ...）",
-      "缺少结束语和署名",
-      "署名未使用“Li Ming”或使用了真实姓名",
-      "未体现电子邮件的基本格式（如称呼、正文、落款）"
+      "缺少邮件称呼（如Dear Professor [Surname]），或称呼过于随意。",
+      "缺少结尾敬语与署名，或署名未使用“Li Ming”。",
+      "误用真实姓名或自拟姓名，违反“Do not use your own name”。",
+      "未体现电子邮件的基本格式（称呼、正文、结束语、署名）。"
     ],
     "omission_risks": [
-      "未明确邀请教授组织团队",
-      "未说明赛事为国际创新大赛",
-      "未说明赛事在你校举办",
-      "遗漏署名“Li Ming”"
+      "遗漏“邀请教授组织团队”这一核心请求。",
+      "遗漏赛事性质“国际创新大赛”。",
+      "遗漏赛事举办地点“在你校”。",
+      "未明确收件人身份为英国大学教授。"
     ]
   },
   "mode_a": {
     "organizations": [
       {
         "direction_id": "D1",
-        "title": "背景先行式：先赛事后邀请",
-        "purpose_zh": "先介绍赛事背景与意义，再发出组织团队的邀请，使教授理解邀请缘由。",
+        "title": "标准三段式：目的直陈+赛事说明+礼貌收尾",
+        "purpose_zh": "以清晰、正式、礼貌的邮件结构完成邀请，先说明写信目的，再介绍赛事并发出邀请，最后表达期待与感谢。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
+          "T4",
+          "T5",
           "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "称呼教授并自我介绍",
-            "detail_zh": "Dear Professor [Surname], 我是[大学]的学生Li Ming，冒昧写信。",
+            "content_zh": "称呼：Dear Professor [Surname],",
+            "detail_zh": "使用正式学术称呼，体现对收件人身份的尊重，满足T1对收件人为英国大学教授的要求。语气礼貌、正式。",
             "keywords_en": [
               "Dear Professor",
-              "Li Ming",
-              "write to"
+              "Surname"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "说明国际创新大赛将在我校举办",
-            "detail_zh": "提及赛事名称、时间、地点，强调国际性与创新主题。",
+            "content_zh": "首段目的：说明写信是为了邀请对方组织团队参加国际创新大赛。",
+            "detail_zh": "开门见山点明邀请意图，一句话交代赛事名称与举办地（我校），使教授迅速把握邮件核心。语气诚恳、简洁。",
             "keywords_en": [
-              "international innovation contest",
-              "held at",
-              "our university"
+              "invite",
+              "organize a team",
+              "international innovation contest"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "阐述邀请缘由与赛事意义",
-            "detail_zh": "说明教授在创新领域的专长，组织团队对赛事和学生的价值。",
+            "content_zh": "主体赛事说明：简要介绍大赛将在本校举办，并说明邀请缘由（如教授团队实力强、赛事意义）。",
+            "detail_zh": "补充赛事地点与背景，强调教授组织团队的价值，增强邀请说服力。语气尊重、积极，避免冗长议论。",
             "keywords_en": [
-              "expertise",
-              "significance",
-              "benefit"
+              "to be held at our university",
+              "international",
+              "innovation contest"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "明确邀请教授组织团队",
-            "detail_zh": "直接请求教授组织一支团队参赛，并表达期待回复。",
+            "content_zh": "主体邀请重申：明确请教授组织一支团队参赛，并表示可提供必要信息或协助。",
+            "detail_zh": "再次点明核心请求，用would like to invite等礼貌句式，体现诚意与配合意愿。语气热情、得体。",
             "keywords_en": [
-              "invite you to organize a team",
-              "look forward to"
+              "organize a team",
+              "participate",
+              "provide further information"
             ]
           },
           {
             "node_id": "N5",
-            "content_zh": "署名Li Ming",
-            "detail_zh": "结束语后署名Li Ming，不使用真实姓名。",
+            "content_zh": "尾段期待与礼貌收尾：表达期待回复，感谢对方考虑。",
+            "detail_zh": "以期待回复和感谢结束，保持礼貌收尾，符合邮件交际习惯。语气友好、正式。",
+            "keywords_en": [
+              "look forward to",
+              "reply",
+              "thank you"
+            ]
+          },
+          {
+            "node_id": "N6",
+            "content_zh": "署名：Yours sincerely, Li Ming",
+            "detail_zh": "使用题目指定署名Li Ming，不得使用真实姓名，满足T5要求。语气正式、规范。",
             "keywords_en": [
               "Yours sincerely",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "背景介绍不宜过长，避免挤占邀请核心内容；词数需控制在100词左右。"
+        "risk_note_zh": "需控制全文约100词，避免赛事说明过长导致词数超标；称呼需用Professor而非Mr/Ms，保持学术正式度。"
       },
       {
         "direction_id": "D2",
-        "title": "邀请直入式：先邀请后补充说明",
-        "purpose_zh": "开篇直接发出邀请，再补充赛事信息与缘由，突出交际效率。",
+        "title": "背景先行式：赛事价值铺垫+邀请请求+协助承诺",
+        "purpose_zh": "先简要说明国际创新大赛的背景与意义，再自然引出对教授组织团队的邀请，最后以提供协助和期待回复收尾，增强邀请的说服力与诚意。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
+          "T4",
+          "T5",
           "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "称呼教授并直接发出邀请",
-            "detail_zh": "Dear Professor [Surname], 我写信邀请您组织一支团队。",
+            "content_zh": "称呼：Dear Professor [Surname],",
+            "detail_zh": "正式学术称呼，体现对英国大学教授的尊重，满足T1。语气礼貌、正式。",
             "keywords_en": [
               "Dear Professor",
-              "I am writing to invite"
+              "Surname"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "明确邀请组织团队",
-            "detail_zh": "具体说明邀请教授组织团队参加比赛。",
-            "keywords_en": [
-              "organize a team",
-              "participate in"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "补充赛事信息：国际创新大赛在我校举办",
-            "detail_zh": "说明赛事名称、国际性质、举办地点与时间。",
+            "content_zh": "首段背景与目的：说明我校将举办国际创新大赛，写信邀请教授组织团队参赛。",
+            "detail_zh": "先交代赛事背景（国际创新大赛、在我校举办），再点明邀请目的，使邮件有铺垫而不突兀。语气诚恳、简洁。",
             "keywords_en": [
               "international innovation contest",
               "to be held at our university"
             ]
           },
           {
-            "node_id": "N4",
-            "content_zh": "简要说明邀请缘由",
-            "detail_zh": "提及教授的专业背景和赛事意义，增强说服力。",
+            "node_id": "N3",
+            "content_zh": "主体邀请：明确请教授组织一支团队参加大赛。",
+            "detail_zh": "直接提出核心请求，用I am writing to invite you to organize a team等句式，突出邀请对象与任务。语气尊重、热情。",
             "keywords_en": [
-              "given your expertise",
-              "meaningful"
+              "invite you to organize a team",
+              "participate in"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "邀请缘由：简要说明教授团队的实力或赛事意义，增强说服力。",
+            "detail_zh": "用一两句话说明为何邀请该教授（如团队科研创新实力强），使邀请更有针对性。语气赞赏、得体，不展开长篇议论。",
+            "keywords_en": [
+              "excellent team",
+              "innovation",
+              "valuable experience"
             ]
           },
           {
             "node_id": "N5",
-            "content_zh": "期待回复并署名Li Ming",
-            "detail_zh": "表达期待，署名Li Ming。",
+            "content_zh": "协助承诺与期待回复：表示可提供赛事信息或必要协助，期待回复。",
+            "detail_zh": "主动提出可提供进一步信息，体现诚意与配合，并以期待回复收尾。语气友好、正式。",
             "keywords_en": [
-              "look forward to your reply",
+              "provide further information",
+              "look forward to your reply"
+            ]
+          },
+          {
+            "node_id": "N6",
+            "content_zh": "署名：Yours sincerely, Li Ming",
+            "detail_zh": "使用指定署名Li Ming，不得使用真实姓名，满足T5。语气正式、规范。",
+            "keywords_en": [
+              "Yours sincerely",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "直接邀请后需确保赛事信息完整，避免遗漏举办地点或国际性质。"
+        "risk_note_zh": "背景铺垫不宜过长，否则易超出100词；邀请缘由只需一句带过，避免写成大作文式论证。"
       },
       {
         "direction_id": "D3",
-        "title": "问题-方案式：以赛事需求引出邀请",
-        "purpose_zh": "从赛事需要高水平团队切入，自然引出对教授组织团队的邀请。",
+        "title": "简洁高效式：一句目的+核心请求+礼貌收尾",
+        "purpose_zh": "以最简洁的邮件结构快速完成邀请：首句点明赛事与邀请目的，主体直接请求组织团队，尾句礼貌期待回复，确保词数可控且任务点齐全。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
+          "T4",
+          "T5",
           "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "称呼教授并说明写信目的",
-            "detail_zh": "Dear Professor [Surname], 我写信是想就一项赛事寻求您的支持。",
+            "content_zh": "称呼：Dear Professor [Surname],",
+            "detail_zh": "正式学术称呼，满足T1对收件人身份的要求。语气礼貌、正式。",
             "keywords_en": [
               "Dear Professor",
-              "seek your support"
+              "Surname"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "介绍国际创新大赛将在我校举办",
-            "detail_zh": "说明赛事背景、国际性和举办地点。",
+            "content_zh": "首句目的：说明我校将举办国际创新大赛，特此邀请教授组织团队参赛。",
+            "detail_zh": "一句话融合赛事背景（国际创新大赛、在我校举办）与邀请目的，高效覆盖T2和T3。语气诚恳、直接。",
             "keywords_en": [
               "international innovation contest",
-              "hosted by our university"
+              "to be held at our university",
+              "invite"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "指出赛事需要优秀团队，邀请教授组织",
-            "detail_zh": "说明高质量团队对赛事的重要性，邀请教授组织一支团队。",
+            "content_zh": "主体请求：明确请教授组织一支团队参加大赛。",
+            "detail_zh": "直接重申核心请求，用Would you please organize a team等礼貌请求句式，确保T2清晰无歧义。语气尊重、热情。",
             "keywords_en": [
               "organize a team",
-              "high-quality team"
+              "participate"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "说明教授组织团队的优势与意义",
-            "detail_zh": "结合教授专长，说明其组织团队将提升赛事水平。",
+            "content_zh": "简要缘由与协助：一句话说明邀请缘由或表示可提供信息。",
+            "detail_zh": "用一句话点明邀请缘由（如教授团队实力强）或主动提供赛事信息，增强诚意但不展开。语气友好、得体。",
             "keywords_en": [
-              "expertise",
-              "enhance the contest"
+              "excellent team",
+              "provide further information"
             ]
           },
           {
             "node_id": "N5",
-            "content_zh": "期待回复并署名Li Ming",
-            "detail_zh": "礼貌结束，署名Li Ming。",
+            "content_zh": "尾句期待回复：表达期待教授回复，感谢考虑。",
+            "detail_zh": "以期待回复和感谢收尾，保持邮件礼貌完整性。语气友好、正式。",
             "keywords_en": [
-              "await your reply",
+              "look forward to your reply",
+              "thank you"
+            ]
+          },
+          {
+            "node_id": "N6",
+            "content_zh": "署名：Yours sincerely, Li Ming",
+            "detail_zh": "使用指定署名Li Ming，不得使用真实姓名，满足T5。语气正式、规范。",
+            "keywords_en": [
+              "Yours sincerely",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "问题-方案逻辑需简洁，避免过度展开赛事困难而偏离邀请主旨。"
+        "risk_note_zh": "结构过于简洁时需确保T2和T3均明确出现，避免因合并句式导致赛事名称或举办地遗漏；词数可能偏少，可适当补充一句赛事意义。"
       }
     ]
   },
@@ -250,13 +286,13 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "称呼与自我介绍，点明邮件目的",
-        "core_idea_zh": "礼貌称呼英国大学教授，简要自我介绍并直接说明邀请其组织团队参加国际创新大赛的邮件目的。",
+        "paragraph_function": "称呼与自我介绍，点明写信目的",
+        "core_idea_zh": "礼貌称呼教授，简要自我介绍并直接发出邀请",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "使用恰当称呼（如Dear Professor [Surname]）",
-            "detail_zh": "邮件开头需有得体称呼，体现对收件人的尊重；因题目未给具体姓名，可用Dear Professor或Dear Professor Smith等通用形式。",
+            "content_zh": "使用恰当称呼，如Dear Professor [Surname]",
+            "detail_zh": "正式邮件开头，使用“Dear Professor + 姓氏”的称呼方式，语气礼貌庄重，体现对收件人的尊重。",
             "keywords_en": [
               "Dear Professor"
             ],
@@ -266,10 +302,10 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "简要自我介绍（如I am a student from...）",
-            "detail_zh": "用一句话说明自己的身份或所在学校，为后续邀请提供背景，避免冗长。",
+            "content_zh": "简要自我介绍，说明自己来自中国某大学",
+            "detail_zh": "用一句话介绍自己的身份（如“I am Li Ming, a student/coordinator from [University Name]”），语气谦逊简洁，为后续邀请做铺垫。",
             "keywords_en": [
-              "I am a student",
+              "I am Li Ming",
               "from"
             ],
             "task_refs": [
@@ -278,43 +314,40 @@
           },
           {
             "node_id": "N3",
-            "content_zh": "直接点明邀请目的：邀请教授组织团队参加国际创新大赛",
-            "detail_zh": "用I am writing to invite you to...句式明确邀请教授组织一支团队，参加将在本校举办的国际创新大赛。",
+            "content_zh": "直接点明写信目的：邀请教授组织团队参加国际创新大赛",
+            "detail_zh": "用“I am writing to invite you to...”等句式明确发出邀请，语气热情而正式，突出邀请意图。",
             "keywords_en": [
               "I am writing to invite you",
-              "organize a team",
-              "international innovation contest"
+              "organize a team"
             ],
             "task_refs": [
-              "T2",
-              "T3"
+              "T2"
             ]
           }
         ],
         "writing_notes": [
-          "称呼后可用逗号或冒号，首段不宜过长。",
-          "自我介绍可极简，重点落在邀请目的上。"
+          "称呼后使用逗号，首段不宜过长，控制在2-3句",
+          "避免使用过于随意的表达，保持正式邮件风格"
         ],
         "required_coverage": [
           "T1",
-          "T2",
-          "T3"
+          "T2"
         ],
-        "relation_zh": "作为邮件开头，完成称呼、身份交代和核心邀请意图的引出，为第二段补充赛事细节做铺垫。"
+        "relation_zh": "作为邮件开头，建立联系并引出邀请主题，为第二段提供赛事细节做铺垫"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "补充赛事信息与邀请缘由，强化邀请诚意",
-        "core_idea_zh": "简要说明国际创新大赛将在本校举办，并补充邀请教授组织团队的缘由或赛事意义，使邀请更完整得体。",
+        "paragraph_function": "说明赛事背景与邀请缘由，增强说服力",
+        "core_idea_zh": "介绍国际创新大赛的基本信息（名称、地点、意义），并说明为何邀请该教授组队",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "说明赛事为国际创新大赛且将在本校举办",
-            "detail_zh": "用同位语或定语从句进一步明确赛事性质与地点，如The contest, an international innovation event, will be held at our university.",
+            "content_zh": "说明赛事名称：国际创新大赛",
+            "detail_zh": "用“the international innovation contest”明确赛事名称，可补充“to be held at my university”说明举办地点，语气客观清晰。",
             "keywords_en": [
               "international innovation contest",
-              "to be held at our university"
+              "to be held at my university"
             ],
             "task_refs": [
               "T3"
@@ -322,12 +355,11 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "补充邀请缘由或赛事意义（建议补充）",
-            "detail_zh": "可简要说明教授组织团队的价值，如您的专业背景和团队经验将为赛事增色，使邀请更有说服力。",
+            "content_zh": "简要说明邀请缘由或赛事意义",
+            "detail_zh": "用一句话说明教授组队的重要性，如“Given your expertise in innovation, your team's participation would greatly enhance the event”，语气诚恳且带有赞赏，增强邀请说服力。",
             "keywords_en": [
-              "your expertise",
-              "organize a team",
-              "would be greatly appreciated"
+              "Given your expertise",
+              "would greatly enhance"
             ],
             "task_refs": [
               "T6"
@@ -335,28 +367,28 @@
           }
         ],
         "writing_notes": [
-          "本段为建议补充内容，不强制展开长篇议论。",
-          "控制在一至两句话内，保持邮件简洁。"
+          "赛事信息点到为止，不展开长篇议论",
+          "邀请缘由要具体且真诚，避免空泛恭维"
         ],
         "required_coverage": [
           "T3",
           "T6"
         ],
-        "relation_zh": "承接第一段的邀请意图，补充赛事关键信息并说明邀请缘由，使邀请内容更完整、语气更诚恳。"
+        "relation_zh": "承接第一段邀请意图，补充赛事细节和邀请理由，使邀请更具说服力"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "表达期待与感谢，规范署名",
-        "core_idea_zh": "表达对教授回复的期待和感谢，并以“Li Ming”署名，完成邮件交际任务。",
+        "paragraph_function": "表达期待与礼貌收尾，署名",
+        "core_idea_zh": "表达对教授回复的期待，提供联系方式，并以“Li Ming”署名",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "表达期待回复与感谢",
-            "detail_zh": "用I look forward to your reply. / Thank you for your consideration.等句式礼貌收尾。",
+            "content_zh": "表达期待回复，并说明可提供更多信息",
+            "detail_zh": "用“I look forward to your reply”或“Please let me know if you need further information”等句式，语气礼貌且开放，体现合作意愿。",
             "keywords_en": [
-              "look forward to your reply",
-              "Thank you"
+              "I look forward to your reply",
+              "further information"
             ],
             "task_refs": [
               "T2"
@@ -364,9 +396,10 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "使用“Li Ming”署名",
-            "detail_zh": "结尾署名必须为Li Ming，不得使用真实姓名。",
+            "content_zh": "礼貌结束语并署名“Li Ming”",
+            "detail_zh": "使用“Yours sincerely,”或“Best regards,”等正式结束语，下一行署名“Li Ming”，不得使用真实姓名。",
             "keywords_en": [
+              "Yours sincerely",
               "Li Ming"
             ],
             "task_refs": [
@@ -375,13 +408,14 @@
           }
         ],
         "writing_notes": [
-          "结尾礼貌用语与署名之间可空一行。",
-          "全文词数控制在约100词，本段宜简短。"
+          "结束语与署名分两行书写",
+          "全文词数控制在约100词，本段简洁收尾"
         ],
         "required_coverage": [
+          "T2",
           "T5"
         ],
-        "relation_zh": "作为邮件结尾，礼貌收束全文，落实署名要求，确保邮件格式完整。"
+        "relation_zh": "总结全文，礼貌收尾，落实署名要求，完成邮件交际任务"
       }
     ]
   },
@@ -395,14 +429,14 @@
           "function_type": "claim",
           "english": "Dear Professor Smith,",
           "meaning_zh": "尊敬的史密斯教授：",
-          "logic_explanation_zh": "邮件开头使用得体称呼，体现对收件人的尊重，符合正式书信规范。",
+          "logic_explanation_zh": "使用正式称呼开启邮件，体现对收件人的尊重，符合学术邮件礼仪。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_matched",
           "source_refs": [
-            "library_letter_salutation"
+            "library:email_salutation_formal"
           ],
           "replaceable_parts": [
             "Smith"
@@ -412,40 +446,41 @@
           "sentence_id": "S02",
           "function_label_zh": "自我介绍",
           "function_type": "claim",
-          "english": "I am a student from the School of Innovation and Entrepreneurship at our university.",
-          "meaning_zh": "我是本校创新创业学院的一名学生。",
-          "logic_explanation_zh": "简要说明自己的身份和所在学校，为后续邀请提供背景，避免冗长。",
+          "english": "I am Li Ming, a student from Peking University.",
+          "meaning_zh": "我是李明，北京大学的一名学生。",
+          "logic_explanation_zh": "简要介绍自己的身份和所属大学，为后续邀请提供背景信息，语气谦逊简洁。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
           "source_refs": [
-            "library_self_intro"
+            "library:self_introduction_student"
           ],
           "replaceable_parts": [
-            "School of Innovation and Entrepreneurship"
+            "Li Ming",
+            "Peking University"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "点明邀请目的",
+          "function_label_zh": "点明写信目的",
           "function_type": "claim",
           "english": "I am writing to invite you to organize a team for the international innovation contest to be held at our university.",
           "meaning_zh": "我写信是想邀请您组织一支团队参加将在我校举办的国际创新大赛。",
-          "logic_explanation_zh": "直接点明邮件核心目的，即邀请教授组织团队参加国际创新大赛，完成首段主要交际功能。",
+          "logic_explanation_zh": "直接点明写信目的，发出正式邀请，语气热情而庄重，为第二段提供赛事细节做铺垫。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "library_matched",
+          "source_type": "library_adapted",
           "source_refs": [
-            "library_invitation_purpose"
+            "library:invitation_purpose"
           ],
           "replaceable_parts": [
             "organize a team",
             "international innovation contest",
-            "at our university"
+            "our university"
           ]
         }
       ]
@@ -457,40 +492,37 @@
           "sentence_id": "S01",
           "function_label_zh": "赛事信息说明",
           "function_type": "claim",
-          "english": "To give you a clearer picture, the contest is an international innovation event to be held at our university this autumn.",
-          "meaning_zh": "为了让您有更清晰的了解，本次大赛是一项国际创新赛事，将于今年秋季在我校举办。",
-          "logic_explanation_zh": "承接第一段的邀请意图，用同位语和不定式结构明确赛事性质与举办地点，落实节点N1的赛事信息。",
+          "english": "The contest is an international innovation contest to be held at my university.",
+          "meaning_zh": "该赛事是一场将在我校举办的国际创新大赛。",
+          "logic_explanation_zh": "承接第一段提出的邀请意图，先客观交代赛事名称与举办地点，为后文邀请缘由提供事实基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [
-            "library:contest_intro"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "this autumn",
-            "an international innovation event"
+            "an international innovation contest",
+            "my university"
           ]
         },
         {
           "sentence_id": "S02",
           "function_label_zh": "邀请缘由说明",
           "function_type": "claim",
-          "english": "Given your expertise in this field and your experience in organizing teams, your participation would be greatly appreciated.",
-          "meaning_zh": "鉴于您在该领域的专业知识和组织团队的经验，您的参与将受到高度赞赏。",
-          "logic_explanation_zh": "在说明赛事信息后补充邀请教授组织团队的缘由，强调其专业背景与团队经验的价值，落实节点N2并强化邀请诚意。",
+          "english": "Given your expertise in innovation, your team's participation would greatly enhance the event.",
+          "meaning_zh": "鉴于您在创新领域的专业造诣，您团队的参与将极大提升本次活动的水平。",
+          "logic_explanation_zh": "在交代赛事信息后，用“Given your expertise”点明邀请该教授组队的具体理由，语气诚恳且带有赞赏，增强邀请的说服力。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "cause",
           "source_type": "library_matched",
-          "source_refs": [
-            "library:expertise_appreciated"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "in this field",
-            "organizing teams"
+            "your expertise in innovation",
+            "your team's participation",
+            "greatly enhance the event"
           ]
         }
       ]
@@ -500,63 +532,62 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "表达期待回复",
+          "function_label_zh": "表达期待回复并提供进一步信息",
           "function_type": "claim",
-          "english": "I look forward to your reply at your earliest convenience.",
-          "meaning_zh": "期待您尽早回复。",
-          "logic_explanation_zh": "作为邮件结尾的礼貌收束，表达对教授回复的期待，符合邀请信的交际惯例。",
+          "english": "I look forward to your reply and would be happy to provide any further information you may need.",
+          "meaning_zh": "期待您的回复，并很乐意提供您可能需要的任何进一步信息。",
+          "logic_explanation_zh": "本句落实N1，既表达对教授回复的期待，又主动提出可提供更多信息，体现合作诚意与开放态度，为邀请函礼貌收尾。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_matched",
+          "source_type": "library_adapted",
           "source_refs": [
-            "library_letter_closing_01"
+            "library:email_closing_expect_reply"
           ],
           "replaceable_parts": [
-            "at your earliest convenience"
+            "further information",
+            "happy to provide"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "表达感谢",
+          "function_label_zh": "正式结束语",
           "function_type": "claim",
-          "english": "Thank you for your time and consideration.",
-          "meaning_zh": "感谢您的时间和考虑。",
-          "logic_explanation_zh": "在期待回复之后补充感谢，体现礼貌与尊重，强化邀请的诚意。",
-          "maps_to_node_ids": [
-            "N1"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "library_matched",
-          "source_refs": [
-            "library_letter_closing_02"
-          ],
-          "replaceable_parts": [
-            "your time and consideration"
-          ]
-        },
-        {
-          "sentence_id": "S03",
-          "function_label_zh": "规范署名",
-          "function_type": "claim",
-          "english": "Yours sincerely, Li Ming",
-          "meaning_zh": "您真诚的，李明。",
-          "logic_explanation_zh": "使用正式邮件结尾敬语并按要求署名Li Ming，完成邮件格式与署名任务。",
+          "english": "Yours sincerely,",
+          "meaning_zh": "您诚挚的，",
+          "logic_explanation_zh": "本句落实N2，使用正式结束语，符合写给教授的邮件语域，为署名作铺垫。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [
-            "library_letter_signoff_01"
+            "library:formal_closing_yours_sincerely"
+          ],
+          "replaceable_parts": []
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "署名",
+          "function_type": "claim",
+          "english": "Li Ming",
+          "meaning_zh": "李明",
+          "logic_explanation_zh": "本句落实N2，按题目要求以“Li Ming”署名，不得使用真实姓名，完成邮件署名任务。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:signature_li_ming"
           ],
           "replaceable_parts": []
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 19:03:08",
+  "generated_at": "2026-11-30 23:45:43",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

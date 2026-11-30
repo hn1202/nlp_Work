@@ -6,30 +6,30 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Chart",
     "type_zh": "图表作文",
-    "visual_info_zh": "表格呈现2014、2017、2020、2023四个年份全国居民平均每百户年末主要耐用消费品拥有量：空调由75.2台增至145.9台，洗衣机由83.7台增至98.2台，电冰箱由85.5台增至103.4台，三者均呈持续上升趋势，其中空调增幅最大。",
-    "core_message_zh": "居民耐用消费品拥有量持续攀升，折射出生活水平提高与消费升级。",
-    "message_reason_zh": "三类家电每百户拥有量在近十年间同步增长，空调增幅尤为突出，说明居民购买力增强且消费结构向提升生活品质倾斜。",
+    "visual_info_zh": "表格呈现全国居民平均每百户年末主要耐用消费品拥有量：空调由2014年75.2台升至2023年145.9台，洗衣机由83.7台升至98.2台，电冰箱由85.5台升至103.4台；三类家电均逐年上升，其中空调增幅最大并突破每百户100台。",
+    "core_message_zh": "居民耐用消费品拥有量持续攀升，反映生活水平与消费能力提升，也体现消费结构升级。",
+    "message_reason_zh": "三类家电拥有量在2014—2023年间同步上升，空调增幅尤为突出，说明家庭购买力增强且改善型需求扩大；洗衣机、电冰箱接近饱和后仍稳中有升，佐证基本生活条件持续改善。",
     "alternative_angles_zh": [
-      "消费升级推动家电普及，反映内需潜力释放与经济发展成果惠及民生。",
-      "耐用消费品从基本普及走向品质升级，体现居民对美好生活的追求。"
+      "从产业供给与基础设施角度，说明制造业发展、家电下乡与电商物流普及使耐用消费品更易获得。",
+      "从绿色消费角度，提示拥有量高企后应关注家电更新换代、能耗与回收问题。"
     ],
     "requirements_zh": [
-      "简要描述表格数据（趋势与关键数值）。",
-      "阐释数据背后的隐含意义（如生活水平、消费升级、经济发展）。",
-      "给出个人评论或看法。"
+      "简要描述表格数据及趋势。",
+      "阐释数据背后的隐含意义。",
+      "给出自己的评论。"
     ],
     "deviation_traps": [
       {
-        "direction": "将表格数据误读为某类家电质量或品牌变化，讨论产品质量问题。",
-        "reason": "表格仅统计拥有量，未涉及质量、品牌或性能信息，偏离数据本意。"
+        "direction": "把表格当作人物行为或道德品质材料，空谈勤俭节约、艰苦奋斗。",
+        "reason": "图表作文应围绕数据趋势与差异推导，套用图画作文的人物—品质逻辑会脱离数据。"
       },
       {
-        "direction": "套用图画作文道德品质逻辑，赞扬勤俭节约或批评攀比消费。",
-        "reason": "数据呈普遍增长趋势，未体现节约或攀比等道德行为，逻辑错位。"
+        "direction": "只罗列三个品类数字，不概括共同上升趋势与空调突出增幅。",
+        "reason": "描述数据不等于完成阐释，缺少趋势提炼会导致隐含意义缺失。"
       },
       {
-        "direction": "仅描述数据升降而不阐释隐含意义或给出评论。",
-        "reason": "题目明确要求interpret implied meaning和give comments，遗漏任务要点。"
+        "direction": "将主旨偏到“空调使用与健康”或“家电品牌竞争”等细节话题。",
+        "reason": "题目要求解读居民消费与生活水平，细节话题无法覆盖三类家电的共同趋势。"
       }
     ],
     "confidence": "high",
@@ -40,207 +40,207 @@
       {
         "direction_id": "D1",
         "title": "收入增长驱动消费升级",
-        "core_idea_zh": "居民收入稳步增长是耐用消费品普及的根本动力，收入提高使家庭有能力从'有没有'转向'好不好'。",
-        "relevance_reason_zh": "紧扣主旨中'生活水平提高'的经济基础，解释表格数据上升的根源。",
-        "logic_relation": "causal",
-        "paragraph_function": "explain",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "经济增长带动就业与工资水平提升",
-            "detail_zh": "可点出城乡居民可支配收入连年增加，购买力增强",
-            "keywords_en": [
-              "rising income",
-              "disposable income",
-              "purchasing power"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "收入增加使家庭预算从必需品转向耐用消费品",
-            "detail_zh": "空调等从奢侈品变为普通家庭标配",
-            "keywords_en": [
-              "affordability",
-              "daily necessities",
-              "household budget"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "消费能力提升直接体现为每百户拥有量上升",
-            "detail_zh": "回扣表格中空调从75.2到145.9的翻倍增长",
-            "keywords_en": [
-              "ownership rate",
-              "steady growth",
-              "living standards"
-            ]
-          }
-        ],
-        "risk_note_zh": "避免写成单纯经济数据罗列，需始终回扣'生活水平'主旨，不宜过度展开宏观GDP论述。"
-      },
-      {
-        "direction_id": "D2",
-        "title": "技术进步与产业供给降本",
-        "core_idea_zh": "制造业升级与技术进步降低了家电成本、提升了供给质量，使耐用消费品得以大规模进入寻常家庭。",
-        "relevance_reason_zh": "从供给侧解释表格中拥有量持续攀升的可能性，补充主旨中'消费升级'的物质条件。",
+        "core_idea_zh": "居民收入持续增长是耐用消费品普及的根本动力，收入提升直接转化为购买力，推动消费结构从基本需求向品质享受升级。",
+        "relevance_reason_zh": "表格显示空调拥有量从75.2台增至145.9台，洗衣机、冰箱也稳步上升，这背后是收入增长带来的消费能力提升，直接呼应主旨中“生活水平与消费能力提升”。",
         "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "家电制造技术成熟与规模化生产压低成本",
-            "detail_zh": "流水线、供应链完善使价格更亲民",
+            "content_zh": "收入增长是消费扩张的基础",
+            "detail_zh": "改革开放以来，中国居民人均可支配收入持续增长，为耐用消费品的普及提供了物质基础。收入增加使家庭有更多可支配资金用于改善生活条件，从而直接拉动空调、洗衣机等耐用品的需求。",
             "keywords_en": [
-              "technological progress",
-              "mass production",
-              "lower costs"
+              "disposable income growth",
+              "purchasing power",
+              "consumption expansion"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "电商与物流网络扩大产品可及性",
-            "detail_zh": "线上线下渠道下沉到中小城市和农村",
+            "content_zh": "收入提升改变消费结构",
+            "detail_zh": "随着收入水平提高，居民消费从满足基本生存需求转向追求生活品质，耐用消费品从奢侈品变为必需品。例如，空调拥有量翻倍，反映居民对舒适生活的追求，而洗衣机、冰箱的普及则体现对便利和健康的重视。",
             "keywords_en": [
-              "e-commerce",
-              "logistics network",
-              "accessibility"
+              "consumption upgrading",
+              "quality of life",
+              "necessity vs. luxury"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "供给充足与价格合理推动拥有量普及",
-            "detail_zh": "洗衣机、冰箱接近饱和仍稳步增长",
+            "content_zh": "收入增长与消费升级的良性循环",
+            "detail_zh": "耐用消费品的普及又反过来促进相关产业发展，创造就业和收入，形成良性循环。这种循环进一步推动消费结构升级，印证了表格中拥有量持续攀升的趋势。",
             "keywords_en": [
-              "market supply",
-              "popularization",
-              "penetration rate"
+              "virtuous cycle",
+              "industrial development",
+              "sustained growth"
             ]
           }
         ],
-        "risk_note_zh": "不要写成纯产业分析，需与居民生活改善挂钩，避免偏离'消费'主题。"
+        "risk_note_zh": "需避免将收入增长作为唯一原因，应简要提及其他因素（如政策、供给）以保持论证全面，防止偏题。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "技术进步与产业升级降低成本和价格",
+        "core_idea_zh": "技术进步和产业升级提高了生产效率，降低了耐用消费品的成本和价格，使其从奢侈品变为大众消费品，从而推动拥有量普及。",
+        "relevance_reason_zh": "表格中空调拥有量增长最快，洗衣机、冰箱趋于饱和，这反映了不同产品在技术成熟度和价格下降速度上的差异，体现了消费结构升级的供给端动力。",
+        "logic_relation": "causal",
+        "paragraph_function": "explain",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "技术进步提升生产效率",
+            "detail_zh": "中国制造业通过引进技术和自主创新，大幅提高了耐用消费品的生产效率，降低了单位成本。例如，空调生产技术的成熟和规模化生产使价格显著下降，从而加速普及。",
+            "keywords_en": [
+              "technological progress",
+              "production efficiency",
+              "cost reduction"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "价格下降刺激大众消费",
+            "detail_zh": "成本降低带来价格下降，使耐用消费品从少数家庭才能负担的奢侈品变为普通家庭买得起的必需品。洗衣机、冰箱价格亲民化，拥有量接近饱和，正是这一机制的结果。",
+            "keywords_en": [
+              "price affordability",
+              "mass consumption",
+              "market penetration"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "产业升级与消费升级相互促进",
+            "detail_zh": "产业升级不仅降低价格，还提升产品性能和质量，满足消费者更高层次的需求，进一步推动消费结构升级。例如，节能空调、智能冰箱等新产品的出现，刺激了更新换代需求。",
+            "keywords_en": [
+              "industrial upgrading",
+              "product innovation",
+              "replacement demand"
+            ]
+          }
+        ],
+        "risk_note_zh": "需注意不要过度强调技术细节，应聚焦于技术如何通过降低成本影响消费，避免偏离“生活水平提升”的主旨。"
       },
       {
         "direction_id": "D3",
-        "title": "从'量的普及'到'质的升级'",
-        "core_idea_zh": "耐用消费品拥有量的攀升不仅是数量增加，更反映消费结构从基础功能向品质、智能、绿色方向升级。",
-        "relevance_reason_zh": "深化主旨中'消费升级'内涵，区分'拥有量'与'消费质量'两个层面。",
+        "title": "城镇化进程与基础设施完善拓展消费空间",
+        "core_idea_zh": "城镇化进程加速和基础设施（如电力、供水）完善，为耐用消费品的普及创造了必要条件，拓展了消费空间，推动了拥有量上升。",
+        "relevance_reason_zh": "空调、洗衣机、冰箱的使用依赖稳定的电力和供水，城镇化使更多家庭具备使用条件，这解释了拥有量持续增长的现象，呼应主旨中“生活水平提升”的物质基础。",
+        "logic_relation": "parallel",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "城镇化扩大消费群体",
+            "detail_zh": "城镇化使大量农村人口迁入城市，城市家庭数量增加，而城市家庭对耐用消费品的需求更高。城镇化率提升直接扩大了耐用消费品的消费基数。",
+            "keywords_en": [
+              "urbanization",
+              "consumer base",
+              "urban households"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "基础设施完善提供使用条件",
+            "detail_zh": "耐用消费品如空调、洗衣机、冰箱需要电力和供水支持。基础设施的完善（如电网改造、自来水普及）使这些产品能够正常使用，从而刺激购买。例如，农村电网改造后，空调拥有量迅速增长。",
+            "keywords_en": [
+              "infrastructure improvement",
+              "electricity and water supply",
+              "usage conditions"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "城镇化与消费升级相互强化",
+            "detail_zh": "城镇化带来收入增长和生活方式改变，进一步推动消费结构升级，形成良性循环。城镇人口增加和基础设施完善共同作用，使耐用消费品拥有量持续攀升。",
+            "keywords_en": [
+              "urban lifestyle",
+              "consumption upgrading",
+              "mutual reinforcement"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免将城镇化作为唯一因素，应与其他因素结合，防止论证片面。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "消费观念转变与对美好生活的追求",
+        "core_idea_zh": "居民消费观念从节俭储蓄转向注重生活品质，对美好生活的追求驱动了耐用消费品的普及和更新换代，体现了消费结构升级。",
+        "relevance_reason_zh": "表格中空调拥有量增长最快，反映居民对舒适生活的追求；洗衣机、冰箱的高拥有量则体现对便利和健康的重视，这直接呼应主旨中“消费结构升级”。",
         "logic_relation": "progressive",
+        "paragraph_function": "explain",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "消费观念从节俭转向品质",
+            "detail_zh": "随着收入提高和社会保障完善，居民消费观念逐渐从节俭储蓄转向注重生活品质和即时享受。耐用消费品不再被视为奢侈，而是提升生活质量的必要投资。",
+            "keywords_en": [
+              "consumption attitudes",
+              "quality of life",
+              "shift from saving to spending"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "对美好生活的追求驱动消费",
+            "detail_zh": "居民对舒适、便利、健康生活的追求，直接转化为对空调、洗衣机、冰箱等耐用消费品的需求。例如，空调的普及反映了对舒适室内环境的需求，洗衣机则解放了家务劳动。",
+            "keywords_en": [
+              "pursuit of a better life",
+              "comfort and convenience",
+              "household appliances"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "消费观念转变促进消费结构升级",
+            "detail_zh": "消费观念转变不仅推动耐用消费品普及，还促进产品更新换代和高端化，推动消费结构从生存型向发展型、享受型升级。这与表格中拥有量持续上升的趋势一致。",
+            "keywords_en": [
+              "consumption structure upgrading",
+              "upgrade demand",
+              "higher-end products"
+            ]
+          }
+        ],
+        "risk_note_zh": "需注意避免过度强调主观观念而忽略经济基础，应结合收入等客观因素，保持论证平衡。"
+      },
+      {
+        "direction_id": "D5",
+        "title": "政策支持与社会保障体系完善释放消费潜力",
+        "core_idea_zh": "政府政策（如家电下乡、以旧换新）和社会保障体系完善降低了居民消费的后顾之忧，释放了消费潜力，推动了耐用消费品的普及。",
+        "relevance_reason_zh": "表格中耐用消费品拥有量的持续增长，尤其是空调的快速增长，与政策刺激密切相关，这体现了政策在提升生活水平中的作用，呼应主旨。",
+        "logic_relation": "causal",
         "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "基础家电普及率已高，增量转向更新换代",
-            "detail_zh": "冰箱洗衣机接近每户一台，需求转向节能智能款",
+            "content_zh": "政策刺激直接拉动消费",
+            "detail_zh": "政府出台的家电下乡、节能补贴、以旧换新等政策，直接降低了居民购买耐用消费品的成本，刺激了消费需求。例如，家电下乡政策使农村家庭以更低价格购买洗衣机、冰箱，加速了普及。",
             "keywords_en": [
-              "upgrading",
-              "replacement demand",
-              "smart appliances"
+              "government policies",
+              "subsidies",
+              "stimulate demand"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "消费者更关注品质、品牌与环保性能",
-            "detail_zh": "绿色节能、智能家居成为新卖点",
+            "content_zh": "社会保障完善减少预防性储蓄",
+            "detail_zh": "社会保障体系（如医疗、养老）的完善降低了居民对未来不确定性的担忧，减少了预防性储蓄，从而增加当期消费。居民更愿意将收入用于改善生活，购买耐用消费品。",
             "keywords_en": [
-              "quality of life",
-              "energy-saving",
-              "brand awareness"
+              "social security system",
+              "precautionary saving",
+              "consumption confidence"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "消费升级反过来推动产业向高端转型",
-            "detail_zh": "需求牵引供给，形成良性循环",
+            "content_zh": "政策与社会保障共同释放消费潜力",
+            "detail_zh": "政策支持和社会保障共同作用，释放了消费潜力，推动耐用消费品拥有量上升和消费结构升级。这解释了表格中拥有量持续增长的趋势，并体现了生活水平的提升。",
             "keywords_en": [
-              "consumption upgrading",
-              "high-end products",
-              "virtuous cycle"
+              "unleash consumption potential",
+              "policy support",
+              "living standards"
             ]
           }
         ],
-        "risk_note_zh": "需以表格数据为起点，不可脱离数据空谈'智能家居'，避免过度前瞻而忽略'拥有量上升'这一事实。"
-      },
-      {
-        "direction_id": "D4",
-        "title": "城乡与区域差距下的普及不均衡",
-        "core_idea_zh": "总体拥有量上升的同时，城乡和区域之间仍存在差距，耐用消费品普及程度反映发展不平衡问题。",
-        "relevance_reason_zh": "对主旨作辩证补充，避免只谈'持续攀升'而忽视结构性差异，体现批判性思维。",
-        "logic_relation": "contrast",
-        "paragraph_function": "analyze",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "全国平均值掩盖了城乡与地区差异",
-            "detail_zh": "一线城市空调拥有量可能远超农村地区",
-            "keywords_en": [
-              "average figure",
-              "urban-rural gap",
-              "regional disparity"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "农村和中西部家庭耐用品普及仍有提升空间",
-            "detail_zh": "基础设施与收入限制消费释放",
-            "keywords_en": [
-              "rural households",
-              "infrastructure",
-              "uneven development"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "缩小差距才能实现更均衡的消费升级",
-            "detail_zh": "政策与市场共同发力，释放下沉市场潜力",
-            "keywords_en": [
-              "balanced development",
-              "consumption potential",
-              "equal access"
-            ]
-          }
-        ],
-        "risk_note_zh": "不宜过度渲染负面，需以'总体上升'为前提，差距分析作为补充而非否定主旨。"
-      },
-      {
-        "direction_id": "D5",
-        "title": "消费观念转变与美好生活追求",
-        "core_idea_zh": "耐用消费品拥有量攀升背后是居民消费观念从节俭储蓄向注重生活品质、追求美好生活的转变。",
-        "relevance_reason_zh": "从观念层面解释主旨中'生活水平提高'的社会心理基础，使论证更有温度。",
-        "logic_relation": "parallel",
-        "paragraph_function": "explain",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "收入提升后居民更愿意为舒适与便利投资",
-            "detail_zh": "空调改善居住体验，冰箱保障食品储存",
-            "keywords_en": [
-              "consumption concept",
-              "comfort",
-              "convenience"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "年轻一代消费观念更注重体验与品质",
-            "detail_zh": "家电更新换代周期缩短",
-            "keywords_en": [
-              "pursuit of better life",
-              "lifestyle",
-              "experience"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "观念转变与拥有量上升相互印证",
-            "detail_zh": "数据是社会心态变化的直观反映",
-            "keywords_en": [
-              "attitude shift",
-              "well-being",
-              "material abundance"
-            ]
-          }
-        ],
-        "risk_note_zh": "避免空谈价值观，需与表格数据形成呼应，防止写成脱离数据的抒情式议论。"
+        "risk_note_zh": "需避免过度强调政策而忽略市场和个人因素，应简要提及其他因素，保持论证全面。"
       }
     ]
   },
@@ -249,142 +249,168 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "描述图表数据特征",
-        "core_idea_zh": "概括表格中三类耐用消费品拥有量在2014至2023年间持续上升的总体趋势，并突出空调增幅最大这一显著特征。",
+        "paragraph_function": "描述图表数据特征，点明总体趋势",
+        "core_idea_zh": "表格显示2014至2023年中国每百户耐用消费品拥有量全面上升，空调增幅尤为突出",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "点明表格主题与统计口径",
-            "detail_zh": "说明表格展示的是2014至2023年中国每百户家庭年末主要耐用消费品平均拥有量，涉及空调、洗衣机、电冰箱三类。",
+            "content_zh": "总体趋势：三类耐用消费品拥有量均持续增长",
+            "detail_zh": "从2014年到2023年，空调、洗衣机、电冰箱的每百户拥有量均呈上升态势，无一出现回落，表明居民耐用消费品普及程度稳步提高。",
             "keywords_en": [
               "average ownership",
+              "durable consumer goods",
               "per 100 households",
-              "major durable consumer goods",
-              "at year-end"
+              "steady upward trend"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "概括三类商品的整体上升趋势",
-            "detail_zh": "指出三类商品拥有量均呈稳步增长态势，洗衣机由83.7增至98.2，电冰箱由85.5增至103.4。",
-            "keywords_en": [
-              "steady upward trend",
-              "rise from...to...",
-              "washing machines",
-              "refrigerators"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "突出空调增长最为迅猛",
-            "detail_zh": "空调拥有量从75.2台跃升至145.9台，几乎翻倍，增幅远超其他两类，成为表格中最醒目的数据特征。",
+            "content_zh": "空调增长最快，洗衣机与电冰箱趋于饱和",
+            "detail_zh": "空调拥有量从75.2台跃升至145.9台，近乎翻倍；洗衣机从83.7台增至98.2台，电冰箱从85.5台增至103.4台，后两者增速平缓且接近每户一台的饱和水平。",
             "keywords_en": [
               "air conditioners",
-              "nearly double",
-              "most striking feature",
-              "surge"
+              "washing machines",
+              "refrigerators",
+              "near saturation",
+              "nearly doubled"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "开头用The table clearly illustrates或As is shown in the table引出，避免逐格罗列数字",
-          "只选取起点、终点和最具代表性的对比数据，不必逐年列举",
-          "描述数据时用一般现在时或现在完成时，如has risen from...to..."
+          "避免逐项罗列数据，应概括趋势并突出空调的显著增幅",
+          "使用“while”“in contrast”等连接词对比不同品类的增速差异",
+          "数据引用要精简，选取起点、终点和关键对比即可"
         ],
         "required_coverage": [],
-        "relation_zh": "为第二段解释趋势成因提供数据事实基础，是全文的引入段。"
+        "relation_zh": "为第二段分析原因提供数据基础，引出“生活水平提升与消费升级”的解读方向"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "解释趋势背后的原因与意义",
-        "core_idea_zh": "耐用消费品拥有量的持续攀升源于居民收入增长与消费升级，折射出生活水平的实质性提高。",
+        "paragraph_function": "解释数据背后的原因与机制，论证消费升级",
+        "core_idea_zh": "耐用消费品拥有量攀升源于收入增长、消费观念转变和产业供给优化，共同推动消费结构升级",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "收入增长是根本驱动力",
-            "detail_zh": "随着经济持续发展和居民可支配收入增加，家庭购买力增强，使耐用消费品从奢侈品变为日常必需品。",
+            "content_zh": "分论点：居民收入持续增长是根本动力",
+            "detail_zh": "随着经济快速发展，城乡居民可支配收入稳步提高，家庭购买力增强，使耐用消费品从奢侈品变为生活必需品，直接拉动拥有量上升。",
             "keywords_en": [
               "disposable income",
               "purchasing power",
-              "economic development",
+              "economic growth",
               "affordability"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "消费升级与生活品质追求",
-            "detail_zh": "人们不再满足于基本功能，更追求舒适与便利，空调的爆发式增长正说明改善型需求旺盛。",
+            "content_zh": "观点解释：消费观念从“有无”转向“品质”",
+            "detail_zh": "居民不再仅满足于基本功能，而是追求更舒适、便捷和智能的生活体验，空调等改善型家电需求因此快速释放，而洗衣机、电冰箱则进入更新换代阶段。",
             "keywords_en": [
               "consumption upgrading",
-              "pursuit of comfort",
-              "improved living standards",
-              "quality of life"
+              "quality of life",
+              "smart appliances",
+              "replacement demand"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "供给端与基础设施的支撑",
-            "detail_zh": "制造业发展使产品价格更亲民、品类更丰富，电力等基础设施普及也为空调等电器使用创造条件。",
+            "content_zh": "原因或机制：产业供给优化与政策支持降低消费门槛",
+            "detail_zh": "家电产业技术成熟、规模效应显现，产品价格更亲民；同时电商渠道下沉和促消费政策（如家电下乡、以旧换新）进一步释放了农村和低收入群体的消费潜力。",
             "keywords_en": [
-              "manufacturing capacity",
-              "affordable prices",
-              "infrastructure",
-              "electricity supply"
+              "industrial supply",
+              "e-commerce",
+              "trade-in programs",
+              "policy support",
+              "market penetration"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "例证或应用场景：空调普及率翻倍印证改善型消费扩张",
+            "detail_zh": "空调拥有量从75.2台增至145.9台，远超洗衣机与电冰箱的增速，说明居民在满足基本生活需求后，将更多支出投向提升舒适度的改善型消费品，是消费结构升级的典型例证。",
+            "keywords_en": [
+              "comfort-oriented goods",
+              "structural upgrading",
+              "consumption patterns"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：数据攀升折射生活水平与消费能力提升",
+            "detail_zh": "上述收入、观念和供给三方面因素共同作用，使耐用消费品拥有量持续攀升，这不仅是数字增长，更反映了居民生活质量的实质性改善和消费结构的优化升级。",
+            "keywords_en": [
+              "living standards",
+              "consumption capacity",
+              "reflect",
+              "substantial improvement"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "用This trend is chiefly driven by...等句式建立因果链，避免只罗列原因",
-          "将数据与主旨挂钩，明确点出生活水平提高与消费升级",
-          "控制篇幅，两到三个原因即可，不必面面俱到"
+          "主体段需有清晰的因果链条，避免只罗列原因而不解释“如何”起作用",
+          "用具体数据（如空调翻倍）作为例证支撑分论点，增强说服力",
+          "注意区分“基本需求饱和”与“改善需求扩张”两个层次，体现逻辑递进"
         ],
         "required_coverage": [],
-        "relation_zh": "承接第一段的数据事实，回答“为什么会出现这一趋势”，是全文的论证核心。"
+        "relation_zh": "承接第一段的数据描述，深入剖析原因，为第三段的总结与建议提供论证支撑"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "总结并给出评论或建议",
-        "core_idea_zh": "这一趋势总体值得肯定，但也应关注绿色消费与理性消费，以实现可持续的消费升级。",
+        "paragraph_function": "总结评论，提出建议并升华主题",
+        "core_idea_zh": "耐用消费品普及是民生改善的缩影，未来应推动绿色智能消费，促进可持续发展",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "重申趋势的积极意义",
-            "detail_zh": "耐用消费品的普及是民生改善的有力证明，预示着居民生活质量将继续提升。",
+            "content_zh": "总结：数据攀升印证生活水平提升与消费升级",
+            "detail_zh": "表格所呈现的持续增长趋势，直观反映了居民生活水平的稳步提高和消费结构的积极变化，是经济社会发展成果惠及民生的具体体现。",
             "keywords_en": [
-              "tangible evidence",
-              "better livelihood",
-              "improved well-being"
+              "mirror",
+              "livelihood improvement",
+              "economic development",
+              "tangible benefits"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "提出理性与绿色消费的提醒",
-            "detail_zh": "空调等高耗能产品激增带来能源与环境压力，倡导节能产品和理性消费，使升级更可持续。",
+            "content_zh": "建议：引导绿色消费与智能升级，避免资源浪费",
+            "detail_zh": "在拥有量趋于饱和的背景下，应鼓励以旧换新和绿色智能家电推广，既满足居民对高品质生活的追求，又减少资源消耗和环境负担，实现可持续消费。",
             "keywords_en": [
-              "energy-efficient",
-              "rational consumption",
-              "sustainable",
-              "environmental pressure"
+              "green consumption",
+              "intelligent upgrade",
+              "sustainable development",
+              "resource efficiency"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "升华：消费升级最终服务于人的全面发展",
+            "detail_zh": "耐用消费品的普及不仅是物质条件的改善，更意味着居民有更多时间和精力追求教育、健康和精神文化生活，体现了以人为中心的发展理念。",
+            "keywords_en": [
+              "people-centered development",
+              "well-being",
+              "all-round development",
+              "higher quality of life"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "结尾用In conclusion或To sum up收束，避免引入全新论点",
-          "评论要具体，落到绿色消费或理性消费上，不写空泛口号",
-          "全文控制在160-200词，本段宜简短有力"
+          "结尾避免空喊口号，应结合数据趋势提出具体方向（绿色、智能）",
+          "升华要自然，从物质消费延伸到生活质量与人的发展",
+          "控制篇幅，简洁有力，与第二段形成呼应而非重复"
         ],
         "required_coverage": [],
-        "relation_zh": "在前两段描述与论证的基础上收束全文，升华主旨并提出建设性评论。"
+        "relation_zh": "对前两段进行总结提升，从数据描述和原因分析过渡到价值判断与未来展望，完成全文闭环"
       }
     ]
   },
@@ -394,19 +420,17 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "引出表格主题",
+          "function_label_zh": "图表引出",
           "function_type": "claim",
-          "english": "The table clearly illustrates the average ownership of major durable consumer goods per 100 households at year-end in China from 2014 to 2023.",
-          "meaning_zh": "该表格清晰展示了2014至2023年中国每百户家庭年末主要耐用消费品的平均拥有量。",
-          "logic_explanation_zh": "开篇点明表格主题与统计口径，交代数据的时间跨度、统计单位和商品类别，为后续描述数据奠定基础。",
+          "english": "The table presents the average ownership of major durable consumer goods per 100 households in China at year-end from 2014 to 2023.",
+          "meaning_zh": "该表格展示了2014至2023年年末中国每百户家庭主要耐用消费品的平均拥有量。",
+          "logic_explanation_zh": "开篇点明图表主题与统计口径，为后续描述趋势提供信息框架。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
-          "source_refs": [
-            "图表作文开头模板"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
             "major durable consumer goods",
             "from 2014 to 2023"
@@ -414,84 +438,96 @@
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "概括整体上升趋势",
+          "function_label_zh": "总体趋势概括",
           "function_type": "claim",
-          "english": "Overall, the ownership of all three categories registered a steady upward trend over the decade.",
-          "meaning_zh": "总体而言，三类商品的拥有量在这十年间均呈现稳步上升态势。",
-          "logic_explanation_zh": "在点明主题后先给出总体趋势判断，避免逐格罗列数字，为下文具体数据支撑提供概括性结论。",
+          "english": "Overall, the ownership of all three categories rose steadily over the decade, with no decline in any single year.",
+          "meaning_zh": "总体而言，三类商品的拥有量在这十年间稳步上升，没有任何一年出现回落。",
+          "logic_explanation_zh": "概括N1的核心趋势，用“all three categories”和“no decline”突出全面性与持续性，避免逐项罗列。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "library_matched",
-          "source_refs": [
-            "趋势概括功能句"
-          ],
+          "source_type": "library_adapted",
+          "source_refs": [],
           "replaceable_parts": [
             "all three categories",
-            "a steady upward trend"
+            "over the decade"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "列举洗衣机与电冰箱数据",
+          "function_label_zh": "空调数据对比",
           "function_type": "evidence",
-          "english": "Specifically, the number of washing machines rose from 83.7 to 98.2, while that of refrigerators climbed from 85.5 to 103.4.",
-          "meaning_zh": "具体来说，洗衣机拥有量从83.7台增至98.2台，电冰箱则从85.5台攀升至103.4台。",
-          "logic_explanation_zh": "用起点和终点数据具体支撑上一句的总体趋势判断，选取代表性数据而非逐年列举，使描述简洁有力。",
+          "english": "Air conditioners recorded the most striking growth, climbing from 75.2 to 145.9 per 100 households, nearly doubling within the period.",
+          "meaning_zh": "空调的增长最为显著，每百户拥有量从75.2台攀升至145.9台，几乎翻了一番。",
+          "logic_explanation_zh": "用起点与终点数据支撑N2中“空调增长最快”的判断，并以“nearly doubling”强化增幅。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "example",
+          "relation_to_previous": "addition",
           "source_type": "library_adapted",
-          "source_refs": [
-            "数据描述功能句"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "washing machines",
-            "refrigerators",
-            "83.7",
-            "98.2"
-          ]
-        },
-        {
-          "sentence_id": "S04",
-          "function_label_zh": "突出空调增幅最大",
-          "function_type": "claim",
-          "english": "The most striking feature, however, lies in air conditioners, whose ownership nearly doubled from 75.2 to 145.9.",
-          "meaning_zh": "然而，最引人注目的特征在于空调，其拥有量从75.2台几乎翻倍至145.9台。",
-          "logic_explanation_zh": "用however转折引出表格中最醒目的数据特征，通过nearly doubled强调空调增幅远超其他两类，完成本段核心对比。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "contrast",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "突出特征功能句"
-          ],
-          "replaceable_parts": [
-            "air conditioners",
+            "Air conditioners",
             "75.2",
             "145.9"
           ]
         },
         {
-          "sentence_id": "S05",
-          "function_label_zh": "总结数据特征",
-          "function_type": "conclusion",
-          "english": "These figures jointly point to a sustained improvement in residents' living standards and a clear trend of consumption upgrading.",
-          "meaning_zh": "这些数据共同表明居民生活水平持续提高，消费升级趋势明显。",
-          "logic_explanation_zh": "收束本段数据描述，将三类商品的数据特征归结为生活水平提高与消费升级，为第二段解释成因提供过渡。",
+          "sentence_id": "S04",
+          "function_label_zh": "洗衣机与电冰箱对比",
+          "function_type": "evidence",
+          "english": "By contrast, washing machines and refrigerators grew at a much slower pace, rising from 83.7 to 98.2 and from 85.5 to 103.4 respectively.",
+          "meaning_zh": "相比之下，洗衣机和电冰箱的增速要平缓得多，分别从83.7台增至98.2台、从85.5台增至103.4台。",
+          "logic_explanation_zh": "以“By contrast”形成品类间增速对比，落实N2中后两者增长平缓的描述。",
           "maps_to_node_ids": [
-            "N2",
-            "N3"
+            "N2"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "washing machines and refrigerators",
+            "83.7",
+            "98.2",
+            "85.5"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "饱和状态归纳",
+          "function_type": "claim",
+          "english": "These figures suggest that the latter two have approached near saturation, standing close to one unit per household.",
+          "meaning_zh": "这些数据表明后两类商品已接近饱和水平，几乎达到每户一台。",
+          "logic_explanation_zh": "对洗衣机与电冰箱的数据作归纳，点明“near saturation”，完成N2的对比结论。",
+          "maps_to_node_ids": [
+            "N2"
           ],
           "relation_to_previous": "conclusion",
-          "source_type": "ai_generated",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "the latter two",
+            "near saturation"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "段落收束与过渡",
+          "function_type": "claim",
+          "english": "Taken together, the table reflects a steady improvement in household living standards and an ongoing upgrade in consumption structure.",
+          "meaning_zh": "综合来看，该表格反映出家庭生活水平的稳步提升以及消费结构的持续升级。",
+          "logic_explanation_zh": "收束第一段并点明数据背后的解读方向，为第二段分析原因作铺垫。",
+          "maps_to_node_ids": [
+            "N1",
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
             "living standards",
-            "consumption upgrading"
+            "consumption structure"
           ]
         }
       ]
@@ -501,161 +537,149 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "段首点题：引出趋势的根本原因",
+          "function_label_zh": "分论点提出",
           "function_type": "claim",
-          "english": "This upward trend is chiefly driven by sustained income growth and the ongoing upgrading of consumption.",
-          "meaning_zh": "这一上升趋势主要由持续的收入增长和不断的消费升级所驱动。",
-          "logic_explanation_zh": "作为第二段首句，直接回应第一段的数据事实，用因果句式点明本段要解释的核心原因，统领全段论证方向。",
+          "english": "The sustained rise in durable consumer goods ownership is fundamentally driven by the steady growth of residents' income.",
+          "meaning_zh": "耐用消费品拥有量的持续攀升，根本上源于居民收入的稳步增长。",
+          "logic_explanation_zh": "作为本段第一个分论点，直接点明收入增长是根本动力，为后续因果链条奠定基础。",
           "maps_to_node_ids": [
-            "N1",
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "cause",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "因果驱动句式库"
-          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "sustained income growth",
-            "the ongoing upgrading of consumption"
+            "The sustained rise in durable consumer goods ownership",
+            "the steady growth of residents' income"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "展开收入驱动机制",
+          "function_label_zh": "机制解释",
           "function_type": "explanation",
-          "english": "As the economy keeps expanding, households' disposable income has risen markedly, which greatly strengthens their purchasing power.",
-          "meaning_zh": "随着经济持续发展，家庭可支配收入显著提高，这大大增强了他们的购买力。",
-          "logic_explanation_zh": "承接首句的“收入增长”，具体说明经济扩张如何转化为家庭购买力，为下文“奢侈品变必需品”的结论铺垫。",
+          "english": "As the economy develops rapidly, the disposable income of both urban and rural households has risen steadily, which strengthens family purchasing power and turns durable goods from luxuries into daily necessities.",
+          "meaning_zh": "随着经济快速发展，城乡居民可支配收入稳步提高，家庭购买力增强，使耐用消费品从奢侈品变为生活必需品。",
+          "logic_explanation_zh": "具体解释收入增长如何发挥作用，说明购买力增强使耐用消费品普及，完成N1的因果论证。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "library_matched",
-          "source_refs": [
-            "收入增长解释句库"
-          ],
+          "source_type": "library_adapted",
+          "source_refs": [],
           "replaceable_parts": [
             "disposable income",
-            "purchasing power"
+            "purchasing power",
+            "from luxuries into daily necessities"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "收入增长的结果：消费门槛降低",
-          "function_type": "result",
-          "english": "Consequently, durable goods that were once regarded as luxuries have gradually become everyday necessities for ordinary families.",
-          "meaning_zh": "因此，曾经被视为奢侈品的耐用消费品逐渐成为普通家庭的日常必需品。",
-          "logic_explanation_zh": "用Consequently承接上句的购买力增强，说明收入增长带来的直接结果，完成N1节点的因果闭环。",
+          "function_label_zh": "观点解释",
+          "function_type": "claim",
+          "english": "Beyond affordability, residents' consumption attitudes have shifted from merely owning a product to pursuing a better quality of life.",
+          "meaning_zh": "除了购买力之外，居民的消费观念已从仅仅拥有产品转向追求更高的生活品质。",
+          "logic_explanation_zh": "从收入因素过渡到观念因素，提出第二个分论点，使论证层次递进。",
           "maps_to_node_ids": [
-            "N1"
+            "N2"
           ],
-          "relation_to_previous": "result",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "结果句式库"
-          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "durable goods",
-            "everyday necessities"
+            "consumption attitudes",
+            "from merely owning a product to pursuing a better quality of life"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "转向消费升级维度",
-          "function_type": "claim",
-          "english": "Beyond basic affordability, people are increasingly pursuing comfort and convenience in their daily lives.",
-          "meaning_zh": "除了基本的购买能力之外，人们在日常生活中越来越追求舒适与便利。",
-          "logic_explanation_zh": "用Beyond basic affordability实现从N1到N2的过渡，把论证重心由“买得起”转向“追求更好”，引出消费升级。",
+          "function_label_zh": "需求展开",
+          "function_type": "explanation",
+          "english": "People now seek more comfortable, convenient and smart living experiences, so demand for comfort-oriented appliances such as air conditioners has been released rapidly, while washing machines and refrigerators have entered a stage of replacement demand.",
+          "meaning_zh": "人们如今追求更舒适、便捷和智能的生活体验，因此空调等改善型家电的需求快速释放，而洗衣机和电冰箱则进入更新换代阶段。",
+          "logic_explanation_zh": "具体展开消费观念转变如何影响不同品类家电的需求，解释“品质追求”的实际表现。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [
-            "递进过渡句式库"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "comfort and convenience"
+            "comfort-oriented appliances",
+            "replacement demand"
           ]
         },
         {
           "sentence_id": "S05",
-          "function_label_zh": "以空调数据佐证改善型需求",
-          "function_type": "example",
-          "english": "The explosive growth of air conditioners, whose ownership more than doubled over the decade, is a telling case in point.",
-          "meaning_zh": "空调拥有量在十年间翻了一番多，其爆发式增长就是一个有力的例证。",
-          "logic_explanation_zh": "用表格中空调数据作为具体例证，支撑上句“追求舒适”的判断，使消费升级的论点有数据依托。",
+          "function_label_zh": "原因或机制",
+          "function_type": "cause",
+          "english": "On the supply side, the maturing of home appliance technology and economies of scale have made products more affordable, while e-commerce channels and trade-in programs have further unlocked consumption potential in rural and low-income groups.",
+          "meaning_zh": "在供给端，家电技术成熟和规模效应使产品价格更亲民，而电商渠道和以旧换新政策进一步释放了农村和低收入群体的消费潜力。",
+          "logic_explanation_zh": "从供给与政策角度补充第三个原因，说明产业优化和政策支持如何降低消费门槛。",
           "maps_to_node_ids": [
-            "N2"
+            "N3"
           ],
-          "relation_to_previous": "example",
+          "relation_to_previous": "addition",
           "source_type": "library_adapted",
-          "source_refs": [
-            "数据例证句式库"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "air conditioners",
-            "more than doubled"
+            "economies of scale",
+            "e-commerce channels",
+            "trade-in programs",
+            "unlocked consumption potential"
           ]
         },
         {
           "sentence_id": "S06",
-          "function_label_zh": "点明消费升级的实质",
-          "function_type": "conclusion",
-          "english": "This shift reflects a genuine improvement in living standards rather than mere numerical growth.",
-          "meaning_zh": "这一转变反映的是生活水平的实质性提高，而不仅仅是数字上的增长。",
-          "logic_explanation_zh": "对N2节点作小结，把消费升级与“生活水平提高”的主旨挂钩，避免停留在现象罗列。",
+          "function_label_zh": "例证引入",
+          "function_type": "example",
+          "english": "The doubling of air conditioner ownership from 75.2 to 145.9 units per 100 households is a telling example of this structural upgrading.",
+          "meaning_zh": "空调拥有量从每百户75.2台增至145.9台，翻了一倍，是这种结构升级的典型例证。",
+          "logic_explanation_zh": "用具体数据作为例证，支撑改善型消费扩张的论点，增强说服力。",
           "maps_to_node_ids": [
-            "N2"
+            "N4"
           ],
-          "relation_to_previous": "conclusion",
-          "source_type": "ai_generated",
+          "relation_to_previous": "example",
+          "source_type": "library_matched",
           "source_refs": [],
           "replaceable_parts": [
-            "a genuine improvement in living standards"
+            "air conditioner ownership",
+            "structural upgrading"
           ]
         },
         {
           "sentence_id": "S07",
-          "function_label_zh": "补充供给端支撑",
-          "function_type": "claim",
-          "english": "On the supply side, expanding manufacturing capacity has made these products more affordable and more diverse.",
-          "meaning_zh": "在供给端，不断扩大的制造能力使这些产品价格更亲民、品类更丰富。",
-          "logic_explanation_zh": "从需求转向供给，补充N3节点的第一个支撑因素，使原因分析更全面。",
+          "function_label_zh": "例证分析",
+          "function_type": "explanation",
+          "english": "Its growth rate far exceeds those of washing machines and refrigerators, indicating that once basic needs are met, households spend more on goods that enhance comfort, a typical sign of consumption pattern upgrading.",
+          "meaning_zh": "其增速远超洗衣机和电冰箱，说明一旦基本需求得到满足，家庭会将更多支出投向提升舒适度的商品，这是消费模式升级的典型标志。",
+          "logic_explanation_zh": "对比分析空调与洗衣机、电冰箱的增速差异，揭示基本需求饱和后改善需求扩张的逻辑。",
           "maps_to_node_ids": [
-            "N3"
+            "N4"
           ],
-          "relation_to_previous": "addition",
-          "source_type": "library_matched",
-          "source_refs": [
-            "供给端句式库"
-          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "manufacturing capacity",
-            "affordable",
-            "diverse"
+            "growth rate",
+            "consumption pattern upgrading"
           ]
         },
         {
           "sentence_id": "S08",
-          "function_label_zh": "补充基础设施支撑",
-          "function_type": "explanation",
-          "english": "Meanwhile, the widespread availability of electricity and other infrastructure has created the conditions for using household appliances.",
-          "meaning_zh": "与此同时，电力等基础设施的普及为家用电器的使用创造了条件。",
-          "logic_explanation_zh": "进一步说明N3节点中基础设施的作用，解释空调等电器为何能真正进入千家万户。",
+          "function_label_zh": "与中心论点联系",
+          "function_type": "conclusion",
+          "english": "Taken together, these factors have pushed durable goods ownership steadily upward, which reflects not merely numerical growth but a substantial improvement in living standards and an optimization of the consumption structure.",
+          "meaning_zh": "综合来看，这些因素共同推动耐用消费品拥有量持续上升，这不仅反映数字增长，更体现生活水平的实质性改善和消费结构的优化。",
+          "logic_explanation_zh": "总结收入、观念和供给三方面因素，回扣中心论点，完成本段论证闭环。",
           "maps_to_node_ids": [
-            "N3"
+            "N5"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
-          "source_refs": [
-            "基础设施句式库"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "electricity",
-            "infrastructure",
-            "household appliances"
+            "living standards",
+            "optimization of the consumption structure"
           ]
         }
       ]
@@ -665,87 +689,131 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "收束全文并重申趋势的积极意义",
+          "function_label_zh": "总结数据趋势并点明民生意义",
           "function_type": "claim",
-          "english": "In conclusion, the growing ownership of major durable consumer goods stands as tangible evidence of a better livelihood and points to further improvement in residents' well-being.",
-          "meaning_zh": "总之，主要耐用消费品拥有量的增长是民生改善的有力证明，也预示着居民福祉将进一步提升。",
-          "logic_explanation_zh": "用In conclusion收束全文，把前两段的描述与论证归结为对N1的重申，为结尾段的评论定下肯定基调。",
+          "english": "The steady rise in the ownership of major durable consumer goods mirrors the tangible improvement in people's living standards and the positive shift in their consumption structure.",
+          "meaning_zh": "主要耐用消费品拥有量的稳步上升，印证了居民生活水平的切实改善和消费结构的积极变化。",
+          "logic_explanation_zh": "本句承接前两段的数据描述与原因分析，用总结性判断将表格趋势上升为民生改善的结论，直接落实N1节点。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
           "source_refs": [
-            "library:conclusion-restate-trend"
+            "mirror",
+            "livelihood improvement",
+            "consumption structure"
           ],
           "replaceable_parts": [
             "major durable consumer goods",
-            "a better livelihood",
-            "residents' well-being"
+            "living standards",
+            "consumption structure"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "由肯定转向提醒的过渡",
-          "function_type": "claim",
-          "english": "Yet this encouraging trend should not blind us to the energy and environmental pressure brought by the surge in power-hungry appliances such as air conditioners.",
-          "meaning_zh": "然而，这一令人鼓舞的趋势不应让我们忽视空调等高耗能电器激增所带来的能源与环境压力。",
-          "logic_explanation_zh": "用Yet实现从N1到N2的转折，指出高耗能产品激增的代价，为提出绿色消费建议做铺垫。",
+          "function_label_zh": "阐释数据背后的发展成果惠及民生",
+          "function_type": "explanation",
+          "english": "This trend is not merely a matter of statistics; it is a concrete manifestation of how economic development delivers tangible benefits to ordinary households.",
+          "meaning_zh": "这一趋势不仅仅是统计数字，更是经济发展成果切实惠及普通家庭的具体体现。",
+          "logic_explanation_zh": "本句对S01的总结作进一步解释，说明数据攀升背后的实质是发展成果惠及民生，深化N1节点的论证。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "contrast",
+          "relation_to_previous": "explanation",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "power-hungry appliances such as air conditioners",
-            "energy and environmental pressure"
+            "economic development",
+            "ordinary households"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "提出绿色与理性消费的建议",
+          "function_label_zh": "提出绿色消费与智能升级的建议",
           "function_type": "recommendation",
-          "english": "It is therefore advisable for consumers to favor energy-efficient products and practice rational consumption, so that this upgrade can proceed in a sustainable manner.",
-          "meaning_zh": "因此，消费者宜优先选择节能产品并践行理性消费，从而使这一升级以可持续的方式推进。",
-          "logic_explanation_zh": "针对N2的压力提出具体建议，把评论落到节能产品与理性消费上，完成结尾段的核心主张。",
+          "english": "As ownership approaches saturation, it is advisable to encourage trade-in programs and the promotion of green, intelligent appliances.",
+          "meaning_zh": "在拥有量趋于饱和的背景下，宜鼓励以旧换新和绿色智能家电的推广。",
+          "logic_explanation_zh": "本句从总结转向建议，针对拥有量趋于饱和的现实提出具体方向，落实N2节点中绿色消费与智能升级的要求。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "result",
+          "relation_to_previous": "addition",
           "source_type": "library_adapted",
           "source_refs": [
-            "library:suggestion-it-is-advisable"
+            "green consumption",
+            "intelligent upgrade"
           ],
           "replaceable_parts": [
-            "energy-efficient products",
-            "rational consumption",
-            "in a sustainable manner"
+            "trade-in programs",
+            "green, intelligent appliances"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "升华主旨的收尾",
-          "function_type": "conclusion",
-          "english": "Only in this way can rising material comfort go hand in hand with a greener and more sustainable pattern of consumption.",
-          "meaning_zh": "唯有如此，物质生活水平的提升才能与更绿色、更可持续的消费模式齐头并进。",
-          "logic_explanation_zh": "以Only in this way倒装句收束全段，把N1的民生改善与N2的可持续要求统一起来，升华主旨而不引入新论点。",
+          "function_label_zh": "说明建议的双重目的",
+          "function_type": "explanation",
+          "english": "Such measures can satisfy residents' pursuit of a higher quality of life while reducing resource consumption and environmental burden.",
+          "meaning_zh": "这些措施既能满足居民对更高生活品质的追求，又能减少资源消耗和环境负担。",
+          "logic_explanation_zh": "本句解释S03建议的合理性，说明绿色智能升级兼顾生活品质与资源环境，支撑N2节点中可持续发展的内涵。",
           "maps_to_node_ids": [
-            "N1",
             "N2"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "explanation",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "rising material comfort",
-            "a greener and more sustainable pattern of consumption"
+            "higher quality of life",
+            "resource consumption",
+            "environmental burden"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "升华至人的全面发展",
+          "function_type": "claim",
+          "english": "Ultimately, the popularity of durable goods means more than material comfort: it gives people more time and energy to pursue education, health and a richer cultural life.",
+          "meaning_zh": "归根结底，耐用消费品的普及不止于物质舒适，更让人们有更多时间和精力追求教育、健康与更丰富的文化生活。",
+          "logic_explanation_zh": "本句从物质消费自然延伸到生活质量与人的发展，完成N3节点的升华，避免空喊口号。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "all-round development",
+            "higher quality of life"
+          ],
+          "replaceable_parts": [
+            "education, health and a richer cultural life"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "收束全文并点明以人为中心的发展理念",
+          "function_type": "conclusion",
+          "english": "In this sense, rising consumption is meaningful only when it serves people's well-being and all-round development, which is the essence of people-centered development.",
+          "meaning_zh": "从这个意义上说，消费增长只有服务于人民福祉和全面发展才有意义，而这正是以人为中心发展理念的精髓。",
+          "logic_explanation_zh": "本句收束全文，将消费升级最终落脚于人的福祉与全面发展，呼应N3节点并完成全文闭环。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "people-centered development",
+            "well-being",
+            "all-round development"
+          ],
+          "replaceable_parts": [
+            "well-being and all-round development",
+            "people-centered development"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 19:10:14",
+  "generated_at": "2026-11-30 23:53:48",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

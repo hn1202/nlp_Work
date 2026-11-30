@@ -6,12 +6,12 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "一名毕业生站在十字路口，面前分出多条道路，分别标有就业、创业、出国、考研等方向，人物处于犹豫或抉择状态。",
+    "visual_info_zh": "一名毕业生站在十字路口，面前分出多条道路，分别标有就业、创业、出国、考研等方向；人物处于分岔口中央，面临多选一的处境。",
     "core_message_zh": "毕业生面对多元人生路径时需要理性认识自我并做出适合自己的选择。",
-    "message_reason_zh": "十字路口与多条标牌道路直接呈现了'多选项并存'的处境，人物驻足姿态暗示选择前的权衡与困惑。",
+    "message_reason_zh": "十字路口与多条去向直观呈现了选择的多重性与决策压力；人物驻足分岔口说明关键在如何取舍而非无路可走。",
     "alternative_angles_zh": [
-      "多元选择本身是社会进步与个人发展空间扩大的体现，应积极面对而非焦虑。",
-      "选择没有绝对优劣，关键在于结合自身条件与长远目标，避免盲目跟风。"
+      "多元选择是时代机遇，青年应勇于尝试并承担选择后果。",
+      "面对选择焦虑，应摒弃盲目跟风，结合自身实际规划未来。"
     ],
     "requirements_zh": [
       "简要描述图画内容。",
@@ -20,16 +20,12 @@
     ],
     "deviation_traps": [
       {
-        "direction": "泛谈'人生处处是选择'而脱离毕业生与职业发展语境",
-        "reason": "图画核心是毕业生的具体分流路径，泛化会丢失就业、创业、出国、考研等关键信息。"
+        "direction": "泛谈就业难或考研热等单一社会现象",
+        "reason": "图画核心是多元路径前的选择处境，而非某一具体出路本身的利弊。"
       },
       {
-        "direction": "只批评考研热或就业难等单一社会现象",
-        "reason": "图画呈现的是多路径并列而非某一路径的利弊，单点批判会窄化寓意。"
-      },
-      {
-        "direction": "将主旨写成'坚持就能成功'等励志口号",
-        "reason": "画面强调选择与权衡，而非努力程度或成功信念，偏离了十字路口的决策主题。"
+        "direction": "把主旨写成坚持、奋斗等通用品质",
+        "reason": "画面没有体现努力过程或成败对比，套用品质类立意会脱离十字路口的选择语境。"
       }
     ],
     "confidence": "high",
@@ -39,208 +35,253 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "从“选项多”到“选择难”：多元路径下的决策焦虑",
-        "core_idea_zh": "选择越多，越需要清晰的自我认知来化解决策焦虑；盲目跟风只会让十字路口变成迷宫。",
-        "relevance_reason_zh": "直接回应图画中“多条路并列”的视觉信息，把主旨落在“理性认识自我”这一前提上。",
+        "title": "自我认知是理性选择的前提",
+        "core_idea_zh": "毕业生只有通过系统的自我评估（兴趣、能力、价值观）才能从多元路径中识别出与自身匹配的选项，避免盲目跟风。",
+        "relevance_reason_zh": "直接回应主旨中“理性认识自我”的要求，将抽象“认识自我”转化为可操作的评估维度，为“做出适合自己的选择”提供认知基础。",
         "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "路径多元化是社会发展与教育普及的结果，本身是进步。",
-            "detail_zh": "可点出就业、创业、出国、考研并存的现实背景，避免把多元本身当成问题。",
+            "content_zh": "分论点：清晰的自我认知是筛选选项的第一道过滤器。",
+            "detail_zh": "面对就业、创业、出国、考研等路径，每条路径对能力、性格、资源的要求不同；若缺乏对自身兴趣与优势的客观评估，毕业生容易被外部热度或他人选择裹挟，导致选择与自身特质错配。",
             "keywords_en": [
-              "diverse paths",
-              "social progress",
-              "more options"
+              "self-awareness",
+              "filter options",
+              "match personal traits"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "但选项增多会抬高决策成本，引发焦虑与拖延。",
-            "detail_zh": "说明信息过载和同辈压力如何让毕业生难以取舍。",
+            "content_zh": "机制：通过结构化自问（我擅长什么、我重视什么、我能否承受该路径的代价）将模糊的自我感觉转化为可比较的决策依据。",
+            "detail_zh": "例如，一个不善社交但擅长钻研的学生，若盲目选择创业，可能在团队管理与市场拓展中受挫；而若通过自我评估意识到自己更适合学术深耕，则会优先考虑考研。这种评估不是一次性贴标签，而是结合实习、项目经历不断修正的动态过程。",
             "keywords_en": [
-              "decision fatigue",
-              "anxiety",
-              "peer pressure"
+              "structured self-assessment",
+              "decision criteria",
+              "dynamic self-knowledge"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "化解之道在于先认识自我，再筛选路径。",
-            "detail_zh": "强调兴趣、能力与价值观是过滤选项的标尺。",
+            "content_zh": "例证：许多毕业生在求职季频繁更换目标，根源在于未完成自我认知，导致每次选择都从零开始。",
+            "detail_zh": "相反，那些在毕业前通过职业测评、与师长深度交流、尝试短期项目来验证自身偏好的学生，往往能更快锁定方向，并在后续投入中积累优势。",
             "keywords_en": [
-              "self-awareness",
-              "values",
-              "filter options"
+              "career assessment",
+              "trial projects",
+              "lock in a direction"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：自我认知使“理性选择”成为可能，而非凭感觉或随大流。",
+            "detail_zh": "只有先回答“我是谁”，才能回答“我该往哪走”，从而在多元路径中做出适合自己的选择。",
+            "keywords_en": [
+              "rational choice",
+              "suit oneself"
             ]
           }
         ],
-        "risk_note_zh": "若只写“选择多很好”而不落到决策焦虑与自我认知，会偏离主旨。"
+        "risk_note_zh": "需避免将自我认知写成静态标签，应强调其动态验证过程；若只谈认识自我而不联系选择，则偏离主旨。"
       },
       {
         "direction_id": "D2",
-        "title": "拒绝“标准答案”：从社会时钟到个人节奏",
-        "core_idea_zh": "人生没有统一的标准答案，毕业生应摆脱“别人都这样”的社会时钟，按自身条件设定节奏。",
-        "relevance_reason_zh": "从“适合自己”切入，针对图画中多条路被并置时容易产生的从众心理。",
-        "logic_relation": "contrast",
+        "title": "信息素养与外部探索降低选择盲目性",
+        "core_idea_zh": "毕业生通过主动收集和分析各路径的真实信息（行业趋势、深造回报、创业风险），能减少信息不对称带来的盲目选择。",
+        "relevance_reason_zh": "主旨强调“理性认识自我”之外，还需认识外部世界；信息素养是连接自我与路径的桥梁，使选择建立在事实而非想象之上。",
+        "logic_relation": "parallel",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "社会常把考研、出国等包装成“正确顺序”，形成隐性标准答案。",
-            "detail_zh": "可描述周围人对“应该选哪条路”的期待与评判。",
+            "content_zh": "分论点：多元选择伴随信息过载与信息失真，信息素养决定选择质量。",
+            "detail_zh": "就业市场、考研政策、留学签证、创业环境等信息庞杂且更新快，毕业生若仅凭网络碎片或他人经验做判断，容易高估或低估某条路径的收益与风险。",
             "keywords_en": [
-              "social clock",
-              "standard answer",
-              "expectations"
+              "information literacy",
+              "information asymmetry",
+              "informed decision"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "照搬他人路径忽视个体差异，容易造成错配与后悔。",
-            "detail_zh": "说明性格、经济条件、家庭责任不同，同一选择效果不同。",
+            "content_zh": "机制：通过多源验证（官方数据、行业报告、过来人访谈、短期实习）构建对各路径的立体认知，将“听说”转化为“了解”。",
+            "detail_zh": "例如，想创业的学生若只看到成功案例，可能低估失败率；通过查阅行业统计、参加创业沙龙、向失败者请教，能更真实地评估自身承受力。同样，考研者通过分析报录比和导师研究方向，可避免盲目跟风热门专业。",
             "keywords_en": [
-              "individual differences",
-              "mismatch",
-              "regret"
+              "multi-source verification",
+              "industry reports",
+              "first-hand experience"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "按个人节奏选择，才能把路径走成自己的路。",
-            "detail_zh": "强调适合自己的选择未必最热门，但更可持续。",
+            "content_zh": "例证：高校就业指导中心提供的职业信息课程与校友导师计划，能显著提升毕业生对路径的认知精度。",
+            "detail_zh": "参与过系统职业探索的学生，在面临选择时更少出现“先选再说、不行再换”的反复，因为他们已对路径的代价与回报有合理预期。",
             "keywords_en": [
-              "personal pace",
-              "sustainable choice",
-              "own path"
+              "career exploration",
+              "alumni mentoring",
+              "realistic expectations"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：外部信息与自我认知结合，才能做出“适合自己”而非“看起来美”的选择。",
+            "detail_zh": "信息素养确保毕业生在认识自我的基础上，用事实校准判断，使理性选择具备现实可行性。",
+            "keywords_en": [
+              "calibrate judgment",
+              "realistic choice"
             ]
           }
         ],
-        "risk_note_zh": "避免写成对考研或出国的否定；重点在“不盲从”，而非贬低某条具体路径。"
+        "risk_note_zh": "避免写成“信息越多越好”的泛论，需强调信息筛选与验证能力；若脱离自我认知谈信息，则与主旨的“认识自我”脱节。"
       },
       {
         "direction_id": "D3",
-        "title": "选择之后：理性决策需要行动与调整来兑现",
-        "core_idea_zh": "理性选择不是一次性判断，而是在行动中不断校正的过程；十字路口的意义在于迈步，而非久站。",
-        "relevance_reason_zh": "把主旨从“如何选”推进到“选后怎么做”，避免文章停留在空泛的态度表态。",
+        "title": "试错与迭代：选择不是一次性赌注",
+        "core_idea_zh": "毕业生应将职业选择视为可调整的探索过程，通过低成本试错（实习、兼职、短期项目）逐步逼近适合自己的路径，而非追求一步到位的完美决策。",
+        "relevance_reason_zh": "主旨中的“理性选择”常被误解为一次性正确决策；本方向强调动态调整，缓解选择焦虑，使“适合自己”在行动中逐渐清晰。",
         "logic_relation": "progressive",
         "paragraph_function": "suggestion",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "任何选择都伴随信息不完全，事前无法穷尽所有利弊。",
-            "detail_zh": "说明毕业生难以在起点就获得完美答案。",
+            "content_zh": "分论点：在不确定环境下，试错是获取真实反馈、修正选择的有效方式。",
+            "detail_zh": "毕业生对自身和外部世界的认知都有限，任何选择都带有假设成分；与其在十字路口无限纠结，不如通过低成本行动验证假设，用实际体验替代空想。",
             "keywords_en": [
-              "imperfect information",
-              "uncertainty",
-              "no perfect plan"
+              "trial and error",
+              "low-cost experimentation",
+              "feedback loop"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "先行动、再根据反馈调整，比原地犹豫更有效。",
-            "detail_zh": "可举实习、试错、阶段性目标等具体做法。",
+            "content_zh": "机制：将大选择拆解为可逆的小步骤（如先实习再决定是否入职、先参与科研项目再决定是否考研），降低单次决策的心理负担与沉没成本。",
+            "detail_zh": "例如，对创业感兴趣的学生可先参加创业比赛或加入初创公司实习，在真实场景中检验自己的抗压能力与资源整合能力；若发现不适，及时调整方向，而非等到投入大量资金后才后悔。",
             "keywords_en": [
-              "take action",
-              "feedback",
-              "adjust"
+              "reversible steps",
+              "sunk cost",
+              "adjust direction"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "持续校正使最初的选择逐渐变成合适的选择。",
-            "detail_zh": "强调适合自己不是静态标签，而是动态匹配。",
+            "content_zh": "例证：许多成功转行者的共同经验是，通过短期项目或兼职发现原路径不适合后，迅速转向并积累新领域的经验。",
+            "detail_zh": "这种迭代不是盲目跳槽，而是基于反馈的理性修正，使最终选择更贴近自身特质。",
             "keywords_en": [
-              "dynamic fit",
-              "continuous adjustment",
-              "growth"
+              "career pivot",
+              "rational adjustment",
+              "based on feedback"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：试错迭代使“适合自己”从抽象判断变为可验证的过程，避免因害怕选错而停滞不前。",
+            "detail_zh": "理性选择不排斥调整，反而通过动态修正实现更高匹配度。",
+            "keywords_en": [
+              "dynamic matching",
+              "avoid paralysis"
             ]
           }
         ],
-        "risk_note_zh": "不要写成“随便选一个就行”；必须保留“理性认识自我”的前提，否则与主旨脱节。"
+        "risk_note_zh": "需强调“低成本”和“基于反馈”，避免写成鼓励随意放弃；若过度强调试错而忽视自我认知的指导作用，可能偏离主旨。"
       },
       {
         "direction_id": "D4",
-        "title": "多元路径的社会意义：从“独木桥”到“立交桥”",
-        "core_idea_zh": "毕业生拥有多元选择，反映社会评价体系与机会结构的拓宽；个人理性选择也需要更包容的环境支撑。",
-        "relevance_reason_zh": "把主旨放到社会层面，说明“适合自己”不仅是个体课题，也依赖社会对多元成功的认可。",
-        "logic_relation": "parallel",
+        "title": "社会评价体系的单一化是理性选择的障碍",
+        "core_idea_zh": "社会对“成功”的单一化定义（如高薪、稳定、名校）会扭曲毕业生的选择标准，使其忽视自我适配性；理性选择需要警惕并抵抗这种外部压力。",
+        "relevance_reason_zh": "主旨中“做出适合自己的选择”隐含对盲目从众的否定；本方向从社会层面分析障碍，深化对“理性”的理解——理性意味着区分自我需求与社会期待。",
+        "logic_relation": "contrast",
         "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "过去就业路径单一，如今考研、创业、出国等并存，机会结构更丰富。",
-            "detail_zh": "可对比“独木桥”式竞争与“立交桥”式分流。",
+            "content_zh": "分论点：单一化的社会评价体系会挤压多元选择空间，使毕业生用外部标准替代自我判断。",
+            "detail_zh": "当社会普遍以薪资高低、编制稳定、名校光环作为成功标尺时，毕业生容易将“别人眼中的好选择”误认为“适合自己的选择”，导致入职后产生落差与倦怠。",
             "keywords_en": [
-              "single track",
-              "multiple routes",
-              "opportunity structure"
+              "single standard of success",
+              "external pressure",
+              "social expectation"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "多元路径要求社会减少对单一成功的崇拜。",
-            "detail_zh": "说明用收入或学历单一标准衡量所有人，会压缩选择空间。",
+            "content_zh": "机制：外部评价通过家庭期望、同辈比较、媒体渲染等渠道内化为个人焦虑，使选择偏离自我认知。",
+            "detail_zh": "例如，一个热爱动手操作、适合技术工种的学生，可能因“本科毕业去工厂没面子”而勉强考研，结果在学术道路上痛苦挣扎；反之，若他能识别社会评价的干扰，选择职业教育或技术岗位，反而能发挥优势。",
             "keywords_en": [
-              "one-size-fits-all",
-              "tolerance",
-              "diverse definitions of success"
+              "internalized anxiety",
+              "peer comparison",
+              "deviate from self-knowledge"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "包容的环境反过来帮助个体更从容地做出适合自己的选择。",
-            "detail_zh": "点出个人选择与社会氛围的相互支撑。",
+            "content_zh": "例证：近年来“慢就业”“灵活就业”引发争议，反映社会对非传统路径的包容度不足，使部分毕业生不敢按自身节奏选择。",
+            "detail_zh": "理性选择需要毕业生具备批判性思维，区分“我想要”与“别人希望我要”，并在必要时与家庭和社会期待进行沟通。",
             "keywords_en": [
-              "inclusive environment",
-              "support",
-              "rational choice"
+              "critical thinking",
+              "non-traditional paths",
+              "communicate expectations"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：只有抵抗单一评价体系的干扰，才能真正基于自我认知做出适合自己的选择。",
+            "detail_zh": "理性选择不仅是认知问题，也是抵抗外部压力的勇气问题。",
+            "keywords_en": [
+              "resist external pressure",
+              "authentic choice"
             ]
           }
         ],
-        "risk_note_zh": "社会层面容易写空；必须回扣“个人如何理性选择”，否则会变成泛泛谈社会进步。"
+        "risk_note_zh": "避免写成对社会现象的单纯批判，需落脚到毕业生如何应对；若过度强调社会压力而忽视个人能动性，可能偏离“理性认识自我”的主旨。"
       },
       {
         "direction_id": "D5",
-        "title": "信息与指导的缺口：理性选择需要“地图”而非“口号”",
-        "core_idea_zh": "毕业生难以理性选择，往往不是态度问题，而是缺少可靠信息与有效指导；补齐信息与指导，选择才能落地。",
-        "relevance_reason_zh": "从“如何做到理性认识自我”的操作条件切入，为主旨提供具体抓手。",
-        "logic_relation": "causal",
-        "paragraph_function": "example",
+        "title": "生涯规划教育应将自我认知与路径探索系统结合",
+        "core_idea_zh": "高校生涯规划教育若只提供就业信息而不引导学生认识自我，则无法解决选择困惑；有效的生涯教育应通过课程与实践活动，帮助学生建立自我与路径的匹配框架。",
+        "relevance_reason_zh": "主旨指向毕业生个体选择，但个体理性选择能力的形成离不开教育支持；本方向从教育干预角度提出解决方案，使论证更具建设性。",
+        "logic_relation": "other",
+        "paragraph_function": "suggestion",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "许多毕业生对就业、创业、出国、考研的真实成本与回报了解有限。",
-            "detail_zh": "可举对行业前景、申请难度、创业风险的误判。",
+            "content_zh": "分论点：当前部分生涯规划教育重信息灌输、轻自我探索，难以帮助学生做出理性选择。",
+            "detail_zh": "许多高校的就业指导停留在政策解读和简历修改，缺乏系统的自我认知工具（如兴趣测评、价值观澄清）和路径体验机会，导致学生在十字路口仍感迷茫。",
             "keywords_en": [
-              "information gap",
-              "real costs",
-              "misjudgment"
+              "career planning education",
+              "self-exploration",
+              "information transmission"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "信息不足时，人容易依赖从众或短期情绪做决定。",
-            "detail_zh": "说明跟风考研、盲目出国背后的信息原因。",
+            "content_zh": "机制：将自我认知模块（测评、反思工作坊）与路径探索模块（实习、校友分享、企业参访）结合，使学生在行动中验证自我与路径的匹配度。",
+            "detail_zh": "例如，设计“自我认知—路径调研—短期实践—反思调整”的循环课程，让学生在毕业前完成至少一次针对目标路径的体验，并据此修正选择。",
             "keywords_en": [
-              "herd behavior",
-              "short-term emotion",
-              "lack of guidance"
+              "self-awareness module",
+              "path exploration",
+              "experiential learning"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "学校、家庭与社会提供实习、咨询与真实案例，能帮助毕业生把自我认知转化为选择。",
-            "detail_zh": "强调指导不是替人做决定，而是提供判断依据。",
+            "content_zh": "例证：部分高校试行的“生涯导师制”和“朋辈辅导”显示，接受过系统指导的学生在毕业选择上更少焦虑、更高匹配度。",
+            "detail_zh": "这些学生能够更清晰地阐述自己为何选择某条路径，而非简单回答“因为大家都这样”。",
             "keywords_en": [
-              "career guidance",
-              "internships",
-              "informed choice"
+              "career mentoring",
+              "peer coaching",
+              "higher match"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：教育支持能放大个体理性选择的能力，使“认识自我、适合自己”从理念落地为可操作的行动。",
+            "detail_zh": "生涯规划教育不是替学生做选择，而是赋予其做出理性选择的工具与勇气。",
+            "keywords_en": [
+              "empower rational choice",
+              "tools and courage"
             ]
           }
         ],
-        "risk_note_zh": "不要写成对学校或社会的单纯批评；建议应服务于“理性认识自我并做出适合选择”的主旨。"
+        "risk_note_zh": "需避免写成对高校的全面批评，应聚焦于生涯教育与自我认知的结合；若脱离个体选择谈教育体系，可能偏离图画作文的立意。"
       }
     ]
   },
@@ -248,157 +289,177 @@
     "paragraphs": [
       {
         "paragraph_id": "P1",
-        "paragraph_name_zh": "第一段（图画描述）",
-        "paragraph_function": "简要描述图画内容，引出主旨",
-        "core_idea_zh": "毕业生站在人生十字路口，面对就业、创业、出国、考研等多条路径，陷入选择困境",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "图画描述与主旨引出",
+        "core_idea_zh": "简要描述图画内容：毕业生站在十字路口面对多种选择，并点明其象征意义——人生路径的多元性与选择的重要性。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "描述图画主体：一名毕业生站在十字路口",
-            "detail_zh": "点明人物身份（a graduate in academic dress）和场景（standing at a crossroads），营造面临抉择的画面感",
+            "content_zh": "图画信息：毕业生与十字路口",
+            "detail_zh": "描述图画中一名毕业生站在十字路口，面前有多个指示牌，分别写着就业、创业、出国、考研等方向，毕业生表情犹豫或沉思。",
             "keywords_en": [
               "graduate",
               "crossroads",
-              "academic dress",
-              "hesitate"
+              "multiple paths",
+              "signposts",
+              "employment",
+              "entrepreneurship"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "列举路标上的多元选项",
-            "detail_zh": "用简洁并列结构呈现就业、创业、出国、考研等方向，体现选择的多样性",
+            "content_zh": "象征意义：多元选择与理性决策",
+            "detail_zh": "指出图画象征毕业生面临多元人生路径，需要理性认识自我并做出适合自己的选择，而非盲目跟风。",
             "keywords_en": [
-              "job hunting",
-              "starting a business",
-              "studying abroad",
-              "postgraduate entrance exam",
-              "multiple options"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "点明图画寓意：选择困惑",
-            "detail_zh": "用一句话过渡到主旨，指出毕业生在多元路径前的迷茫与犹豫",
-            "keywords_en": [
-              "bewilderment",
-              "dilemma",
-              "confusion",
-              "life choices"
+              "symbolize",
+              "diverse life paths",
+              "rational self-awareness",
+              "suitable choice",
+              "blindly follow trends"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "描述要简洁，2-3句即可，不要逐字翻译路标",
-          "避免流水账式罗列，用并列结构整合选项",
-          "末句自然引出寓意，为第二段分析做铺垫"
+          "描述图画时使用一般现在时，注意方位和动作的准确表达。",
+          "避免过度细节，突出关键元素：毕业生、十字路口、多个指示牌。",
+          "点明象征意义时自然过渡到下文分析。"
         ],
         "required_coverage": [],
-        "relation_zh": "为第二段的分析论证提供图画依据和问题起点"
+        "relation_zh": "本段为引入段，通过图画描述引出主旨，为第二段的分析论证做铺垫。"
       },
       {
         "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段（寓意分析）",
-        "paragraph_function": "阐释图画深层含义，分析原因与影响",
-        "core_idea_zh": "多元选择既是机遇也是挑战，毕业生需要理性认识自我、结合自身实际做出适合的选择，而非盲目从众",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证：理性选择的重要性与实现途径",
+        "core_idea_zh": "分析为何毕业生需要理性认识自我并做出适合自己的选择，从个人发展、社会需求、盲目选择的危害等角度论证，并提出实现理性选择的方法。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "分析现象成因：社会多元化与个人发展空间扩大",
-            "detail_zh": "指出时代发展为毕业生提供了更多可能，选择增多是社会进步的体现",
+            "content_zh": "分论点：理性选择是个人发展的关键",
+            "detail_zh": "指出理性选择能帮助毕业生找到与自身兴趣、能力相匹配的道路，从而最大化个人潜力，实现职业成功和人生价值。",
             "keywords_en": [
-              "diversity of choices",
-              "social progress",
-              "broadened horizons",
-              "career paths"
+              "rational choice",
+              "personal development",
+              "match interests and abilities",
+              "maximize potential",
+              "career success"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "指出问题实质：盲目跟风与自我认知不足",
-            "detail_zh": "分析部分毕业生缺乏对自身兴趣、能力和目标的清醒认识，容易随大流或陷入焦虑",
+            "content_zh": "观点解释：盲目跟风的危害",
+            "detail_zh": "解释盲目跟风可能导致时间与精力的浪费，甚至陷入不适合自己的领域，造成职业倦怠和人生迷茫。",
             "keywords_en": [
-              "blindly follow the crowd",
-              "lack of self-awareness",
-              "anxiety",
-              "peer pressure"
+              "blindly follow trends",
+              "waste time and energy",
+              "unsuitable field",
+              "career burnout",
+              "life confusion"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "提出核心观点：理性认识自我，做出适合的选择",
-            "detail_zh": "强调选择没有绝对优劣，关键在于与个人兴趣、能力和长远规划相匹配",
+            "content_zh": "原因或机制：自我认知与社会需求的结合",
+            "detail_zh": "分析理性选择需要基于对自身优势、兴趣的清晰认知，同时考虑社会发展趋势和行业需求，通过实习、咨询等方式获取信息，做出明智决策。",
             "keywords_en": [
-              "rational self-assessment",
+              "self-awareness",
+              "strengths and interests",
+              "social trends",
+              "industry demand",
+              "internships",
+              "career counseling"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "例证或应用场景：成功与失败的对比",
+            "detail_zh": "举例说明：有的毕业生盲目报考热门专业却因缺乏兴趣而失败，而有的毕业生根据自身特点选择创业并取得成功，强调适合的重要性。",
+            "keywords_en": [
+              "popular major",
+              "lack of interest",
+              "failure",
+              "entrepreneurship",
               "suitability",
-              "personal strengths",
-              "long-term goals",
-              "informed decision"
+              "success"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：理性选择成就适合的人生",
+            "detail_zh": "总结指出，只有理性认识自我并做出适合自己的选择，毕业生才能在多元路径中找到属于自己的成功之路。",
+            "keywords_en": [
+              "rational self-awareness",
+              "suitable choice",
+              "path to success",
+              "diverse paths"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "分析要有层次：先肯定多元选择的积极意义，再指出盲目选择的隐患，最后落脚到理性选择",
-          "避免空泛说教，用具体角度（兴趣、能力、规划）支撑论点",
-          "控制篇幅，2-3个逻辑节点即可，不宜展开过长"
+          "主体段需层次分明，每个节点用过渡词连接，如firstly, moreover, for example, therefore。",
+          "论证时结合具体情境，避免空泛说理。",
+          "例证可简要提及，不必展开过长。"
         ],
         "required_coverage": [],
-        "relation_zh": "承接第一段的图画寓意，为第三段的评论建议提供论证基础"
+        "relation_zh": "本段为分析论证段，承接第一段的主旨，深入分析理性选择的重要性及实现途径，为第三段的总结建议提供依据。"
       },
       {
         "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段（评论建议）",
-        "paragraph_function": "给出个人评论与建议，总结全文",
-        "core_idea_zh": "毕业生应以理性态度面对选择，在认识自我的基础上勇敢做出决定并为之负责",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结建议与升华",
+        "core_idea_zh": "总结全文，强调理性选择与自我认知的重要性，并提出对毕业生的建议，升华到个人价值与社会贡献的统一。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "提出建议：冷静分析、理性权衡",
-            "detail_zh": "建议毕业生充分了解自身条件与外部信息，不盲从、不焦虑",
+            "content_zh": "总结观点：理性选择是人生成功的关键",
+            "detail_zh": "重申毕业生应理性认识自我，做出适合自己的选择，避免盲目跟风。",
             "keywords_en": [
-              "calm analysis",
-              "weigh options",
-              "gather information",
-              "avoid blind conformity"
+              "rational self-awareness",
+              "suitable choice",
+              "avoid blindly following"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "强调行动与责任：勇敢选择并坚持",
-            "detail_zh": "指出任何选择都需要付出努力，关键在于选定后全力以赴",
+            "content_zh": "建议：积极行动与持续学习",
+            "detail_zh": "建议毕业生通过实习、咨询等方式增强自我认知，同时保持开放心态，不断学习适应社会变化。",
             "keywords_en": [
-              "make a decision",
-              "take responsibility",
-              "commitment",
-              "perseverance"
+              "internships",
+              "career counseling",
+              "open-minded",
+              "continuous learning",
+              "adapt to changes"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "总结升华：适合的才是最好的",
-            "detail_zh": "用简洁有力的句子收束全文，呼应主旨",
+            "content_zh": "升华：个人价值与社会贡献的统一",
+            "detail_zh": "指出适合自己的选择不仅能实现个人价值，也能为社会做出更大贡献，实现个人与社会的和谐发展。",
             "keywords_en": [
-              "the most suitable choice",
-              "personal fulfillment",
-              "bright future"
+              "personal value",
+              "social contribution",
+              "harmonious development",
+              "suitable choice"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "建议要具体可操作，避免口号式空话",
-          "结尾句简洁有力，回扣主旨即可，不必另起新论点",
-          "整体控制在2-3句，保持三段篇幅均衡"
+          "结尾段避免空喊口号，应具体建议与升华结合。",
+          "使用强调句型或倒装句增强语气。",
+          "保持与全文主旨一致，不引入新观点。"
         ],
         "required_coverage": [],
-        "relation_zh": "在前两段描述与分析的基础上给出评论和建议，完成全文收束"
+        "relation_zh": "本段为总结段，呼应第一段的主旨，总结第二段的论证，并提出建议与升华，使文章结构完整。"
       }
     ]
   },
@@ -408,65 +469,63 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "图画主体描述",
+          "function_label_zh": "图画描述：人物与场景",
           "function_type": "claim",
-          "english": "As is vividly depicted in the drawing, a graduate in academic dress stands at a crossroads, hesitating over which road to take.",
-          "meaning_zh": "正如图画生动描绘的那样，一名身穿学位服的毕业生站在十字路口，犹豫着该走哪条路。",
-          "logic_explanation_zh": "开篇点明人物身份与场景，用画面感引出'抉择'这一核心情境，为后续列举选项和点明寓意奠定基础。",
+          "english": "As is vividly depicted in the drawing, a graduate stands at a crossroads with a thoughtful and hesitant expression.",
+          "meaning_zh": "正如图画生动描绘的那样，一名毕业生站在十字路口，神情若有所思、犹豫不决。",
+          "logic_explanation_zh": "开篇直接呈现图画的核心人物与场景，完成题目要求的“简要描述图画”，为后续补充指示牌细节和点明象征意义奠定基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
           "source_refs": [
-            "考研图画作文常用开头句式 As is vividly depicted in the drawing"
+            "图画描述常用句式 As is vividly depicted in the drawing"
           ],
           "replaceable_parts": [
-            "a graduate in academic dress",
-            "stands at a crossroads",
-            "hesitating over which road to take"
+            "a graduate",
+            "at a crossroads",
+            "thoughtful and hesitant"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "路标选项列举",
+          "function_label_zh": "图画细节：多个指示牌与方向",
           "function_type": "evidence",
-          "english": "The signposts before him point in different directions, ranging from job hunting and starting a business to studying abroad and taking the postgraduate entrance exam.",
-          "meaning_zh": "他面前的路标指向不同方向，从求职、创业到出国留学和参加考研，不一而足。",
-          "logic_explanation_zh": "用 ranging from...to... 的并列结构整合多个选项，具体呈现选择的多样性，避免流水账式罗列。",
+          "english": "In front of him are several signposts pointing to different directions, which read employment, entrepreneurship, studying abroad and postgraduate entrance examination respectively.",
+          "meaning_zh": "他面前立着几块指向不同方向的指示牌，上面分别写着就业、创业、出国留学和考研。",
+          "logic_explanation_zh": "补充图画中的关键细节——多个指示牌及其具体方向，使描述完整，同时为下一句揭示多元选择的象征意义提供事实依据。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "图画细节描述句式 In front of him are..."
+          ],
+          "replaceable_parts": [
+            "employment, entrepreneurship, studying abroad and postgraduate entrance examination"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "象征意义：多元路径与理性选择",
+          "function_type": "claim",
+          "english": "This picture symbolizes the diverse life paths facing graduates, who need to know themselves rationally and make choices that suit them rather than blindly follow trends.",
+          "meaning_zh": "这幅画象征着毕业生面临的多元人生路径，他们需要理性地认识自我，做出适合自己的选择，而不是盲目跟风。",
+          "logic_explanation_zh": "由图画细节自然过渡到象征意义，点明本段主旨——多元选择与理性决策，为第二段的分析论证做铺垫。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "explanation",
           "source_type": "library_adapted",
           "source_refs": [
-            "考研写作并列列举句式 ranging from...to..."
+            "象征意义句式 This picture symbolizes..."
           ],
           "replaceable_parts": [
-            "job hunting",
-            "starting a business",
-            "studying abroad",
-            "taking the postgraduate entrance exam"
-          ]
-        },
-        {
-          "sentence_id": "S03",
-          "function_label_zh": "寓意点明与过渡",
-          "function_type": "conclusion",
-          "english": "Simple as the picture is, it reveals the bewilderment that many graduates feel when confronted with multiple life choices.",
-          "meaning_zh": "图画虽简单，却揭示了众多毕业生在面对多元人生选择时的迷茫。",
-          "logic_explanation_zh": "用 Simple as the picture is, it reveals... 的转折句式由画面描述过渡到寓意，点明'选择困惑'，自然引出第二段的分析。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "conclusion",
-          "source_type": "library_matched",
-          "source_refs": [
-            "考研图画作文寓意过渡句式 Simple as the picture is, it reveals..."
-          ],
-          "replaceable_parts": [
-            "the bewilderment",
-            "multiple life choices"
+            "diverse life paths",
+            "know themselves rationally",
+            "blindly follow trends"
           ]
         }
       ]
@@ -476,130 +535,131 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "点明现象成因",
+          "function_label_zh": "分论点提出",
           "function_type": "claim",
-          "english": "The diversity of choices facing today's graduates is largely a product of social progress and broadened horizons.",
-          "meaning_zh": "当今毕业生所面临的多元选择在很大程度上是社会进步与视野拓宽的产物。",
-          "logic_explanation_zh": "开篇承接第一段图画描述，直接点明多元选择这一现象的成因，为后文分析做铺垫。",
+          "english": "First and foremost, rational choice is the cornerstone of personal development for graduates.",
+          "meaning_zh": "首先，理性选择是毕业生个人发展的基石。",
+          "logic_explanation_zh": "本句直接提出N1的核心观点，作为本段第一个分论点，为后续论证奠定基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
-          "source_refs": [],
+          "source_refs": [
+            "library: 分论点提出句型"
+          ],
           "replaceable_parts": [
-            "The diversity of choices",
-            "social progress and broadened horizons"
+            "rational choice",
+            "personal development"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "展开成因说明",
+          "function_label_zh": "观点解释",
           "function_type": "explanation",
-          "english": "As society develops, more career paths open up, offering young people opportunities their parents could hardly imagine.",
-          "meaning_zh": "随着社会发展，更多职业道路被开辟出来，为年轻人提供了他们父辈难以想象的机会。",
-          "logic_explanation_zh": "对S01进行具体展开，说明社会多元化如何为毕业生提供更多可能，强化N1的论证。",
+          "english": "Specifically, it enables them to find a path that matches their interests and abilities, thereby maximizing their potential and achieving career success.",
+          "meaning_zh": "具体而言，理性选择使他们能够找到与自身兴趣和能力相匹配的道路，从而最大化潜力并实现职业成功。",
+          "logic_explanation_zh": "本句对N1进行具体解释，说明理性选择如何促进个人发展，衔接S01的分论点。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library: 观点解释句型"
+          ],
           "replaceable_parts": [
-            "more career paths open up",
-            "opportunities their parents could hardly imagine"
+            "interests and abilities",
+            "maximizing their potential",
+            "career success"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "转折指出问题实质",
+          "function_label_zh": "危害分析",
           "function_type": "claim",
-          "english": "Yet this abundance can also breed confusion, as many graduates blindly follow the crowd without a clear understanding of themselves.",
-          "meaning_zh": "然而这种丰富也可能滋生困惑，因为许多毕业生在缺乏清醒自我认识的情况下盲目从众。",
-          "logic_explanation_zh": "由积极面转向问题面，引出盲目跟风与自我认知不足这一实质问题，衔接N1到N2。",
+          "english": "Moreover, blindly following trends can lead to a waste of time and energy, and may even trap graduates in an unsuitable field, resulting in career burnout and life confusion.",
+          "meaning_zh": "此外，盲目跟风可能导致时间和精力的浪费，甚至使毕业生陷入不适合的领域，造成职业倦怠和人生迷茫。",
+          "logic_explanation_zh": "本句从反面论证N2，指出盲目跟风的危害，与N1形成对比，增强论证力度。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "contrast",
+          "relation_to_previous": "addition",
           "source_type": "library_adapted",
-          "source_refs": [],
+          "source_refs": [
+            "library: 危害分析句型"
+          ],
           "replaceable_parts": [
-            "breed confusion",
-            "blindly follow the crowd"
+            "blindly following trends",
+            "waste of time and energy",
+            "career burnout",
+            "life confusion"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "分析问题表现",
-          "function_type": "explanation",
-          "english": "Under peer pressure, they may chase popular options while ignoring their own interests and strengths, which only deepens their anxiety.",
-          "meaning_zh": "在同辈压力下，他们可能追逐热门选择而忽视自身兴趣与优势，这只会加深焦虑。",
-          "logic_explanation_zh": "具体说明盲目跟风的表现与后果，深化N2中自我认知不足与焦虑的分析。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "explanation",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "Under peer pressure",
-            "chase popular options",
-            "deepens their anxiety"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "提出核心观点",
-          "function_type": "claim",
-          "english": "Therefore, what truly matters is rational self-assessment rather than following the latest trend.",
-          "meaning_zh": "因此，真正重要的是理性的自我评估，而非追随最新潮流。",
-          "logic_explanation_zh": "由问题分析转向核心观点，提出理性认识自我的主张，完成N2到N3的过渡。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "conclusion",
-          "source_type": "library_matched",
-          "source_refs": [],
-          "replaceable_parts": [
-            "rational self-assessment",
-            "following the latest trend"
-          ]
-        },
-        {
-          "sentence_id": "S06",
-          "function_label_zh": "阐释核心观点",
-          "function_type": "explanation",
-          "english": "Graduates should weigh their personal strengths, interests and long-term goals before making an informed decision.",
-          "meaning_zh": "毕业生应在做出明智决定之前权衡自身优势、兴趣与长远目标。",
-          "logic_explanation_zh": "从兴趣、能力、规划三个角度具体阐释如何理性选择，支撑N3的核心观点。",
+          "function_label_zh": "原因或机制分析",
+          "function_type": "cause",
+          "english": "To make rational choices, graduates need to combine clear self-awareness of their strengths and interests with an understanding of social trends and industry demand, which can be gained through internships and career counseling.",
+          "meaning_zh": "为了做出理性选择，毕业生需要将对自己优势和兴趣的清晰自我认知与对社会趋势和行业需求的了解相结合，这可以通过实习和职业咨询获得。",
+          "logic_explanation_zh": "本句阐述N3，分析实现理性选择的途径，即自我认知与社会需求的结合，为下文例证提供理论依据。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [],
+          "source_refs": [
+            "library: 原因机制句型"
+          ],
           "replaceable_parts": [
-            "personal strengths, interests and long-term goals",
-            "an informed decision"
+            "self-awareness",
+            "strengths and interests",
+            "social trends",
+            "industry demand"
           ]
         },
         {
-          "sentence_id": "S07",
-          "function_label_zh": "总结段落观点",
-          "function_type": "conclusion",
-          "english": "After all, there is no absolute best choice; the key lies in suitability, that is, a match between the path and the person.",
-          "meaning_zh": "毕竟，没有绝对最好的选择；关键在于适合，即道路与个人的匹配。",
-          "logic_explanation_zh": "收束第二段，强调选择无绝对优劣、适合才是关键，为第三段评论建议奠定论证基础。",
+          "sentence_id": "S05",
+          "function_label_zh": "例证对比",
+          "function_type": "example",
+          "english": "For example, some graduates who blindly apply for popular majors end up failing due to a lack of interest, while others who choose entrepreneurship based on their own characteristics achieve success, highlighting the importance of suitability.",
+          "meaning_zh": "例如，一些盲目报考热门专业的毕业生因缺乏兴趣而失败，而另一些根据自身特点选择创业的毕业生则取得成功，凸显了适合的重要性。",
+          "logic_explanation_zh": "本句通过正反对比的例证具体说明N4，强调适合性的重要性，使论证更具体。",
           "maps_to_node_ids": [
-            "N3"
+            "N4"
+          ],
+          "relation_to_previous": "example",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library: 例证对比句型"
+          ],
+          "replaceable_parts": [
+            "popular majors",
+            "lack of interest",
+            "entrepreneurship",
+            "suitability"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "总结联系中心论点",
+          "function_type": "conclusion",
+          "english": "Therefore, only through rational self-awareness and suitable choices can graduates find their own path to success among diverse options.",
+          "meaning_zh": "因此，只有通过理性的自我认知和适合自己的选择，毕业生才能在多元选择中找到属于自己的成功之路。",
+          "logic_explanation_zh": "本句总结N5，将理性选择与中心论点联系，强调理性自我认知和适合选择的重要性，收束本段。",
+          "maps_to_node_ids": [
+            "N5"
           ],
           "relation_to_previous": "conclusion",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library: 总结句型"
+          ],
           "replaceable_parts": [
-            "no absolute best choice",
-            "suitability",
-            "a match between the path and the person"
+            "rational self-awareness",
+            "suitable choices",
+            "path to success",
+            "diverse options"
           ]
         }
       ]
@@ -609,63 +669,102 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "提出建议",
+          "function_label_zh": "总结观点",
           "function_type": "claim",
-          "english": "Therefore, graduates should stay calm, gather sufficient information about themselves and the job market, and weigh their options carefully instead of following the crowd blindly.",
-          "meaning_zh": "因此，毕业生应保持冷静，充分了解自身情况和就业市场信息，审慎权衡各种选择，而不是盲目从众。",
-          "logic_explanation_zh": "承接前两段对现象的描述与分析，转向给出具体可操作的建议，落实N1中“冷静分析、理性权衡”的要求。",
+          "english": "In conclusion, it is rational self-awareness that holds the key to a successful career, and graduates should make choices that truly suit them rather than blindly follow the crowd.",
+          "meaning_zh": "总之，正是理性的自我认知才是职业成功的关键，毕业生应做出真正适合自己的选择，而非盲目从众。",
+          "logic_explanation_zh": "用强调句型重申全文核心观点，呼应首段主旨，完成对N1的总结。",
           "maps_to_node_ids": [
             "N1"
-          ],
-          "relation_to_previous": "conclusion",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "gather sufficient information about themselves and the job market",
-            "weigh their options carefully",
-            "following the crowd blindly"
-          ]
-        },
-        {
-          "sentence_id": "S02",
-          "function_label_zh": "强调行动与责任",
-          "function_type": "claim",
-          "english": "Once a decision is made, they should take responsibility for it and devote themselves to the path they have chosen with commitment and perseverance.",
-          "meaning_zh": "一旦做出决定，就应为之负责，以投入和毅力全力走好自己选择的道路。",
-          "logic_explanation_zh": "在建议理性选择之后进一步强调行动与担当，说明选择之后的关键在于坚持与负责，落实N2。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "take responsibility for it",
-            "commitment and perseverance"
-          ]
-        },
-        {
-          "sentence_id": "S03",
-          "function_label_zh": "总结升华",
-          "function_type": "conclusion",
-          "english": "After all, the most suitable choice, rather than the seemingly best one, is what truly leads to personal fulfillment and a bright future.",
-          "meaning_zh": "毕竟，真正带来个人成就感与光明未来的，是最适合自己的选择，而非看似最好的选择。",
-          "logic_explanation_zh": "用简洁有力的对比句收束全文，回扣“适合的才是最好的”这一主旨，完成N3的总结升华。",
-          "maps_to_node_ids": [
-            "N3"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "the most suitable choice",
-            "personal fulfillment and a bright future"
+            "rational self-awareness",
+            "a successful career",
+            "blindly follow the crowd"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "具体建议一",
+          "function_type": "recommendation",
+          "english": "To achieve this, they are advised to take part in internships and seek career counseling, through which they can gain a clearer understanding of their strengths and interests.",
+          "meaning_zh": "为此，建议他们参加实习并寻求职业咨询，从而更清楚地了解自身优势与兴趣。",
+          "logic_explanation_zh": "承接总结观点，给出增强自我认知的具体行动建议，落实N2。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "internships",
+            "career counseling",
+            "strengths and interests"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "具体建议二",
+          "function_type": "recommendation",
+          "english": "Meanwhile, they should remain open-minded and keep learning so as to adapt to the constant changes of society.",
+          "meaning_zh": "同时，他们应保持开放心态、持续学习，以适应社会的不断变化。",
+          "logic_explanation_zh": "补充第二项建议，强调开放心态与持续学习，完善N2的建议内容。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "open-minded",
+            "keep learning",
+            "adapt to the constant changes"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "价值升华",
+          "function_type": "claim",
+          "english": "Only when the choice fits the individual can it realize personal value and, at the same time, make a greater contribution to society.",
+          "meaning_zh": "只有当选择适合个人时，才能实现个人价值，同时为社会做出更大贡献。",
+          "logic_explanation_zh": "用倒装句将建议升华到个人价值与社会贡献的统一，完成N3。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "fits the individual",
+            "personal value",
+            "greater contribution to society"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "收束升华",
+          "function_type": "conclusion",
+          "english": "In this way can graduates achieve a harmonious development between themselves and society.",
+          "meaning_zh": "如此，毕业生才能实现个人与社会的和谐发展。",
+          "logic_explanation_zh": "以倒装句收束全段，点明个人与社会和谐发展的最终目标，强化N3的升华。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "harmonious development",
+            "graduates"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:48:39",
+  "generated_at": "2026-11-30 23:27:00",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

@@ -6,30 +6,30 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "画面并置两块公告栏：一块张贴丰富、人群聚集围观；另一块空置冷清、无人问津。",
-    "core_message_zh": "人们倾向于追随众人关注的热闹信息，而忽视冷清但可能同样有价值的内容，折射从众心理与独立判断的缺失。",
-    "message_reason_zh": "两块公告栏形成“热—冷”对比，人群的聚集与缺席直接对应选择行为；空栏并非无内容可看，而是因无人围观而被忽略，支持“从众压过独立判断”的解读。",
+    "visual_info_zh": "画面呈现两块并置的公告栏：一块张贴内容多、围观者众，另一块内容稀少或空白、无人问津；人群集中于热闹一侧，形成鲜明冷热对比。",
+    "core_message_zh": "人们倾向于追随多数人的选择而忽视独立判断，应警惕从众心理、保持理性思考。",
+    "message_reason_zh": "两块公告栏本身并无高下之分，人群却因一侧人多而聚集，说明选择依据是他人行为而非信息价值；冷热对比直观呈现了从众对独立判断的挤压。",
     "alternative_angles_zh": [
-      "信息选择中的注意力分配：热闹信息未必更有价值，应警惕信息茧房与盲目跟风。",
-      "社会心理层面：个体在群体压力下放弃自主判断，呼吁培养批判性思维。"
+      "信息焦虑与注意力分配：人们被热闹信息吸引，忽视真正有价值但冷门的内容。",
+      "盲目跟风造成资源错配：热门栏过度拥挤、冷门栏闲置，隐喻社会资源随人流而非需求配置。"
     ],
     "requirements_zh": [
-      "简要描述图画内容（两块公告栏的冷热对比与人群行为）。",
-      "阐释图画的寓意（从众心理、独立判断等）。",
-      "给出自己的评论（如如何避免盲目从众、培养独立思考）。"
+      "简要描述图画内容（两块公告栏的冷热对比与人群聚集）。",
+      "阐释图画的寓意（从众心理与独立判断的关系）。",
+      "给出个人评论（如如何保持独立思考、理性选择）。"
     ],
     "deviation_traps": [
       {
-        "direction": "单纯批评“公告栏管理不善”或“信息发布不均衡”",
-        "reason": "画面重点在人群的选择行为而非公告栏本身，偏离从众与独立判断的核心寓意。"
+        "direction": "批评公告栏管理不善或信息发布不公",
+        "reason": "图画重点在人群行为而非公告栏本身，将寓意归于管理问题会偏离从众与独立判断的核心。"
       },
       {
-        "direction": "泛泛谈论“信息爆炸时代要筛选信息”而不涉及从众心理",
-        "reason": "未抓住“众人围观热闹栏、冷落空栏”的对比所指向的群体行为与独立判断问题，立意过宽。"
+        "direction": "泛谈信息爆炸或网络谣言危害",
+        "reason": "画面未涉及信息真假或媒介环境，脱离围观冷热对比的具体情境，属于过度引申。"
       },
       {
-        "direction": "将空栏解读为“缺乏内容所以无人看”并主张增加内容供给",
-        "reason": "把画面表层现象当主旨，忽略人群行为背后的从众心理，属于就事论事而非寓意阐释。"
+        "direction": "单纯赞美热闹氛围或集体参与",
+        "reason": "题目要求阐释寓意，画面冷热对比带有反思意味，正面歌颂围观会与出题意图相反。"
       }
     ],
     "confidence": "high",
@@ -39,208 +39,258 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "信息选择中的从众效应",
-        "core_idea_zh": "人们选择信息时往往以他人关注度为标准，而非以内容价值为标准，导致注意力被热闹但未必重要的信息裹挟。",
-        "relevance_reason_zh": "直接对应图画中众人围观热闹公告栏、冷落空栏的行为，揭示从众心理在信息选择中的具体表现。",
+        "title": "信息瀑布与认知捷径：从众作为效率陷阱",
+        "core_idea_zh": "从众并非纯粹的非理性，而是个体在信息过载环境下采用的一种认知捷径；当多数人的选择被当作可靠信号时，便形成信息瀑布，独立判断被效率逻辑悄然替代。",
+        "relevance_reason_zh": "直接解释图画中众人涌向热闹公告栏的心理机制——他们并非盲目，而是将‘多数人关注’误读为‘信息价值高’的可靠信号，从而放弃亲自核实。",
         "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "个体在信息过载环境中倾向于用他人关注度作为筛选捷径",
-            "detail_zh": "面对海量信息，人们缺乏逐一判断成本，于是把“大家都在看”当作质量信号",
+            "content_zh": "分论点：从众常源于对他人行为的理性推断，而非单纯盲从。",
+            "detail_zh": "当个体缺乏直接信息时，会观察他人选择并假定其掌握自己不知道的信息；这种‘社会证据’在不确定环境中是一种低成本的信息获取策略。",
             "keywords_en": [
-              "information overload",
-              "attention shortcut",
-              "herd behavior"
+              "social proof",
+              "informational cascade",
+              "uncertainty reduction"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "这种捷径使注意力向热闹信息集中，冷门内容被系统性忽略",
-            "detail_zh": "热门栏越围越多人，空栏越无人问津，形成注意力分配的马太效应",
+            "content_zh": "机制：信息瀑布一旦启动，后续个体便忽略自身私有信号，只跟随公共行为。",
+            "detail_zh": "前几个人的选择被后来者当作‘汇总信息’；随着跟随者增多，公共行为看起来越来越可信，个体即使有不同判断也倾向于压制，因为违背多数需要承担心理成本。",
             "keywords_en": [
-              "attention concentration",
-              "neglected content",
-              "Matthew effect"
+              "herd behavior",
+              "private signal suppression",
+              "public information"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "结果是有价值但缺乏热度的信息被埋没，公共讨论质量下降",
-            "detail_zh": "信息价值与受关注度脱钩，真正重要的冷门议题失去被看见的机会",
+            "content_zh": "例证：消费评价、选课、求职中的‘热门’标签常替代个人调研。",
+            "detail_zh": "学生选课看‘给分高’的评论人数而非课程内容，消费者买‘销量最高’而非匹配自身需求；热闹公告栏前的围观正是这种‘热度即价值’推断的缩影。",
             "keywords_en": [
-              "value overlooked",
-              "public discourse",
-              "information quality"
+              "popularity heuristic",
+              "rating bias",
+              "decision shortcut"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：认知捷径虽省力，却使独立判断被效率逻辑挤出。",
+            "detail_zh": "承认从众有信息效率的一面，恰恰说明警惕从众不能靠简单道德指责，而需在关键决策处主动引入独立核实步骤，恢复被捷径压制的个人判断。",
+            "keywords_en": [
+              "cognitive shortcut",
+              "independent verification",
+              "critical check"
             ]
           }
         ],
-        "risk_note_zh": "需避免把“从众”泛化为一切社会行为，应紧扣信息选择场景，否则易偏离图画焦点。"
+        "risk_note_zh": "需避免将‘信息瀑布’写成纯经济学概念堆砌；应始终回扣图画中‘热闹栏 vs 空栏’的对比，否则易偏为抽象理论阐述。"
       },
       {
         "direction_id": "D2",
-        "title": "独立判断能力的弱化",
-        "core_idea_zh": "围观热闹栏而冷落空栏，反映的不只是从众，更是个体独立判断意识的退化——人们不再追问“这对我是否有价值”。",
-        "relevance_reason_zh": "主旨中“独立判断的缺失”是图画深层含义，本方向从个体能力角度切入，与从众效应形成因果递进。",
-        "logic_relation": "progressive",
+        "title": "规范压力与归属焦虑：从众作为社会生存策略",
+        "core_idea_zh": "从众的深层动力不只是信息不足，更是对群体归属和社会认可的渴望；偏离多数会带来被排斥的风险，因此独立判断需要承担社会成本。",
+        "relevance_reason_zh": "解释图画中为何无人走向空公告栏——空栏意味着‘无人认可’，走向它等于公开偏离群体，可能招致异样目光，这使独立判断在社交层面变得昂贵。",
+        "logic_relation": "parallel",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "独立判断要求个体依据自身需求评估信息，而非依据人群密度",
-            "detail_zh": "判断标准应从“别人怎么看”转向“我需要什么”",
+            "content_zh": "分论点：从众是一种维护社会归属的策略，而非单纯认知失误。",
+            "detail_zh": "人类有强烈的归属需求；在群体中表达与多数一致的立场能获得接纳，而公开异议则可能被贴上‘不合群’标签，这种规范压力独立于信息判断起作用。",
             "keywords_en": [
-              "independent judgment",
-              "personal relevance",
-              "critical thinking"
+              "normative pressure",
+              "need to belong",
+              "social approval"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "长期依赖他人选择会削弱判断肌肉，形成认知惰性",
-            "detail_zh": "越习惯跟随，越少练习评估，判断力如不用的肌肉逐渐萎缩",
+            "content_zh": "机制：个体在公开场合会进行‘社会成本计算’，压制异议以规避排斥。",
+            "detail_zh": "即使私下不认同，个体也会评估表达异议的代价——被孤立、被嘲笑或失去合作机会；当代价感知高于判断自信时，沉默或跟随便成为默认选项。",
             "keywords_en": [
-              "cognitive inertia",
-              "judgment atrophy",
-              "passive following"
+              "social cost calculation",
+              "fear of exclusion",
+              "public conformity"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "判断力弱化使个体更容易被热闹表象牵引，反过来强化从众",
-            "detail_zh": "形成“不判断—跟随—更不判断”的循环，个体自主性持续流失",
+            "content_zh": "例证：课堂讨论中无人质疑、职场中附和主流意见、社交平台上的沉默螺旋。",
+            "detail_zh": "学生看到无人举手便放弃提问，员工在会议上跟随领导倾向，网民因担心被围攻而不发表不同看法；空公告栏前的‘无人驻足’正是这种规范压力的可视化。",
             "keywords_en": [
-              "vicious cycle",
-              "autonomy loss",
-              "superficial attraction"
+              "spiral of silence",
+              "peer pressure",
+              "reluctance to dissent"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：保持理性思考不仅需要认知能力，还需要承担社会成本的勇气。",
+            "detail_zh": "若只强调‘独立思考’而不承认从众的社交功能，论证会流于说教；指出归属焦虑的存在，才能说明独立判断为何稀缺、又为何值得培养。",
+            "keywords_en": [
+              "courage to dissent",
+              "social cost of independence",
+              "rational autonomy"
             ]
           }
         ],
-        "risk_note_zh": "不要把“独立判断”写成盲目反从众或刻意唱反调，应强调基于自身需求的理性评估。"
+        "risk_note_zh": "不要将论证引向‘批判社会冷漠’或‘群体主义 vs 个人主义’的宏大叙事；应聚焦于个体在围观场景中的心理权衡，保持与图画的具体关联。"
       },
       {
         "direction_id": "D3",
-        "title": "公共信息空间的注意力失衡",
-        "core_idea_zh": "两块公告栏一热一冷，是公共信息资源配置失衡的缩影：热度成为分配注意力的唯一标尺，冷门但重要的公共信息被边缘化。",
-        "relevance_reason_zh": "从个体心理上升到公共空间层面，呼应主旨中“冷清但可能同样有价值的内容”被忽视的社会后果。",
-        "logic_relation": "parallel",
-        "paragraph_function": "impact",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "公共公告栏本应平等承载各类信息，但人群聚集改变了信息的可见度",
-            "detail_zh": "围观行为本身成为信号，使热门栏更热、冷栏更冷",
-            "keywords_en": [
-              "public information space",
-              "visibility bias",
-              "signal effect"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "注意力失衡使部分公共议题失去被讨论的机会",
-            "detail_zh": "冷门栏可能承载通知、警示或小众需求，却因无人围观而沉默",
-            "keywords_en": [
-              "agenda setting",
-              "marginalized issues",
-              "silent information"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "健康的公共空间需要制度性保障冷门信息的可见度",
-            "detail_zh": "不能只靠个体自觉，还需平台与管理者主动平衡曝光",
-            "keywords_en": [
-              "information equity",
-              "institutional balance",
-              "public awareness"
-            ]
-          }
-        ],
-        "risk_note_zh": "避免写成对媒体平台的泛泛批评，应始终回扣图画中“公告栏”这一公共信息载体。"
-      },
-      {
-        "direction_id": "D4",
-        "title": "热闹与价值的错位",
-        "core_idea_zh": "热闹不等于有价值，冷清不等于无意义；图画揭示的是“受关注度”与“实际价值”之间的系统性错位。",
-        "relevance_reason_zh": "直接对应主旨中“热闹信息”与“冷清但有价值内容”的对比，从价值判断标准角度提供反思。",
+        "title": "注意力分配与‘热闹’的符号化：围观如何替代思考",
+        "core_idea_zh": "‘热闹’本身被符号化为有价值的信号，注意力被可见的群体行为吸引，而空公告栏因缺乏视觉和社会线索被直接忽略；围观行为替代了对内容本身的判断。",
+        "relevance_reason_zh": "图画的核心视觉对比是‘人头攒动’与‘空无一人’；这一方向直接分析注意力如何被‘热闹’这一符号捕获，从而解释独立判断在感知层面就被短路。",
         "logic_relation": "contrast",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "热闹往往源于情绪刺激和社交传染，而非内容本身的公共价值",
-            "detail_zh": "围观者未必读懂了内容，只是被人群吸引",
+            "content_zh": "分论点：注意力天然偏向高社会线索的刺激，‘热闹’被误读为‘重要’。",
+            "detail_zh": "人群聚集、声音、动态变化都是显著的视觉线索；大脑在有限注意力下优先处理这些信号，并将‘很多人看’自动关联为‘值得看’，内容本身尚未被评估。",
             "keywords_en": [
-              "popularity vs. value",
-              "emotional appeal",
-              "social contagion"
+              "attention capture",
+              "social cues",
+              "salience bias"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "冷清内容可能因形式朴素或受众小众而被低估",
-            "detail_zh": "空栏未必无物，可能只是缺乏吸引眼球的包装",
+            "content_zh": "机制：符号化替代内容判断——‘热闹’成为价值的代理指标。",
+            "detail_zh": "当个体没有时间或动机阅读公告内容时，便用‘有多少人围观’作为质量代理；空栏因缺乏这一代理指标而被判定为‘无价值’，尽管其内容可能同样重要。",
             "keywords_en": [
-              "underestimated content",
-              "plain presentation",
-              "niche audience"
+              "proxy indicator",
+              "symbolic value",
+              "content substitution"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "以热度代替价值判断，会使社会错过真正重要的信息",
-            "detail_zh": "需要建立多元评价标准，而非单一热度指标",
+            "content_zh": "例证：热搜榜单、短视频推荐、会议中追逐‘热点话题’。",
+            "detail_zh": "人们点击热搜并非因为内容与己相关，而是因为‘大家都在看’；空公告栏如同未被算法推荐的信息，因缺少社会热度标记而被跳过。",
             "keywords_en": [
-              "misplaced criterion",
-              "pluralistic evaluation",
-              "true significance"
+              "trending topics",
+              "attention economy",
+              "visibility bias"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：独立判断的第一步是有意识地分配注意力，而非让‘热闹’替自己筛选信息。",
+            "detail_zh": "若注意力被社会线索自动牵引，理性思考便无从启动；因此保持独立判断需要主动关注‘无人问津’的信息源，对热度保持反思距离。",
+            "keywords_en": [
+              "deliberate attention",
+              "reflective distance",
+              "independent screening"
             ]
           }
         ],
-        "risk_note_zh": "不要走向“热闹即无价值”的极端，应强调热度与价值可能脱钩，而非必然对立。"
+        "risk_note_zh": "避免写成‘注意力经济’的泛泛评论；必须将‘热闹/空栏’的视觉对比作为论证锚点，否则易脱离图画。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "责任分散与判断外包：从众如何削弱个体问责",
+        "core_idea_zh": "当个体融入围观人群时，判断责任被分散到群体中，个人感到‘大家都这样，我不需要负责’；这种责任稀释使独立判断不仅被放弃，而且被合理化为‘集体选择’。",
+        "relevance_reason_zh": "图画中众人聚集在同一个公告栏前，个体面目模糊；这一场景天然涉及‘人群中无人负责’的问题——空栏无人问津，也无人觉得有责任去查看。",
+        "logic_relation": "progressive",
+        "paragraph_function": "impact",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "分论点：群体规模越大，个体感知到的个人责任越小。",
+            "detail_zh": "在围观场景中，每个人都可以将‘是否查看空栏’的决定推给他人；责任分散使不作为变得容易，因为没有任何单个个体感到被问责。",
+            "keywords_en": [
+              "diffusion of responsibility",
+              "bystander effect",
+              "collective inaction"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "机制：判断被‘外包’给群体，个体从决策者退化为跟随者。",
+            "detail_zh": "当个体默认‘群体判断’代表正确时，便不再启动自己的评估过程；这种心理外包节省认知资源，但也使个人丧失对判断结果的拥有感，进而更少反思。",
+            "keywords_en": [
+              "outsourcing judgment",
+              "deindividuation",
+              "loss of ownership"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "例证：网络转发未经核实的信息、集体决策中的沉默附和、公共事务中的‘搭便车’。",
+            "detail_zh": "转发者认为‘那么多人转，应该没问题’；会议中无人反对便默认通过；空公告栏前无人驻足，因为每个人都假设‘别人可能已经看过了’。",
+            "keywords_en": [
+              "unverified sharing",
+              "silent agreement",
+              "free riding"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：恢复独立判断需要重建个人问责——把‘大家都这样’还原为‘我是否核实过’。",
+            "detail_zh": "责任分散解释了从众为何难以自我纠正；因此理性思考不仅是认知能力，更是一种主动承担判断责任的选择，即在围观中仍对自己说‘我需要自己看’。",
+            "keywords_en": [
+              "personal accountability",
+              "ownership of judgment",
+              "active verification"
+            ]
+          }
+        ],
+        "risk_note_zh": "不要滑向‘批判看客心理’的道德谴责；应聚焦于责任分散如何具体削弱判断过程，并与‘空栏无人查看’形成因果闭环。"
       },
       {
         "direction_id": "D5",
-        "title": "破解从众：从“看别人”到“看内容”",
-        "core_idea_zh": "要改变围观热闹、冷落空栏的现象，个体需把注意力标准从人群密度转向内容本身，社会也需为冷门信息提供被看见的通道。",
-        "relevance_reason_zh": "在主旨分析基础上提出建设性出路，回应“独立判断缺失”的问题，使文章从批判走向建议。",
-        "logic_relation": "causal",
+        "title": "独立判断作为可训练能力：从‘反从众’到‘有依据的自主’",
+        "core_idea_zh": "保持理性思考不是简单地‘与多数人相反’，而是建立一套可操作的判断程序：延迟跟随、寻找反证、区分信息质量与热度；这种能力可以通过具体习惯训练。",
+        "relevance_reason_zh": "图画作文的第三段通常需要给出建议；这一方向将主旨从‘警惕从众’推进到‘如何做到独立判断’，避免建议空泛，同时与图画中‘冷热对比’形成方法层面的回应。",
+        "logic_relation": "progressive",
         "paragraph_function": "suggestion",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "个体层面：在点击和围观前先问“这与我何干、是否有价值”",
-            "detail_zh": "用一秒的自我提问打断从众的自动反应",
+            "content_zh": "分论点：独立判断是一种可训练的程序性能力，而非天赋或单纯态度。",
+            "detail_zh": "它要求个体在跟随前设置‘延迟’，主动寻找与多数不一致的信息，并对‘热度’与‘内容质量’进行区分；这些步骤可以固化为决策习惯。",
             "keywords_en": [
-              "self-questioning",
-              "pause before following",
-              "content-based choice"
+              "deliberate delay",
+              "counter-evidence seeking",
+              "quality vs popularity"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "社会层面：公共信息平台应主动为冷门但重要的内容增加曝光",
-            "detail_zh": "通过排版、推荐机制或制度安排平衡注意力分配",
+            "content_zh": "机制：通过‘核实成本’的重新分配，把认知资源从跟随转向验证。",
+            "detail_zh": "从众之所以省力，是因为它把核实成本转嫁给群体；训练独立判断意味着在关键节点主动承担少量核实成本——例如查看空公告栏的内容、阅读原始信息而非转述。",
             "keywords_en": [
-              "exposure mechanism",
-              "information design",
-              "balanced attention"
+              "verification cost",
+              "source checking",
+              "information literacy"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "当个体判断与制度保障形成合力，公共信息空间才能既热闹又有质量",
-            "detail_zh": "独立判断不是孤立的个人修养，也需要环境支持",
+            "content_zh": "例证：在选课、消费、信息转发前执行‘三问’——依据是什么、反方信息在哪、热度是否等于价值。",
+            "detail_zh": "学生可先查阅课程大纲再决定是否跟随‘热门课’；网民可在转发前搜索原始来源；这些具体动作使‘独立思考’从口号变为可执行步骤。",
             "keywords_en": [
-              "collective effort",
-              "informed public",
-              "quality discourse"
+              "three-question check",
+              "original source",
+              "decision routine"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点联系：真正的理性思考不是反对多数，而是在多数面前仍保留自己的判断程序。",
+            "detail_zh": "这一方向将主旨从‘警惕从众’落实为‘如何自主’，使文章建议段有具体内容；同时避免‘为反从众而反从众’的另一种盲目，保持论证的平衡。",
+            "keywords_en": [
+              "autonomy with evidence",
+              "balanced independence",
+              "reasoned choice"
             ]
           }
         ],
-        "risk_note_zh": "建议项不宜写成唯一正确答案，也不要把解决方案写成空泛口号，需与图画细节对应。"
+        "risk_note_zh": "建议段不宜写成操作手册；需控制例证数量，保持与前面分析段的逻辑衔接，避免变成脱离图画的‘学习方法建议’。"
       }
     ]
   },
@@ -248,157 +298,166 @@
     "paragraphs": [
       {
         "paragraph_id": "P1",
-        "paragraph_name_zh": "第一段：图画描述",
-        "paragraph_function": "简要描述图画内容，引出对比现象",
-        "core_idea_zh": "两块公告栏一热一冷：众人围观热闹栏，冷清栏无人问津",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "描述图画并点明主旨",
+        "core_idea_zh": "简要描述图画内容：两块公告栏一热一冷，众人围观热闹栏而冷落空栏，并揭示其象征意义——从众心理与独立判断的缺失。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "整体场景",
-            "detail_zh": "点明图画中有两块公告栏并置",
+            "content_zh": "描述图画细节",
+            "detail_zh": "图画中，一块公告栏前人头攒动，人们争相围观；而另一块公告栏前空无一人，显得冷清。两块公告栏形成鲜明对比。",
             "keywords_en": [
-              "two bulletin boards",
-              "side by side"
+              "bulletin board",
+              "crowded",
+              "deserted",
+              "contrast"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "热闹栏",
-            "detail_zh": "一块栏前人头攒动、众人围观",
+            "content_zh": "点明图画象征意义",
+            "detail_zh": "热闹的公告栏象征多数人的选择或流行观点，冷清的公告栏象征被忽视的独立判断或少数意见。人们盲目追随多数，而放弃独立思考。",
             "keywords_en": [
-              "crowd around",
-              "bustling",
-              "packed with people"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "冷清栏",
-            "detail_zh": "另一块栏前空无一人、内容被忽视",
-            "keywords_en": [
-              "deserted",
-              "empty",
-              "neglected"
+              "follow the crowd",
+              "independent judgment",
+              "herd mentality",
+              "symbolize"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "描述要简洁，2-3句即可，不逐人逐物罗列",
-          "突出“热”与“冷”的对比，为下文分析铺垫",
-          "避免加入评论，评论留到第三段"
+          "描述图画时使用一般现在时，注意方位和动作的准确表达。",
+          "点明主旨要简洁，避免过度展开，为第二段分析留出空间。"
         ],
         "required_coverage": [],
-        "relation_zh": "为第二段揭示寓意提供事实依据，形成现象—分析—评论的起点"
+        "relation_zh": "本段为引入段，通过描述图画引出主旨，为第二段的分析论证做铺垫。"
       },
       {
         "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段：寓意分析",
-        "paragraph_function": "揭示图画象征意义，分析从众心理与独立判断缺失",
-        "core_idea_zh": "人们盲目追随众人关注的热闹信息，忽视冷清但可能有价值的内容，折射从众心理与独立判断的缺失",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证从众心理的原因、机制及后果",
+        "core_idea_zh": "从众心理源于社会认同与信息压力，导致个体放弃独立判断，可能造成集体盲从和错误决策，因此应保持理性思考。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "点明象征意义",
-            "detail_zh": "公告栏象征信息与选择，冷热对比象征人们的注意力分配",
+            "content_zh": "分论点：从众心理的普遍性",
+            "detail_zh": "从众是一种普遍的社会心理现象，人们往往为了获得归属感或避免被孤立而选择与多数人保持一致。",
             "keywords_en": [
-              "symbolize",
-              "information choices",
-              "attention"
+              "conformity",
+              "social psychology",
+              "sense of belonging",
+              "avoid isolation"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "从众心理",
-            "detail_zh": "人们倾向跟随大众，认为多数人关注的就是有价值的",
+            "content_zh": "观点解释：从众的机制",
+            "detail_zh": "当个体处于群体中时，会面临信息性影响（认为多数人掌握更多信息）和规范性影响（希望被群体接受），从而倾向于模仿他人的行为。",
             "keywords_en": [
-              "herd mentality",
-              "follow the crowd",
-              "bandwagon effect"
+              "informational influence",
+              "normative influence",
+              "imitate",
+              "group pressure"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "独立判断缺失",
-            "detail_zh": "缺乏独立思考，导致冷门但有价值的信息被埋没",
+            "content_zh": "原因或机制：独立判断的缺失",
+            "detail_zh": "在从众心理驱使下，个体懒于思考或害怕承担风险，放弃独立分析，导致盲目跟风，甚至忽视明显错误。",
             "keywords_en": [
-              "independent judgment",
-              "critical thinking",
-              "overlook"
+              "independent thinking",
+              "blindly follow",
+              "risk aversion",
+              "cognitive laziness"
             ],
             "task_refs": []
           },
           {
             "node_id": "N4",
-            "content_zh": "后果",
-            "detail_zh": "信息单一化、错失有价值内容，甚至被舆论裹挟",
+            "content_zh": "例证或应用场景",
+            "detail_zh": "例如，在消费中盲目追捧网红产品，在投资中跟风炒作，或在学术研究中迷信权威，都是从众心理的体现，往往带来不良后果。",
             "keywords_en": [
-              "narrow-minded",
-              "miss valuable content",
-              "manipulated"
+              "herd behavior",
+              "consumerism",
+              "investment bubble",
+              "authority worship"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系",
+            "detail_zh": "因此，我们应警惕从众心理，培养批判性思维，在群体压力下保持理性，做出独立判断。",
+            "keywords_en": [
+              "critical thinking",
+              "rationality",
+              "independent decision-making",
+              "guard against"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "分析要具体，避免空泛说“这很重要”",
-          "可用“not because...but because...”结构强化因果",
-          "控制在3-4句，保持论证紧凑"
+          "本段需层次分明，从现象到机制再到例证，逻辑递进。",
+          "使用连接词使论证连贯，如“firstly, moreover, for instance, therefore”。",
+          "避免与第一段重复，重点在分析而非描述。"
         ],
         "required_coverage": [],
-        "relation_zh": "承接第一段现象，完成从描述到分析的过渡，为第三段评论做铺垫"
+        "relation_zh": "本段为分析论证段，承接第一段的主旨，深入剖析从众心理的成因与后果，为第三段的总结建议提供依据。"
       },
       {
         "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段：评论建议",
-        "paragraph_function": "给出个人评论与建议，呼吁培养独立判断",
-        "core_idea_zh": "应保持理性与独立判断，不盲从热闹，给冷门内容以关注",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结并给出建议，升华主题",
+        "core_idea_zh": "总结从众心理的危害，呼吁培养独立判断能力，强调理性思考对个人与社会的重要性。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "表明立场",
-            "detail_zh": "这种现象值得警惕，应理性看待信息热度",
+            "content_zh": "总结前文",
+            "detail_zh": "从众心理虽能带来短暂的安全感，但长期来看会抑制创新、导致集体错误，不利于个人成长和社会进步。",
             "keywords_en": [
-              "should be on guard",
-              "rational",
-              "alarming"
+              "short-term security",
+              "stifle innovation",
+              "collective error",
+              "social progress"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
             "content_zh": "提出建议",
-            "detail_zh": "培养批判性思维，多方求证，不随波逐流",
+            "detail_zh": "我们应主动培养批判性思维，多角度审视问题，勇于表达不同观点，在群体中保持清醒头脑。",
             "keywords_en": [
               "cultivate critical thinking",
-              "verify",
-              "resist conformity"
+              "examine from multiple perspectives",
+              "express dissenting views",
+              "stay sober"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "升华收束",
-            "detail_zh": "唯有独立判断，才能在信息洪流中做出真正有价值的选择",
+            "content_zh": "升华主题",
+            "detail_zh": "独立判断不仅是个人理性的体现，更是社会多元与进步的基石。在信息爆炸的时代，保持独立思考尤为珍贵。",
             "keywords_en": [
-              "independent judgment",
-              "truly valuable choices",
-              "information age"
+              "individual rationality",
+              "foundation of diversity",
+              "era of information explosion",
+              "independent thinking"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "建议要具体可操作，避免口号式空话",
-          "结尾句可适度升华，但不堆砌大词",
-          "全文控制在160-200词，本段约3句"
+          "结尾段要简洁有力，避免空喊口号，结合现实意义进行升华。",
+          "使用建议性语言，如“we should...”、“it is advisable to...”。"
         ],
         "required_coverage": [],
-        "relation_zh": "在前两段描述与分析基础上给出评论与建议，完成“描述—分析—评论”的完整结构"
+        "relation_zh": "本段为结论段，总结第二段的分析，提出建议并升华主旨，与第一段呼应，形成完整闭环。"
       }
     ]
   },
@@ -408,63 +467,110 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "整体场景引入",
+          "function_label_zh": "图画总体描述",
           "function_type": "claim",
-          "english": "As is vividly depicted in the cartoon, two bulletin boards stand side by side in a public place.",
-          "meaning_zh": "正如漫画生动描绘的那样，公共场所并排立着两块公告栏。",
-          "logic_explanation_zh": "开篇点明图画的核心场景，交代两块公告栏并置这一基本事实，为下文对比描写提供空间框架。",
+          "english": "As is vividly depicted in the cartoon, two bulletin boards stand side by side, yet they present a striking contrast.",
+          "meaning_zh": "正如漫画生动描绘的那样，两块公告栏并排而立，却呈现出鲜明的对比。",
+          "logic_explanation_zh": "开篇点明图画主体，用对比总起，为下文具体描写两块公告栏的不同状态做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
-          "source_refs": [
-            "As is vividly depicted in the cartoon"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
             "two bulletin boards",
-            "in a public place"
+            "a striking contrast"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "热闹栏描写",
-          "function_type": "claim",
-          "english": "In front of one board, a dense crowd is packed together, all eager to see what is posted there.",
-          "meaning_zh": "其中一块栏前挤满了密密麻麻的人群，大家都急切地想看上面贴了什么。",
-          "logic_explanation_zh": "具体描写“热”的一面，用人群密集的状态呈现从众追随的直观画面，与下一句的冷清形成鲜明反差。",
+          "function_label_zh": "热闹公告栏细节描写",
+          "function_type": "evidence",
+          "english": "A dense crowd is gathered in front of one board, with people craning their necks to see what is posted there.",
+          "meaning_zh": "一块公告栏前聚集了密集的人群，人们伸长脖子争相观看上面张贴的内容。",
+          "logic_explanation_zh": "具体描写第一块公告栏前人头攒动的场景，落实N1中“热闹”的细节。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
           "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "a dense crowd is packed together"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "a dense crowd",
-            "all eager to see"
+            "A dense crowd",
+            "craning their necks"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "冷清栏描写",
-          "function_type": "claim",
-          "english": "By contrast, the other board is completely deserted, with its notices left unnoticed by passers-by.",
-          "meaning_zh": "相比之下，另一块公告栏前空无一人，上面的通知无人理会。",
-          "logic_explanation_zh": "以对比方式描写“冷”的一面，完成热与冷的并置，为第二段揭示寓意提供事实依据。",
+          "function_label_zh": "冷清公告栏细节描写",
+          "function_type": "evidence",
+          "english": "In sharp contrast, the other board stands deserted, with not a single person stopping to take a look.",
+          "meaning_zh": "与之形成鲜明对比的是，另一块公告栏前空无一人，没有一个人停下来看一眼。",
+          "logic_explanation_zh": "描写第二块公告栏的冷清，与S02形成对照，完成N1中“两块公告栏形成鲜明对比”的细节。",
           "maps_to_node_ids": [
-            "N3"
+            "N1"
           ],
           "relation_to_previous": "contrast",
           "source_type": "library_adapted",
-          "source_refs": [
-            "By contrast",
-            "completely deserted"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "completely deserted",
-            "left unnoticed"
+            "stands deserted",
+            "not a single person"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "揭示象征意义",
+          "function_type": "claim",
+          "english": "This thought-provoking scene symbolizes a common social phenomenon: people tend to follow the crowd while neglecting independent judgment.",
+          "meaning_zh": "这一发人深省的场景象征着一个普遍的社会现象：人们倾向于随大流，而忽视独立判断。",
+          "logic_explanation_zh": "由图画细节过渡到象征意义，点明从众心理与独立判断缺失的主旨，完成N2。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "follow the crowd",
+            "independent judgment"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "阐释从众心理",
+          "function_type": "explanation",
+          "english": "The crowded board stands for the popular choice that most people rush to embrace, whereas the empty one represents the minority view that is easily ignored.",
+          "meaning_zh": "热闹的公告栏代表大多数人争相追捧的流行选择，而空荡的公告栏则代表容易被忽视的少数意见。",
+          "logic_explanation_zh": "进一步阐释两块公告栏各自的象征所指，深化N2中“多数人的选择”与“被忽视的独立判断”的对应关系。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "the popular choice",
+            "the minority view"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "点明写作主旨",
+          "function_type": "conclusion",
+          "english": "Hence, the cartoon serves as a warning that we should guard against herd mentality and keep rational thinking.",
+          "meaning_zh": "因此，这幅漫画是一个警示：我们应当警惕从众心理，保持理性思考。",
+          "logic_explanation_zh": "收束第一段，由象征意义引出全文主旨，为第二段的分析论证做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "guard against herd mentality",
+            "keep rational thinking"
           ]
         }
       ]
@@ -474,11 +580,11 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "点明象征意义",
+          "function_label_zh": "分论点：从众心理的普遍性",
           "function_type": "claim",
-          "english": "The bulletin boards in the picture symbolize the information choices that compete for our attention, and the sharp contrast between the crowded and the deserted one reveals how we allocate our attention.",
-          "meaning_zh": "图中的公告栏象征着争夺我们注意力的信息选择，而拥挤与冷清之间的鲜明对比揭示了我们是怎样分配注意力的。",
-          "logic_explanation_zh": "本句承接第一段对图画的描述，点明公告栏和冷热对比的象征意义，为后续分析从众心理和独立判断缺失奠定基础。",
+          "english": "Conformity, as a common social psychological phenomenon, is widespread in our daily life.",
+          "meaning_zh": "从众作为一种普遍的社会心理现象，在我们的日常生活中广泛存在。",
+          "logic_explanation_zh": "本句提出从众心理的普遍性，作为本段第一个分论点，为后续分析机制和后果奠定基础。",
           "maps_to_node_ids": [
             "N1"
           ],
@@ -486,38 +592,56 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "The bulletin boards in the picture symbolize",
-            "the information choices that compete for our attention",
-            "the sharp contrast between the crowded and the deserted one",
-            "how we allocate our attention"
+            "Conformity",
+            "common social psychological phenomenon",
+            "widespread in our daily life"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "从众心理",
+          "function_label_zh": "解释从众的动机：归属感与避免孤立",
           "function_type": "explanation",
-          "english": "This phenomenon stems largely from herd mentality: people tend to follow the crowd, assuming that whatever attracts the majority must be valuable.",
-          "meaning_zh": "这一现象很大程度上源于从众心理：人们倾向于跟随大众，认为凡是吸引多数人的东西必定有价值。",
-          "logic_explanation_zh": "本句解释上一句所揭示的注意力分配现象背后的心理机制，即从众心理，使分析从现象描述深入到原因剖析。",
+          "english": "People often choose to align with the majority in order to gain a sense of belonging or avoid being isolated.",
+          "meaning_zh": "人们往往为了获得归属感或避免被孤立而选择与多数人保持一致。",
+          "logic_explanation_zh": "本句解释从众心理的动机，即归属感和避免孤立，进一步阐述N1中从众的普遍性原因。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "cause",
+          "relation_to_previous": "explanation",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "herd mentality",
-            "follow the crowd",
-            "assuming that whatever attracts the majority must be valuable"
+            "align with the majority",
+            "gain a sense of belonging",
+            "avoid being isolated"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "独立判断缺失",
+          "function_label_zh": "观点解释：从众的机制（信息性与规范性影响）",
           "function_type": "explanation",
-          "english": "As a result, independent judgment gives way to blind conformity, and valuable but less popular information is often overlooked.",
-          "meaning_zh": "结果，独立判断让位于盲目从众，有价值但不太受欢迎的信息往往被忽视。",
-          "logic_explanation_zh": "本句进一步说明从众心理导致的后果，即独立判断的缺失，并指出冷门但有价值的信息被埋没，衔接从众心理与最终后果。",
+          "english": "When individuals are in a group, they are subject to informational influence, believing that the majority possess more information, and normative influence, desiring to be accepted by the group, and thus tend to imitate others' behavior.",
+          "meaning_zh": "当个体处于群体中时，会面临信息性影响（认为多数人掌握更多信息）和规范性影响（希望被群体接受），从而倾向于模仿他人的行为。",
+          "logic_explanation_zh": "本句具体解释从众的机制，即信息性影响和规范性影响，承接上句的动机，深入分析从众的心理过程。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "informational influence",
+            "normative influence",
+            "imitate others' behavior"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "原因或机制：独立判断的缺失",
+          "function_type": "cause",
+          "english": "Driven by conformity, individuals may be too lazy to think or afraid to take risks, abandoning independent analysis and blindly following the crowd, sometimes even ignoring obvious mistakes.",
+          "meaning_zh": "在从众心理驱使下，个体懒于思考或害怕承担风险，放弃独立分析，盲目跟风，甚至忽视明显错误。",
+          "logic_explanation_zh": "本句分析从众导致独立判断缺失的原因（懒于思考、害怕风险）及其表现（盲目跟风、忽视错误），进一步阐述从众的后果。",
           "maps_to_node_ids": [
             "N3"
           ],
@@ -525,26 +649,50 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "independent judgment gives way to blind conformity",
-            "valuable but less popular information is often overlooked"
+            "too lazy to think",
+            "afraid to take risks",
+            "blindly following the crowd",
+            "ignoring obvious mistakes"
           ]
         },
         {
-          "sentence_id": "S04",
-          "function_label_zh": "后果",
-          "function_type": "claim",
-          "english": "Such blind pursuit not only narrows our horizons but also leaves us vulnerable to manipulation by public opinion.",
-          "meaning_zh": "这种盲目追随不仅使我们的视野变得狭窄，还使我们容易受到舆论的操纵。",
-          "logic_explanation_zh": "本句总结从众心理和独立判断缺失带来的双重后果，即信息单一化和被舆论裹挟，完成本段对寓意分析的收束，为第三段评论做铺垫。",
+          "sentence_id": "S05",
+          "function_label_zh": "例证或应用场景",
+          "function_type": "example",
+          "english": "For instance, blindly pursuing internet-famous products in consumption, following trends in investment, or worshipping authority in academic research are all manifestations of conformity, often leading to undesirable consequences.",
+          "meaning_zh": "例如，在消费中盲目追捧网红产品，在投资中跟风炒作，或在学术研究中迷信权威，都是从众心理的体现，往往带来不良后果。",
+          "logic_explanation_zh": "本句通过具体例子（消费、投资、学术）说明从众心理的表现和不良后果，为前面的理论分析提供例证。",
           "maps_to_node_ids": [
             "N4"
           ],
-          "relation_to_previous": "result",
+          "relation_to_previous": "example",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "narrows our horizons",
-            "leaves us vulnerable to manipulation by public opinion"
+            "internet-famous products",
+            "following trends in investment",
+            "worshipping authority",
+            "undesirable consequences"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "与中心论点的联系：警惕从众，保持理性",
+          "function_type": "conclusion",
+          "english": "Therefore, we should guard against conformity, cultivate critical thinking, and maintain rationality under group pressure to make independent judgments.",
+          "meaning_zh": "因此，我们应警惕从众心理，培养批判性思维，在群体压力下保持理性，做出独立判断。",
+          "logic_explanation_zh": "本句总结前文分析，提出应对从众心理的建议，即培养批判性思维和保持理性，与中心论点呼应。",
+          "maps_to_node_ids": [
+            "N5"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "guard against conformity",
+            "cultivate critical thinking",
+            "maintain rationality",
+            "make independent judgments"
           ]
         }
       ]
@@ -554,29 +702,48 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "表明立场",
+          "function_label_zh": "总结前文",
           "function_type": "claim",
-          "english": "This tendency should be on guard, and we ought to view information popularity in a rational light.",
-          "meaning_zh": "这种现象值得警惕，我们应理性看待信息热度。",
-          "logic_explanation_zh": "承接前两段的描述与分析，直接点明作者对这一从众现象的否定态度，为下文建议奠定立场基础。",
+          "english": "While conformity may offer short-term security, it stifles innovation and leads to collective errors in the long run.",
+          "meaning_zh": "虽然从众可能带来短暂的安全感，但从长远来看，它会抑制创新并导致集体错误。",
+          "logic_explanation_zh": "本句总结第二段的分析，指出从众心理的短期与长期后果，为提出建议做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "none",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "This tendency",
-            "information popularity"
+            "short-term security",
+            "stifles innovation",
+            "collective errors"
           ]
         },
         {
           "sentence_id": "S02",
+          "function_label_zh": "总结前文",
+          "function_type": "claim",
+          "english": "Such a mindset not only hinders personal growth but also impedes social progress.",
+          "meaning_zh": "这种心态不仅阻碍个人成长，也妨碍社会进步。",
+          "logic_explanation_zh": "进一步阐述从众心理对个人和社会的负面影响，强化总结的力度。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "personal growth",
+            "social progress"
+          ]
+        },
+        {
+          "sentence_id": "S03",
           "function_label_zh": "提出建议",
           "function_type": "recommendation",
-          "english": "Therefore, it is advisable to cultivate critical thinking, verify information through multiple sources, and resist the pull of conformity.",
-          "meaning_zh": "因此，建议培养批判性思维，多方求证信息，抵制从众的拉力。",
-          "logic_explanation_zh": "在表明警惕立场后，给出具体可操作的三项建议，回应“如何理性看待”的问题，使评论不流于空泛。",
+          "english": "Therefore, we should actively cultivate critical thinking and examine issues from multiple perspectives.",
+          "meaning_zh": "因此，我们应积极培养批判性思维，从多角度审视问题。",
+          "logic_explanation_zh": "基于前文的总结，提出具体的建议，转向如何应对从众心理。",
           "maps_to_node_ids": [
             "N2"
           ],
@@ -585,32 +752,67 @@
           "source_refs": [],
           "replaceable_parts": [
             "cultivate critical thinking",
-            "verify information through multiple sources",
-            "resist the pull of conformity"
+            "multiple perspectives"
           ]
         },
         {
-          "sentence_id": "S03",
-          "function_label_zh": "升华收束",
-          "function_type": "conclusion",
-          "english": "Only through independent judgment can we make truly valuable choices in the flood of information.",
-          "meaning_zh": "唯有独立判断，我们才能在信息洪流中做出真正有价值的选择。",
-          "logic_explanation_zh": "以“only+倒装”结构收束全段，将建议提升到独立判断的高度，呼应主旨并完成“描述—分析—评论”的完整结构。",
+          "sentence_id": "S04",
+          "function_label_zh": "提出建议",
+          "function_type": "recommendation",
+          "english": "It is advisable to express dissenting views bravely and stay sober-minded within a group.",
+          "meaning_zh": "建议在群体中勇于表达不同观点并保持清醒头脑。",
+          "logic_explanation_zh": "补充建议，强调在群体中保持独立判断的具体行为。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "express dissenting views",
+            "stay sober-minded"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "升华主题",
+          "function_type": "claim",
+          "english": "Independent judgment is not only a manifestation of individual rationality but also the foundation of social diversity and progress.",
+          "meaning_zh": "独立判断不仅是个人理性的体现，更是社会多元与进步的基石。",
+          "logic_explanation_zh": "将独立判断提升到个人理性与社会进步的高度，升华主题。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "individual rationality",
+            "social diversity and progress"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "升华主题",
+          "function_type": "claim",
+          "english": "In the era of information explosion, independent thinking is particularly precious.",
+          "meaning_zh": "在信息爆炸的时代，独立思考尤为珍贵。",
+          "logic_explanation_zh": "结合时代背景，强调独立思考的现实意义，呼应开头，形成闭环。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "independent judgment",
-            "the flood of information"
+            "information explosion",
+            "independent thinking"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 19:04:12",
+  "generated_at": "2026-11-30 23:47:00",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

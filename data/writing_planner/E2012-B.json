@@ -6,12 +6,12 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "画面呈现一个洒掉半瓶水的瓶子，旁边有两个人：一人面对洒出的水表现出悲观沮丧，另一人则看到瓶中剩余的水表现出乐观积极。",
-    "core_message_zh": "面对同一情境，心态决定视角与行动，乐观者看到希望并积极行动，悲观者则沉溺于损失。",
-    "message_reason_zh": "画面通过同一瓶水、同一洒水事实下两人截然不同的反应形成鲜明对比，直观呈现了心态如何塑造对事物的解读与后续行为倾向。",
+    "visual_info_zh": "画面中一个瓶子倒在地上，水洒了出来；旁边有两个人，一人面对洒出的水表现出悲观沮丧，另一人则表现出乐观积极；两人对同一情境的反应形成鲜明对比。",
+    "core_message_zh": "面对同一困境，心态决定视角与行动：乐观者看到机会与希望，悲观者看到损失与绝望。",
+    "message_reason_zh": "画面通过同一洒水瓶子前两人截然不同的反应，直观呈现了心态对认知和行动的影响；对比手法强化了乐观与悲观两种心态的差异。",
     "alternative_angles_zh": [
       "强调积极心态在逆境中的重要性，呼吁培养乐观精神。",
-      "探讨视角转换的价值，即换一个角度看问题能带来不同结果。"
+      "探讨视角转换的力量：同一事实因解读不同而产生不同结果。"
     ],
     "requirements_zh": [
       "简要描述图画内容。",
@@ -20,12 +20,16 @@
     ],
     "deviation_traps": [
       {
-        "direction": "单纯讨论节约用水或环保",
-        "reason": "画面核心是对比两种心态，而非水资源保护，偏离了心态与视角的主题。"
+        "direction": "单纯描述洒水瓶子的物理现象或环保问题",
+        "reason": "偏离了图画通过人物对比传达的心态主题，将象征性画面误读为具体事件。"
       },
       {
-        "direction": "泛泛谈论成功需要努力",
-        "reason": "未抓住乐观与悲观对比所揭示的心态决定视角这一核心，属于套用常见话题。"
+        "direction": "泛泛讨论乐观与悲观的定义，不结合图画情境",
+        "reason": "未能紧扣图画中同一情境下两人对比的核心信息，缺乏对心态决定视角的针对性阐释。"
+      },
+      {
+        "direction": "将主旨定为“节约用水”或“珍惜资源”",
+        "reason": "虽然画面有水洒出，但人物对比才是重点，资源节约并非图画意图。"
       }
     ],
     "confidence": "high",
@@ -35,208 +39,207 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "心态决定视角：同一半瓶水的两种解读",
-        "core_idea_zh": "客观事实相同，但心态不同导致对损失的关注点不同，视角差异直接决定情绪与判断。",
-        "relevance_reason_zh": "直接对应图画中两人面对洒掉的瓶子时一个看剩余、一个看失去的对比，是主旨的认知层面。",
+        "title": "心态塑造认知框架：乐观者与悲观者看到不同世界",
+        "core_idea_zh": "心态不是对客观事实的简单反应，而是主动构建的认知框架；乐观者将困境解读为暂时性、局部性的挑战，悲观者则将其解读为永久性、全面性的灾难，从而在同一瓶洒掉的牛奶前看到截然不同的世界。",
+        "relevance_reason_zh": "直接回应主旨中“心态决定视角”的核心，解释为何同一困境会引发不同解读，为下文行动差异提供认知基础。",
         "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "同一情境提供相同信息",
-            "detail_zh": "洒掉的瓶子对两人是同一客观事实，信息输入完全一致",
+            "content_zh": "乐观者采用“暂时性—局部性”解释风格，悲观者采用“永久性—全面性”解释风格。",
+            "detail_zh": "积极心理学中的解释风格理论指出，乐观者将挫折归因于特定、可改变的因素（如“这次没做好”），悲观者则归因于普遍、不可控的因素（如“我总是失败”）。这种归因差异直接决定了困境被感知为“可管理的挑战”还是“无法逾越的灾难”。",
             "keywords_en": [
-              "same situation",
-              "objective fact",
-              "identical input"
+              "explanatory style",
+              "temporary vs. permanent",
+              "specific vs. pervasive"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "心态充当信息筛选器",
-            "detail_zh": "乐观者聚焦剩余部分，悲观者聚焦已失去部分，注意力分配不同",
+            "content_zh": "认知框架进一步筛选信息：乐观者关注剩余资源，悲观者聚焦已失部分。",
+            "detail_zh": "心理学中的“注意力偏向”表明，心态会引导注意力分配。乐观者将注意力投向瓶中剩余牛奶（可用资源），悲观者则锁定洒出的部分（不可逆损失）。这种选择性注意使同一客观场景呈现出不同的“事实”，从而强化了各自的心态。",
             "keywords_en": [
-              "mindset",
-              "filter",
-              "attention"
+              "attentional bias",
+              "remaining resources",
+              "irreversible loss"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "筛选结果决定情绪与判断",
-            "detail_zh": "关注剩余产生希望，关注损失产生懊悔，视角差异转化为情绪差异",
+            "content_zh": "不同认知框架导致对同一事件的情绪与行动准备差异。",
+            "detail_zh": "将困境视为暂时挑战的乐观者更可能产生“问题聚焦”的应对策略，如清理现场、寻找替代方案；而将困境视为永久灾难的悲观者则易陷入“情绪聚焦”的被动反应，如自责、放弃。这解释了图画中两人面对洒瓶时一个看到机会、一个看到绝望的对比。",
             "keywords_en": [
-              "perspective",
-              "emotion",
-              "judgment"
+              "problem-focused coping",
+              "emotion-focused coping",
+              "action readiness"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "因此，心态通过认知框架的构建，成为视角差异的源头，而非结果。",
+            "detail_zh": "这一机制将主旨从“心态影响视角”深化为“心态即视角的构建者”，为论证心态的决定性作用提供了心理学依据，使文章从现象描述上升到机制解释。",
+            "keywords_en": [
+              "mindset as frame-builder",
+              "source of perspective"
             ]
           }
         ],
-        "risk_note_zh": "需避免只描述图画而不提炼“心态筛选信息”的机制，否则沦为复述。"
+        "risk_note_zh": "需避免将解释风格理论过度学术化，应结合图画中的具体元素（洒瓶、剩余牛奶）进行通俗化阐释，防止偏离图画描述。"
       },
       {
         "direction_id": "D2",
-        "title": "从视角到行动：乐观如何转化为积极应对",
-        "core_idea_zh": "乐观不仅是一种看法，更驱动人采取补救或前进的行动；悲观则导致停滞，心态通过行动产生实际后果。",
-        "relevance_reason_zh": "主旨强调“心态决定视角与行动”，该方向补足从认知到行为的递进环节。",
-        "logic_relation": "progressive",
+        "title": "心态驱动行动：乐观者修复，悲观者停滞",
+        "core_idea_zh": "心态不仅决定视角，更通过情绪能量与自我效能感直接驱动行动：乐观者将困境视为可改变的状态，因而主动采取修复行动；悲观者将困境视为不可逆的定局，因而放弃行动，形成“视角—情绪—行动”的连锁反应。",
+        "relevance_reason_zh": "紧扣主旨中“心态决定行动”的维度，解释从视角到行动转化的动力机制，弥补单纯认知分析的不足。",
+        "logic_relation": "causal",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "乐观视角产生行动意愿",
-            "detail_zh": "看到剩余部分的人更可能想办法利用现有资源",
+            "content_zh": "乐观心态提升自我效能感，悲观心态削弱自我效能感。",
+            "detail_zh": "班杜拉的自我效能理论指出，对自身能力的信念直接影响行动意愿。乐观者相信“我能改变现状”，从而产生较高的自我效能感；悲观者则认为“我做什么都没用”，自我效能感低下。这种信念差异是行动与否的心理开关。",
             "keywords_en": [
-              "optimism",
-              "willingness to act",
-              "available resources"
+              "self-efficacy",
+              "belief in changeability",
+              "agency"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "悲观视角导致行动停滞",
-            "detail_zh": "沉溺损失的人容易放弃补救，陷入被动",
+            "content_zh": "自我效能感差异转化为情绪能量差异：乐观者体验希望，悲观者体验绝望。",
+            "detail_zh": "希望与绝望并非单纯情绪，而是带有行动倾向的“行动情绪”。希望包含“路径思维”（找到方法）和“意志思维”（坚持动力），推动个体主动尝试；绝望则切断路径思维，使人陷入被动。图画中乐观者眼中的“机会”正是希望情绪的外化。",
             "keywords_en": [
-              "pessimism",
-              "inaction",
-              "self-pity"
+              "hope",
+              "despair",
+              "pathway thinking",
+              "agency thinking"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "行动差异累积为结果差异",
-            "detail_zh": "积极行动者减少损失甚至扭转局面，停滞者错失机会",
+            "content_zh": "情绪能量进一步决定行动策略：乐观者采取问题解决策略，悲观者采取回避策略。",
+            "detail_zh": "在洒瓶场景中，乐观者可能立即清理并寻找替代方案（问题解决），悲观者则可能呆立抱怨或离开（回避）。这一行动差异不仅影响当下结果，还会通过“行动—结果—心态”的反馈循环强化原有心态：乐观者因行动成功而更乐观，悲观者因放弃而更确信无望。",
             "keywords_en": [
-              "accumulated outcome",
-              "turn the situation around",
-              "missed chance"
+              "problem-solving strategy",
+              "avoidance",
+              "feedback loop"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "因此，心态通过自我效能感与情绪能量驱动行动，行动又反过来巩固心态，形成动态循环。",
+            "detail_zh": "这一链条将主旨从静态对比提升为动态机制，说明心态与行动相互强化，为评论部分提出“主动培养乐观心态”的建议提供逻辑依据。",
+            "keywords_en": [
+              "dynamic cycle",
+              "reinforcement",
+              "cultivating optimism"
             ]
           }
         ],
-        "risk_note_zh": "不要写成“乐观一定成功”的绝对化结论，应限定为行动倾向上的差异。"
+        "risk_note_zh": "需避免将乐观行动绝对化，应承认某些困境确实不可逆，但强调乐观者仍能调整目标、寻找新机会，防止论证片面。"
       },
       {
         "direction_id": "D3",
-        "title": "心态的可塑性：乐观是可以训练的选择",
-        "core_idea_zh": "心态并非天生固定，面对损失时有意识地选择关注剩余而非失去，是一种可以培养的认知习惯。",
-        "relevance_reason_zh": "为主旨提供建设性延伸，说明普通人也能通过练习获得乐观视角，避免主旨停留在对比描述。",
-        "logic_relation": "parallel",
+        "title": "心态的可塑性：乐观不是天赋，而是可训练的技能",
+        "core_idea_zh": "乐观心态并非固定的人格特质，而是可以通过认知重评、感恩练习和目标调整等具体方法习得的技能；正因心态可塑，教育与环境才应主动培养乐观的解释风格，使个体在困境中更易看到机会。",
+        "relevance_reason_zh": "从“是什么”转向“怎么办”，回应主旨的实践意义，为文章评论部分提供建设性建议，避免停留在现象描述。",
+        "logic_relation": "progressive",
         "paragraph_function": "suggestion",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "心态不是固定特质",
-            "detail_zh": "乐观与悲观更多是认知习惯而非天生性格",
+            "content_zh": "认知重评训练可以改变个体对困境的解读习惯。",
+            "detail_zh": "认知重评要求个体在负面事件发生时，主动寻找替代性解释。例如，面对洒掉的牛奶，训练自己思考“还剩多少”“下一步能做什么”，而非“全完了”。研究表明，持续练习能重塑大脑对负面信息的注意偏向，使乐观解释逐渐自动化。",
             "keywords_en": [
-              "malleable",
-              "cognitive habit",
-              "not fixed"
+              "cognitive reappraisal",
+              "alternative interpretation",
+              "automatic optimism"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "有意识重构关注点",
-            "detail_zh": "遇到损失时主动追问“还剩下什么、能做什么”",
+            "content_zh": "感恩练习与目标调整能增强乐观心态的稳定性。",
+            "detail_zh": "每日记录三件值得感恩的事，能训练注意力投向已有资源而非缺失；当原目标受阻时，主动设定替代目标（如“用剩余牛奶做另一道菜”）可维持行动动力。这些方法将乐观从抽象态度转化为可操作的行为习惯。",
             "keywords_en": [
-              "reframe",
-              "focus on what remains",
-              "deliberate choice"
+              "gratitude practice",
+              "goal adjustment",
+              "behavioral habit"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "习惯化后形成稳定心态",
-            "detail_zh": "反复练习使积极视角成为默认反应",
+            "content_zh": "教育与环境设计应系统培养乐观的解释风格。",
+            "detail_zh": "学校可通过“成长型思维”课程教导学生将失败视为学习机会；家庭可通过父母示范乐观归因（如“这次没考好是因为方法不对，我们可以调整”）来潜移默化。社会环境中的积极反馈机制也能强化乐观行为。",
             "keywords_en": [
-              "practice",
-              "default response",
-              "stable mindset"
+              "growth mindset",
+              "parental modeling",
+              "positive reinforcement"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "心态可塑性论证将主旨从对比描述提升为行动号召：乐观可以被学会，因此每个人都有责任主动训练。",
+            "detail_zh": "这一方向使文章结尾从“我们应该乐观”升级为“我们可以通过具体方法变得乐观”，增强说服力与实践价值，符合考研作文“给出评论”的要求。",
+            "keywords_en": [
+              "learned optimism",
+              "actionable advice",
+              "call to action"
             ]
           }
         ],
-        "risk_note_zh": "建议项不宜写成唯一正确答案，需与图画分析结合，避免变成纯议论文。"
+        "risk_note_zh": "需控制建议的篇幅，避免写成操作指南而忽略对图画的简要描述与主旨阐释；建议应与图画中的洒瓶场景直接挂钩，防止泛泛而谈。"
       },
       {
         "direction_id": "D4",
-        "title": "对比的代价：悲观视角的隐性成本",
-        "core_idea_zh": "悲观视角不仅带来负面情绪，还会消耗心理资源、削弱应对能力，形成损失扩大的循环。",
-        "relevance_reason_zh": "从反面强化主旨，说明为何心态差异值得重视，与乐观方向形成对照。",
+        "title": "社会比较视角：悲观者的“损失放大”与乐观者的“机会重构”",
+        "core_idea_zh": "悲观者倾向于将自身困境与他人顺境进行上行比较，从而放大损失感；乐观者则通过下行比较或自我比较（与过去比）来重构机会，将注意力从“我失去了什么”转向“我还拥有什么、能做什么”，从而在同一困境中看到不同可能性。",
+        "relevance_reason_zh": "从社会比较这一外部维度解释心态差异的来源，补充个体认知机制之外的社会心理因素，使论证更具层次感。",
         "logic_relation": "contrast",
         "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "沉溺损失消耗注意力",
-            "detail_zh": "反复回想已失去的部分占用认知资源",
+            "content_zh": "悲观者习惯上行比较，将自身损失置于他人优势的参照系中，放大相对剥夺感。",
+            "detail_zh": "社会比较理论指出，人们通过与他人比较来评估自身状况。悲观者面对洒瓶时，可能想到“别人都完好无损，只有我搞砸了”，这种上行比较使损失被感知为更严重、更不可接受，从而加剧绝望。",
             "keywords_en": [
-              "rumination",
-              "cognitive resources",
-              "dwell on loss"
+              "upward comparison",
+              "relative deprivation",
+              "loss amplification"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "资源消耗削弱应对能力",
-            "detail_zh": "可用于补救的精力被情绪内耗挤占",
+            "content_zh": "乐观者采用下行比较或自我比较，重构参照系以凸显剩余资源。",
+            "detail_zh": "乐观者可能想“至少瓶子没碎，还剩一些”或“上次洒得更多，这次有进步”，通过下行比较（与更差情况比）或时间比较（与过去比）来降低损失感，将注意力引向可用资源与进步空间，从而看到机会。",
             "keywords_en": [
-              "depleted energy",
-              "reduced capacity",
-              "emotional drain"
+              "downward comparison",
+              "temporal comparison",
+              "reframing reference"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "应对不足放大实际损失",
-            "detail_zh": "原本可挽回的局面因停滞而恶化",
+            "content_zh": "比较策略的差异进一步影响行动意愿：悲观者因相对剥夺感而退缩，乐观者因资源感而行动。",
+            "detail_zh": "上行比较引发的相对剥夺感会削弱行动动力，使人陷入“我不如人”的被动；而下行比较或自我比较带来的资源感则增强掌控感，推动个体采取修复行动。这解释了图画中两人面对同一洒瓶时一个行动、一个停滞的对比。",
             "keywords_en": [
-              "amplified loss",
-              "worsening situation",
-              "vicious cycle"
-            ]
-          }
-        ],
-        "risk_note_zh": "避免过度渲染悲观危害而变成情绪批判，应聚焦认知资源层面的机制。"
-      },
-      {
-        "direction_id": "D5",
-        "title": "社会层面的启示：鼓励积极视角的环境建设",
-        "core_idea_zh": "心态差异不仅是个体问题，家庭、学校与职场若能营造关注解决方案的氛围，有助于更多人形成乐观应对方式。",
-        "relevance_reason_zh": "将主旨从个体心态扩展到环境塑造，提供不同层面的思考，避免全文局限于个人修养。",
-        "logic_relation": "other",
-        "paragraph_function": "suggestion",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "个体心态受环境影响",
-            "detail_zh": "周围人如何回应失败会影响个体的归因方式",
-            "keywords_en": [
-              "social environment",
-              "attribution style",
-              "role model"
+              "relative deprivation",
+              "sense of control",
+              "action initiation"
             ]
           },
           {
-            "node_id": "N2",
-            "content_zh": "环境反馈塑造关注点",
-            "detail_zh": "鼓励讨论“下一步怎么办”而非只追究损失",
+            "node_id": "N4",
+            "content_zh": "因此，社会比较策略是心态影响视角与行动的重要中介，调整比较方式即可调整心态。",
+            "detail_zh": "这一方向将主旨从个体认知扩展到社会互动层面，说明心态不仅是个人的，也受比较习惯影响；评论部分可建议有意识地选择比较对象，以培养乐观视角。",
             "keywords_en": [
-              "feedback",
-              "solution-oriented",
-              "next step"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "积极氛围降低悲观循环",
-            "detail_zh": "支持性环境让个体更容易采取行动而非停滞",
-            "keywords_en": [
-              "supportive atmosphere",
-              "reduce pessimism",
-              "encourage action"
+              "comparison strategy",
+              "mediating factor",
+              "mindset adjustment"
             ]
           }
         ],
-        "risk_note_zh": "社会层面不宜写得过大过空，需与图画中的个体对比保持关联，避免脱离主旨。"
+        "risk_note_zh": "需避免将社会比较理论过度展开，应紧扣图画中两人独立面对洒瓶的场景，说明比较是内在心理过程而非实际人际互动，防止偏离图画。"
       }
     ]
   },
@@ -245,152 +248,162 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "描述图画并点明主旨",
-        "core_idea_zh": "简要描述图画中两人面对洒掉的瓶子时的不同反应，并引出心态决定视角与行动的主旨。",
+        "paragraph_function": "图画描述与主旨引出",
+        "core_idea_zh": "简要描述图画内容：洒掉的瓶子前，悲观者哀叹损失，乐观者庆幸剩余，并点明心态决定视角与行动的主旨。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "描述图画场景：一个瓶子洒了，液体流出，两人站在旁边。",
-            "detail_zh": "用简洁的语言勾勒画面，突出关键元素（瓶子、洒出的液体、两个人）。",
+            "content_zh": "描述图画中两个人物对同一洒瓶的不同反应",
+            "detail_zh": "画面中一个瓶子倒在地上，液体洒出。悲观者捂脸哀叹“全洒了”，乐观者则伸手去接，说“还剩一点”。通过动作和语言对比，直观呈现两种心态。",
             "keywords_en": [
               "spilled bottle",
-              "liquid",
-              "two men",
-              "stand beside"
+              "pessimist",
+              "optimist",
+              "sigh with despair",
+              "reach for the remaining"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "对比两人反应：一人悲观叹息，另一人乐观积极。",
-            "detail_zh": "具体描写悲观者的表情或动作（如摇头、叹气）和乐观者的行动（如伸手去扶或微笑）。",
+            "content_zh": "点明图画象征意义：心态决定视角与行动",
+            "detail_zh": "洒掉的瓶子象征生活中的困境或损失。悲观者聚焦于失去的部分，乐观者关注尚存的机会。这揭示出心态如何塑造我们对事件的解读和后续行动。",
             "keywords_en": [
-              "pessimist",
-              "sigh",
-              "optimist",
-              "smile",
-              "take action"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "点明主旨：心态决定视角与行动。",
-            "detail_zh": "用一句话概括图画寓意，为下文分析做铺垫。",
-            "keywords_en": [
-              "mindset",
-              "perspective",
-              "action",
-              "determine"
+              "symbolize adversity",
+              "mindset shapes perspective",
+              "focus on loss vs. opportunity"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "描述图画要简洁，避免过多细节，为第二段分析留出空间。",
-          "主旨句要清晰，直接点出心态与视角、行动的关系。"
+          "描述图画时使用一般现在时，突出对比",
+          "避免过度细节，用简洁语言概括人物反应",
+          "主旨句需明确点出心态与视角、行动的关系"
         ],
         "required_coverage": [],
-        "relation_zh": "第一段描述图画并引出主旨，为第二段的分析论证提供基础。"
+        "relation_zh": "为第二段的分析论证提供具体情境和论点基础。"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "分析论证主旨",
-        "core_idea_zh": "解释心态如何影响视角与行动，并举例或说理证明乐观者看到希望并积极行动，悲观者沉溺于损失。",
+        "paragraph_function": "分析论证心态如何影响视角与行动，并举例说明",
+        "core_idea_zh": "心态决定我们关注什么、如何解释事件，进而影响行动；乐观心态促进积极应对，悲观心态导致消极退缩。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "心态影响视角：乐观者关注剩余部分，悲观者关注失去部分。",
-            "detail_zh": "用对比的方式说明不同心态导致对同一情境的不同解读。",
+            "content_zh": "分论点：心态决定注意力的焦点",
+            "detail_zh": "心理学研究表明，乐观者倾向于关注环境中积极的信息和可能性，而悲观者更容易注意到威胁和损失。这种注意力偏差直接影响我们对情境的评估。",
             "keywords_en": [
-              "optimist",
-              "focus on",
-              "remaining",
-              "pessimist",
-              "lost"
+              "attention bias",
+              "focus on positive cues",
+              "notice threats and losses"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "心态影响行动：乐观者积极采取行动，悲观者停滞不前。",
-            "detail_zh": "进一步说明视角差异如何转化为行动差异，强调积极行动的重要性。",
+            "content_zh": "观点解释：心态影响对事件的解释和归因",
+            "detail_zh": "面对同样的挫折，乐观者将其视为暂时的、可改变的挑战，悲观者则视为永久的、普遍的失败。这种解释风格决定了情绪反应和应对策略。",
             "keywords_en": [
-              "take action",
-              "stagnate",
-              "positive",
-              "negative"
+              "explanatory style",
+              "temporary vs. permanent",
+              "challenge vs. failure"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "举例或说理：如学习、工作或生活中的例子，证明心态的重要性。",
-            "detail_zh": "可以简要举例（如考试失利后的不同反应）或引用名言，增强说服力。",
+            "content_zh": "原因或机制：心态通过情绪和动机影响行动",
+            "detail_zh": "积极心态激发希望和动力，促使人们采取行动解决问题；消极心态引发焦虑和无助，导致回避或放弃。心态通过情绪和动机的中介作用影响行为。",
             "keywords_en": [
-              "for example",
-              "setback",
-              "attitude",
-              "outcome"
+              "positive mindset fuels motivation",
+              "negative mindset breeds helplessness",
+              "mediate behavior"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "例证或应用场景：职场中的心态差异",
+            "detail_zh": "例如，面对项目失败，乐观的团队会分析原因、寻找新方案，而悲观的团队可能互相指责、失去信心。心态的差异直接导致不同的行动和结果。",
+            "keywords_en": [
+              "project failure",
+              "seek solutions",
+              "blame and withdraw",
+              "different outcomes"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：心态塑造现实",
+            "detail_zh": "因此，心态并非被动反映现实，而是主动建构我们对现实的体验和应对方式。乐观心态有助于在逆境中发现机会，采取有效行动。",
+            "keywords_en": [
+              "mindset constructs reality",
+              "discover opportunities in adversity",
+              "take effective action"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "分析要围绕心态与视角、行动的关系展开，避免偏离主旨。",
-          "举例要简洁，与论点紧密相关，不要堆砌例子。"
+          "每个节点需具体解释“如何”和“为什么”，避免空泛",
+          "使用心理学概念增强说服力，但需用简单语言解释",
+          "例证要贴近生活，与图画情境呼应",
+          "注意逻辑衔接，使用过渡词使段落连贯"
         ],
         "required_coverage": [],
-        "relation_zh": "第二段承接第一段的主旨，进行深入分析论证，为第三段的总结建议做铺垫。"
+        "relation_zh": "承接第一段的主旨，深入分析心态的作用机制，为第三段的总结和建议提供依据。"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "总结并给出建议",
-        "core_idea_zh": "总结心态的重要性，并建议培养乐观心态，积极面对生活中的挑战。",
+        "paragraph_function": "总结升华与建议",
+        "core_idea_zh": "重申心态的重要性，建议培养乐观心态，以积极视角和行动应对生活挑战，实现个人成长。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "重申心态的重要性：心态决定命运或生活质量。",
-            "detail_zh": "用简洁的语言强调心态对个人发展的影响。",
+            "content_zh": "总结心态决定视角与行动的核心观点",
+            "detail_zh": "综上所述，心态如同滤镜，决定我们看到什么以及如何行动。乐观者并非无视困难，而是选择关注可能性并积极应对。",
             "keywords_en": [
-              "mindset",
-              "crucial",
-              "quality of life",
-              "destiny"
+              "mindset as a filter",
+              "focus on possibilities",
+              "respond proactively"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "提出建议：培养乐观心态，积极行动。",
-            "detail_zh": "给出具体建议，如学会看到事物积极面、主动解决问题等。",
+            "content_zh": "建议培养乐观心态",
+            "detail_zh": "我们可以通过有意识地调整注意力、练习积极归因、以及在与他人互动中寻求支持来培养乐观心态。这并非盲目乐观，而是基于现实的积极应对。",
             "keywords_en": [
               "cultivate optimism",
-              "take initiative",
-              "positive thinking"
+              "adjust attention",
+              "practice positive attribution",
+              "realistic optimism"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "展望或呼吁：以积极心态迎接挑战，创造美好未来。",
-            "detail_zh": "用号召性语言结尾，升华主题。",
+            "content_zh": "升华：心态转变促进个人成长与社会和谐",
+            "detail_zh": "当更多人学会以乐观心态面对困境，不仅能提升个人韧性和幸福感，也能在集体中传播正能量，促进合作与创新。",
             "keywords_en": [
-              "embrace challenges",
-              "bright future",
-              "call on"
+              "enhance resilience and well-being",
+              "spread positive energy",
+              "foster cooperation and innovation"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "总结要简洁有力，避免重复第二段内容。",
-          "建议要具体可行，不要空泛。"
+          "避免空喊口号，建议要具体可行",
+          "升华部分要自然，与个人和社会层面联系",
+          "结尾句有力，呼应图画但高于图画"
         ],
         "required_coverage": [],
-        "relation_zh": "第三段总结全文，提出建议，与第一段的主旨和第二段的分析形成呼应，完成文章的整体逻辑。"
+        "relation_zh": "总结全文，提出建议，升华主题，完成从描述到分析再到结论的完整逻辑链条。"
       }
     ]
   },
@@ -400,62 +413,103 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "描述图画场景",
+          "function_label_zh": "图画引入",
           "function_type": "claim",
-          "english": "As is vividly depicted in the drawing, a bottle has been knocked over, with liquid spilling out onto the ground, and two men are standing beside it.",
-          "meaning_zh": "正如画中生动描绘的那样，一个瓶子被打翻了，液体洒在地上，两个男人站在旁边。",
-          "logic_explanation_zh": "本句开门见山，用简洁的语言勾勒出图画的核心场景，为后续对比两人反应提供背景。",
+          "english": "As is vividly depicted in the drawing, a bottle has been knocked over on the ground, with its liquid spilling out.",
+          "meaning_zh": "正如图画中生动描绘的那样，一个瓶子被打翻在地，里面的液体洒了出来。",
+          "logic_explanation_zh": "先用一句话交代画面的核心场景（倒地的瓶子和洒出的液体），为下文两个人物的不同反应提供共同的情境基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
           "source_refs": [
-            "library: cartoon description template"
+            "library:cartoon_description_opening"
           ],
           "replaceable_parts": [
-            "a bottle",
-            "liquid",
-            "two men"
+            "a bottle has been knocked over on the ground",
+            "its liquid spilling out"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "对比两人反应",
-          "function_type": "contrast",
-          "english": "Faced with the same situation, one man shakes his head and sighs in despair, while the other smiles and reaches out to lift the bottle.",
-          "meaning_zh": "面对同样的情形，一个人摇头叹息，感到绝望，而另一个人则微笑着伸手去扶起瓶子。",
-          "logic_explanation_zh": "通过对比悲观者的叹息和乐观者的微笑与行动，具体呈现两人截然不同的反应，为点明主旨做铺垫。",
+          "function_label_zh": "悲观者反应描写",
+          "function_type": "claim",
+          "english": "Facing the same scene, one man covers his face and sighs with despair, complaining that everything has been lost.",
+          "meaning_zh": "面对同样的场景，一个人捂住脸绝望地叹息，抱怨一切都失去了。",
+          "logic_explanation_zh": "描写第一个人物（悲观者）的动作与语言，呈现其聚焦于损失的心态，与下一句乐观者形成鲜明对比。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "contrast",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:contrast_description"
+          ],
           "replaceable_parts": [
-            "shakes his head and sighs",
-            "smiles and reaches out"
+            "covers his face and sighs with despair",
+            "complaining that everything has been lost"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "点明主旨",
-          "function_type": "conclusion",
-          "english": "This sharp contrast clearly reveals that one's mindset determines both the perspective from which he views a situation and the action he takes.",
-          "meaning_zh": "这一鲜明对比清楚地表明，一个人的心态既决定了他看待情境的视角，也决定了他所采取的行动。",
-          "logic_explanation_zh": "本句从具体描写上升到抽象概括，直接点出图画寓意，即心态决定视角与行动，为第二段的分析论证提供基础。",
+          "function_label_zh": "乐观者反应描写",
+          "function_type": "claim",
+          "english": "By contrast, the other man reaches for the remaining drops and says with a smile that there is still some left.",
+          "meaning_zh": "相比之下，另一个人伸手去接剩下的几滴，笑着说还剩下一些。",
+          "logic_explanation_zh": "描写第二个人物（乐观者）的动作与语言，与上一句构成对照，直观呈现两种心态的差异。",
           "maps_to_node_ids": [
-            "N3"
+            "N1"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:contrast_description"
+          ],
+          "replaceable_parts": [
+            "reaches for the remaining drops",
+            "says with a smile that there is still some left"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "象征意义阐释",
+          "function_type": "explanation",
+          "english": "The spilled bottle symbolizes the adversity and loss that everyone encounters in life.",
+          "meaning_zh": "洒掉的瓶子象征着每个人在生活中都会遇到的困境与损失。",
+          "logic_explanation_zh": "由具体画面上升到象征层面，把倒地的瓶子解读为生活中的困境，为引出主旨做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:symbolic_interpretation"
+          ],
+          "replaceable_parts": [
+            "the adversity and loss",
+            "everyone encounters in life"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "主旨句：心态决定视角与行动",
+          "function_type": "claim",
+          "english": "This contrast reveals that mindset shapes both our perspective and our action: pessimists focus on what is lost, while optimists look for the opportunity that remains.",
+          "meaning_zh": "这一对比揭示出心态既塑造我们的视角也塑造我们的行动：悲观者聚焦于失去的东西，而乐观者则寻找尚存的机会。",
+          "logic_explanation_zh": "在象征意义的基础上点明全文主旨，明确心态与视角、行动之间的关系，为第二段的分析论证奠定论点基础。",
+          "maps_to_node_ids": [
+            "N2"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
           "source_refs": [
-            "library: meaning statement template"
+            "library:thesis_statement"
           ],
           "replaceable_parts": [
-            "mindset",
-            "perspective",
-            "action"
+            "mindset shapes both our perspective and our action",
+            "pessimists focus on what is lost",
+            "optimists look for the opportunity that remains"
           ]
         }
       ]
@@ -465,52 +519,72 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "提出分论点一：心态影响视角",
+          "function_label_zh": "分论点提出",
           "function_type": "claim",
-          "english": "To begin with, mindset profoundly shapes how individuals perceive the same situation.",
-          "meaning_zh": "首先，心态深刻影响个体对同一情境的感知方式。",
-          "logic_explanation_zh": "本句作为第二段的首句，提出第一个分论点，即心态影响视角，为后续对比乐观者与悲观者的不同关注点做铺垫。",
+          "english": "Psychological research indicates that mindset determines the focus of our attention.",
+          "meaning_zh": "心理学研究表明，心态决定我们注意力的焦点。",
+          "logic_explanation_zh": "本句直接提出第二段的分论点，即心态影响注意力的指向，为后续解释乐观者与悲观者的注意力差异奠定基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "心理学研究表明心态影响注意力"
+          ],
           "replaceable_parts": [
-            "To begin with",
-            "profoundly shapes",
-            "perceive"
+            "Psychological research indicates that",
+            "mindset determines the focus of our attention"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "对比论证：乐观者与悲观者的视角差异",
-          "function_type": "contrast",
-          "english": "Specifically, optimists tend to focus on the remaining part of what they possess, whereas pessimists dwell on what has been lost.",
-          "meaning_zh": "具体来说，乐观者倾向于关注所拥有事物中剩余的部分，而悲观者则沉溺于已经失去的东西。",
-          "logic_explanation_zh": "本句通过对比具体说明乐观者和悲观者面对同一情境时的不同关注点，直接支撑N1中“心态影响视角”的观点。",
+          "function_label_zh": "对比解释注意力偏差",
+          "function_type": "explanation",
+          "english": "Specifically, optimists tend to focus on positive cues and possibilities in the environment, whereas pessimists are more likely to notice threats and losses.",
+          "meaning_zh": "具体来说，乐观者倾向于关注环境中的积极线索和可能性，而悲观者更容易注意到威胁和损失。",
+          "logic_explanation_zh": "本句具体解释分论点，通过对比乐观者与悲观者的注意力偏向，说明心态如何导致不同的关注焦点。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "library_adapted",
+          "source_type": "library_matched",
           "source_refs": [
-            "library_contrast_optimist_pessimist"
+            "optimists focus on positive cues",
+            "pessimists notice threats and losses"
           ],
           "replaceable_parts": [
             "optimists",
             "pessimists",
-            "remaining part",
-            "lost"
+            "positive cues and possibilities",
+            "threats and losses"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "提出分论点二：心态影响行动",
-          "function_type": "claim",
-          "english": "This difference in perspective further translates into distinct patterns of action.",
-          "meaning_zh": "这种视角上的差异进一步转化为不同的行动模式。",
-          "logic_explanation_zh": "本句承上启下，从视角差异过渡到行动差异，提出第二个分论点，即心态影响行动，为后续具体说明乐观者和悲观者的行为做铺垫。",
+          "function_label_zh": "注意力偏差的影响",
+          "function_type": "result",
+          "english": "This attention bias directly shapes how we evaluate a situation.",
+          "meaning_zh": "这种注意力偏差直接影响我们对情境的评估。",
+          "logic_explanation_zh": "本句承接上句，说明注意力偏差的后果，即影响我们对情境的评估，从而将注意力与后续的解释和行动联系起来。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "attention bias",
+            "evaluate a situation"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "观点解释：解释风格",
+          "function_type": "explanation",
+          "english": "Beyond attention, mindset also influences how we interpret and attribute events.",
+          "meaning_zh": "除了注意力，心态还影响我们如何解释和归因事件。",
+          "logic_explanation_zh": "本句将论述从注意力转向解释和归因，引出下一个逻辑节点，说明心态影响解释风格。",
           "maps_to_node_ids": [
             "N2"
           ],
@@ -518,57 +592,83 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "difference in perspective",
-            "distinct patterns of action"
-          ]
-        },
-        {
-          "sentence_id": "S04",
-          "function_label_zh": "具体说明乐观者的积极行动",
-          "function_type": "explanation",
-          "english": "While optimists are motivated to take proactive steps to improve their situation, pessimists often stagnate and remain passive.",
-          "meaning_zh": "乐观者受到激励采取积极措施改善处境，而悲观者则常常停滞不前、消极被动。",
-          "logic_explanation_zh": "本句具体阐述乐观者和悲观者在行动上的不同表现，直接支撑N2中“心态影响行动”的观点。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "explanation",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library_action_optimist_pessimist"
-          ],
-          "replaceable_parts": [
-            "take proactive steps",
-            "stagnate",
-            "passive"
+            "Beyond attention",
+            "interpret and attribute events"
           ]
         },
         {
           "sentence_id": "S05",
-          "function_label_zh": "举例论证：考试失利后的不同反应",
-          "function_type": "example",
-          "english": "For example, after failing an exam, a student with a positive attitude will analyze mistakes and strive for improvement, while a negative one may give up easily.",
-          "meaning_zh": "例如，考试失利后，态度积极的学生会分析错误并努力改进，而消极的学生则可能轻易放弃。",
-          "logic_explanation_zh": "本句通过具体的学习生活例子，生动证明心态如何影响行动和结果，增强说服力，支撑N3中“举例或说理”的要求。",
+          "function_label_zh": "对比解释风格",
+          "function_type": "explanation",
+          "english": "Faced with the same setback, optimists view it as a temporary and changeable challenge, while pessimists see it as a permanent and pervasive failure.",
+          "meaning_zh": "面对同样的挫折，乐观者将其视为暂时的、可改变的挑战，而悲观者则视为永久的、普遍的失败。",
+          "logic_explanation_zh": "本句具体说明乐观者与悲观者的解释风格差异，解释心态如何影响对事件的归因。",
           "maps_to_node_ids": [
-            "N3"
+            "N2"
           ],
-          "relation_to_previous": "example",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [
+            "temporary vs. permanent",
+            "challenge vs. failure"
+          ],
           "replaceable_parts": [
-            "failing an exam",
-            "analyze mistakes",
-            "give up easily"
+            "setback",
+            "temporary and changeable challenge",
+            "permanent and pervasive failure"
           ]
         },
         {
           "sentence_id": "S06",
-          "function_label_zh": "总结例证，强调心态的重要性",
+          "function_label_zh": "解释风格的影响",
+          "function_type": "result",
+          "english": "This explanatory style, in turn, determines our emotional reactions and coping strategies.",
+          "meaning_zh": "这种解释风格反过来决定了我们的情绪反应和应对策略。",
+          "logic_explanation_zh": "本句说明解释风格的后果，即影响情绪和应对策略，为下一句引出心态通过情绪和动机影响行动做铺垫。",
+          "maps_to_node_ids": [
+            "N2",
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "explanatory style determines emotional reactions and coping strategies"
+          ],
+          "replaceable_parts": [
+            "explanatory style",
+            "emotional reactions and coping strategies"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "机制说明：心态影响行动",
+          "function_type": "explanation",
+          "english": "A positive mindset fuels hope and motivation, prompting people to take action to solve problems, while a negative mindset breeds anxiety and helplessness, leading to avoidance or giving up.",
+          "meaning_zh": "积极心态激发希望和动力，促使人们采取行动解决问题；消极心态引发焦虑和无助，导致回避或放弃。",
+          "logic_explanation_zh": "本句具体解释心态如何通过情绪和动机影响行动，完成对机制的分析。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [
+            "positive mindset fuels motivation",
+            "negative mindset breeds helplessness"
+          ],
+          "replaceable_parts": [
+            "positive mindset",
+            "negative mindset",
+            "hope and motivation",
+            "anxiety and helplessness"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "机制总结",
           "function_type": "conclusion",
-          "english": "This example clearly demonstrates that attitude plays a decisive role in determining outcomes.",
-          "meaning_zh": "这个例子清楚地表明，态度在决定结果方面起着决定性作用。",
-          "logic_explanation_zh": "本句对前面的例子进行总结，点明心态的重要性，回扣段落核心观点，为第三段的总结建议做铺垫。",
+          "english": "In this way, mindset mediates our behavior through its impact on emotion and motivation.",
+          "meaning_zh": "这样，心态通过其对情绪和动机的影响来中介我们的行为。",
+          "logic_explanation_zh": "本句总结心态影响行动的机制，强调情绪和动机的中介作用，为举例做理论铺垫。",
           "maps_to_node_ids": [
             "N3"
           ],
@@ -576,9 +676,8 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "attitude",
-            "decisive role",
-            "outcomes"
+            "mediates our behavior",
+            "emotion and motivation"
           ]
         }
       ]
@@ -588,88 +687,142 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "重申主旨",
+          "function_label_zh": "总结核心观点",
           "function_type": "claim",
-          "english": "In the final analysis, mindset is far more than a passing mood; it is the quiet force that shapes our destiny and determines the quality of our lives.",
-          "meaning_zh": "归根结底，心态远非一时的情绪，而是塑造我们命运、决定生活质量的无声力量。",
-          "logic_explanation_zh": "作为第三段首句，用总结性表达重申心态的重要性，呼应首段主旨与第二段分析，完成从分析到结论的过渡。",
+          "english": "In conclusion, mindset acts as a filter that determines what we see and how we act.",
+          "meaning_zh": "总之，心态就像一个过滤器，决定了我们看到什么以及如何行动。",
+          "logic_explanation_zh": "本句位于第三段开头，总结全文核心观点，呼应前文分析，为后续建议做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "conclusion",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "mindset as a filter"
+          ],
           "replaceable_parts": [
             "mindset",
-            "destiny",
-            "the quality of our lives"
+            "filter",
+            "determines"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "提出建议",
-          "function_type": "recommendation",
-          "english": "Therefore, we should consciously cultivate an optimistic outlook, learning to spot the silver lining in every cloud and to take the initiative when problems arise.",
-          "meaning_zh": "因此，我们应当有意识地培养乐观心态，学会看到每朵乌云背后的银边，并在问题出现时主动采取行动。",
-          "logic_explanation_zh": "在重申重要性之后自然引出建议，用具体可行的做法（看到积极面、主动解决问题）落实“培养乐观心态”这一核心建议。",
+          "function_label_zh": "澄清乐观者特质",
+          "function_type": "explanation",
+          "english": "Optimists are not blind to difficulties; rather, they choose to focus on possibilities and respond proactively.",
+          "meaning_zh": "乐观者并非无视困难，而是选择关注可能性并积极应对。",
+          "logic_explanation_zh": "本句进一步解释核心观点，澄清乐观者的真实特质，避免误解，使论证更严谨。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "result",
-          "source_type": "library_adapted",
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
           "source_refs": [
-            "cultivate optimism",
-            "take initiative"
+            "focus on possibilities",
+            "respond proactively"
           ],
           "replaceable_parts": [
-            "spot the silver lining in every cloud",
-            "take the initiative"
+            "Optimists",
+            "difficulties",
+            "possibilities",
+            "respond proactively"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "补充建议",
+          "function_label_zh": "提出培养乐观心态的建议",
           "function_type": "recommendation",
-          "english": "Even when setbacks are unavoidable, a positive frame of mind enables us to treat them as stepping stones rather than stumbling blocks.",
-          "meaning_zh": "即便挫折不可避免，积极的心态也能让我们将其视为垫脚石而非绊脚石。",
-          "logic_explanation_zh": "进一步深化建议，说明乐观心态在逆境中的具体作用，使建议更完整、更有说服力。",
+          "english": "To cultivate optimism, we can consciously adjust our attention, practice positive attribution, and seek support from others.",
+          "meaning_zh": "为了培养乐观心态，我们可以有意识地调整注意力、练习积极归因，并寻求他人的支持。",
+          "logic_explanation_zh": "本句从总结转向建议，提出具体可行的培养乐观心态的方法，落实写作要求中的建议部分。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "addition",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "cultivate optimism",
+            "adjust attention",
+            "practice positive attribution"
+          ],
           "replaceable_parts": [
-            "setbacks",
-            "stepping stones",
-            "stumbling blocks"
+            "cultivate optimism",
+            "adjust our attention",
+            "practice positive attribution",
+            "seek support"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "呼吁展望",
-          "function_type": "call_to_action",
-          "english": "Let us embrace the challenges that lie ahead with confidence and optimism, for it is precisely this spirit that will light the way to a brighter future.",
-          "meaning_zh": "让我们以自信和乐观迎接前方的挑战，因为正是这种精神将照亮通往更美好未来的道路。",
-          "logic_explanation_zh": "以号召性语言收束全文，升华主题，将心态的重要性与建议统一到“迎接挑战、创造未来”的积极愿景中。",
+          "function_label_zh": "强调现实乐观",
+          "function_type": "clarification",
+          "english": "This is not blind optimism but a realistic and proactive approach to challenges.",
+          "meaning_zh": "这并非盲目乐观，而是基于现实的积极应对。",
+          "logic_explanation_zh": "本句补充说明建议的性质，强调乐观需基于现实，避免极端化，增强建议的说服力。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [
+            "realistic optimism"
+          ],
+          "replaceable_parts": [
+            "blind optimism",
+            "realistic",
+            "proactive"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "升华个人层面益处",
+          "function_type": "claim",
+          "english": "When more people learn to face difficulties with optimism, they can enhance their resilience and well-being.",
+          "meaning_zh": "当更多人学会以乐观心态面对困境，他们能提升自身的韧性和幸福感。",
+          "logic_explanation_zh": "本句将建议升华到个人成长层面，说明乐观心态的益处，为最终的社会层面升华做铺垫。",
           "maps_to_node_ids": [
             "N3"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "result",
           "source_type": "library_adapted",
           "source_refs": [
-            "embrace challenges",
-            "bright future"
+            "enhance resilience and well-being"
           ],
           "replaceable_parts": [
-            "with confidence and optimism",
-            "a brighter future"
+            "face difficulties",
+            "optimism",
+            "resilience",
+            "well-being"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "升华社会层面益处",
+          "function_type": "claim",
+          "english": "Moreover, this positive energy can spread within groups, fostering cooperation and innovation.",
+          "meaning_zh": "此外，这种正能量可以在群体中传播，促进合作与创新。",
+          "logic_explanation_zh": "本句进一步升华到社会层面，说明乐观心态的集体效益，完成从个人到社会的逻辑链条，有力收尾。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "spread positive energy",
+            "foster cooperation and innovation"
+          ],
+          "replaceable_parts": [
+            "positive energy",
+            "groups",
+            "cooperation",
+            "innovation"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:46:44",
+  "generated_at": "2026-11-30 23:24:53",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

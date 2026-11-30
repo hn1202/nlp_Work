@@ -7,29 +7,29 @@
     "task_type": "Postgrad1B_Chart",
     "type_zh": "图表作文",
     "visual_info_zh": "饼图显示消费者对养老机器人的接受度：完全接受39.3%，部分接受32.8%，不接受27.9%；柱状图显示首要关注因素：安全46.3%，价格24.9%，便利10.7%。",
-    "core_message_zh": "养老机器人市场潜力巨大（超七成消费者可接受），但安全与价格是普及的关键制约因素。",
-    "message_reason_zh": "饼图中接受度合计超70%，表明需求基础良好；柱状图中安全与价格合计超70%，说明消费者决策主要受安全与成本驱动。",
+    "core_message_zh": "养老机器人市场潜力巨大（超七成消费者可接受），但安全与价格是制约进一步普及的关键因素。",
+    "message_reason_zh": "饼图中接受度合计达72.1%，表明需求基础良好；柱状图中安全（46.3%）和价格（24.9%）远高于便利（10.7%），说明消费者最关切的是风险与成本而非功能便利。",
     "alternative_angles_zh": [
-      "养老机器人接受度较高但仍有近三成排斥，需关注数字鸿沟与老年人使用障碍。",
-      "安全是首要关注点，提示企业应优先提升产品安全性与可靠性以赢得市场。"
+      "养老机器人接受度较高但顾虑犹存，需通过技术创新与政策支持降低安全风险与价格门槛。",
+      "消费者对养老机器人的态度呈现理性务实特征：接受度不低，但安全与价格是决策核心。"
     ],
     "requirements_zh": [
-      "简要描述图表内容（接受度分布与关注因素排序）。",
-      "阐释图表隐含意义（如市场前景与制约因素）。",
-      "给出个人评论（如对行业发展的建议）。"
+      "简要描述图表内容（饼图与柱状图的关键数据）。",
+      "阐释图表隐含意义（接受度与关注因素的关系）。",
+      "给出个人评论（如对养老机器人发展的建议或展望）。"
     ],
     "deviation_traps": [
       {
-        "direction": "将主旨定为‘尊老爱幼’或‘孝道’等道德品质",
-        "reason": "图表聚焦消费者对养老机器人的接受度与关注因素，属于市场/技术接受度话题，而非道德品质。"
+        "direction": "将主旨定为‘尊老爱幼的道德品质’或‘科技改变生活’的泛泛论述。",
+        "reason": "图表聚焦消费者对养老机器人的接受度与具体关注因素，而非道德品质或泛科技话题，偏离数据核心。"
       },
       {
-        "direction": "只描述数据而不阐释隐含意义或只谈个人评论",
-        "reason": "题目明确要求描述、阐释、评论三部分，缺一不可。"
+        "direction": "只描述数据而不阐释隐含意义，或只谈便利性而忽略安全与价格的主导地位。",
+        "reason": "题目要求interpret the implied meaning，且柱状图中便利仅占10.7%，若以便利为核心则与数据权重不符。"
       },
       {
-        "direction": "将不接受27.9%过度解读为‘多数人不接受’",
-        "reason": "数据表明接受者占多数（72.1%），不接受为少数，误读会导致主旨偏差。"
+        "direction": "将不接受比例（27.9%）作为主要矛盾，忽视超七成接受度所体现的市场潜力。",
+        "reason": "饼图显示接受度合计72.1%，是更显著的趋势，片面强调不接受会扭曲图表整体信息。"
       }
     ],
     "confidence": "high",
@@ -40,201 +40,222 @@
       {
         "direction_id": "D1",
         "title": "安全信任：技术接受度的心理门槛",
-        "core_idea_zh": "消费者对养老机器人的接受度虽高，但安全担忧是首要心理障碍，反映出技术信任的缺失。",
-        "relevance_reason_zh": "直接对应柱状图中安全占比最高（46.3%），解释为何仍有27.9%不接受，并关联主旨中安全是关键制约因素。",
+        "core_idea_zh": "消费者对养老机器人的接受度虽高，但安全担忧（46.3%）构成心理门槛，源于对机器自主决策的不确定性及对弱势群体照护的零容错预期。",
+        "relevance_reason_zh": "直接解释柱状图中安全占比最高的原因，并关联饼图中27.9%不接受人群的可能动因，紧扣主旨中‘安全是制约普及的关键因素’。",
         "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "安全担忧源于对机器人失误的恐惧，尤其是涉及老人健康时。",
-            "detail_zh": "可举例说明机器人操作失误可能造成身体伤害或隐私泄露，导致信任危机。",
+            "content_zh": "安全担忧源于对机器自主决策的不确定性",
+            "detail_zh": "养老机器人需在无人监督下处理突发状况（如跌倒、服药），消费者难以预判其算法在边缘场景中的反应，这种不可解释性放大了风险感知。",
             "keywords_en": [
-              "safety concern",
-              "trust",
+              "autonomous decision-making",
+              "unpredictability",
+              "edge cases",
               "risk perception"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "信任缺失直接降低接受度，形成市场普及的心理障碍。",
-            "detail_zh": "引用数据：46.3%的人将安全列为首要关注，部分消费者因此完全拒绝。",
+            "content_zh": "对弱势群体的零容错预期加剧安全焦虑",
+            "detail_zh": "老年人身体脆弱，任何机械故障或误操作都可能造成不可逆伤害，消费者因此对安全标准的要求远高于普通家电，形成‘零容错’心理。",
             "keywords_en": [
-              "acceptance barrier",
-              "psychological resistance"
+              "zero-tolerance expectation",
+              "vulnerable group",
+              "irreversible harm",
+              "safety standards"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "提升安全性能与透明沟通是打破障碍的关键。",
-            "detail_zh": "建议加强安全认证、用户教育，以增强信任。",
+            "content_zh": "安全信任缺失直接抑制接受度转化",
+            "detail_zh": "即使超七成消费者表示可接受，但安全顾虑使部分‘部分接受者’（32.8%）停留在观望阶段，难以转化为实际购买，从而制约市场潜力的释放。",
             "keywords_en": [
-              "safety certification",
-              "transparency",
-              "trust-building"
+              "trust deficit",
+              "acceptance conversion",
+              "wait-and-see attitude",
+              "market potential"
             ]
           }
         ],
-        "risk_note_zh": "需避免过度强调安全而忽略其他因素，导致论述片面；应明确安全是主要但非唯一制约。"
+        "risk_note_zh": "需避免将安全担忧泛化为所有技术恐惧，应聚焦养老场景的特殊性；若过度强调安全而忽略价格因素，可能偏离主旨的二元制约。"
       },
       {
         "direction_id": "D2",
-        "title": "价格敏感：经济可及性制约普及",
-        "core_idea_zh": "价格是第二大关注因素，表明养老机器人的经济可及性不足，阻碍市场扩展。",
-        "relevance_reason_zh": "对应柱状图中价格占比24.9%，解释部分消费者不接受的原因，并关联主旨中价格是关键制约因素。",
+        "title": "价格敏感：普惠养老的经济壁垒",
+        "core_idea_zh": "价格关注（24.9%）反映养老机器人尚未实现规模经济，高昂成本与老年人支付能力之间的错配，构成普及的经济壁垒。",
+        "relevance_reason_zh": "解释柱状图中价格占比第二的原因，并关联饼图中部分接受者的犹豫，紧扣主旨中‘价格是制约普及的关键因素’。",
         "logic_relation": "causal",
-        "paragraph_function": "analyze",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "养老机器人成本高昂，导致售价超出普通家庭预算。",
-            "detail_zh": "可提及研发成本、高端传感器等推高价格，使产品定位高端。",
-            "keywords_en": [
-              "high cost",
-              "affordability",
-              "pricing"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "价格敏感使消费者望而却步，尤其影响中低收入群体。",
-            "detail_zh": "数据表明24.9%的人关注价格，部分人因此选择不接受。",
-            "keywords_en": [
-              "price sensitivity",
-              "low-income households"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "降低成本与提供补贴是促进普及的有效途径。",
-            "detail_zh": "建议规模化生产、政府补贴或租赁模式。",
-            "keywords_en": [
-              "cost reduction",
-              "subsidy",
-              "rental model"
-            ]
-          }
-        ],
-        "risk_note_zh": "避免将价格视为唯一因素，需与安全等因素结合；建议需切实可行，避免空泛。"
-      },
-      {
-        "direction_id": "D3",
-        "title": "便利性认知不足：潜在需求待挖掘",
-        "core_idea_zh": "便利性关注度较低（10.7%），反映消费者对养老机器人日常辅助功能认知不足，市场教育有待加强。",
-        "relevance_reason_zh": "对应柱状图中便利占比最低，解释接受度虽高但便利性未成为主要驱动，关联主旨中市场潜力与制约因素。",
-        "logic_relation": "contrast",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "消费者可能更关注安全与价格等基础需求，而忽视便利性带来的长期价值。",
-            "detail_zh": "对比其他因素，便利性排名最后，说明认知优先级低。",
+            "content_zh": "养老机器人成本高企源于研发与定制化生产",
+            "detail_zh": "为满足安全标准需投入高额研发费用，且老年人需求多样导致定制化生产，难以通过大规模标准化降低单位成本。",
             "keywords_en": [
-              "convenience",
-              "low awareness",
-              "priority"
+              "R&D investment",
+              "customized production",
+              "economies of scale",
+              "unit cost"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "便利性认知不足可能限制市场细分与产品创新。",
-            "detail_zh": "若消费者不了解机器人可减轻家务负担，需求难以释放。",
+            "content_zh": "老年人支付能力有限加剧价格敏感",
+            "detail_zh": "多数老年人收入来源单一（养老金），且医疗支出占比较高，对动辄数万元的养老机器人望而却步，价格成为决策的核心障碍。",
             "keywords_en": [
-              "market education",
-              "unmet needs"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "加强宣传与体验，提升便利性认知，可进一步扩大市场。",
-            "detail_zh": "建议企业展示实际应用场景，突出省时省力优势。",
-            "keywords_en": [
-              "promotion",
-              "demonstration",
-              "user experience"
-            ]
-          }
-        ],
-        "risk_note_zh": "需注意便利性并非主要制约，避免夸大其作用；应强调其作为潜在增长点。"
-      },
-      {
-        "direction_id": "D4",
-        "title": "人口老龄化驱动：需求与制约的平衡",
-        "core_idea_zh": "人口老龄化趋势下养老机器人需求旺盛，但安全与价格制约其普及，需多方协同解决。",
-        "relevance_reason_zh": "将图表数据置于老龄化社会背景，解释高接受度与制约因素并存，紧扣主旨。",
-        "logic_relation": "progressive",
-        "paragraph_function": "impact",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "老龄化加剧养老压力，机器人成为潜在解决方案。",
-            "detail_zh": "可引用老龄化数据，说明需求增长。",
-            "keywords_en": [
-              "aging population",
-              "care demand"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "高接受度显示市场潜力，但安全与价格制约实际购买。",
-            "detail_zh": "结合图表：超七成接受，但安全与价格是主要顾虑。",
-            "keywords_en": [
-              "market potential",
-              "constraints"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "政府、企业、社会需协同降低制约，释放市场潜力。",
-            "detail_zh": "建议政策支持、技术攻关、公众教育。",
-            "keywords_en": [
-              "collaboration",
-              "policy support",
-              "technology innovation"
-            ]
-          }
-        ],
-        "risk_note_zh": "避免泛泛而谈老龄化，需紧扣图表数据；协同建议应具体。"
-      },
-      {
-        "direction_id": "D5",
-        "title": "消费者细分：不同接受群体的特征与策略",
-        "core_idea_zh": "消费者对养老机器人的接受度存在差异（完全接受、部分接受、不接受），需针对不同群体制定差异化策略。",
-        "relevance_reason_zh": "基于饼图数据，分析不同接受程度群体的可能特征，关联主旨中市场潜力与制约因素。",
-        "logic_relation": "parallel",
-        "paragraph_function": "suggestion",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "完全接受者可能更关注便利性，对安全价格敏感度较低。",
-            "detail_zh": "推测该群体可能为科技爱好者或高收入者。",
-            "keywords_en": [
-              "early adopters",
-              "convenience-oriented"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "部分接受者主要担忧安全与价格，需针对性解决。",
-            "detail_zh": "数据表明安全与价格是主要顾虑，可提供安全认证与分期付款。",
-            "keywords_en": [
-              "partial acceptance",
-              "safety concerns",
+              "fixed income",
+              "affordability",
+              "healthcare expenditure",
               "price sensitivity"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "不接受者可能源于信任缺失或成本顾虑，需教育沟通。",
-            "detail_zh": "通过体验与宣传消除误解，或提供租赁降低门槛。",
+            "content_zh": "价格壁垒阻碍市场从早期采用者向大众市场过渡",
+            "detail_zh": "当前接受者多为高收入或急需照护的早期采用者，若价格不降，占多数的中等收入群体将持续观望，市场潜力难以充分释放。",
             "keywords_en": [
-              "non-acceptance",
-              "education",
-              "rental option"
+              "early adopters",
+              "mass market",
+              "diffusion of innovation",
+              "purchasing power"
             ]
           }
         ],
-        "risk_note_zh": "群体特征为推测，需基于常识，避免绝对化；策略应概括，不冗长。"
+        "risk_note_zh": "需避免将价格问题简单归咎于企业定价，应结合产业阶段与支付能力分析；若忽略安全因素，可能弱化主旨的二元制约框架。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "便利性短板：使用体验与接受度的错位",
+        "core_idea_zh": "便利性关注仅占10.7%，并非消费者不重视，而是当前产品在易用性上尚未满足老年人需求，导致便利性未成为主要决策因素。",
+        "relevance_reason_zh": "解释柱状图中便利性占比最低的反常现象，揭示接受度与使用体验之间的错位，补充主旨中安全与价格之外的产品设计维度。",
+        "logic_relation": "contrast",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "便利性占比低反映产品易用性不足而非需求缺失",
+            "detail_zh": "老年人对操作界面、语音交互的适应性有限，若产品设计未充分考虑其认知与身体特点，便利性便无从谈起，消费者自然难以将其列为关注点。",
+            "keywords_en": [
+              "usability",
+              "interface design",
+              "cognitive and physical limitations",
+              "user-friendly"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "便利性短板导致部分接受者转化为实际用户的动力不足",
+            "detail_zh": "即使安全与价格可接受，若机器人操作复杂、维护繁琐，消费者仍会犹豫，便利性成为隐性的转化障碍。",
+            "keywords_en": [
+              "adoption barrier",
+              "ease of use",
+              "maintenance complexity",
+              "conversion friction"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "提升便利性可释放被抑制的接受度",
+            "detail_zh": "通过适老化设计（如大字体、语音控制、一键呼叫）降低使用门槛，能将32.8%的部分接受者转化为积极用户，从而扩大市场。",
+            "keywords_en": [
+              "age-friendly design",
+              "voice control",
+              "one-click operation",
+              "latent demand"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免将便利性视为次要因素而贬低其作用，应强调其作为隐性门槛的转化价值；若过度展开设计细节，可能偏离图表解读。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "市场细分：接受度差异背后的需求分层",
+        "core_idea_zh": "消费者接受度呈现‘完全接受—部分接受—不接受’的三层结构，反映不同群体在安全、价格、便利上的需求权重差异，市场需分层策略。",
+        "relevance_reason_zh": "将饼图的三层接受度与柱状图的关注因素交叉分析，揭示市场潜力的结构性特征，深化主旨中‘潜力巨大但制约因素关键’的判断。",
+        "logic_relation": "progressive",
+        "paragraph_function": "impact",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "完全接受者（39.3%）更关注核心功能而非价格",
+            "detail_zh": "该群体多为高收入或照护需求迫切者，对安全有基本信任，价格敏感度较低，是早期市场的核心用户。",
+            "keywords_en": [
+              "core users",
+              "early market",
+              "functional value",
+              "low price sensitivity"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "部分接受者（32.8%）的犹豫源于安全与价格的双重顾虑",
+            "detail_zh": "该群体认可产品价值但尚未下定决心，安全信任不足或价格超出预算使其观望，是市场扩大的关键转化对象。",
+            "keywords_en": [
+              "hesitant adopters",
+              "dual concerns",
+              "conversion target",
+              "market expansion"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "不接受者（27.9%）可能因安全不信任或价格过高而排斥",
+            "detail_zh": "该群体或对技术缺乏信任，或认为价格完全不匹配价值，需通过安全认证与补贴政策逐步影响，短期内难以转化。",
+            "keywords_en": [
+              "resistant group",
+              "trust building",
+              "subsidy policy",
+              "long-term education"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免将三层结构简单对应为收入分层，应结合安全信任与价格敏感度综合解释；若过度细分，可能超出图表信息范围。"
+      },
+      {
+        "direction_id": "D5",
+        "title": "政策与产业协同：破解安全与价格的双重制约",
+        "core_idea_zh": "安全与价格的双重制约需通过政策引导（安全标准、补贴）与产业协同（技术降本、适老化设计）共同破解，以释放市场潜力。",
+        "relevance_reason_zh": "针对主旨中的关键制约因素提出系统性解决方案，将图表解读延伸至对策建议，体现评论的深度。",
+        "logic_relation": "other",
+        "paragraph_function": "suggestion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "政府应牵头制定养老机器人安全认证标准",
+            "detail_zh": "通过统一的安全测试与认证体系，降低消费者对机器自主决策的不信任，将安全从‘卖点’转化为‘准入门槛’，提升整体信任水平。",
+            "keywords_en": [
+              "safety certification",
+              "regulatory standards",
+              "trust enhancement",
+              "market access"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "产业端需通过技术创新与规模生产降低成本",
+            "detail_zh": "模块化设计、供应链优化与批量生产可降低单位成本，同时适老化设计提升便利性，使价格更亲民、使用更友好。",
+            "keywords_en": [
+              "modular design",
+              "supply chain optimization",
+              "mass production",
+              "cost reduction"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "补贴与保险支付可缓解老年人支付压力",
+            "detail_zh": "将养老机器人纳入长期护理保险或提供购置补贴，可降低实际支付价格，将价格敏感型部分接受者转化为用户，扩大市场。",
+            "keywords_en": [
+              "subsidy",
+              "long-term care insurance",
+              "reimbursement",
+              "affordability"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免提出过于宏观的政策建议而脱离图表，应始终回扣安全与价格两个制约因素；若建议过多，可能压缩论证深度。"
       }
     ]
   },
@@ -242,182 +263,186 @@
     "paragraphs": [
       {
         "paragraph_id": "P1",
-        "paragraph_name_zh": "第一段：数据特征描述",
-        "paragraph_function": "客观描述两幅图表的核心数据，为下文解读提供事实依据",
-        "core_idea_zh": "超七成消费者对养老机器人持接受态度，但安全与价格构成主要顾虑",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "描述图表数据特征，引出核心矛盾",
+        "core_idea_zh": "养老机器人接受度较高（超七成），但安全与价格是主要顾虑，揭示市场潜力与制约因素并存。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "饼图总体特征：接受度占主导",
-            "detail_zh": "合并fully accept（39.3%）与partly accept（32.8%），指出合计逾七成，仅27.9%不接受，突出市场接受度之高",
+            "content_zh": "描述饼图：消费者接受度分布",
+            "detail_zh": "饼图显示，39.3%的消费者完全接受养老机器人，32.8%部分接受，仅27.9%不接受，表明超七成消费者持开放态度。",
             "keywords_en": [
               "pie chart",
-              "acceptance",
+              "acceptance rate",
               "fully accept",
               "partly accept",
-              "over seventy percent",
-              "a mere 27.9%"
+              "over 70%"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "柱状图首要关注因素排序",
-            "detail_zh": "按比例从高到低列出safety（46.3%）、price（24.9%）、convenience（10.7%），点明安全近乎占半、价格次之",
+            "content_zh": "描述柱状图：首要关注因素",
+            "detail_zh": "柱状图显示，安全是最大顾虑（46.3%），其次是价格（24.9%），便利性仅占10.7%，说明安全与价格是制约普及的关键。",
             "keywords_en": [
               "bar chart",
               "primary concerns",
               "safety",
               "price",
-              "convenience",
-              "account for"
+              "convenience"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "两图关联点题",
-            "detail_zh": "将高接受度与高安全/价格顾虑并置，暗示市场潜力与制约因素并存",
+            "content_zh": "概括数据整体特征，引出核心矛盾",
+            "detail_zh": "高接受度与高安全/价格顾虑并存，表明养老机器人市场潜力巨大，但需解决安全与成本问题才能进一步普及。",
             "keywords_en": [
               "market potential",
               "key constraints",
-              "coexist"
+              "coexistence",
+              "further popularization"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "避免逐项罗列所有数字，采用合并与排序策略，突出对比",
-          "用while/whereas等连接词体现两图之间的张力",
-          "数据表达多样化：account for, constitute, rank first, stand at",
-          "控制篇幅，本段约60-70词，不展开原因分析"
+          "简要描述数据，避免罗列所有数字，突出关键比例（超七成、近半关注安全）。",
+          "使用对比句式体现接受度与顾虑的并存关系。",
+          "为第二段分析原因做铺垫。"
         ],
         "required_coverage": [],
-        "relation_zh": "为第二段解读隐含意义提供数据基础，数据中的'高接受度vs高顾虑'反差是下文分析的切入点"
+        "relation_zh": "第一段描述数据特征并引出核心矛盾，为第二段分析原因和机制提供事实基础。"
       },
       {
         "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段：隐含意义解读",
-        "paragraph_function": "解释数据背后的深层原因，论证市场潜力与制约因素并存的逻辑",
-        "core_idea_zh": "老龄化需求驱动高接受度，而安全与价格顾虑源于老年人群体特殊性与技术成本",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证：解释高接受度与安全/价格顾虑的原因及机制",
+        "core_idea_zh": "养老机器人接受度高源于老龄化社会需求与技术进步，而安全与价格顾虑则源于技术可靠性、监管缺失及成本高昂，需多角度分析。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "高接受度的成因：老龄化与照护需求",
-            "detail_zh": "联系人口老龄化趋势、家庭照护资源不足，说明养老机器人需求刚性，故接受度高",
+            "content_zh": "分论点一：高接受度源于老龄化社会需求与技术进步",
+            "detail_zh": "随着人口老龄化加剧，养老护理人力短缺，机器人的辅助功能（如日常照料、健康监测）能缓解压力；同时人工智能与机器人技术进步提升了产品实用性，使消费者更愿意尝试。",
             "keywords_en": [
               "aging population",
-              "caregiving burden",
-              "rigid demand",
-              "labor shortage"
+              "labor shortage",
+              "technological advancement",
+              "practicality",
+              "willingness to try"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "安全顾虑的合理性",
-            "detail_zh": "老年人身体脆弱，机器人故障可能造成伤害；涉及隐私与人身安全，故safety居首",
+            "content_zh": "观点解释：安全顾虑是首要障碍",
+            "detail_zh": "安全顾虑占比最高（46.3%），因为养老机器人直接接触老年人，涉及物理安全（如跌倒风险）和数据隐私（如健康信息泄露），消费者对技术可靠性存疑。",
             "keywords_en": [
-              "physical vulnerability",
-              "malfunction",
-              "privacy",
-              "reliability"
+              "safety concerns",
+              "physical safety",
+              "data privacy",
+              "reliability",
+              "trust"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "价格顾虑的经济逻辑",
-            "detail_zh": "研发成本高、老年人支付能力有限、医保与补贴尚未覆盖，故price成第二障碍",
+            "content_zh": "原因或机制：价格顾虑源于成本与支付能力",
+            "detail_zh": "价格顾虑（24.9%）源于机器人研发制造成本高，导致售价昂贵；而老年人收入有限，支付能力不足，形成经济壁垒。",
             "keywords_en": [
+              "price concerns",
+              "high cost",
               "affordability",
-              "R&D cost",
-              "purchasing power",
-              "subsidy"
+              "economic barrier",
+              "limited income"
             ],
             "task_refs": []
           },
           {
             "node_id": "N4",
-            "content_zh": "便利性关注度低的解释",
-            "detail_zh": "说明便利性并非不重要，而是安全与价格满足后才被考虑，体现需求层次",
+            "content_zh": "例证或应用场景：安全与价格如何影响实际采用",
+            "detail_zh": "例如，家庭在购买养老机器人时，会优先考虑通过安全认证的产品，并对比价格；若安全记录不佳或价格超出预算，即使有需求也会放弃购买，从而制约市场扩展。",
             "keywords_en": [
-              "secondary concern",
-              "hierarchy of needs",
-              "once secured"
+              "safety certification",
+              "budget constraint",
+              "purchase decision",
+              "market expansion"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：接受度与顾虑的辩证关系",
+            "detail_zh": "高接受度表明市场潜力，但安全与价格顾虑若不解决，将阻碍潜在需求转化为实际购买，因此需针对性地提升安全标准与降低成本。",
+            "keywords_en": [
+              "potential demand",
+              "actual purchase",
+              "address concerns",
+              "safety standards",
+              "cost reduction"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "每个节点用因果句式展开，避免空泛断言",
-          "可适度使用数据回指（如the 46.3% figure）增强衔接",
-          "不引入图表外的新数据，保持论证紧扣图表",
-          "本段约80-90词，是全文重心"
+          "主体段需有清晰的分论点，分别解释接受度和顾虑的原因。",
+          "使用因果链条（如老龄化→需求→接受度）和对比（安全 vs. 价格）增强逻辑。",
+          "例证要具体，避免空泛，可结合常见消费决策场景。",
+          "最后回扣中心论点，强调解决顾虑对市场普及的重要性。"
         ],
         "required_coverage": [],
-        "relation_zh": "承接第一段的数据反差，解释'为何接受度高'与'为何顾虑集中在安全与价格'，为第三段评论铺垫"
+        "relation_zh": "第二段承接第一段的数据特征，深入分析高接受度与安全/价格顾虑的成因及机制，为第三段提出建议做论证准备。"
       },
       {
         "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段：评论与建议",
-        "paragraph_function": "基于前文分析给出评价与对策，回应题目give your comments的要求",
-        "core_idea_zh": "养老机器人前景广阔，需以安全标准与成本控制双管齐下释放市场潜力",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结评论，提出建议与升华",
+        "core_idea_zh": "养老机器人市场前景广阔，但需通过技术创新、政策支持与行业标准来平衡安全与成本，以实现可持续发展。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "总体评价：前景乐观但需引导",
-            "detail_zh": "肯定市场潜力，指出当前顾虑是发展中的问题而非否定性因素",
+            "content_zh": "总结核心观点：潜力与挑战并存",
+            "detail_zh": "养老机器人接受度超七成，显示巨大市场潜力，但安全与价格顾虑是普及的关键瓶颈，需多方协同解决。",
             "keywords_en": [
-              "promising prospect",
-              "emerging industry",
-              "navigate concerns"
+              "huge potential",
+              "key bottleneck",
+              "collaborative efforts"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "对策一：安全标准与监管",
-            "detail_zh": "建议建立行业安全认证、故障预警与责任机制，以回应46.3%的安全关切",
+            "content_zh": "提出建议：技术创新与政策支持",
+            "detail_zh": "企业应加强安全技术研发（如防跌倒传感器、数据加密），政府可提供补贴或税收优惠以降低价格，并制定行业安全标准，增强消费者信任。",
             "keywords_en": [
-              "safety certification",
-              "regulatory framework",
-              "quality control"
+              "technological innovation",
+              "government subsidies",
+              "industry standards",
+              "consumer trust"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "对策二：降成本与支付支持",
-            "detail_zh": "通过规模化生产、技术迭代降低成本，辅以补贴或保险覆盖，缓解价格障碍",
+            "content_zh": "升华：以人为本的科技发展",
+            "detail_zh": "养老机器人的普及不仅是商业机会，更是应对老龄化社会的人文关怀，需在安全、可负担与便利之间找到平衡，让科技真正服务于老年人福祉。",
             "keywords_en": [
-              "mass production",
-              "cost reduction",
-              "insurance coverage",
-              "subsidy"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N4",
-            "content_zh": "收束升华",
-            "detail_zh": "强调技术与政策协同，方能使养老机器人真正惠及老年群体",
-            "keywords_en": [
-              "technological advance",
-              "policy support",
-              "benefit the elderly"
+              "humanistic care",
+              "aging society",
+              "balance",
+              "well-being of the elderly"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "建议须具体可感，避免'政府应重视'式空话",
-          "两条对策分别对应safety与price，形成与前文的呼应闭环",
-          "结尾句可适度升华但不喊口号",
-          "本段约50-60词，简洁有力"
+          "总结要简洁，避免重复前文细节。",
+          "建议需具体可行，体现对问题的针对性。",
+          "升华部分要联系社会价值，避免空喊口号，强调科技与人文的结合。"
         ],
         "required_coverage": [],
-        "relation_zh": "回应第二段揭示的两大制约因素，提出针对性对策，完成'描述—解读—评论'的完整逻辑链"
+        "relation_zh": "第三段基于第二段的分析，提出解决安全与价格问题的建议，并升华到科技服务老龄化社会的价值层面，完成从描述到分析再到评论的完整逻辑闭环。"
       }
     ]
   },
@@ -427,106 +452,149 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "图表引入与总体特征",
+          "function_label_zh": "引出饼图主题",
           "function_type": "claim",
-          "english": "As is vividly depicted in the pie chart, elderly-care robots enjoy considerable acceptance among consumers, with fully and partly accepting respondents accounting for 39.3% and 32.8% respectively.",
-          "meaning_zh": "正如饼图生动展示的那样，养老机器人在消费者中享有相当高的接受度，完全接受和部分接受的受访者分别占39.3%和32.8%。",
-          "logic_explanation_zh": "开篇点明饼图主题并给出两项接受数据，为N1“接受度占主导”提供事实起点。",
+          "english": "As is vividly illustrated in the pie chart, consumers' attitudes toward elderly-care robots fall into three distinct categories.",
+          "meaning_zh": "正如饼图生动展示的那样，消费者对养老机器人的态度可分为三个截然不同的类别。",
+          "logic_explanation_zh": "开篇点明饼图的主题，为下文具体描述接受度数据做铺垫，使读者明确图表内容。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
-          "source_refs": [
-            "图表作文常用引入句式"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
             "elderly-care robots",
-            "pie chart",
-            "39.3% and 32.8%"
+            "three distinct categories"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "数据合并与对比强调",
-          "function_type": "claim",
-          "english": "Taken together, these two groups constitute over seventy percent of all respondents, while a mere 27.9% express an unwillingness to embrace such products.",
-          "meaning_zh": "综合来看，这两组人群占全部受访者的七成以上，而仅有27.9%的人表示不愿接受此类产品。",
-          "logic_explanation_zh": "将两项接受数据合并为“逾七成”，并与27.9%的不接受比例对比，完成N1对“接受度占主导”的论证。",
+          "function_label_zh": "描述饼图具体数据",
+          "function_type": "evidence",
+          "english": "Specifically, 39.3% of respondents fully accept such robots, 32.8% partly accept them, and only 27.9% express disapproval.",
+          "meaning_zh": "具体而言，39.3%的受访者完全接受此类机器人，32.8%部分接受，仅27.9%表示不接受。",
+          "logic_explanation_zh": "用具体数据支撑上一句的主题陈述，清晰呈现接受度的分布情况，突出接受者占多数。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [
-            "数据合并表达 taken together",
-            "对比连接词 while"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "over seventy percent",
-            "a mere 27.9%"
+            "39.3%",
+            "32.8%",
+            "27.9%"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "柱状图首要因素排序",
+          "function_label_zh": "归纳饼图关键比例",
           "function_type": "claim",
-          "english": "The bar chart, meanwhile, ranks the primary concerns of potential users, with safety standing at 46.3%, followed by price at 24.9% and convenience at 10.7%.",
-          "meaning_zh": "与此同时，柱状图对潜在用户的主要顾虑进行了排序：安全占46.3%，价格以24.9%紧随其后，便利性占10.7%。",
-          "logic_explanation_zh": "转入柱状图，按比例从高到低列出三项关注因素，落实N2“首要关注因素排序”。",
+          "english": "This means that over 70% of consumers are open to elderly-care robots, indicating a promising market.",
+          "meaning_zh": "这意味着超过70%的消费者对养老机器人持开放态度，表明市场前景广阔。",
+          "logic_explanation_zh": "对饼图数据进行归纳，提炼出“超七成接受”的关键特征，为引出市场潜力做铺垫。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "contrast",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "rank the primary concerns",
-            "followed by"
-          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "safety",
-            "price",
-            "convenience",
-            "46.3%"
+            "over 70%",
+            "a promising market"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "突出安全因素权重",
+          "function_label_zh": "引出柱状图主题",
           "function_type": "claim",
-          "english": "Notably, safety alone accounts for nearly half of the total, far exceeding the other two factors combined.",
-          "meaning_zh": "值得注意的是，仅安全一项就占了总数近一半，远超其余两项之和。",
-          "logic_explanation_zh": "进一步强调安全因素近乎占半的权重，深化N2对首要关注因素的刻画。",
+          "english": "The bar chart, meanwhile, reveals the primary concerns that may hinder the widespread use of such robots.",
+          "meaning_zh": "与此同时，柱状图揭示了可能阻碍此类机器人广泛使用的主要顾虑。",
+          "logic_explanation_zh": "从饼图过渡到柱状图，点明柱状图的主题是消费者的顾虑，为下文描述具体顾虑做铺垫。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "addition",
-          "source_type": "ai_generated",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "safety",
-            "nearly half"
+            "primary concerns",
+            "widespread use"
           ]
         },
         {
           "sentence_id": "S05",
-          "function_label_zh": "两图关联点题",
+          "function_label_zh": "描述柱状图具体数据",
+          "function_type": "evidence",
+          "english": "Safety tops the list at 46.3%, followed by price at 24.9%, while convenience accounts for only 10.7%.",
+          "meaning_zh": "安全以46.3%位居榜首，其次是价格占24.9%，而便利性仅占10.7%。",
+          "logic_explanation_zh": "用具体数据支撑上一句，清晰呈现各顾虑因素的排序，突出安全与价格是主要制约因素。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "46.3%",
+            "24.9%",
+            "10.7%"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "归纳柱状图关键特征",
           "function_type": "claim",
-          "english": "Such statistics reveal that the market potential of elderly-care robots coexists with key constraints, namely safety and price.",
-          "meaning_zh": "这些数据表明，养老机器人的市场潜力与安全、价格等关键制约因素并存。",
-          "logic_explanation_zh": "将高接受度与高安全/价格顾虑并置，完成N3“两图关联点题”，为第二段解读隐含意义铺垫。",
+          "english": "It is clear that safety and price, rather than convenience, are the key factors constraining further popularization.",
+          "meaning_zh": "显然，安全与价格而非便利性，是制约进一步普及的关键因素。",
+          "logic_explanation_zh": "对柱状图数据进行归纳，提炼出安全与价格是主要制约因素的结论，为概括核心矛盾做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "safety and price",
+            "further popularization"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "概括数据整体特征并引出核心矛盾",
+          "function_type": "claim",
+          "english": "Taken together, these figures reveal a coexistence of high acceptance and strong concerns over safety and cost.",
+          "meaning_zh": "综合来看，这些数据揭示了高接受度与对安全和成本的强烈顾虑并存的现象。",
+          "logic_explanation_zh": "综合两图数据，概括出“高接受度与高顾虑并存”的整体特征，直接引出本段的核心矛盾。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "conclusion",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "coexist with",
-            "market potential"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "elderly-care robots",
-            "safety and price"
+            "high acceptance",
+            "strong concerns"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "点明市场潜力与制约因素并存",
+          "function_type": "claim",
+          "english": "This suggests that while the market potential for elderly-care robots is enormous, addressing safety and cost issues is essential for their further popularization.",
+          "meaning_zh": "这表明，尽管养老机器人的市场潜力巨大，但解决安全与成本问题对其进一步普及至关重要。",
+          "logic_explanation_zh": "在概括数据特征的基础上，点明市场潜力与制约因素并存的结论，为第二段分析原因和提出建议做铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "market potential",
+            "safety and cost issues",
+            "further popularization"
           ]
         }
       ]
@@ -536,30 +604,30 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "点明高接受度成因",
+          "function_label_zh": "分论点一：高接受度源于老龄化社会需求与技术进步",
           "function_type": "claim",
-          "english": "The high acceptance rate is largely driven by the aging population and the growing burden of caregiving.",
-          "meaning_zh": "高接受度在很大程度上是由人口老龄化和日益加重的照护负担所驱动的。",
-          "logic_explanation_zh": "承接第一段数据，直接点出N1的核心成因，为后文展开需求刚性做铺垫。",
+          "english": "The high acceptance rate of elderly-care robots can be attributed to the growing demand in an aging society and continuous technological advancement.",
+          "meaning_zh": "养老机器人的高接受度可归因于老龄化社会日益增长的需求和持续的技术进步。",
+          "logic_explanation_zh": "本句提出第一个分论点，解释图表中高接受度的原因，为后续具体阐述奠定基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_adapted",
+          "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "The high acceptance rate",
-            "the aging population",
-            "the growing burden of caregiving"
+            "high acceptance rate",
+            "growing demand",
+            "technological advancement"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "解释需求刚性",
+          "function_label_zh": "解释老龄化导致人力短缺，机器人缓解压力",
           "function_type": "explanation",
-          "english": "As families shrink and caregiving resources run short, elderly-care robots have become a rigid demand rather than a luxury.",
-          "meaning_zh": "随着家庭规模缩小、照护资源短缺，养老机器人已成为刚性需求而非奢侈品。",
-          "logic_explanation_zh": "进一步解释N1，用家庭结构变化和照护资源不足说明需求为何刚性，支撑高接受度。",
+          "english": "As the population ages, the shortage of caregiving labor becomes severe, and robots can assist with daily care and health monitoring, thereby alleviating the burden on families and society.",
+          "meaning_zh": "随着人口老龄化，护理劳动力短缺严重，机器人可以协助日常照料和健康监测，从而减轻家庭和社会的负担。",
+          "logic_explanation_zh": "本句具体解释老龄化社会需求如何推动接受度，通过因果链条说明机器人辅助功能的价值。",
           "maps_to_node_ids": [
             "N1"
           ],
@@ -567,36 +635,56 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "families shrink",
-            "caregiving resources run short",
-            "a rigid demand"
+            "shortage of caregiving labor",
+            "daily care and health monitoring",
+            "alleviating the burden"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "引出安全顾虑",
-          "function_type": "claim",
-          "english": "The 46.3% figure for safety concerns is equally reasonable, given the physical vulnerability of elderly users.",
-          "meaning_zh": "考虑到老年用户身体脆弱，46.3%的安全顾虑比例同样合情合理。",
-          "logic_explanation_zh": "由N1转向N2，用数据回指引出安全顾虑，并给出其合理性依据。",
+          "function_label_zh": "技术进步提升实用性，增强尝试意愿",
+          "function_type": "explanation",
+          "english": "Meanwhile, advances in artificial intelligence and robotics have enhanced the practicality of these products, making consumers more willing to give them a try.",
+          "meaning_zh": "同时，人工智能和机器人技术的进步提升了这些产品的实用性，使消费者更愿意尝试。",
+          "logic_explanation_zh": "本句从技术角度补充解释高接受度，与上一句形成并列，共同支撑分论点一。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "contrast",
-          "source_type": "library_adapted",
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "The 46.3% figure",
-            "the physical vulnerability of elderly users"
+            "advances in artificial intelligence and robotics",
+            "practicality",
+            "willing to give them a try"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "展开安全风险",
+          "function_label_zh": "观点解释：安全顾虑是首要障碍",
+          "function_type": "claim",
+          "english": "However, safety concerns remain the primary obstacle, accounting for 46.3% of the respondents' worries.",
+          "meaning_zh": "然而，安全顾虑仍是首要障碍，占受访者担忧的46.3%。",
+          "logic_explanation_zh": "本句转折引出第二个分论点，指出安全顾虑是最大障碍，并用数据支撑，与高接受度形成对比。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "safety concerns",
+            "primary obstacle",
+            "46.3%"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "解释安全顾虑涉及物理安全和数据隐私",
           "function_type": "explanation",
-          "english": "Any malfunction could cause physical harm, and the handling of personal data raises privacy worries as well.",
-          "meaning_zh": "任何故障都可能造成人身伤害，而个人数据的处理也引发隐私担忧。",
-          "logic_explanation_zh": "具体说明N2中安全顾虑的两个来源——故障伤害与隐私风险，使论证更扎实。",
+          "english": "This is because elderly-care robots directly interact with the elderly, involving physical safety risks such as falls and data privacy issues like health information leakage, which raise doubts about technological reliability.",
+          "meaning_zh": "这是因为养老机器人直接与老年人互动，涉及跌倒等物理安全风险和健康信息泄露等数据隐私问题，引发了对技术可靠性的质疑。",
+          "logic_explanation_zh": "本句具体解释安全顾虑的原因，从物理安全和数据隐私两个维度展开，说明消费者对技术可靠性的不信任。",
           "maps_to_node_ids": [
             "N2"
           ],
@@ -604,63 +692,66 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "malfunction",
-            "physical harm",
-            "privacy worries"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "解释价格顾虑",
-          "function_type": "claim",
-          "english": "Price ranks second because high R&D costs push up retail prices while many elderly people have limited purchasing power.",
-          "meaning_zh": "价格位居第二，是因为高研发成本推高了售价，而许多老年人支付能力有限。",
-          "logic_explanation_zh": "转向N3，用成本与支付能力两端的矛盾解释价格为何成为第二大障碍。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [],
-          "replaceable_parts": [
-            "high R&D costs",
-            "limited purchasing power"
+            "physical safety risks",
+            "data privacy issues",
+            "technological reliability"
           ]
         },
         {
           "sentence_id": "S06",
-          "function_label_zh": "补充补贴缺位",
-          "function_type": "cause",
-          "english": "Since medical insurance and subsidies have not yet covered such devices, affordability remains a real barrier.",
-          "meaning_zh": "由于医保和补贴尚未覆盖此类设备，可负担性仍是一道现实障碍。",
-          "logic_explanation_zh": "补充N3的经济逻辑，指出补贴缺位使价格问题更难缓解。",
+          "function_label_zh": "原因或机制：价格顾虑源于成本与支付能力",
+          "function_type": "claim",
+          "english": "Price concerns, cited by 24.9% of consumers, stem from the high cost of research and manufacturing, which leads to expensive products.",
+          "meaning_zh": "24.9%的消费者提及价格顾虑，源于研发和制造的高成本，导致产品价格昂贵。",
+          "logic_explanation_zh": "本句提出第三个分论点，解释价格顾虑的成因，与安全顾虑形成并列，共同构成制约因素。",
           "maps_to_node_ids": [
             "N3"
           ],
-          "relation_to_previous": "cause",
+          "relation_to_previous": "addition",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "medical insurance and subsidies",
-            "affordability"
+            "price concerns",
+            "high cost",
+            "expensive products"
           ]
         },
         {
           "sentence_id": "S07",
-          "function_label_zh": "解释便利性关注度低",
+          "function_label_zh": "解释老年人支付能力有限形成经济壁垒",
           "function_type": "explanation",
-          "english": "Convenience draws less attention not because it is unimportant, but because it is weighed only after safety and cost are secured.",
-          "meaning_zh": "便利性受关注较少，并非因为它不重要，而是因为只有在安全和成本得到保障后才会被权衡。",
-          "logic_explanation_zh": "解释N4，用需求层次说明便利性为何排在安全与价格之后，收束本段论证。",
+          "english": "Given that the elderly often have limited income, the high price creates an economic barrier, making it difficult for them to afford such products.",
+          "meaning_zh": "鉴于老年人收入有限，高昂的价格形成了经济壁垒，使他们难以负担此类产品。",
+          "logic_explanation_zh": "本句进一步解释价格顾虑的机制，从支付能力角度说明经济壁垒，完善因果链条。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "limited income",
+            "economic barrier",
+            "afford such products"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "例证或应用场景：安全与价格如何影响实际采用",
+          "function_type": "example",
+          "english": "For instance, when families consider purchasing an elderly-care robot, they tend to prioritize products with safety certification and compare prices; if safety records are poor or prices exceed budgets, they may abandon the purchase even if there is demand.",
+          "meaning_zh": "例如，家庭在购买养老机器人时，会优先考虑通过安全认证的产品并比较价格；若安全记录不佳或价格超出预算，即使有需求也可能放弃购买。",
+          "logic_explanation_zh": "本句通过具体消费决策场景，例证安全与价格顾虑如何影响实际购买行为，使论证更具体。",
           "maps_to_node_ids": [
             "N4"
           ],
-          "relation_to_previous": "conclusion",
-          "source_type": "library_adapted",
+          "relation_to_previous": "example",
+          "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "Convenience",
-            "safety and cost are secured"
+            "safety certification",
+            "compare prices",
+            "abandon the purchase"
           ]
         }
       ]
@@ -670,84 +761,136 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "总体评价",
+          "function_label_zh": "总结核心观点",
           "function_type": "claim",
-          "english": "Despite these concerns, the elderly-care robot industry still has a promising prospect, and the worries it faces are problems of growth rather than reasons to reject it.",
-          "meaning_zh": "尽管存在这些顾虑，养老机器人产业前景依然广阔，其面临的担忧是发展中的问题，而非否定它的理由。",
-          "logic_explanation_zh": "承接第二段揭示的安全与价格两大制约因素，先给出辩证的总体评价，为下文提出对策奠定基调。",
+          "english": "In conclusion, the survey data reveal both huge potential and key bottlenecks in the elderly-care robot market.",
+          "meaning_zh": "总之，调查数据既揭示了养老机器人市场的巨大潜力，也暴露了关键瓶颈。",
+          "logic_explanation_zh": "作为第三段首句，用一句话收束前文描述与分析，点明“潜力与挑战并存”的核心判断，为下文建议铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "contrast",
-          "source_type": "library_adapted",
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "the elderly-care robot industry",
-            "a promising prospect",
-            "problems of growth"
+            "the survey data",
+            "the elderly-care robot market"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "对策一：安全标准与监管",
-          "function_type": "recommendation",
-          "english": "To address the safety concern, industry-wide safety certification and a clear regulatory framework should be established, so that product quality can be controlled and responsibility assigned when failures occur.",
-          "meaning_zh": "为回应安全关切，应建立全行业安全认证与清晰的监管框架，从而控制产品质量并在故障发生时明确责任归属。",
-          "logic_explanation_zh": "针对第二段46.3%的安全关切提出第一条具体对策，用认证与监管框架回应消费者最担心的问题。",
+          "function_label_zh": "具体化潜力与瓶颈",
+          "function_type": "evidence",
+          "english": "While over seventy percent of consumers show some degree of acceptance, safety and price concerns remain the main obstacles to wider adoption.",
+          "meaning_zh": "尽管超过七成消费者表现出一定程度的接受，但安全与价格顾虑仍是阻碍更广泛普及的主要障碍。",
+          "logic_explanation_zh": "用具体数据支撑首句的概括判断，明确“潜力”与“瓶颈”各指什么，使总结不空泛。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
           "relation_to_previous": "explanation",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "safety certification",
-            "regulatory framework",
-            "product quality"
+            "over seventy percent of consumers",
+            "safety and price concerns"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "对策二：降成本与支付支持",
+          "function_label_zh": "提出解决方向",
           "function_type": "recommendation",
-          "english": "As for the price barrier, mass production and technological upgrading can bring costs down, while subsidies or insurance coverage would make these devices affordable for ordinary families.",
-          "meaning_zh": "至于价格障碍，规模化生产与技术升级可以降低成本，而补贴或保险覆盖则能让普通家庭买得起这些设备。",
-          "logic_explanation_zh": "针对第二段24.9%的价格关切提出第二条对策，从生产端与支付端双管齐下，与前一条对策形成并列互补。",
+          "english": "To address these problems, joint efforts from enterprises and the government are urgently needed.",
+          "meaning_zh": "为解决这些问题，亟需企业与政府的共同努力。",
+          "logic_explanation_zh": "从问题自然过渡到对策，引出下文具体建议，体现“多方协同”的思路。",
           "maps_to_node_ids": [
-            "N3"
+            "N1",
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "enterprises and the government"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "企业层面建议",
+          "function_type": "recommendation",
+          "english": "Companies should step up technological innovation, such as developing fall-detection sensors and data encryption, to enhance product safety.",
+          "meaning_zh": "企业应加强技术创新，例如研发防跌倒传感器和数据加密技术，以提升产品安全性。",
+          "logic_explanation_zh": "针对“安全”瓶颈给出企业端的具体可行措施，使建议有针对性、不流于口号。",
+          "maps_to_node_ids": [
+            "N2"
           ],
           "relation_to_previous": "addition",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "mass production",
-            "technological upgrading",
-            "subsidies or insurance coverage"
+            "fall-detection sensors and data encryption",
+            "product safety"
           ]
         },
         {
-          "sentence_id": "S04",
-          "function_label_zh": "收束升华",
-          "function_type": "conclusion",
-          "english": "Only when technological advance and policy support work together can elderly-care robots truly benefit the elderly.",
-          "meaning_zh": "只有技术进步与政策支持协同发力，养老机器人才能真正惠及老年群体。",
-          "logic_explanation_zh": "用only倒装句收束全段，强调技术与政策协同，把两条对策统一到惠及老年人的最终目标上，完成评论任务。",
+          "sentence_id": "S05",
+          "function_label_zh": "政府层面建议",
+          "function_type": "recommendation",
+          "english": "Meanwhile, the government can offer subsidies or tax incentives to lower prices and set industry standards to build consumer trust.",
+          "meaning_zh": "同时，政府可提供补贴或税收优惠以降低价格，并制定行业标准以增强消费者信任。",
+          "logic_explanation_zh": "针对“价格”瓶颈与信任问题给出政府端措施，与前句形成企业与政府的互补结构。",
           "maps_to_node_ids": [
-            "N4"
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "subsidies or tax incentives",
+            "industry standards",
+            "consumer trust"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "升华到人文价值",
+          "function_type": "claim",
+          "english": "Ultimately, promoting elderly-care robots is not merely a business opportunity but a matter of humanistic care in an aging society.",
+          "meaning_zh": "归根结底，推广养老机器人不仅是商业机会，更是老龄化社会中的人文关怀问题。",
+          "logic_explanation_zh": "将话题从商业与技术层面提升到社会价值层面，完成从具体建议到价值升华的过渡。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a business opportunity",
+            "humanistic care",
+            "an aging society"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "平衡与福祉的收束",
+          "function_type": "conclusion",
+          "english": "Only by striking a balance between safety, affordability and convenience can technology truly serve the well-being of the elderly.",
+          "meaning_zh": "只有在安全、可负担与便利之间取得平衡，科技才能真正服务于老年人的福祉。",
+          "logic_explanation_zh": "以“平衡”与“福祉”收束全段，呼应首句的潜力与瓶颈，形成完整逻辑闭环，避免空喊口号。",
+          "maps_to_node_ids": [
+            "N3"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [],
           "replaceable_parts": [
-            "technological advance",
-            "policy support",
-            "benefit the elderly"
+            "safety, affordability and convenience",
+            "the well-being of the elderly"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 19:12:10",
+  "generated_at": "2026-11-30 23:55:57",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

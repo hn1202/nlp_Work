@@ -13,15 +13,15 @@
     "task_points": [
       {
         "task_id": "T1",
-        "source_text": "Write a letter to your boss, Mr. Wang",
+        "source_text": "Two months ago you got a job as an editor for the magazine Designs & Fashions. But now you find that the work is not wha",
         "requirement_level": "required",
-        "content_goal_zh": "以书信形式写给老板王先生，使用恰当称呼（如 Dear Mr. Wang）。"
+        "content_goal_zh": "表明自己决定辞去在《Designs & Fashions》杂志的编辑工作。"
       },
       {
         "task_id": "T2",
-        "source_text": "telling him your decision",
+        "source_text": "Write a letter to your boss, Mr. Wang",
         "requirement_level": "required",
-        "content_goal_zh": "明确告知老板自己决定辞职。"
+        "content_goal_zh": "信件写给老板王先生，使用恰当称呼（如 Dear Mr. Wang）。"
       },
       {
         "task_id": "T3",
@@ -33,40 +33,40 @@
         "task_id": "T4",
         "source_text": "making an apology",
         "requirement_level": "required",
-        "content_goal_zh": "就辞职一事向老板表达歉意。"
+        "content_goal_zh": "为辞职可能给老板和公司带来的不便表达歉意。"
       },
       {
         "task_id": "T5",
-        "source_text": "Two months ago you got a job as an editor for the magazine Designs & Fashions. But now you find that the work is not wha",
-        "requirement_level": "recommended",
-        "content_goal_zh": "可简要交代入职时间、岗位及工作与预期不符的背景，使理由具体可信。"
+        "source_text": "Do not sign your own name at the end of the letter; use “Li Ming” instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "信件结尾署名使用“Li Ming”，不得使用本人真实姓名。"
       },
       {
         "task_id": "T6",
         "source_text": "Write your letter with no less than 100 words.",
         "requirement_level": "required",
-        "content_goal_zh": "书信正文不少于100词。"
+        "content_goal_zh": "信件正文不少于100词。"
       }
     ],
     "format_risks": [
-      "缺少称呼（如 Dear Mr. Wang）或称呼不当。",
-      "缺少结尾署名或未按要求使用“Li Ming”。",
-      "误写真实姓名或多余地址（题目明确不需写地址）。",
-      "书信格式不完整（如无结束语 Yours sincerely 等）。"
+      "缺少称呼：应使用 Dear Mr. Wang 等恰当称呼。",
+      "落款署名错误：结尾必须署“Li Ming”，不得使用考生真实姓名或其他名字。",
+      "缺少结束语：应有 Yours sincerely / Sincerely yours 等礼貌结束语。",
+      "误写地址：题目明确不需要写地址，写了不扣分但属冗余，应避免格式混乱。"
     ],
     "omission_risks": [
-      "未明确告知辞职决定。",
-      "未说明辞职理由。",
-      "未表达歉意。",
-      "词数不足100词。"
+      "未明确表达辞职决定。",
+      "未说明辞职理由（工作与预期不符）。",
+      "未向老板表达歉意。",
+      "未使用“Li Ming”署名。"
     ]
   },
   "mode_a": {
     "organizations": [
       {
         "direction_id": "D1",
-        "title": "先致歉后说明理由的委婉式",
-        "purpose_zh": "以委婉语气先表达歉意，再说明辞职决定和理由，体现对老板的尊重。",
+        "title": "直接陈述式：先表明决定，再说明理由，最后道歉与感谢",
+        "purpose_zh": "清晰、直接地告知辞职决定，说明理由并表达歉意，保持职业礼貌。",
         "task_refs": [
           "T1",
           "T2",
@@ -79,65 +79,69 @@
           {
             "node_id": "N1",
             "content_zh": "称呼：Dear Mr. Wang,",
-            "detail_zh": "使用正式称呼，符合书信格式。",
+            "detail_zh": "使用正式礼貌的称呼，直接点明收信人，符合商务信函规范。",
             "keywords_en": [
               "Dear Mr. Wang"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "表达歉意：I am writing to express my sincere apology for quitting my job as an editor.",
-            "detail_zh": "开篇直接致歉，奠定委婉基调。",
+            "content_zh": "首段：表明写信目的——正式提出辞去《Designs & Fashions》杂志编辑一职。",
+            "detail_zh": "开门见山说明辞职决定，语气正式而坚定，避免含糊其辞，让老板第一时间明确信件主旨。",
             "keywords_en": [
-              "sincere apology",
-              "quitting"
+              "resign",
+              "editor",
+              "Designs & Fashions"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "告知决定：After two months of work, I have decided to resign from my position.",
-            "detail_zh": "明确辞职决定，并提及入职时间。",
+            "content_zh": "主体段：说明辞职理由——工作内容与预期不符，具体描述实际工作与期望的差距。",
+            "detail_zh": "客观陈述理由，避免抱怨或指责，强调个人职业预期与岗位实际要求之间的错位，语气诚恳、理性，使理由可信且不伤及对方颜面。",
             "keywords_en": [
-              "decided to resign",
-              "two months"
+              "not what I expected",
+              "duties",
+              "responsibilities",
+              "career expectations"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "说明理由：The job is not what I expected; the actual work involves too much routine editing and lacks creative opportunities.",
-            "detail_zh": "具体说明工作与预期不符，如工作内容单调、缺乏创造性。",
+            "content_zh": "道歉段：为辞职给老板和团队带来的不便表达歉意，并感谢任职期间的指导与机会。",
+            "detail_zh": "先致歉后致谢，语气真诚、谦逊，体现对公司和老板的尊重，缓和辞职可能带来的负面情绪。",
             "keywords_en": [
-              "not what I expected",
-              "routine editing",
-              "lacks creative opportunities"
+              "apologize",
+              "inconvenience",
+              "grateful",
+              "opportunity"
             ]
           },
           {
             "node_id": "N5",
-            "content_zh": "再次致歉并承诺交接：I apologize again for any inconvenience caused and will do my best to assist with the transition.",
-            "detail_zh": "重申歉意，并表示愿意配合交接。",
+            "content_zh": "尾段：表示愿意配合交接工作，并祝愿公司发展顺利。",
+            "detail_zh": "主动提出协助过渡，展现职业素养；结尾祝福语简洁得体，保持积极友好的语气。",
             "keywords_en": [
-              "apologize again",
-              "inconvenience",
-              "transition"
+              "handover",
+              "assistance",
+              "best wishes"
             ]
           },
           {
             "node_id": "N6",
-            "content_zh": "结尾：Yours sincerely, Li Ming",
-            "detail_zh": "使用正式结尾和指定署名。",
+            "content_zh": "落款：Yours sincerely, Li Ming",
+            "detail_zh": "使用正式结束语，署名严格使用“Li Ming”，符合题目要求。",
             "keywords_en": [
               "Yours sincerely",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "开篇致歉可能弱化辞职决定的明确性，需确保决定表述清晰。"
+        "risk_note_zh": "理由部分若过于具体或负面，可能显得抱怨；需保持客观简洁，避免展开长篇议论。"
       },
       {
         "direction_id": "D2",
-        "title": "先说明决定后解释理由的直陈式",
-        "purpose_zh": "直接告知辞职决定，再详细说明理由，最后表达歉意，逻辑清晰。",
+        "title": "缓冲式：先表达感谢与歉意，再说明决定与理由",
+        "purpose_zh": "以感谢和歉意开篇缓和语气，再告知辞职决定与理由，体现尊重与职业礼貌。",
         "task_refs": [
           "T1",
           "T2",
@@ -150,63 +154,68 @@
           {
             "node_id": "N1",
             "content_zh": "称呼：Dear Mr. Wang,",
-            "detail_zh": "使用正式称呼。",
+            "detail_zh": "正式礼貌的称呼，明确收信人身份。",
             "keywords_en": [
               "Dear Mr. Wang"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "告知决定：I am writing to inform you of my decision to resign from my position as an editor.",
-            "detail_zh": "开篇直接说明辞职决定。",
+            "content_zh": "首段：感谢老板给予的编辑工作机会，并表达歉意——因个人原因需提出辞职。",
+            "detail_zh": "先致谢再致歉，营造缓和、尊重的语气，为后续说明辞职决定做情感铺垫，避免突兀。",
             "keywords_en": [
-              "inform you",
-              "decision to resign"
+              "grateful",
+              "apologize",
+              "resign"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "说明理由：Although I joined the magazine two months ago with great enthusiasm, I find the work is not what I expected.",
-            "detail_zh": "提及入职时间和初始热情，转折说明工作与预期不符。",
+            "content_zh": "第二段：正式表明辞去《Designs & Fashions》杂志编辑职务的决定。",
+            "detail_zh": "在感谢与歉意之后明确说出辞职决定，语气坚定但礼貌，确保交际目的清晰传达。",
             "keywords_en": [
-              "two months ago",
-              "not what I expected"
+              "resign",
+              "editor",
+              "Designs & Fashions"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "具体理由：The actual duties are largely repetitive and offer little room for creativity, which is quite different from my expectation.",
-            "detail_zh": "具体化工作内容重复、缺乏创造性。",
+            "content_zh": "第三段：说明辞职理由——实际工作与预期不符，简述具体差异。",
+            "detail_zh": "客观说明工作内容与个人职业预期之间的差距，语气理性、诚恳，不指责公司或老板，使理由具有说服力。",
             "keywords_en": [
-              "repetitive",
-              "little room for creativity"
+              "not what I expected",
+              "duties",
+              "career goals"
             ]
           },
           {
             "node_id": "N5",
-            "content_zh": "表达歉意：I sincerely apologize for any inconvenience my resignation may cause you and the team.",
-            "detail_zh": "就辞职带来的不便致歉。",
+            "content_zh": "尾段：再次为辞职带来的不便致歉，表示愿意配合交接，并祝愿公司发展顺利。",
+            "detail_zh": "重申歉意，主动提出协助过渡，结尾祝福简洁得体，保持积极友好的职业形象。",
             "keywords_en": [
-              "sincerely apologize",
-              "inconvenience"
+              "apologize",
+              "inconvenience",
+              "handover",
+              "best wishes"
             ]
           },
           {
             "node_id": "N6",
-            "content_zh": "结尾：Yours sincerely, Li Ming",
-            "detail_zh": "正式结尾和署名。",
+            "content_zh": "落款：Yours sincerely, Li Ming",
+            "detail_zh": "正式结束语，署名使用“Li Ming”，符合题目要求。",
             "keywords_en": [
               "Yours sincerely",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "直接告知决定可能显得生硬，需用礼貌措辞缓和语气。"
+        "risk_note_zh": "首段同时致谢与致歉，若措辞冗长可能弱化辞职决定；需控制篇幅，确保决定与理由清晰突出。"
       },
       {
         "direction_id": "D3",
-        "title": "背景-理由-决定-道歉的叙事式",
-        "purpose_zh": "从入职背景谈起，逐步引出辞职理由和决定，最后道歉，使信件连贯自然。",
+        "title": "问题—解决式：先描述工作与预期的落差，再提出辞职并道歉",
+        "purpose_zh": "通过说明工作与预期的具体落差来自然引出辞职决定，使理由充分可信，并表达歉意。",
         "task_refs": [
           "T1",
           "T2",
@@ -219,59 +228,63 @@
           {
             "node_id": "N1",
             "content_zh": "称呼：Dear Mr. Wang,",
-            "detail_zh": "使用正式称呼。",
+            "detail_zh": "正式礼貌的称呼，明确收信人。",
             "keywords_en": [
               "Dear Mr. Wang"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "背景：Two months ago, I was excited to join Designs & Fashions as an editor.",
-            "detail_zh": "简要交代入职时间和岗位。",
+            "content_zh": "首段：简述入职两个月来的工作感受，指出实际工作与预期存在较大差距。",
+            "detail_zh": "以客观描述开场，为辞职理由做铺垫，语气平和、诚恳，避免情绪化表达。",
             "keywords_en": [
-              "Two months ago",
-              "editor"
+              "two months",
+              "not what I expected",
+              "gap"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "理由：However, I have gradually found that the work is not what I expected; it involves much more routine work and less creative design than I had anticipated.",
-            "detail_zh": "说明工作与预期不符的具体表现。",
+            "content_zh": "第二段：基于上述落差，正式提出辞去《Designs & Fashions》杂志编辑职务。",
+            "detail_zh": "由理由自然过渡到决定，语气坚定而礼貌，确保辞职决定明确无误。",
             "keywords_en": [
-              "not what I expected",
-              "routine work",
-              "less creative"
+              "resign",
+              "editor",
+              "Designs & Fashions"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "决定：Therefore, after careful consideration, I have decided to resign from my position.",
-            "detail_zh": "基于理由做出辞职决定。",
+            "content_zh": "第三段：为辞职给老板和团队带来的不便表达歉意，并感谢任职期间的指导与机会。",
+            "detail_zh": "致歉与致谢并重，语气真诚谦逊，体现对老板和公司的尊重，缓和辞职的负面影响。",
             "keywords_en": [
-              "decided to resign"
+              "apologize",
+              "inconvenience",
+              "grateful",
+              "guidance"
             ]
           },
           {
             "node_id": "N5",
-            "content_zh": "道歉：I am truly sorry for any inconvenience this may cause and I appreciate the opportunity you gave me.",
-            "detail_zh": "表达歉意并感谢机会。",
+            "content_zh": "尾段：表示愿意配合交接工作，并祝愿公司未来取得更大成功。",
+            "detail_zh": "主动提出协助过渡，展现职业责任感；祝福语简洁积极，留下良好印象。",
             "keywords_en": [
-              "truly sorry",
-              "inconvenience",
-              "appreciate"
+              "handover",
+              "assistance",
+              "success"
             ]
           },
           {
             "node_id": "N6",
-            "content_zh": "结尾：Yours sincerely, Li Ming",
-            "detail_zh": "正式结尾和署名。",
+            "content_zh": "落款：Yours sincerely, Li Ming",
+            "detail_zh": "正式结束语，署名使用“Li Ming”，符合题目要求。",
             "keywords_en": [
               "Yours sincerely",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "叙事式可能使信件篇幅较长，需控制字数在100词以上但不过于冗长。"
+        "risk_note_zh": "描述工作落差时若细节过多或语气偏负面，可能显得抱怨；需保持概括、客观，避免长篇议论。"
       }
     ]
   },
@@ -280,117 +293,64 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "称呼与表明写信目的",
-        "core_idea_zh": "以恰当称呼向老板王先生明确告知辞职决定。",
+        "paragraph_function": "开门见山表明辞职决定并说明理由",
+        "core_idea_zh": "告知王先生自己决定辞去《Designs & Fashions》杂志编辑工作，并简要说明工作与预期不符的理由",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "使用恰当称呼：Dear Mr. Wang,",
-            "detail_zh": "书信开头直接使用尊称，体现正式与礼貌。",
+            "content_zh": "使用恰当称呼，表明写信目的：正式提出辞职",
+            "detail_zh": "以Dear Mr. Wang开头，语气正式礼貌；直接说明自己决定辞去编辑职位，避免含糊其辞",
             "keywords_en": [
-              "Dear Mr. Wang"
+              "Dear Mr. Wang",
+              "resign",
+              "editor",
+              "Designs & Fashions"
             ],
             "task_refs": [
+              "T2",
               "T1"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "明确告知辞职决定：I am writing to inform you of my decision to resign from my position as an editor.",
-            "detail_zh": "开门见山说明写信目的，避免含糊其辞。",
+            "content_zh": "说明辞职理由：工作与预期不符",
+            "detail_zh": "具体解释两个月前入职时对编辑工作的期待与实际工作内容存在差异，如实际工作偏重行政事务而非创意编辑，或工作节奏/职责与个人职业规划不匹配；语气客观诚恳，不指责公司",
             "keywords_en": [
-              "writing to inform",
-              "decision to resign",
-              "editor"
-            ],
-            "task_refs": [
-              "T2"
-            ]
-          }
-        ],
-        "writing_notes": [
-          "称呼后使用逗号，符合正式书信格式。",
-          "首句直接点明辞职决定，不拖泥带水。"
-        ],
-        "required_coverage": [
-          "T1",
-          "T2"
-        ],
-        "relation_zh": "作为书信开头，建立正式沟通语境，为后续说明理由和道歉做铺垫。"
-      },
-      {
-        "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段",
-        "paragraph_function": "说明辞职理由并表达歉意",
-        "core_idea_zh": "具体说明工作与预期不符的辞职理由，并就辞职一事向老板表达歉意。",
-        "logic_nodes": [
-          {
-            "node_id": "N1",
-            "content_zh": "简要交代入职背景：Two months ago, I joined Designs & Fashions as an editor.",
-            "detail_zh": "提及入职时间和岗位，使理由具体可信。",
-            "keywords_en": [
-              "Two months ago",
-              "joined",
-              "Designs & Fashions",
-              "editor"
-            ],
-            "task_refs": [
-              "T5"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "说明辞职理由：However, I find that the work is not what I expected.",
-            "detail_zh": "指出工作与预期不符，可适当展开如工作内容、职责等与预期有差距。",
-            "keywords_en": [
-              "However",
               "not what I expected",
-              "work"
+              "duties",
+              "responsibilities",
+              "career goals"
             ],
             "task_refs": [
               "T3"
             ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "表达歉意：I am deeply sorry for any inconvenience my resignation may cause you.",
-            "detail_zh": "就辞职可能带来的不便向老板诚恳道歉。",
-            "keywords_en": [
-              "deeply sorry",
-              "inconvenience",
-              "resignation"
-            ],
-            "task_refs": [
-              "T4"
-            ]
           }
         ],
         "writing_notes": [
-          "理由说明应简洁具体，避免长篇议论。",
-          "道歉语气应诚恳，体现对老板和公司的尊重。",
-          "可适当补充对公司和老板的感谢，但非必需。"
+          "称呼后使用逗号，首段直接点明辞职决定，无需过多铺垫",
+          "理由陈述应具体但简洁，避免长篇抱怨"
         ],
         "required_coverage": [
-          "T3",
-          "T4",
-          "T5"
+          "T1",
+          "T2",
+          "T3"
         ],
-        "relation_zh": "承接第一段的辞职决定，具体解释原因并表达歉意，完成核心交际任务。"
+        "relation_zh": "第一段引出辞职决定和理由，为第二段的道歉和后续安排做铺垫"
       },
       {
-        "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段",
-        "paragraph_function": "重申歉意与告别",
-        "core_idea_zh": "再次表达歉意，表示愿意配合交接，并礼貌结束书信。",
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "表达歉意并说明离职安排，结尾礼貌致谢",
+        "core_idea_zh": "为辞职给老板和公司带来的不便表示歉意，提出配合交接工作，并再次感谢机会",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "重申歉意并表达配合意愿：I sincerely apologize again for my resignation and am willing to assist with the handover.",
-            "detail_zh": "再次致歉，并主动提出配合工作交接，体现职业素养。",
+            "content_zh": "为辞职可能造成的不便表达歉意",
+            "detail_zh": "使用I apologize for any inconvenience等表达，语气真诚，体现对公司和老板的尊重",
             "keywords_en": [
-              "apologize again",
-              "resignation",
-              "assist with the handover"
+              "apologize",
+              "inconvenience",
+              "regret"
             ],
             "task_refs": [
               "T4"
@@ -398,28 +358,41 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "礼貌结束：Thank you for your understanding and support. Yours sincerely, Li Ming",
-            "detail_zh": "使用恰当结束语和签名，符合书信格式。",
+            "content_zh": "提出配合交接工作，并表达感谢",
+            "detail_zh": "表示愿意在离职前协助交接，感谢王先生给予的工作机会和指导；语气积极友好，体现职业素养",
             "keywords_en": [
-              "Thank you",
-              "understanding",
+              "assist with the transition",
+              "thank you for the opportunity",
+              "grateful"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "结尾礼貌结束并署名",
+            "detail_zh": "使用Yours sincerely等正式结束语，署名Li Ming，不得使用真实姓名",
+            "keywords_en": [
               "Yours sincerely",
               "Li Ming"
             ],
             "task_refs": [
-              "T1"
+              "T5"
             ]
           }
         ],
         "writing_notes": [
-          "结束语使用 Yours sincerely，签名使用 Li Ming，不签真实姓名。",
-          "再次道歉和配合交接的表述可增强书信的礼貌与完整性。"
+          "道歉应简洁真诚，避免过度自责",
+          "结尾署名严格使用Li Ming",
+          "全文词数不少于100词，可通过具体理由和交接意愿自然扩充"
         ],
         "required_coverage": [
           "T4",
-          "T1"
+          "T5",
+          "T6"
         ],
-        "relation_zh": "作为书信结尾，强化歉意和礼貌，确保格式完整，与第二段共同完成所有任务点。"
+        "relation_zh": "第二段承接第一段的辞职决定，完成道歉和礼貌收尾，确保所有交际任务完整"
       }
     ]
   },
@@ -429,38 +402,77 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "称呼",
+          "function_label_zh": "正式称呼",
           "function_type": "claim",
           "english": "Dear Mr. Wang,",
           "meaning_zh": "尊敬的王先生：",
-          "logic_explanation_zh": "使用正式尊称开启书信，体现礼貌与职业性，为后续正式沟通奠定基调。",
+          "logic_explanation_zh": "以正式礼貌的称呼开启信件，符合商务辞职信的语域要求，为后续正式提出辞职奠定基调。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_matched",
           "source_refs": [
-            "library_letter_salutation_formal"
+            "library:letter_salutation_formal"
           ],
-          "replaceable_parts": []
+          "replaceable_parts": [
+            "Mr. Wang"
+          ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "表明写信目的",
+          "function_label_zh": "表明辞职决定",
           "function_type": "claim",
-          "english": "I am writing to inform you of my decision to resign from my position as an editor.",
-          "meaning_zh": "我写信是为了告知您我决定辞去编辑一职。",
-          "logic_explanation_zh": "开门见山直接点明辞职决定，避免含糊其辞，使收信人迅速了解写信意图。",
+          "english": "I am writing to formally resign from my position as an editor for Designs & Fashions.",
+          "meaning_zh": "我写信是为了正式辞去《Designs & Fashions》杂志编辑一职。",
+          "logic_explanation_zh": "开门见山点明写信目的——正式提出辞职，直接回应题目要求，避免含糊其辞，让收信人第一时间明确信件主旨。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:resignation_opening"
+          ],
+          "replaceable_parts": [
+            "as an editor for Designs & Fashions"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "说明辞职理由总述",
+          "function_type": "claim",
+          "english": "I have decided to leave because the work has turned out to be quite different from what I expected.",
+          "meaning_zh": "我决定离开，是因为这份工作与我的预期相去甚远。",
+          "logic_explanation_zh": "从表明决定过渡到说明理由，用总述句引出“工作与预期不符”这一核心原因，为下一句的具体展开做铺垫。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "none",
+          "relation_to_previous": "cause",
           "source_type": "library_matched",
           "source_refs": [
-            "library_letter_purpose_resignation"
+            "library:reason_not_expected"
           ],
           "replaceable_parts": [
-            "resign from my position as an editor"
+            "quite different from what I expected"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "具体说明理由",
+          "function_type": "explanation",
+          "english": "In practice, my daily duties are largely administrative rather than creative, which does not match my career goals.",
+          "meaning_zh": "实际上，我的日常工作主要是行政事务而非创意编辑，这与我的职业规划并不匹配。",
+          "logic_explanation_zh": "对上一句的总述理由进行具体化，说明实际工作偏重行政、与个人职业规划不符，使理由客观具体、诚恳可信，同时不指责公司。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "largely administrative rather than creative",
+            "does not match my career goals"
           ]
         }
       ]
@@ -470,187 +482,101 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "交代入职背景",
+          "function_label_zh": "表达歉意",
           "function_type": "claim",
-          "english": "Two months ago, I joined Designs & Fashions as an editor, and I have since gained a great deal from this experience.",
-          "meaning_zh": "两个月前，我加入《设计与时尚》担任编辑，此后我从这段经历中收获良多。",
-          "logic_explanation_zh": "先交代入职时间和岗位，使后文的辞职理由有具体背景支撑，同时以“收获良多”缓和语气，为道歉作铺垫。",
+          "english": "I sincerely apologize for any inconvenience my resignation may cause you and the magazine.",
+          "meaning_zh": "对于我的辞职可能给您和杂志社带来的任何不便，我深表歉意。",
+          "logic_explanation_zh": "承接第一段的辞职决定，直接回应题目要求，向老板表达真诚歉意，体现对公司和上级的尊重。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
           "source_refs": [
-            "library:入职背景句"
+            "道歉功能句库"
           ],
           "replaceable_parts": [
-            "Two months ago",
-            "Designs & Fashions",
-            "editor"
+            "my resignation",
+            "you and the magazine"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "说明辞职理由",
-          "function_type": "claim",
-          "english": "However, after careful consideration, I have to say that the work is not quite what I expected.",
-          "meaning_zh": "然而，经过慎重考虑，我不得不说这份工作与我的预期并不完全相符。",
-          "logic_explanation_zh": "用 However 转折，直接点明辞职的核心原因——工作与预期不符，回应题目的理由要求。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "contrast",
-          "source_type": "library_matched",
-          "source_refs": [
-            "library:工作与预期不符句"
-          ],
-          "replaceable_parts": [
-            "after careful consideration",
-            "not quite what I expected"
-          ]
-        },
-        {
-          "sentence_id": "S03",
-          "function_label_zh": "具体展开理由",
+          "function_label_zh": "补充说明歉意缘由",
           "function_type": "explanation",
-          "english": "In particular, the daily duties differ considerably from what was described to me at the interview, which makes it difficult for me to perform at my best.",
-          "meaning_zh": "具体而言，日常工作职责与面试时向我描述的有较大出入，这使我难以发挥出最佳水平。",
-          "logic_explanation_zh": "对“与预期不符”作具体说明，指出职责与面试描述有差距，使理由可信而不空泛，符合写作提示中“简洁具体”的要求。",
+          "english": "I regret that my decision comes at a busy time for the editorial team, and I truly appreciate your understanding.",
+          "meaning_zh": "我很遗憾这一决定正值编辑部繁忙之际，也非常感谢您的理解。",
+          "logic_explanation_zh": "进一步说明歉意所指的具体情境，使道歉更真诚具体，同时自然引出对老板理解的感谢。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
           "relation_to_previous": "explanation",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "the daily duties",
-            "at the interview",
-            "perform at my best"
-          ]
-        },
-        {
-          "sentence_id": "S04",
-          "function_label_zh": "表达歉意",
-          "function_type": "claim",
-          "english": "I am deeply sorry for any inconvenience my resignation may cause you and the team.",
-          "meaning_zh": "对于我的辞职可能给您和团队带来的任何不便，我深表歉意。",
-          "logic_explanation_zh": "就辞职可能造成的不便向老板诚恳道歉，完成题目要求的道歉任务，体现对老板和公司的尊重。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "result",
-          "source_type": "library_matched",
-          "source_refs": [
-            "library:辞职道歉句"
-          ],
-          "replaceable_parts": [
-            "my resignation",
-            "you and the team"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "补充感谢与弥补",
-          "function_type": "addition",
-          "english": "I would also like to thank you for your guidance over the past two months, and I am willing to help with the handover in any way I can.",
-          "meaning_zh": "同时，我想感谢您过去两个月的指导，我也愿意尽我所能协助完成工作交接。",
-          "logic_explanation_zh": "在道歉之后补充感谢并提出协助交接，进一步缓和语气、体现诚意，使整段收束得体。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "your guidance over the past two months",
-            "the handover"
-          ]
-        }
-      ]
-    },
-    "P3": {
-      "paragraph_id": "P3",
-      "sentences": [
-        {
-          "sentence_id": "S01",
-          "function_label_zh": "重申歉意",
-          "function_type": "claim",
-          "english": "I sincerely apologize again for my resignation and any inconvenience it may cause.",
-          "meaning_zh": "我再次为我的辞职以及可能带来的任何不便真诚道歉。",
-          "logic_explanation_zh": "作为结尾段首句，直接回应任务点T4，重申歉意，使书信语气保持诚恳礼貌。",
-          "maps_to_node_ids": [
-            "N1"
-          ],
-          "relation_to_previous": "none",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library:apology_letter_closing"
-          ],
-          "replaceable_parts": [
-            "my resignation",
-            "any inconvenience it may cause"
-          ]
-        },
-        {
-          "sentence_id": "S02",
-          "function_label_zh": "表达配合交接意愿",
-          "function_type": "claim",
-          "english": "I am also willing to assist with the handover to ensure a smooth transition.",
-          "meaning_zh": "我也愿意协助工作交接，以确保平稳过渡。",
-          "logic_explanation_zh": "紧接道歉之后主动提出配合交接，体现职业素养，完整覆盖N1中“配合意愿”的内容。",
-          "maps_to_node_ids": [
-            "N1"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "library_matched",
-          "source_refs": [
-            "library:handover_assistance"
-          ],
-          "replaceable_parts": [
-            "assist with the handover",
-            "a smooth transition"
+            "at a busy time for the editorial team"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "礼貌致谢",
+          "function_label_zh": "提出配合交接",
           "function_type": "claim",
-          "english": "Thank you for your understanding and support during my time at the magazine.",
-          "meaning_zh": "感谢您在我任职杂志期间给予的理解与支持。",
-          "logic_explanation_zh": "以感谢收束正文，呼应N2的礼貌结束要求，使语气温和得体。",
+          "english": "To make the transition as smooth as possible, I am willing to assist with handing over my current assignments before I leave.",
+          "meaning_zh": "为使过渡尽可能顺利，我愿意在离职前协助交接我目前的工作任务。",
+          "logic_explanation_zh": "从道歉转向积极行动，提出配合交接的具体意愿，体现职业素养，回应第二段核心任务。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "conclusion",
-          "source_type": "library_matched",
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
           "source_refs": [
-            "library:closing_thanks"
+            "交接功能句库"
           ],
           "replaceable_parts": [
-            "during my time at the magazine"
+            "handing over my current assignments",
+            "before I leave"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "结束语与签名",
+          "function_label_zh": "表达感谢",
           "function_type": "claim",
-          "english": "Yours sincerely, Li Ming",
-          "meaning_zh": "您诚挚的，李明",
-          "logic_explanation_zh": "使用规范结束语和指定签名Li Ming，完成N2的书信格式要求，不签真实姓名。",
+          "english": "I am also grateful to you for the opportunity to work here and for your guidance over the past two months.",
+          "meaning_zh": "我也非常感谢您给予我在此工作的机会，以及过去两个月里对我的指导。",
+          "logic_explanation_zh": "在提出交接意愿后表达感谢，语气积极友好，平衡前文的歉意，体现良好的职业态度。",
           "maps_to_node_ids": [
             "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "感谢功能句库"
+          ],
+          "replaceable_parts": [
+            "over the past two months"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "礼貌结束语",
+          "function_type": "conclusion",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "您诚挚的，李明。",
+          "logic_explanation_zh": "使用正式结束语并按要求署名Li Ming，礼貌收尾，完成书信格式要求。",
+          "maps_to_node_ids": [
+            "N3"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [
-            "library:letter_closing_format"
+            "书信结尾格式库"
           ],
           "replaceable_parts": []
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:32:06",
+  "generated_at": "2026-11-30 23:08:01",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

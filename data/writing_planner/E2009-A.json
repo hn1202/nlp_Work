@@ -8,26 +8,26 @@
     "type_zh": "书信",
     "letter_type_zh": "建议信",
     "recipient_zh": "当地报纸编辑",
-    "purpose_zh": "就部分地区限塑令成效不佳、白色污染仍持续的问题向报纸编辑简要表达看法，并提出两到三条建议。",
+    "purpose_zh": "就部分地区限塑令成效不佳、白色污染仍持续的问题向报纸编辑简要表达看法，并提出两三条治理建议。",
     "tone_zh": "正式、礼貌、建设性（面向报纸编辑的公众来信语气）",
     "task_points": [
       {
         "task_id": "T1",
         "source_text": "Write a letter to the editor(s) of your local newspaper",
         "requirement_level": "required",
-        "content_goal_zh": "以书信形式写给当地报纸编辑，明确收信对象为 editor(s)。"
+        "content_goal_zh": "以书信形式写给当地报纸编辑，称呼对象为编辑。"
       },
       {
         "task_id": "T2",
         "source_text": "Restrictions on the use of plastic bags have not been so successful in some regions. \"White pollution \"is still going on",
         "requirement_level": "required",
-        "content_goal_zh": "围绕限塑令在部分地区成效不佳、白色污染仍在持续这一背景展开写信内容。"
+        "content_goal_zh": "点明写信背景：部分地区限塑措施成效不佳，白色污染仍在继续。"
       },
       {
         "task_id": "T3",
         "source_text": "give your opinions briefly",
         "requirement_level": "required",
-        "content_goal_zh": "简要表达自己对限塑令效果不佳与白色污染问题的看法。"
+        "content_goal_zh": "简要表达自己对限塑成效不佳与白色污染问题的看法。"
       },
       {
         "task_id": "T4",
@@ -39,188 +39,198 @@
         "task_id": "T5",
         "source_text": "You should write about 100 words.",
         "requirement_level": "required",
-        "content_goal_zh": "全文篇幅约100词。"
+        "content_goal_zh": "全文约100词，控制篇幅。"
       },
       {
         "task_id": "T6",
         "source_text": "Do not sign your own name at the end of the letter. Use \"Li Ming\" instead.",
         "requirement_level": "required",
-        "content_goal_zh": "结尾不得署真实姓名，须以“Li Ming”署名。"
+        "content_goal_zh": "落款署名使用“Li Ming”，不得使用本人真实姓名。"
       }
     ],
     "format_risks": [
-      "缺少称呼（如 Dear Editor(s),）或称呼不当。",
-      "缺少结尾署名或署名错误：不得署自己真实姓名，必须用“Li Ming”。",
-      "误写地址（题目明确不需要写地址，写了反而冗余）。",
-      "书信格式不完整（无称呼/无落款/无结尾敬语等）。"
+      "缺少称呼（如 Dear Editor / Dear Editors），直接进入正文。",
+      "落款署名错误：使用真实姓名或未用“Li Ming”。",
+      "书信格式不完整：缺少结尾礼貌用语（如 Yours sincerely）与署名。",
+      "误写成通知/议论文格式，缺少书信的称呼—正文—落款结构。"
     ],
     "omission_risks": [
-      "未简要表达对限塑令成效不佳/白色污染持续的看法（漏 T3）。",
-      "建议数量不足两条或超过三条（漏 T4 的数量要求）。",
-      "建议过于笼统，未针对“限塑令执行不力/白色污染”提出可操作措施。",
-      "未点明写信对象为报纸编辑或未体现向报纸投稿的交际语境。"
+      "未点明背景：限塑令在部分地区成效不佳、白色污染仍在持续。",
+      "未简要表达个人看法（只提建议而无观点）。",
+      "建议数量不足两条或超过三条。",
+      "建议空泛，缺乏可操作的具体措施。"
     ]
   },
   "mode_a": {
     "organizations": [
       {
         "direction_id": "D1",
-        "title": "问题-原因-建议递进式",
-        "purpose_zh": "先点明限塑令成效不佳的现状，简要分析原因，再自然引出两到三条建议，体现逻辑递进。",
+        "title": "问题-观点-建议直陈式",
+        "purpose_zh": "先点明限塑成效不佳与白色污染持续的背景，再简要表达对此问题的看法，最后提出两到三条具体建议，以清晰直接的方式实现向编辑表达意见并建言的目的。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
-          "T4"
+          "T4",
+          "T5",
+          "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "开门见山指出部分地区限塑令效果不佳、白色污染仍在持续，表达担忧。",
-            "detail_zh": "用一句话概括背景，如“I am writing to express my concern that restrictions on plastic bags have not been so successful in some regions and white pollution is still going on.”",
+            "content_zh": "称呼编辑并点明写信目的与背景",
+            "detail_zh": "以Dear Editor(s)开头，直接说明写信是为了就部分地区限塑令成效不佳、白色污染仍在继续的问题表达看法。语气正式但简洁，迅速切入主题，满足书信格式与背景交代要求。",
             "keywords_en": [
-              "concern",
-              "restrictions on plastic bags",
+              "Dear Editor",
+              "write to express",
+              "plastic bag restrictions",
               "white pollution"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "简要表达看法：认为问题主要在于执行不严和公众意识不足。",
-            "detail_zh": "用一至两句说明观点，如“In my opinion, the ineffectiveness lies in lax enforcement and insufficient public awareness.”",
+            "content_zh": "简要表达个人看法",
+            "detail_zh": "用一两句话表明观点：限塑令执行不力既有监管不足的原因，也与公众环保意识薄弱有关，因此白色污染仍未得到有效遏制。语气客观、克制，体现对问题的理性认识，为后续建议做铺垫。",
             "keywords_en": [
-              "lax enforcement",
-              "public awareness",
-              "ineffectiveness"
+              "ineffective enforcement",
+              "weak public awareness",
+              "not yet curbed"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "提出两到三条具体建议，如加强监管、开展宣传、推广替代品。",
-            "detail_zh": "用“First, ... Second, ... Third, ...”列出建议，每条一句，确保数量为2或3条。",
+            "content_zh": "提出两到三条具体建议",
+            "detail_zh": "分条列出两到三条建议，如加强市场监管与处罚力度、推广可降解替代品、开展社区环保宣传等。每条建议用一句话说明，语气恳切务实，直接回应编辑读者群，体现建设性。",
             "keywords_en": [
               "strengthen supervision",
-              "launch campaigns",
-              "promote alternatives"
+              "promote biodegradable alternatives",
+              "raise public awareness"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "结尾礼貌收束，希望编辑关注并署名Li Ming。",
-            "detail_zh": "用“I hope you will find these suggestions helpful.”等句式结尾，署名Li Ming。",
+            "content_zh": "结尾礼貌期待与署名",
+            "detail_zh": "用一句礼貌表达希望编辑考虑这些建议或引发读者讨论，并以Yours sincerely, Li Ming结尾。语气礼貌得体，符合书信交际习惯，同时确保署名规范。",
             "keywords_en": [
-              "helpful",
+              "look forward to",
+              "Yours sincerely",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "注意建议数量必须为2或3条，不要写成4条；观点部分要简短，避免展开成议论文。"
+        "risk_note_zh": "建议若过于笼统或数量超出三条，可能偏离任务要求；需控制全文约100词，避免展开议论。"
       },
       {
         "direction_id": "D2",
-        "title": "现象-建议并列式",
-        "purpose_zh": "先简要描述白色污染持续的现象并表达看法，然后直接并列提出两到三条建议，结构清晰直接。",
+        "title": "背景-建议-呼吁式",
+        "purpose_zh": "以白色污染持续为切入点，先简要交代背景并隐含看法，再集中提出两到三条建议，最后呼吁编辑与读者共同关注，实现建言与倡导并重的交际目的。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
-          "T4"
+          "T4",
+          "T5",
+          "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "描述限塑令在部分地区成效不佳、白色污染仍在持续的现象。",
-            "detail_zh": "用“It is reported that...”或“I have noticed that...”引出背景，一句话完成。",
+            "content_zh": "称呼编辑并交代背景",
+            "detail_zh": "以Dear Editor(s)开头，说明写信缘由：部分地区限塑措施成效不佳，白色污染仍在继续。语气关切，直接呈现问题背景，满足书信对象与背景交代要求。",
             "keywords_en": [
-              "noticed",
-              "white pollution",
-              "still going on"
+              "Dear Editor",
+              "restrictions on plastic bags",
+              "white pollution continues"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "简要表达个人看法：限塑令需要更有效的落实。",
-            "detail_zh": "用“I believe that...”一句话表明观点，不展开原因分析。",
+            "content_zh": "简要看法融入背景陈述",
+            "detail_zh": "在背景陈述后紧跟一句简要看法，如认为这一问题不容忽视、需要社会各方共同应对。语气坚定但不冗长，将观点与背景自然衔接，避免单独展开论证。",
             "keywords_en": [
-              "believe",
-              "effective implementation"
+              "cannot be ignored",
+              "joint efforts",
+              "urgent issue"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "并列提出两到三条建议，如提高罚款、鼓励自带购物袋、加强社区宣传。",
-            "detail_zh": "用“Firstly, ... Secondly, ... Finally, ...”或“I suggest that...”列出建议，每条一句。",
+            "content_zh": "集中提出两到三条建议",
+            "detail_zh": "用First, Second, Third等衔接词列出两到三条建议，如加大执法检查、鼓励商家提供环保袋、通过报纸宣传提升公众意识。语气务实具体，每条建议紧扣治理白色污染，体现可操作性。",
             "keywords_en": [
-              "raise fines",
-              "encourage reusable bags",
-              "community campaigns"
+              "law enforcement",
+              "eco-friendly bags",
+              "newspaper campaign"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "结尾表达希望编辑采纳建议，并署名Li Ming。",
-            "detail_zh": "用“I would appreciate it if you could take my suggestions into consideration.”结尾，署名Li Ming。",
+            "content_zh": "呼吁与署名",
+            "detail_zh": "结尾呼吁编辑通过报纸平台引导公众关注限塑问题，并礼貌收尾，署名Li Ming。语气恳切，强化书信的公共倡导功能，同时满足署名要求。",
             "keywords_en": [
-              "appreciate",
-              "consideration",
+              "call on",
+              "public attention",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "建议部分要具体可操作，避免空泛；全文控制在100词左右，不要过度展开。"
+        "risk_note_zh": "呼吁部分若过长会挤占建议篇幅，需确保建议数量明确为两到三条且全文约100词。"
       },
       {
         "direction_id": "D3",
-        "title": "呼吁-建议行动式",
-        "purpose_zh": "以呼吁编辑和公众共同关注白色污染问题为主线，简要表达看法后提出两到三条行动建议。",
+        "title": "观点先行-建议支撑-礼貌收束式",
+        "purpose_zh": "开篇即简要表明对限塑成效不佳的看法，随后以背景佐证，再提出两到三条建议，最后礼貌收束，突出观点鲜明与建议具体的书信交际效果。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
-          "T4"
+          "T4",
+          "T5",
+          "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "指出限塑令成效不佳、白色污染持续，呼吁报纸关注该问题。",
-            "detail_zh": "用“I am writing to call on your newspaper to draw public attention to...”引出背景和目的。",
+            "content_zh": "称呼编辑并亮明简要观点",
+            "detail_zh": "以Dear Editor(s)开头，第一句即表明看法：部分地区限塑令成效不佳令人担忧，白色污染仍在继续。语气鲜明但克制，迅速确立书信立场，满足对象与观点表达要求。",
             "keywords_en": [
-              "call on",
-              "draw attention",
-              "white pollution"
+              "Dear Editor",
+              "worrying",
+              "ineffective restrictions"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "简要表达看法：白色污染危害环境，限塑令执行需加强。",
-            "detail_zh": "用“In my view, ...”一句话说明观点，强调环境危害和执行问题。",
+            "content_zh": "用背景信息支撑观点",
+            "detail_zh": "紧接着用一两句话交代背景：尽管有限塑措施，一些地区塑料袋使用依然普遍，白色污染未见明显好转。语气客观，以事实支撑前文观点，避免重复议论。",
             "keywords_en": [
-              "harmful to environment",
-              "enforcement"
+              "despite restrictions",
+              "plastic bags still common",
+              "no obvious improvement"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "提出两到三条建议，如报纸刊登环保文章、政府加强执法、市民减少使用塑料袋。",
-            "detail_zh": "用“First, ... Second, ... Third, ...”列出建议，每条一句，确保数量为2或3条。",
+            "content_zh": "提出两到三条具体建议",
+            "detail_zh": "分条给出两到三条建议，如对违规商家加大处罚、在超市推广环保袋、利用报纸开展限塑宣传。语气建设性，每条建议简明具体，直接回应治理需求。",
             "keywords_en": [
-              "publish articles",
-              "strengthen law enforcement",
-              "reduce plastic use"
+              "penalties for violations",
+              "reusable bags",
+              "media publicity"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "结尾再次呼吁并署名Li Ming。",
-            "detail_zh": "用“I hope our joint efforts will make a difference.”结尾，署名Li Ming。",
+            "content_zh": "礼貌收束与署名",
+            "detail_zh": "结尾表达希望编辑重视该问题并引导读者讨论，礼貌致谢，署名Li Ming。语气得体，完成书信交际闭环，同时确保署名规范。",
             "keywords_en": [
-              "joint efforts",
-              "make a difference",
+              "hope for attention",
+              "thank you",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "呼吁语气要适度，不要过于情绪化；建议要具体，避免只喊口号。"
+        "risk_note_zh": "观点先行后若背景与建议衔接不紧，易显松散；需控制各块篇幅，确保全文约100词且建议数量为两到三条。"
       }
     ]
   },
@@ -229,13 +239,13 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "称呼与写信目的陈述",
-        "core_idea_zh": "以书信格式称呼编辑，并简要说明写信目的：就限塑令成效不佳、白色污染持续问题表达看法并提出建议。",
+        "paragraph_function": "称呼与背景陈述，引出写信目的",
+        "core_idea_zh": "以书信格式称呼编辑，点明限塑令成效不佳、白色污染持续的背景，并简要表达对此问题的关切与看法",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "使用恰当称呼（如 Dear Editor(s)）",
-            "detail_zh": "直接以 Dear Editor 或 Dear Editors 开头，明确收信对象为报纸编辑。",
+            "content_zh": "使用正式书信称呼语，如Dear Editor或Dear Editors",
+            "detail_zh": "采用标准英文书信称呼格式，语气正式礼貌，直接称呼报纸编辑，不添加多余寒暄",
             "keywords_en": [
               "Dear Editor",
               "Dear Editors"
@@ -246,65 +256,26 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "点明写信目的",
-            "detail_zh": "用一句话说明写信是为了就限塑令效果不佳和白色污染问题表达看法并提出建议。",
+            "content_zh": "点明写信背景：部分地区限塑措施成效不佳，白色污染仍在继续",
+            "detail_zh": "用简洁陈述句交代事实背景，语气客观但带有忧虑，如指出restrictions on plastic bags have not been so successful in some regions，white pollution is still going on",
             "keywords_en": [
-              "write to",
-              "express my views",
-              "make suggestions",
-              "plastic bag restrictions",
-              "white pollution"
-            ],
-            "task_refs": [
-              "T1",
-              "T2",
-              "T3",
-              "T4"
-            ]
-          }
-        ],
-        "writing_notes": [
-          "称呼后可用逗号或冒号，首段不宜过长，直接切入主题。",
-          "避免使用过于口语化的表达，保持书信正式语气。"
-        ],
-        "required_coverage": [
-          "T1",
-          "T2",
-          "T3",
-          "T4"
-        ],
-        "relation_zh": "作为书信开头，为后续段落简要表达看法和提出建议做铺垫。"
-      },
-      {
-        "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段",
-        "paragraph_function": "简要表达看法",
-        "core_idea_zh": "简要表达对限塑令在部分地区成效不佳、白色污染仍在持续这一现象的看法。",
-        "logic_nodes": [
-          {
-            "node_id": "N1",
-            "content_zh": "承认限塑令在部分地区效果不理想",
-            "detail_zh": "指出限塑令在有些地区并未取得预期效果，白色污染依然存在。",
-            "keywords_en": [
+              "plastic bags",
               "restrictions",
-              "not successful",
-              "some regions",
               "white pollution",
-              "still going on"
+              "not successful"
             ],
             "task_refs": [
               "T2"
             ]
           },
           {
-            "node_id": "N2",
-            "content_zh": "表达个人看法",
-            "detail_zh": "简要说明自己认为问题严重或需要更多努力，但不宜展开长篇议论。",
+            "node_id": "N3",
+            "content_zh": "简要表达个人看法：限塑成效不佳令人担忧，白色污染问题亟需重视",
+            "detail_zh": "用一至两句表达个人观点，语气诚恳且带有呼吁意味，如I am writing to express my concern about...，认为该问题不应被忽视",
             "keywords_en": [
-              "I believe",
-              "serious",
-              "require more efforts",
-              "concerned"
+              "concern",
+              "I am writing to",
+              "serious problem"
             ],
             "task_refs": [
               "T3"
@@ -312,29 +283,30 @@
           }
         ],
         "writing_notes": [
-          "看法应简洁，一两句话即可，避免长篇论证。",
-          "可使用 I am concerned that... 或 In my opinion... 等表达。"
+          "称呼语后使用逗号，首段不宜过长，控制在2-3句",
+          "背景陈述与个人看法可合并为一句复合句以控制篇幅"
         ],
         "required_coverage": [
+          "T1",
           "T2",
           "T3"
         ],
-        "relation_zh": "承接第一段写信目的，具体落实“简要表达看法”的任务，并为下一段建议做过渡。"
+        "relation_zh": "第一段为全文引入段，完成称呼、背景交代和观点表达，为第二段提出建议做铺垫"
       },
       {
-        "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段",
-        "paragraph_function": "提出两到三条建议",
-        "core_idea_zh": "提出两到三条具体建议以改善限塑令效果、遏制白色污染。",
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "提出两到三条具体建议",
+        "core_idea_zh": "针对限塑成效不佳的问题，向编辑提出两到三条切实可行的治理建议，供报纸读者和相关部门参考",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "建议一：加强监管与执法",
-            "detail_zh": "建议相关部门加强对塑料使用限制的监管和处罚力度。",
+            "content_zh": "建议一：加强宣传教育，提高公众环保意识",
+            "detail_zh": "用祈使句或建议句式提出，如It would be advisable to launch public awareness campaigns，语气建设性，说明通过媒体宣传让公众认识到白色污染的危害",
             "keywords_en": [
-              "strengthen supervision",
-              "enforce restrictions",
-              "penalties"
+              "public awareness",
+              "campaigns",
+              "educate"
             ],
             "task_refs": [
               "T4"
@@ -342,12 +314,13 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "建议二：推广替代品或提高环保意识",
-            "detail_zh": "建议推广可重复使用的购物袋，或通过媒体宣传提高公众环保意识。",
+            "content_zh": "建议二：鼓励使用环保替代品，如布袋或可降解袋",
+            "detail_zh": "提出具体替代方案，如encourage the use of cloth bags or biodegradable bags，语气务实，可提及商家配合推广",
             "keywords_en": [
-              "promote reusable bags",
-              "raise public awareness",
-              "media campaigns"
+              "cloth bags",
+              "biodegradable",
+              "alternatives",
+              "encourage"
             ],
             "task_refs": [
               "T4"
@@ -355,11 +328,12 @@
           },
           {
             "node_id": "N3",
-            "content_zh": "建议三（可选）：鼓励社区参与或建立回收机制",
-            "detail_zh": "可补充建议鼓励社区参与限塑行动或建立塑料回收体系，使建议数量达到两到三条。",
+            "content_zh": "建议三（可选）：加强监管与处罚力度，确保限塑令落实",
+            "detail_zh": "如篇幅允许可补充第三条建议，用should或it is necessary to句式，强调对违规使用塑料袋的行为加强监管，语气坚定但不失礼貌",
             "keywords_en": [
-              "community participation",
-              "recycling system"
+              "supervision",
+              "enforcement",
+              "penalties"
             ],
             "task_refs": [
               "T4"
@@ -367,38 +341,38 @@
           }
         ],
         "writing_notes": [
-          "建议须为两到三条，可用 First, Second, Third 或 Firstly, Secondly, Finally 等连接。",
-          "每条建议应具体可操作，避免空泛。"
+          "建议数量须为2或3条，用Firstly/Secondly/Finally或First/Then等连接词清晰排列",
+          "每条建议一句话即可，避免展开长篇论证，控制总词数",
+          "建议内容应具体可操作，避免空泛口号"
         ],
         "required_coverage": [
           "T4"
         ],
-        "relation_zh": "在前段表达看法的基础上，具体提出改进建议，完成题目核心任务。"
+        "relation_zh": "第二段承接第一段的问题陈述，给出具体解决建议，是全文的核心建议部分"
       },
       {
-        "paragraph_id": "P4",
-        "paragraph_name_zh": "第四段",
-        "paragraph_function": "结尾与署名",
-        "core_idea_zh": "礼貌收尾并以“Li Ming”署名，不署真实姓名。",
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "结尾礼貌表达期待与署名",
+        "core_idea_zh": "表达希望建议被采纳或引起关注的礼貌期待，并以Li Ming署名结束全文",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "礼貌结束语",
-            "detail_zh": "表达希望建议被考虑或感谢编辑阅读。",
+            "content_zh": "礼貌表达希望编辑考虑建议或刊登相关讨论",
+            "detail_zh": "用一至两句礼貌结束语，如I hope these suggestions will be taken into consideration，语气诚恳客气，体现对编辑的尊重",
             "keywords_en": [
               "I hope",
-              "consider",
-              "thank you",
-              "Sincerely"
+              "taken into consideration",
+              "look forward to"
             ],
             "task_refs": [
-              "T1"
+              "T4"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "以 Li Ming 署名",
-            "detail_zh": "结尾使用 Yours sincerely, Li Ming 或类似格式，不得出现真实姓名。",
+            "content_zh": "使用Li Ming作为落款署名",
+            "detail_zh": "在结尾处另起一行写Yours sincerely, Li Ming，不得使用真实姓名，格式规范",
             "keywords_en": [
               "Yours sincerely",
               "Li Ming"
@@ -409,13 +383,15 @@
           }
         ],
         "writing_notes": [
-          "署名必须为 Li Ming，不可使用其他姓名。",
-          "结尾语应与书信正式语气一致。"
+          "结尾段不宜过长，一至两句礼貌表达即可",
+          "署名必须为Li Ming，不得出现其他姓名",
+          "全文总词数控制在约100词，注意各段篇幅均衡"
         ],
         "required_coverage": [
+          "T4",
           "T6"
         ],
-        "relation_zh": "作为书信结尾，收束全文并满足署名要求。"
+        "relation_zh": "第三段为全文收尾，呼应第一段的关切和第二段的建议，完成书信的礼貌结束与规范署名"
       }
     ]
   },
@@ -425,18 +401,18 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "称呼编辑",
+          "function_label_zh": "书信称呼语",
           "function_type": "claim",
           "english": "Dear Editor,",
           "meaning_zh": "尊敬的编辑：",
-          "logic_explanation_zh": "以标准书信称呼开头，明确收信对象为报纸编辑，符合书信格式要求。",
+          "logic_explanation_zh": "以标准英文书信称呼格式直接称呼报纸编辑，语气正式礼貌，为全文奠定得体的书信基调。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_matched",
           "source_refs": [
-            "letter_salutation_editor"
+            "书信称呼语模板"
           ],
           "replaceable_parts": [
             "Editor"
@@ -444,23 +420,44 @@
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "点明写信目的",
+          "function_label_zh": "背景陈述",
           "function_type": "claim",
-          "english": "I am writing to express my views on the ineffective restrictions on plastic bags and the ongoing problem of \"white pollution\" in some regions.",
-          "meaning_zh": "我写信是为了就部分地区限塑令成效不佳以及持续存在的“白色污染”问题表达我的看法。",
-          "logic_explanation_zh": "用一句话直接点明写信目的，涵盖限塑令效果不佳与白色污染持续两个核心问题，为下文提出建议做铺垫。",
+          "english": "I am writing to draw your attention to the fact that restrictions on plastic bags have not been so successful in some regions, and white pollution is still going on.",
+          "meaning_zh": "我写信是想提请贵报注意这样一个事实：部分地区对塑料袋的限制措施成效不佳，白色污染仍在持续。",
+          "logic_explanation_zh": "用简洁陈述句客观交代写信背景，点明限塑令成效不佳与白色污染持续的事实，同时自然引出写信目的。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "explanation",
+          "relation_to_previous": "none",
           "source_type": "library_adapted",
           "source_refs": [
-            "letter_purpose_express_views"
+            "I am writing to draw your attention to the fact that...",
+            "restrictions on plastic bags have not been so successful",
+            "white pollution is still going on"
           ],
           "replaceable_parts": [
-            "ineffective restrictions on plastic bags",
-            "the ongoing problem of \"white pollution\"",
-            "in some regions"
+            "restrictions on plastic bags",
+            "in some regions",
+            "white pollution"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "表达个人看法",
+          "function_type": "claim",
+          "english": "This situation is deeply worrying, and I believe this serious problem should not be ignored any longer.",
+          "meaning_zh": "这一状况令人深感忧虑，我认为这一严重问题不应再被忽视。",
+          "logic_explanation_zh": "在交代背景后表达个人关切与呼吁，语气诚恳，点明问题亟需重视，为第二段提出建议做铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "deeply worrying",
+            "this serious problem",
+            "ignored any longer"
           ]
         }
       ]
@@ -470,42 +467,103 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "承认问题现状",
+          "function_label_zh": "引出建议",
           "function_type": "claim",
-          "english": "I am writing to express my concern that restrictions on the use of plastic bags have not been so successful in some regions, where white pollution is still going on.",
-          "meaning_zh": "我写信是想表达我的担忧：限塑令在一些地区并未取得理想成效，白色污染仍在持续。",
-          "logic_explanation_zh": "开篇直接点明写信目的，并承认限塑令在部分地区效果不理想、白色污染依然存在，落实N1节点。",
+          "english": "To address this problem, I would like to offer the following suggestions.",
+          "meaning_zh": "为解决这一问题，我想提出以下建议。",
+          "logic_explanation_zh": "作为第二段开头，承接第一段的问题陈述，自然过渡到建议部分，为后续列举建议做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_adapted",
+          "source_type": "library_matched",
           "source_refs": [
-            "library:letter_opening_concern"
+            "letter_suggestion_lead"
           ],
           "replaceable_parts": [
-            "restrictions on the use of plastic bags",
-            "some regions",
-            "white pollution"
+            "this problem"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "表达个人看法",
-          "function_type": "opinion",
-          "english": "In my opinion, this situation is serious enough to require more efforts from both the government and the public.",
-          "meaning_zh": "在我看来，这一情况已经相当严重，需要政府和公众付出更多努力。",
-          "logic_explanation_zh": "在承认问题的基础上简要表达个人看法，说明问题严重、需要更多努力，落实N2节点，并为下一段建议做过渡。",
+          "function_label_zh": "建议一：加强宣传教育",
+          "function_type": "suggestion",
+          "english": "First, it would be advisable to launch public awareness campaigns so that residents fully understand the harm of white pollution.",
+          "meaning_zh": "首先，建议开展公众宣传活动，使居民充分认识到白色污染的危害。",
+          "logic_explanation_zh": "提出第一条建议，对应N1，用建设性建议句式强调通过媒体宣传提高公众环保意识。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "suggestion_pattern_it_would_be_advisable"
+          ],
+          "replaceable_parts": [
+            "launch public awareness campaigns",
+            "the harm of white pollution"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "建议二：鼓励环保替代品",
+          "function_type": "suggestion",
+          "english": "Second, the government should encourage the use of cloth bags or biodegradable bags and urge shops to promote such alternatives.",
+          "meaning_zh": "其次，政府应鼓励使用布袋或可降解袋，并督促商家推广这些替代品。",
+          "logic_explanation_zh": "提出第二条建议，对应N2，给出具体替代方案并提及商家配合，使建议务实可操作。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "explanation",
-          "source_type": "library_matched",
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
           "source_refs": [
-            "library:opinion_serious_require_efforts"
+            "suggestion_pattern_should_encourage"
           ],
           "replaceable_parts": [
-            "the government and the public"
+            "cloth bags or biodegradable bags",
+            "shops"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "建议三：加强监管与处罚",
+          "function_type": "suggestion",
+          "english": "Finally, it is necessary to strengthen supervision and impose penalties on those who violate the ban.",
+          "meaning_zh": "最后，有必要加强监管，并对违反禁令者予以处罚。",
+          "logic_explanation_zh": "补充第三条建议，对应N3，用坚定但不失礼貌的语气强调监管与处罚，确保限塑令落实。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "suggestion_pattern_it_is_necessary_to"
+          ],
+          "replaceable_parts": [
+            "strengthen supervision",
+            "impose penalties"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "总结建议、表达期望",
+          "function_type": "conclusion",
+          "english": "I hope these suggestions will be taken into consideration and help reduce white pollution in our city.",
+          "meaning_zh": "希望这些建议能被考虑，并有助于减少我市的白色污染。",
+          "logic_explanation_zh": "收束第二段，总结所提建议并表达期望，呼应段落核心目的，使建议部分完整收尾。",
+          "maps_to_node_ids": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "letter_closing_hope_considered"
+          ],
+          "replaceable_parts": [
+            "reduce white pollution",
+            "our city"
           ]
         }
       ]
@@ -515,113 +573,65 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "建议一：加强监管与执法",
-          "function_type": "suggestion",
-          "english": "First, I suggest that relevant authorities strengthen supervision over the use of plastic bags and enforce existing restrictions with heavier penalties.",
-          "meaning_zh": "首先，我建议相关部门加强对塑料袋使用的监管，并通过更严厉的处罚执行现有限制。",
-          "logic_explanation_zh": "本句直接提出第一条具体建议，对应节点N1，强调监管与执法，为改善限塑令效果提供可操作措施。",
-          "maps_to_node_ids": [
-            "N1"
-          ],
-          "relation_to_previous": "none",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": []
-        },
-        {
-          "sentence_id": "S02",
-          "function_label_zh": "建议二：推广替代品或提高环保意识",
-          "function_type": "suggestion",
-          "english": "Second, it is advisable to promote reusable shopping bags and raise public awareness through media campaigns.",
-          "meaning_zh": "其次，建议推广可重复使用的购物袋，并通过媒体宣传提高公众环保意识。",
-          "logic_explanation_zh": "本句提出第二条建议，对应节点N2，从替代品和公众意识两个角度补充措施，与第一条形成并列。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": []
-        },
-        {
-          "sentence_id": "S03",
-          "function_label_zh": "建议三（可选）：鼓励社区参与或建立回收机制",
-          "function_type": "suggestion",
-          "english": "Finally, I recommend encouraging community participation and establishing a plastic recycling system to ensure long-term results.",
-          "meaning_zh": "最后，我建议鼓励社区参与并建立塑料回收体系，以确保长期效果。",
-          "logic_explanation_zh": "本句提出第三条建议，对应节点N3，从社区参与和回收机制角度补充，使建议数量达到三条，并强调长期效果。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": []
-        }
-      ]
-    },
-    "P4": {
-      "paragraph_id": "P4",
-      "sentences": [
-        {
-          "sentence_id": "S01",
-          "function_label_zh": "礼貌收尾表达期望",
+          "function_label_zh": "礼貌表达期待",
           "function_type": "claim",
-          "english": "I sincerely hope that you will take my suggestions into consideration.",
-          "meaning_zh": "我真诚希望您能考虑我的建议。",
-          "logic_explanation_zh": "在提出看法与建议之后，用礼貌的期望句收束正文，呼应写信目的并体现对编辑的尊重。",
+          "english": "I sincerely hope that these suggestions will be taken into consideration.",
+          "meaning_zh": "我真诚希望这些建议能被纳入考虑。",
+          "logic_explanation_zh": "用一句诚恳的结束语收束全文，呼应前文提出的建议，体现对编辑的尊重，完成N1节点要求的礼貌期待表达。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [
-            "letter_closing_hope_consider"
+            "library_letter_closing_01"
           ],
           "replaceable_parts": [
-            "take my suggestions into consideration"
+            "these suggestions",
+            "taken into consideration"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "感谢阅读",
+          "function_label_zh": "期待关注讨论",
           "function_type": "claim",
-          "english": "Thank you for your time and for giving these issues your attention.",
-          "meaning_zh": "感谢您抽出时间并关注这些问题。",
-          "logic_explanation_zh": "以感谢语进一步柔化语气，使结尾礼貌得体，符合正式书信的收尾习惯。",
+          "english": "I would also appreciate it if your newspaper could publish more reports to raise public awareness of this issue.",
+          "meaning_zh": "如果贵报能刊登更多报道以提高公众对此问题的意识，我将不胜感激。",
+          "logic_explanation_zh": "在礼貌收尾基础上进一步表达对报纸刊登相关讨论的期待，强化N1节点中“刊登相关讨论”的诉求，语气客气得体。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "addition",
           "source_type": "library_adapted",
           "source_refs": [
-            "letter_closing_thank_time"
+            "library_letter_closing_02"
           ],
           "replaceable_parts": [
-            "these issues"
+            "publish more reports",
+            "raise public awareness"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "正式署名",
+          "function_label_zh": "规范署名",
           "function_type": "claim",
           "english": "Yours sincerely, Li Ming",
-          "meaning_zh": "您真诚的，李明",
-          "logic_explanation_zh": "使用正式结束语并以题目要求的“Li Ming”署名，满足书信格式与署名要求，完成全文收束。",
+          "meaning_zh": "您真诚的，李明。",
+          "logic_explanation_zh": "按书信格式另起一行使用规范落款并以Li Ming署名，完成N2节点要求的署名任务，确保格式规范且不出现真实姓名。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [
-            "letter_signoff_yours_sincerely"
+            "library_letter_signature_01"
           ],
           "replaceable_parts": []
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:39:53",
+  "generated_at": "2026-11-30 23:16:56",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

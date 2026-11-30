@@ -6,30 +6,30 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "图画主体为一只火锅，锅中同时放入中外文化符号（如京剧、书法、功夫、莎士比亚、爱因斯坦、汉堡、可乐等），各类符号在火锅中共同烹煮、共存。",
-    "core_message_zh": "不同文化可以相互交融、彼此借鉴，在交流中形成多元共生的文化格局。",
-    "message_reason_zh": "火锅将本属不同文化体系的符号并置在同一容器中，直观呈现“共存于一锅”的融合关系；符号的多样性对应文化交流与多元包容，而非单一文化取代另一种文化。",
+    "visual_info_zh": "图画主体为一只正在加热的火锅，锅内或周围汇集了多种中外文化符号（如中国传统文化元素与外国文化元素并置共存），图注为“文化火锅”。",
+    "core_message_zh": "不同文化如同火锅中的食材一样可以兼容并蓄，寓意文化融合与文化交流、文化多样性。",
+    "message_reason_zh": "火锅本身具有“容纳多样食材、融合成一味”的特征，而画面将中外文化符号共同置于其中，直观呈现了多元文化共存与交融的关系。",
     "alternative_angles_zh": [
-      "在全球化背景下应以开放包容心态对待外来文化，同时保持自身文化特色。",
-      "文化交流不是简单拼盘，而应在融合中创新，形成新的文化活力。"
+      "可侧重“文化包容与开放心态”：强调以开放态度吸收外来文化、促进文化交流。",
+      "可侧重“文化多样性与和谐共存”：强调不同文化各有价值、在交流中相互丰富。"
     ],
     "requirements_zh": [
       "简要描述图画内容。",
-      "阐释图画的寓意（文化融合与交流）。",
-      "给出自己的评论。"
+      "阐释图画的寓意（文化融合/交流/多样性）。",
+      "给出自己的评论或看法。"
     ],
     "deviation_traps": [
       {
-        "direction": "只谈饮食文化或火锅本身的美味与做法",
-        "reason": "把画面表层容器当作主题，忽略中外文化符号并置所指向的文化交流寓意。"
+        "direction": "只写“火锅”或“饮食文化”本身，讨论烹饪、餐饮习惯。",
+        "reason": "图画中的火锅是承载文化符号的隐喻载体，主旨应落在文化融合与交流，而非饮食话题。"
       },
       {
-        "direction": "单方面强调保护本民族文化、抵制外来文化",
-        "reason": "图画呈现的是多种文化符号共存共煮，并非文化冲突或抵制，立意与画面关系相反。"
+        "direction": "泛泛谈论“全球化”或“外国文化入侵/文化保护”，走向单方面的文化冲突论。",
+        "reason": "画面呈现的是中外文化符号共存于同一火锅中，重点在兼容并蓄与交流融合，而非对立或排斥。"
       },
       {
-        "direction": "泛谈全球化利弊或经济合作",
-        "reason": "脱离“文化符号同锅共存”这一核心画面信息，论证重心偏离文化交流与融合。"
+        "direction": "把图画当作人物行为或道德品质题，讨论个人品德、勤奋、合作等。",
+        "reason": "本题为文化符号类图画，画面没有人物行为对比，套用道德品质逻辑会偏离文化主题。"
       }
     ],
     "confidence": "high",
@@ -39,208 +39,177 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "文化融合的积极价值",
-        "core_idea_zh": "文化融合能够丰富文化多样性，促进创新，并增进跨文化理解。",
-        "relevance_reason_zh": "直接呼应主旨中'相互交融、彼此借鉴'的积极意义，强调融合带来的好处。",
+        "title": "文化融合激发创新：异质元素的化学反应",
+        "core_idea_zh": "文化融合不是简单的共存，而是不同文化元素相互碰撞、结合，催生新的文化形式与思想，从而增强文化创造力。",
+        "relevance_reason_zh": "火锅中食材混合后产生新味道，隐喻文化融合能带来创新活力，直接呼应主旨中'兼容并蓄'的积极意义。",
         "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "文化融合打破文化壁垒，使不同文化元素相互接触。",
-            "detail_zh": "全球化背景下，文化产品、观念和习俗跨越国界流动，为融合创造条件。",
+            "content_zh": "文化融合通过异质元素的互补与碰撞，激发创新潜力。",
+            "detail_zh": "不同文化背景下的观念、技艺和表达方式存在差异，当它们相遇时，会形成认知冲突和互补，促使人们突破原有思维定式，产生新的创意。例如，西方交响乐与中国民乐结合，诞生了具有独特魅力的新音乐形式。",
             "keywords_en": [
-              "cultural barriers",
-              "globalization",
-              "exchange"
+              "cultural fusion",
+              "innovation",
+              "heterogeneous elements",
+              "creative synergy"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "接触后产生借鉴与创新，形成新的文化表达。",
-            "detail_zh": "例如中西合璧的音乐、融合菜系等，体现文化元素的创造性结合。",
+            "content_zh": "这种创新机制在多个领域产生具体成果，验证融合的价值。",
+            "detail_zh": "在艺术领域，徐冰的《天书》融合汉字与英文，创造新的视觉语言；在科技领域，跨文化团队往往更具创造力，如硅谷汇聚全球人才催生众多创新企业。这些实例表明，文化融合能够转化为实际的文化产出和经济价值。",
             "keywords_en": [
-              "innovation",
-              "hybrid",
-              "creativity"
+              "cross-cultural collaboration",
+              "artistic creation",
+              "technological innovation",
+              "cultural products"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "融合最终丰富文化多样性，促进跨文化理解。",
-            "detail_zh": "人们通过接触融合文化，拓宽视野，减少偏见，增强文化包容。",
+            "content_zh": "因此，文化融合不仅保持多样性，更推动文化发展，与主旨高度契合。",
+            "detail_zh": "火锅的比喻正说明，各种文化如同食材，在交融中产生新滋味，而不是相互抵消。这种创新活力是文化融合的重要益处，也是我们应积极拥抱文化多样性的原因。",
             "keywords_en": [
-              "diversity",
-              "understanding",
-              "tolerance"
+              "cultural diversity",
+              "mutual enrichment",
+              "dynamic development"
             ]
           }
         ],
-        "risk_note_zh": "需避免只谈融合好处而忽略文化冲突或同质化风险，否则可能显得片面。"
+        "risk_note_zh": "需避免过度强调创新而忽略'共存'本身，应始终围绕融合的积极意义展开。"
       },
       {
         "direction_id": "D2",
-        "title": "文化交流中的双向借鉴与平等对话",
-        "core_idea_zh": "文化交流应是双向的、平等的，各文化在互动中相互学习，而非单向输出或同化。",
-        "relevance_reason_zh": "紧扣主旨中'彼此借鉴'和'多元共生'，强调交流的平等性和双向性。",
+        "title": "文化融合促进理解与包容：打破刻板印象的桥梁",
+        "core_idea_zh": "文化融合通过展示不同文化的共性与个性，增进跨文化理解，减少偏见与冲突，促进社会包容。",
+        "relevance_reason_zh": "火锅中各种食材和谐共处，象征不同文化在交流中相互理解、彼此接纳，体现文化融合的社会价值。",
         "logic_relation": "parallel",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "文化交流中每个文化都有独特价值，应平等对待。",
-            "detail_zh": "避免文化中心主义，尊重文化差异，承认各文化的贡献。",
+            "content_zh": "文化融合为跨文化对话提供平台，有助于消除误解和刻板印象。",
+            "detail_zh": "当人们接触其他文化元素时，能够更直观地了解其背后的价值观和生活方式，从而打破基于无知或偏见的刻板印象。例如，通过品尝异国美食、欣赏外国电影，人们可以感受到文化的多样性，减少文化中心主义。",
             "keywords_en": [
-              "equality",
-              "respect",
-              "cultural diversity"
+              "cross-cultural understanding",
+              "stereotypes",
+              "prejudice reduction",
+              "cultural dialogue"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "双向借鉴促进文化创新与共同发展。",
-            "detail_zh": "例如中国借鉴西方科技，西方借鉴中国哲学，双方受益。",
+            "content_zh": "这种理解进而促进社会包容与和谐，形成良性循环。",
+            "detail_zh": "在多元文化社会中，文化融合活动（如文化节、国际交流项目）能够增强群体间的信任与合作，减少歧视和冲突。研究表明，接触不同文化的人更倾向于支持多元文化政策，社会凝聚力更强。",
             "keywords_en": [
-              "mutual learning",
-              "two-way",
-              "development"
+              "social inclusion",
+              "harmony",
+              "mutual trust",
+              "multicultural society"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "平等对话有助于形成多元共生的文化格局。",
-            "detail_zh": "通过对话减少误解，建立互信，实现和谐共存。",
+            "content_zh": "因此，文化融合是构建包容性社会的关键，呼应火锅寓意的和谐共存。",
+            "detail_zh": "火锅中的食材各自保留特色又相互融合，正如同社会中不同文化背景的人可以和谐共处，共同构成丰富多彩的社会图景。这体现了文化融合在促进社会理解与包容方面的重要作用。",
             "keywords_en": [
-              "dialogue",
-              "coexistence",
-              "harmony"
+              "harmonious coexistence",
+              "inclusive society",
+              "cultural mosaic"
             ]
           }
         ],
-        "risk_note_zh": "需注意不要将双向借鉴简单等同于文化融合，应突出平等对话的过程。"
+        "risk_note_zh": "需注意不要将融合等同于同化，应强调在保持各自特色的基础上相互理解。"
       },
       {
         "direction_id": "D3",
-        "title": "文化融合中的身份认同与传承",
-        "core_idea_zh": "在文化融合过程中，保持文化身份认同和传承本民族文化至关重要，以避免文化同质化。",
-        "relevance_reason_zh": "从主旨中'多元共生'引申，强调融合中保持多样性的必要性，是对融合的辩证思考。",
-        "logic_relation": "contrast",
+        "title": "文化融合提升国家软实力：全球化时代的文化竞争力",
+        "core_idea_zh": "在全球化背景下，善于融合外来文化的国家更能产生具有吸引力的文化产品，增强文化软实力和国际影响力。",
+        "relevance_reason_zh": "火锅作为中国文化符号，吸收外来食材，体现中国文化兼收并蓄的特质，这种融合能力是文化软实力的体现。",
+        "logic_relation": "progressive",
         "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "文化融合可能导致弱势文化被边缘化或同化。",
-            "detail_zh": "全球化中强势文化输出可能挤压本土文化空间，威胁文化多样性。",
+            "content_zh": "文化融合能力是国家文化软实力的重要来源。",
+            "detail_zh": "一个国家若能吸收其他文化的优秀元素并转化为自身文化创新，就能生产出更具普适性和吸引力的文化产品，从而提升国际形象和影响力。例如，美国好莱坞电影吸收各国文化元素，在全球市场获得成功；韩国流行音乐融合西方音乐元素，形成独特的K-pop文化。",
             "keywords_en": [
-              "homogenization",
-              "marginalization",
-              "dominant culture"
+              "soft power",
+              "cultural competitiveness",
+              "global influence",
+              "cultural products"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "保持文化身份认同有助于维护文化多样性。",
-            "detail_zh": "各民族珍视自身文化传统，在融合中保持特色，形成多元共生。",
+            "content_zh": "这种软实力通过文化贸易、文化交流等渠道转化为实际影响力。",
+            "detail_zh": "文化融合产生的产品更容易跨越文化边界，吸引不同背景的受众，从而带动文化出口和旅游发展。例如，日本动漫融合东西方文化，成为日本软实力的重要支柱；中国火锅在海外流行，也传播了中国饮食文化。",
             "keywords_en": [
-              "identity",
-              "heritage",
-              "preservation"
+              "cultural export",
+              "attractiveness",
+              "cross-cultural appeal",
+              "cultural diplomacy"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "传承与创新结合，实现文化可持续发展。",
-            "detail_zh": "在继承本民族文化的基础上吸收外来文化，实现创造性转化。",
+            "content_zh": "因此，文化融合不仅丰富本国文化，也增强国际竞争力，与主旨的积极寓意一致。",
+            "detail_zh": "火锅的比喻说明，只有开放包容、善于融合的文化才能保持活力并走向世界。在全球化时代，文化融合是提升国家软实力的有效途径，也是文化多样性的体现。",
             "keywords_en": [
-              "sustainable",
-              "inheritance",
-              "innovation"
+              "openness",
+              "cultural vitality",
+              "globalization",
+              "cultural diversity"
             ]
           }
         ],
-        "risk_note_zh": "需避免过度强调文化保护而否定融合的积极意义，应平衡两者关系。"
+        "risk_note_zh": "避免过度强调竞争而忽略合作，应平衡软实力与文化交流的互利性。"
       },
       {
         "direction_id": "D4",
-        "title": "文化融合对个人与社会的实际影响",
-        "core_idea_zh": "文化融合在个人层面拓宽视野、增强适应力，在社会层面促进和谐与创新。",
-        "relevance_reason_zh": "从主旨出发，具体化文化融合的影响，使论述更贴近现实。",
-        "logic_relation": "causal",
-        "paragraph_function": "impact",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "个人通过接触多元文化，提升跨文化沟通能力。",
-            "detail_zh": "学习外语、了解异国习俗，增强在全球化的竞争力。",
-            "keywords_en": [
-              "cross-cultural competence",
-              "communication",
-              "skills"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "社会因文化融合而更具包容性和创新活力。",
-            "detail_zh": "多元文化背景激发创意，促进社会和谐与经济发展。",
-            "keywords_en": [
-              "inclusiveness",
-              "vitality",
-              "social harmony"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "这些影响反过来推动更广泛的文化交流。",
-            "detail_zh": "个人和社会的积极反馈鼓励更多文化互动，形成良性循环。",
-            "keywords_en": [
-              "virtuous cycle",
-              "interaction",
-              "feedback"
-            ]
-          }
-        ],
-        "risk_note_zh": "需避免将影响泛泛而谈，应具体化个人和社会层面的表现。"
-      },
-      {
-        "direction_id": "D5",
-        "title": "促进文化融合的途径与建议",
-        "core_idea_zh": "通过教育、媒体和民间交流等途径，可以积极促进文化融合与多元共生。",
-        "relevance_reason_zh": "基于主旨提出实践性建议，使文章具有建设性。",
-        "logic_relation": "progressive",
+        "title": "文化融合的挑战与平衡：保持文化本真性的必要性",
+        "core_idea_zh": "文化融合在带来积极影响的同时，也可能导致文化同质化或本真性丧失，因此需要在融合中保持文化自觉，维护文化多样性。",
+        "relevance_reason_zh": "火锅中食材虽混合但各自保留特色，隐喻文化融合应尊重差异，避免一方吞并另一方，体现主旨中'多样性'的深层含义。",
+        "logic_relation": "contrast",
         "paragraph_function": "suggestion",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "教育是培养文化包容意识的基础。",
-            "detail_zh": "学校课程融入多元文化内容，鼓励学生接触不同文化。",
+            "content_zh": "文化融合可能带来文化同质化的风险，削弱文化多样性。",
+            "detail_zh": "在融合过程中，强势文化可能侵蚀弱势文化，导致地方特色消失。例如，全球化进程中，许多本土语言和传统习俗面临消亡；快餐文化的全球扩张也改变了各地饮食传统。这种同质化会减少文化的丰富性。",
             "keywords_en": [
-              "education",
-              "curriculum",
-              "awareness"
+              "homogenization",
+              "cultural erosion",
+              "dominant culture",
+              "loss of diversity"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "媒体应客观呈现不同文化，避免刻板印象。",
-            "detail_zh": "媒体传播文化多样性，促进公众理解。",
+            "content_zh": "为应对这一挑战，需要在融合中保持文化自觉，强调双向交流与平等对话。",
+            "detail_zh": "文化融合不应是单向同化，而应是双向互鉴。各国应保护文化遗产，支持本土文化创新，同时在交流中保持自信。例如，法国通过文化政策保护法语和本土电影；中国在吸收外来文化的同时，大力弘扬传统文化。",
             "keywords_en": [
-              "media",
-              "representation",
-              "stereotypes"
+              "cultural awareness",
+              "bidirectional exchange",
+              "cultural heritage",
+              "equal dialogue"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "民间交流如留学、旅游等增进直接体验。",
-            "detail_zh": "个人层面的互动加深文化理解，推动融合。",
+            "content_zh": "因此，真正的文化融合是尊重差异的融合，这与火锅寓意中'和而不同'的境界相契合。",
+            "detail_zh": "火锅中的食材各自保持风味，又在汤底中相互浸润，形成和谐整体。文化融合也应如此，在交流中保持本真，实现多样性的统一。这提醒我们，融合不是消除差异，而是在差异中寻求共生。",
             "keywords_en": [
-              "people-to-people",
-              "exchange",
-              "experience"
+              "harmony in diversity",
+              "cultural authenticity",
+              "mutual respect",
+              "coexistence"
             ]
           }
         ],
-        "risk_note_zh": "建议需具体可行，避免空泛口号；同时不应将建议视为唯一正确方向。"
+        "risk_note_zh": "需避免过度强调风险而否定融合的积极面，应平衡地提出建议，突出'在融合中保护多样性'。"
       }
     ]
   },
@@ -249,79 +218,161 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "描述",
-        "core_idea_zh": "描述图画/图表/观点的关键信息",
+        "paragraph_function": "描述图画并点明主旨",
+        "core_idea_zh": "图画展示了一个火锅中融合了多种中外文化符号，象征文化多样性与融合。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "描述关键信息",
-            "detail_zh": "主体/行为/对比/数据特征",
+            "content_zh": "描述图画中的核心元素",
+            "detail_zh": "火锅中可见京剧脸谱、书法、太极图、莎士比亚、爱因斯坦等中外文化符号，它们和谐共处。",
             "keywords_en": [
-              "depict",
-              "describe"
-            ],
-            "task_refs": []
-          }
-        ],
-        "writing_notes": [
-          "描述要为主旨服务，细节不要多"
-        ],
-        "required_coverage": [],
-        "relation_zh": "引出主题"
-      },
-      {
-        "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段",
-        "paragraph_function": "分析论证",
-        "core_idea_zh": "不同文化可以相互交融、彼此借鉴，在交流中形成多元共生的文化格局。",
-        "logic_nodes": [
-          {
-            "node_id": "N1",
-            "content_zh": "阐释主旨",
-            "detail_zh": "解读寓意/趋势",
-            "keywords_en": [
-              "meaning"
+              "hotpot",
+              "cultural symbols",
+              "Peking Opera masks",
+              "calligraphy",
+              "Tai Chi",
+              "Shakespeare"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "展开论证",
-            "detail_zh": "原因/影响/举例",
+            "content_zh": "点明图画寓意",
+            "detail_zh": "火锅象征文化融合的容器，食材代表不同文化，寓意文化多样性与交流互鉴。",
             "keywords_en": [
-              "reason",
-              "example"
+              "cultural fusion",
+              "cultural diversity",
+              "exchange",
+              "mutual learning"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "论证紧扣主旨，不空泛"
+          "简要描述，避免细节堆砌",
+          "明确点出文化融合与多样性"
         ],
         "required_coverage": [],
-        "relation_zh": "承接第一段，展开主题"
+        "relation_zh": "为第二段的分析论证提供具体情境和论点基础。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证文化融合的意义与原因",
+        "core_idea_zh": "文化融合促进创新、增进理解，是全球化时代的必然趋势。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "分论点：文化融合激发创新",
+            "detail_zh": "不同文化元素的碰撞能产生新思想、新艺术形式，如火锅中食材混合产生美味。",
+            "keywords_en": [
+              "cultural fusion",
+              "innovation",
+              "collision of cultures",
+              "new ideas"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "观点解释：文化融合增进相互理解",
+            "detail_zh": "通过交流，人们能消除偏见，欣赏差异，促进和谐共处。",
+            "keywords_en": [
+              "mutual understanding",
+              "eliminate prejudice",
+              "appreciate differences",
+              "harmonious coexistence"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "原因或机制：全球化推动文化交流",
+            "detail_zh": "信息技术和交通发展使文化接触更频繁，融合成为自然过程。",
+            "keywords_en": [
+              "globalization",
+              "information technology",
+              "cultural contact",
+              "natural process"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "例证或应用场景：现实中的文化融合案例",
+            "detail_zh": "如中国春节在海外流行，西方节日在中国受青睐，体现文化融合的日常化。",
+            "keywords_en": [
+              "Chinese New Year",
+              "Western festivals",
+              "popularity",
+              "daily life"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：文化融合是文化多样性的体现",
+            "detail_zh": "融合不是消除差异，而是在尊重多样性的基础上实现共同发展。",
+            "keywords_en": [
+              "cultural diversity",
+              "respect",
+              "common development"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "逻辑节点之间用过渡词衔接",
+          "例证要具体且简洁"
+        ],
+        "required_coverage": [],
+        "relation_zh": "承接第一段的寓意，深入分析文化融合的积极意义和原因，为结尾段提出建议做铺垫。"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "总结/建议",
-        "core_idea_zh": "总结升华或提出建议",
+        "paragraph_function": "总结并给出建议",
+        "core_idea_zh": "我们应积极拥抱文化融合，同时保持文化自信，促进多元文化共存。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "总结/建议",
-            "detail_zh": "呼应主旨，给出态度或建议",
+            "content_zh": "总结文化融合的重要性",
+            "detail_zh": "文化融合是全球化时代的必然，对个人和社会都有益。",
             "keywords_en": [
-              "conclusion"
+              "inevitable trend",
+              "beneficial"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出建议：保持文化自信，积极参与交流",
+            "detail_zh": "在吸收外来文化的同时，弘扬本土文化，实现平等对话。",
+            "keywords_en": [
+              "cultural confidence",
+              "participate in exchanges",
+              "equal dialogue"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "升华：文化多样性是人类共同财富",
+            "detail_zh": "尊重差异，包容互鉴，才能构建人类命运共同体。",
+            "keywords_en": [
+              "cultural diversity",
+              "common wealth",
+              "community with a shared future"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "收束全文，不引入新论点"
+          "避免空喊口号，具体建议",
+          "升华到人类命运共同体"
         ],
         "required_coverage": [],
-        "relation_zh": "收束全文"
+        "relation_zh": "呼应第一段主旨，总结第二段论证，提出行动建议并升华主题。"
       }
     ]
   },
@@ -333,77 +384,72 @@
           "sentence_id": "S01",
           "function_label_zh": "引出图画",
           "function_type": "claim",
-          "english": "As is vividly depicted in the drawing, people from different cultural backgrounds are communicating with each other in a friendly way.",
-          "meaning_zh": "正如图画生动描绘的那样，来自不同文化背景的人们正以友好的方式相互交流。",
-          "logic_explanation_zh": "开篇点明图画主体，为下文描述具体细节和揭示主旨做铺垫。",
+          "english": "As is vividly depicted in the drawing, a steaming hotpot is filled with a variety of cultural symbols from both China and the West.",
+          "meaning_zh": "正如图画中生动描绘的那样，一个热气腾腾的火锅里装满了来自中外的各种文化符号。",
+          "logic_explanation_zh": "开篇直接引出图画主体，为后续具体描述核心元素搭建场景，对应N1。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_matched",
-          "source_refs": [
-            "考研英语一图画作文常用开头句"
-          ],
+          "source_type": "library_adapted",
+          "source_refs": [],
           "replaceable_parts": [
-            "communicating with each other in a friendly way"
+            "a steaming hotpot",
+            "a variety of cultural symbols"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "描述行为细节",
+          "function_label_zh": "列举核心元素",
           "function_type": "claim",
-          "english": "In the picture, several individuals are sharing their own cultural symbols while listening attentively to others.",
-          "meaning_zh": "在图中，几个人一边分享各自的文化符号，一边认真倾听他人。",
-          "logic_explanation_zh": "补充主体行为细节，使描述具体可感，同时暗示文化交流的主题。",
+          "english": "Inside the pot, Peking Opera masks, calligraphy and Tai Chi diagrams sit side by side with Shakespeare and Einstein, coexisting in perfect harmony.",
+          "meaning_zh": "锅中，京剧脸谱、书法和太极图与莎士比亚、爱因斯坦并排而放，和谐共处。",
+          "logic_explanation_zh": "具体列举图画中的中外文化符号，落实N1对核心元素的描述要求，避免细节堆砌。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [
-            "考研英语一图画描述常用句式"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "sharing their own cultural symbols",
-            "listening attentively to others"
+            "Peking Opera masks, calligraphy and Tai Chi diagrams",
+            "Shakespeare and Einstein"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "点明对比特征",
+          "function_label_zh": "点明象征意义",
           "function_type": "claim",
-          "english": "What stands out is that their different cultural elements are blended together rather than conflicting.",
-          "meaning_zh": "引人注目的是，他们不同的文化元素融合在一起，而非相互冲突。",
-          "logic_explanation_zh": "通过对比突出图画的关键特征，为引出“文化交融”的主旨服务。",
+          "english": "This ingenious design clearly conveys the message that the hotpot serves as a container of cultural fusion, while its ingredients stand for diverse cultures.",
+          "meaning_zh": "这一巧妙设计清楚传达了一个信息：火锅是文化融合的容器，而其中的食材代表不同的文化。",
+          "logic_explanation_zh": "由具体元素过渡到象征意义，点明火锅与食材的隐喻关系，对应N2。",
           "maps_to_node_ids": [
-            "N1"
+            "N2"
           ],
-          "relation_to_previous": "contrast",
+          "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [
-            "考研英语一图画作文对比句式"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "blended together rather than conflicting"
+            "a container of cultural fusion",
+            "diverse cultures"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "概括图画寓意",
+          "function_label_zh": "揭示主旨",
           "function_type": "claim",
-          "english": "This drawing conveys the message that different cultures can learn from one another and coexist harmoniously.",
-          "meaning_zh": "这幅图画传达的信息是，不同文化可以相互借鉴、和谐共生。",
-          "logic_explanation_zh": "由描述过渡到寓意，点明图画的主旨，为第二段展开分析做铺垫。",
+          "english": "What the drawing intends to highlight is the value of cultural diversity and mutual learning among different civilizations.",
+          "meaning_zh": "这幅图画意在强调文化多样性的价值以及不同文明之间的互鉴。",
+          "logic_explanation_zh": "直接点明图画寓意，将N2的核心含义凝练为文化多样性与交流互鉴，为第二段论证奠定论点基础。",
           "maps_to_node_ids": [
-            "N1"
+            "N2"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
-          "source_refs": [
-            "考研英语一图画作文主旨句常用表达"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "learn from one another and coexist harmoniously"
+            "cultural diversity",
+            "mutual learning"
           ]
         }
       ]
@@ -413,11 +459,11 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "点明寓意",
+          "function_label_zh": "分论点提出",
           "function_type": "claim",
-          "english": "The drawing is intended to convey that different cultures can blend with and learn from one another, gradually forming a pattern of diversity and coexistence.",
-          "meaning_zh": "这幅图意在传达：不同文化能够相互交融、彼此借鉴，逐步形成多元共生的格局。",
-          "logic_explanation_zh": "承接第一段的图画描述，直接点出寓意的核心，为下文展开论证确立论点。",
+          "english": "To begin with, cultural fusion serves as a powerful engine that drives innovation.",
+          "meaning_zh": "首先，文化融合是推动创新的强大引擎。",
+          "logic_explanation_zh": "直接提出本段第一个分论点，对应N1，为后续解释文化碰撞如何产生新思想做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
@@ -425,101 +471,138 @@
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "different cultures",
-            "blend with and learn from one another",
-            "diversity and coexistence"
+            "cultural fusion",
+            "innovation"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "解释寓意内涵",
+          "function_label_zh": "观点解释",
           "function_type": "explanation",
-          "english": "In other words, cultural exchange does not erase differences; rather, it allows each tradition to keep its own character while absorbing what is valuable from others.",
-          "meaning_zh": "换言之，文化交流并不会抹去差异，而是让每种传统在保持自身特色的同时吸收他人的可取之处。",
-          "logic_explanation_zh": "对S01的寓意作进一步阐释，澄清“交融”不等于“同化”，使论点更准确。",
+          "english": "When elements from different cultures collide, they tend to generate fresh ideas and new forms of art, much like the way various ingredients blend in a hotpot to create a delicious taste.",
+          "meaning_zh": "当来自不同文化的元素相互碰撞时，往往会产生新思想和新艺术形式，就像各种食材在火锅中混合创造出美味一样。",
+          "logic_explanation_zh": "对S01的分论点进行具体解释，用火锅食材混合的比喻呼应图画，说明文化碰撞如何激发创新，对应N1的detail部分。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "ai_generated",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "cultural exchange",
-            "erase differences",
-            "keep its own character"
+            "fresh ideas and new forms of art",
+            "various ingredients blend in a hotpot"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "分析原因",
-          "function_type": "cause",
-          "english": "This trend is driven largely by closer global connections, which bring people of different backgrounds into constant contact.",
-          "meaning_zh": "这一趋势在很大程度上源于日益紧密的全球联系，它使不同背景的人不断接触。",
-          "logic_explanation_zh": "从原因角度展开论证，说明文化交融为何成为趋势，支撑主旨。",
+          "function_label_zh": "分论点提出",
+          "function_type": "claim",
+          "english": "In addition, cultural fusion contributes significantly to mutual understanding among people from diverse backgrounds.",
+          "meaning_zh": "此外，文化融合极大地促进了来自不同背景的人们之间的相互理解。",
+          "logic_explanation_zh": "提出第二个分论点，从创新转向理解，对应N2，使论证层次递进。",
           "maps_to_node_ids": [
             "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "mutual understanding",
+            "diverse backgrounds"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "观点解释",
+          "function_type": "explanation",
+          "english": "Through frequent exchanges, people can eliminate prejudice and learn to appreciate differences, which lays a solid foundation for harmonious coexistence.",
+          "meaning_zh": "通过频繁交流，人们能够消除偏见，学会欣赏差异，这为和谐共处奠定了坚实基础。",
+          "logic_explanation_zh": "具体解释S03，说明文化融合增进理解的具体机制和结果，对应N2的detail部分。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "eliminate prejudice",
+            "appreciate differences",
+            "harmonious coexistence"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "原因分析",
+          "function_type": "cause",
+          "english": "This trend is largely driven by globalization, as advances in information technology and transportation have made cultural contact more frequent than ever before.",
+          "meaning_zh": "这一趋势在很大程度上由全球化推动，因为信息技术和交通的进步使文化接触比以往任何时候都更加频繁。",
+          "logic_explanation_zh": "从原因角度解释文化融合为何成为必然趋势，对应N3，为下文例证提供背景。",
+          "maps_to_node_ids": [
+            "N3"
           ],
           "relation_to_previous": "cause",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "closer global connections",
-            "constant contact"
-          ]
-        },
-        {
-          "sentence_id": "S04",
-          "function_label_zh": "举例论证",
-          "function_type": "example",
-          "english": "For instance, Chinese tea culture has been welcomed in many countries, while foreign festivals and cuisines have found a place in Chinese daily life.",
-          "meaning_zh": "例如，中国茶文化在许多国家受到欢迎，而外国节日和美食也在中国日常生活中占有一席之地。",
-          "logic_explanation_zh": "用具体例子使论证落地，避免空泛，增强说服力。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "example",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "Chinese tea culture",
-            "foreign festivals and cuisines"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "分析影响",
-          "function_type": "result",
-          "english": "As a result, such mutual borrowing enriches both sides and makes the cultural landscape more varied and vibrant.",
-          "meaning_zh": "因此，这种相互借鉴丰富了双方，也使文化格局更加多样、更有活力。",
-          "logic_explanation_zh": "从结果角度收束论证，说明文化交融的积极影响，呼应“多元共生”。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "result",
-          "source_type": "library_adapted",
-          "source_refs": [],
-          "replaceable_parts": [
-            "mutual borrowing",
-            "more varied and vibrant"
+            "globalization",
+            "information technology and transportation",
+            "cultural contact"
           ]
         },
         {
           "sentence_id": "S06",
-          "function_label_zh": "小结本段",
-          "function_type": "conclusion",
-          "english": "Therefore, cultural integration should be seen not as a loss of identity but as an opportunity for shared growth.",
-          "meaning_zh": "因此，文化交融不应被视为身份的丧失，而应被看作共同成长的机会。",
-          "logic_explanation_zh": "总结第二段论证，强化主旨，并为第三段的评论作铺垫。",
+          "function_label_zh": "例证引入",
+          "function_type": "example",
+          "english": "A case in point is that Chinese New Year is now celebrated in many overseas cities, while Western festivals such as Christmas have gained popularity among young people in China.",
+          "meaning_zh": "一个典型的例子是，中国春节如今在许多海外城市被庆祝，而圣诞节等西方节日在中国年轻人中也广受欢迎。",
+          "logic_explanation_zh": "用具体案例佐证文化融合的日常化，对应N4，使论证更具说服力。",
           "maps_to_node_ids": [
-            "N1",
-            "N2"
+            "N4"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "example",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "Chinese New Year",
+            "Western festivals",
+            "Christmas"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "例证总结",
+          "function_type": "result",
+          "english": "Such everyday examples demonstrate that cultural fusion has become a natural part of modern life.",
+          "meaning_zh": "这些日常例子表明，文化融合已成为现代生活的自然组成部分。",
+          "logic_explanation_zh": "对S06的例证进行总结，强化文化融合的普遍性，同时呼应N3中“自然过程”的表述。",
+          "maps_to_node_ids": [
+            "N3",
+            "N4"
+          ],
+          "relation_to_previous": "result",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "cultural integration",
-            "shared growth"
+            "natural part of modern life"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "与中心论点联系",
+          "function_type": "conclusion",
+          "english": "Ultimately, cultural fusion does not erase differences but rather reflects cultural diversity, enabling different cultures to develop together on the basis of mutual respect.",
+          "meaning_zh": "归根结底，文化融合并非消除差异，而是体现了文化多样性，使不同文化在相互尊重的基础上共同发展。",
+          "logic_explanation_zh": "将论证提升到中心论点层面，阐明文化融合与多样性的关系，对应N5，为结尾段做铺垫。",
+          "maps_to_node_ids": [
+            "N5"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "cultural diversity",
+            "mutual respect",
+            "develop together"
           ]
         }
       ]
@@ -529,80 +612,96 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "引出结论",
+          "function_label_zh": "总结观点",
           "function_type": "claim",
-          "english": "In conclusion, the blending of different cultures is not a threat but an opportunity.",
-          "meaning_zh": "总之，不同文化的交融不是威胁，而是机遇。",
-          "logic_explanation_zh": "用结论性表达收束全文，直接呼应主旨，为后文建议做铺垫。",
+          "english": "In conclusion, cultural integration has become an inevitable trend in the era of globalization and is beneficial to both individuals and society as a whole.",
+          "meaning_zh": "总之，文化融合已成为全球化时代的必然趋势，对个人和整个社会都有益。",
+          "logic_explanation_zh": "用一句话收束全文，点明文化融合的必然性与益处，完成对N1的总结，为下文建议作铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "conclusion",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "conclusion_pattern",
+            "inevitable_trend"
+          ],
           "replaceable_parts": [
-            "the blending of different cultures",
-            "a threat",
-            "an opportunity"
+            "cultural integration",
+            "inevitable trend",
+            "beneficial"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "阐释结论",
-          "function_type": "explanation",
-          "english": "When cultures meet and learn from one another, they become richer rather than weaker.",
-          "meaning_zh": "当不同文化相遇并相互借鉴时，它们会变得更丰富，而不是更脆弱。",
-          "logic_explanation_zh": "对上一句的结论作简要解释，说明文化交融的积极意义。",
+          "function_label_zh": "提出建议",
+          "function_type": "recommendation",
+          "english": "Therefore, we should maintain cultural confidence while actively participating in cross-cultural exchanges.",
+          "meaning_zh": "因此，我们应在积极参与跨文化交流的同时保持文化自信。",
+          "logic_explanation_zh": "由N1的总结自然过渡到行动建议，回应N2中“保持文化自信、积极参与交流”的要求。",
           "maps_to_node_ids": [
-            "N1"
+            "N2"
           ],
-          "relation_to_previous": "explanation",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "relation_to_previous": "result",
+          "source_type": "library_matched",
+          "source_refs": [
+            "cultural_confidence",
+            "participate_in_exchanges"
+          ],
           "replaceable_parts": [
-            "meet and learn from one another",
-            "richer rather than weaker"
+            "maintain cultural confidence",
+            "participating in cross-cultural exchanges"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "提出建议",
-          "function_type": "claim",
-          "english": "Therefore, we should embrace cultural differences with an open mind and a respectful attitude.",
-          "meaning_zh": "因此，我们应以开放的心态和尊重的态度接纳文化差异。",
-          "logic_explanation_zh": "由结论自然过渡到建议，给出面对文化差异时应有的态度。",
+          "function_label_zh": "具体建议",
+          "function_type": "recommendation",
+          "english": "Specifically, we ought to promote our native culture and engage in equal dialogue with other cultures rather than blindly absorbing foreign values.",
+          "meaning_zh": "具体而言，我们应弘扬本土文化，与其他文化进行平等对话，而不是盲目吸收外来价值观。",
+          "logic_explanation_zh": "对S02的建议作具体展开，说明如何做到文化自信与交流并重，落实N2的“弘扬本土文化、实现平等对话”。",
           "maps_to_node_ids": [
-            "N1"
+            "N2"
           ],
-          "relation_to_previous": "result",
+          "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [],
+          "source_refs": [
+            "equal_dialogue",
+            "promote_native_culture"
+          ],
           "replaceable_parts": [
-            "embrace cultural differences",
-            "with an open mind and a respectful attitude"
+            "promote our native culture",
+            "equal dialogue",
+            "blindly absorbing foreign values"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "具体建议",
+          "function_label_zh": "升华主题",
           "function_type": "claim",
-          "english": "Only in this way can we build a truly diverse and harmonious world.",
-          "meaning_zh": "只有这样，我们才能构建一个真正多元而和谐的世界。",
-          "logic_explanation_zh": "用倒装句强调建议的重要性，收束全文并升华主题。",
+          "english": "Ultimately, cultural diversity is the common wealth of humanity, and only by respecting differences and embracing mutual learning can we build a community with a shared future for mankind.",
+          "meaning_zh": "归根结底，文化多样性是人类的共同财富，只有尊重差异、包容互鉴，才能构建人类命运共同体。",
+          "logic_explanation_zh": "将论述提升到人类共同价值层面，点明文化多样性的意义并呼应构建人类命运共同体，完成N3的升华。",
           "maps_to_node_ids": [
-            "N1"
+            "N3"
           ],
           "relation_to_previous": "conclusion",
-          "source_type": "library_matched",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "cultural_diversity",
+            "community_with_shared_future"
+          ],
           "replaceable_parts": [
-            "a truly diverse and harmonious world"
+            "cultural diversity",
+            "common wealth of humanity",
+            "respecting differences",
+            "community with a shared future for mankind"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:42:49",
+  "generated_at": "2026-11-30 23:20:19",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",
@@ -613,7 +712,7 @@
   "engines": {
     "topic": "llm",
     "directions": "llm",
-    "framework": "local-rule",
+    "framework": "llm",
     "sentences": "llm"
   }
 }

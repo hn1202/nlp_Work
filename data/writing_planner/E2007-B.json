@@ -6,238 +6,291 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "点球决战场景：守门员站在球门中央，身体比例被画得远小于球门，显得渺小；罚球者面对巨大球门，但可能将守门员想象得异常高大。画面通过双方视角的对比呈现心理差异。",
-    "core_message_zh": "面对挑战时应保持自信，客观看待困难，避免因主观放大障碍而畏缩。",
-    "message_reason_zh": "守门员因球门巨大而自觉渺小，罚球者因压力而把守门员想象得高大，二者都因主观认知偏差放大了困难；这直接支持“客观评估、自信应对”的主旨。",
+    "visual_info_zh": "点球决战场景：守门员站在球门线前，身体微蹲、双臂张开准备扑救；罚球者站在点球点前，准备射门。画面通过两人的位置与姿态呈现对峙关系，并可能配有体现双方不同心态的图注或文字。",
+    "core_message_zh": "面对挑战时应保持自信，并客观看待困难：不要因主观想象放大障碍，也不要因低估自身而畏缩。",
+    "message_reason_zh": "守门员与罚球者同处点球决战这一高压情境，却因站位与视角不同而对同一挑战形成不同心理预期；这种对比直观说明困难常被主观认知放大或缩小。",
     "alternative_angles_zh": [
-      "压力下的心态管理：不同角色在关键时刻的心理调节能力决定表现。",
-      "视角转换的重要性：换位思考有助于更全面地认识挑战。"
+      "换位思考与相互理解：从对方视角看问题，能减少误判与对立。",
+      "压力情境下的心态管理：关键时刻的自我调节决定表现。"
     ],
     "requirements_zh": [
       "简要描述图画内容。",
       "阐释图画的寓意。",
-      "用例子支持自己的观点。"
+      "用一至两个例子支持自己的观点。"
     ],
     "deviation_traps": [
       {
-        "direction": "单纯讨论足球比赛规则或点球技术",
-        "reason": "偏离图画寓意，未提炼心理与认知层面的普遍道理。"
+        "direction": "泛谈足球运动或点球规则、比赛胜负",
+        "reason": "停留在体育表层，未提炼心态与认知寓意，偏离图画作文的阐释要求。"
       },
       {
-        "direction": "只强调“困难巨大”而忽略自信与客观看待",
-        "reason": "与图画对比所暗示的“主观放大困难”核心相反，导致立意偏差。"
+        "direction": "只写“自信”而忽略“客观看待困难/视角差异”",
+        "reason": "遗漏守门员与罚球者对比所体现的认知视角维度，立意单薄且未充分利用画面信息。"
       },
       {
-        "direction": "泛泛谈论成功需要努力，不涉及心态与认知",
-        "reason": "未扣住守门员与罚球者心态对比这一关键信息。"
+        "direction": "套用道德品质模板（如诚信、勤奋）",
+        "reason": "图画未提供道德行为线索，强行拔高会导致主旨与画面脱节。"
       }
     ],
-    "confidence": "high",
-    "uncertainty_note_zh": ""
+    "confidence": "medium",
+    "uncertainty_note_zh": "未提供图画原图与图注文字，守门员与罚球者的具体表情、比例及文字提示无法确认；核心主旨依据中文主题摘要与常见点球对比构图推导，若原图图注强调其他角度（如换位思考），立意需相应调整。"
   },
   "mode_a": {
     "directions": [
       {
         "direction_id": "D1",
-        "title": "主观放大困难的心理机制",
-        "core_idea_zh": "人面对挑战时容易把对手或困难想象得比实际更强大，这种心理放大导致畏缩和失误。",
-        "relevance_reason_zh": "直接对应图画中守门员把球门看小、前锋把守门员看大的认知偏差，揭示主旨的心理根源。",
+        "title": "主观放大困难的心理机制与破解",
+        "core_idea_zh": "人们常因信息不对称和想象性恐惧而放大困难，破解之道在于用客观事实校准主观认知。",
+        "relevance_reason_zh": "直接对应图画中守门员因想象球门变小而紧张的心态，揭示‘放大障碍’的心理根源，支撑‘客观看待困难’的主旨。",
         "logic_relation": "causal",
-        "paragraph_function": "explain",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "人在压力情境下会高估外部障碍",
-            "detail_zh": "面对考试、面试、比赛时，常把对手或难度想象得不可逾越",
-            "keywords_en": [
-              "overestimate",
-              "obstacle",
-              "pressure"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "这种高估源于主观认知而非客观事实",
-            "detail_zh": "球门大小未变，变的是守门员心中的判断",
-            "keywords_en": [
-              "subjective perception",
-              "objective reality",
-              "distorted judgment"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "认知偏差进一步导致行动上的退缩",
-            "detail_zh": "越觉得困难大，越不敢全力以赴，形成恶性循环",
-            "keywords_en": [
-              "shrink back",
-              "self-defeating",
-              "vicious cycle"
-            ]
-          }
-        ],
-        "risk_note_zh": "需紧扣“主观放大”而非泛谈压力，避免写成心理健康话题。"
-      },
-      {
-        "direction_id": "D2",
-        "title": "自信作为可训练的心理能力",
-        "core_idea_zh": "自信不是天生特质，而是可以通过调整认知和积累经验来培养的能力。",
-        "relevance_reason_zh": "从“怎么办”层面回应主旨，说明如何做到面对挑战保持自信。",
-        "logic_relation": "progressive",
-        "paragraph_function": "suggestion",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "自信可以通过改变自我暗示来建立",
-            "detail_zh": "用积极的内在对话替代“我不行”的预设",
-            "keywords_en": [
-              "self-talk",
-              "positive mindset",
-              "confidence"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "小目标的成功体验能积累自信",
-            "detail_zh": "每次完成小挑战都强化“我能应对”的信念",
-            "keywords_en": [
-              "small wins",
-              "accumulate",
-              "self-efficacy"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "自信使人更客观地评估困难",
-            "detail_zh": "心态平稳后能看清困难的实际大小，而非被情绪放大",
-            "keywords_en": [
-              "calm assessment",
-              "rational evaluation"
-            ]
-          }
-        ],
-        "risk_note_zh": "避免写成空洞的“要自信”口号，需有具体培养路径。"
-      },
-      {
-        "direction_id": "D3",
-        "title": "客观认知困难是理性决策的前提",
-        "core_idea_zh": "只有剥离情绪干扰、客观评估困难，才能做出有效应对而非盲目畏缩或盲目乐观。",
-        "relevance_reason_zh": "从“客观看待困难”这一主旨的另一半切入，与自信形成互补。",
-        "logic_relation": "parallel",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "情绪会扭曲对困难的判断",
-            "detail_zh": "恐惧让困难变大，轻敌让困难变小，两者都偏离事实",
+            "content_zh": "信息缺失时，大脑会自动填充负面想象，导致困难被主观放大。",
+            "detail_zh": "在点球场景中，守门员看不到球门实际宽度，只能凭想象判断，于是把球门‘看小’；同理，人们在面对考试、求职等挑战时，因缺乏对任务全貌的了解，容易把未知部分想象得异常艰难，形成‘心理放大效应’。",
             "keywords_en": [
-              "emotion",
-              "distort",
-              "judgment"
+              "information gap",
+              "negative imagination",
+              "psychological magnification"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "客观评估需要以事实和数据为依据",
-            "detail_zh": "分析困难的具体构成，而非凭感觉下结论",
+            "content_zh": "这种放大通过自我暗示形成恶性循环，进一步削弱行动力。",
+            "detail_zh": "当人反复告诉自己‘太难了’，焦虑会占用认知资源，导致注意力分散、准备不足，结果表现更差，反过来‘证实’了最初的错误判断，形成‘焦虑—失误—更焦虑’的循环。",
             "keywords_en": [
-              "facts",
-              "evidence",
-              "objective analysis"
+              "self-fulfilling prophecy",
+              "anxiety loop",
+              "cognitive resource depletion"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "基于客观认知的行动更有效",
-            "detail_zh": "知道困难真实大小后，才能合理分配精力和策略",
+            "content_zh": "破解方法是主动获取客观信息，用事实替代想象。",
+            "detail_zh": "例如考生可先做一套真题，了解真实难度和自身差距，而不是凭空恐惧；守门员若提前研究罚球者的习惯，也能减少未知带来的紧张。用具体数据或行动反馈校准认知，困难便会回归真实尺寸。",
             "keywords_en": [
-              "effective action",
-              "rational strategy"
-            ]
-          }
-        ],
-        "risk_note_zh": "需与“自信”方向区分，重点在“客观评估”而非“心态积极”。"
-      },
-      {
-        "direction_id": "D4",
-        "title": "对手视角的换位思考",
-        "core_idea_zh": "守门员和前锋都在放大对方，说明双方都陷入自我视角的局限；换位思考能还原真实格局。",
-        "relevance_reason_zh": "从图画中“双方互相放大”的对称结构出发，提供独特视角。",
-        "logic_relation": "contrast",
-        "paragraph_function": "impact",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "双方都从自己的恐惧出发判断对方",
-            "detail_zh": "守门员怕扑不到，前锋怕射不进，各自放大对方",
-            "keywords_en": [
-              "perspective",
-              "mutual fear",
-              "self-centered view"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "换位思考能打破这种对称的认知偏差",
-            "detail_zh": "意识到对方也在紧张，困难就没有想象中那么大",
-            "keywords_en": [
-              "empathy",
-              "reframe",
+              "objective feedback",
+              "fact-based assessment",
               "reality check"
             ]
           },
           {
-            "node_id": "N3",
-            "content_zh": "看清双方真实处境后更能从容应对",
-            "detail_zh": "对手并非不可战胜，困难并非不可逾越",
+            "node_id": "N4",
+            "content_zh": "因此，客观认知是自信的前提，只有看清困难才不会畏缩。",
+            "detail_zh": "当困难被还原为可分解的步骤，人便能制定计划、逐步推进，自信也随之建立。这正呼应主旨：不要因主观想象放大障碍。",
             "keywords_en": [
-              "composure",
-              "true situation"
+              "clear perception",
+              "step-by-step plan",
+              "confidence building"
             ]
           }
         ],
-        "risk_note_zh": "换位思考需服务于“客观看待困难”主旨，避免写成人际关系话题。"
+        "risk_note_zh": "需避免过度展开心理学理论，应紧扣图画场景，例证要简洁，防止偏离‘自信与客观’的核心。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "低估自身能力的自我设限与突破",
+        "core_idea_zh": "低估自身能力会使人未战先怯，突破自我设限需要建立基于事实的自我效能感。",
+        "relevance_reason_zh": "对应图画中前锋因想象守门员变大而紧张，体现‘低估自身’的心态，从另一面支撑主旨。",
+        "logic_relation": "contrast",
+        "paragraph_function": "explain",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "低估自身源于社会比较和过往失败的过度概括。",
+            "detail_zh": "当人只看到他人的优势（如守门员的身高），或把一次失败泛化为‘我不行’，就会形成消极的自我评价，在挑战面前主动退缩。",
+            "keywords_en": [
+              "social comparison",
+              "overgeneralization",
+              "negative self-evaluation"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "自我设限通过减少努力来保护自尊，却导致真正的失败。",
+            "detail_zh": "因为害怕失败证明自己能力不足，人们会潜意识地不尽力，这样失败时便可归咎于‘没努力’，但长期来看，能力得不到锻炼，自信进一步瓦解。",
+            "keywords_en": [
+              "self-handicapping",
+              "effort withdrawal",
+              "fear of failure"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "突破的关键是积累小成功，用实际证据重建自我效能感。",
+            "detail_zh": "例如将大目标拆解为可完成的小任务，每完成一项就记录成果，逐渐积累‘我能做到’的证据；前锋可通过反复练习射门，用进球数据说服自己有能力得分。",
+            "keywords_en": [
+              "small wins",
+              "self-efficacy",
+              "evidence-based confidence"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "当自我认知回归真实，人便能自信地迎接挑战，不因低估而畏缩。",
+            "detail_zh": "这与主旨中‘不要因低估自身而畏缩’完全一致，说明自信来自对自身能力的客观评估。",
+            "keywords_en": [
+              "accurate self-assessment",
+              "courage to act",
+              "objective self-view"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免写成‘努力就能成功’的鸡汤，需强调‘客观评估’而非盲目自信，例证要具体。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "自信与客观认知的协同作用",
+        "core_idea_zh": "自信与客观认知相互促进：客观认知为自信提供依据，自信使人敢于直面困难而不扭曲事实。",
+        "relevance_reason_zh": "将图画中两种心态统一起来，说明二者并非对立，而是应对挑战的一体两面，深化主旨。",
+        "logic_relation": "progressive",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "客观认知是自信的基石，脱离事实的自信是盲目。",
+            "detail_zh": "如果守门员不了解球门实际大小，盲目自信只是空想；只有基于对自身和对手的准确分析，自信才有支撑，才能在压力下保持稳定。",
+            "keywords_en": [
+              "grounded confidence",
+              "factual basis",
+              "realistic assessment"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "自信反过来使人敢于收集负面信息，避免认知偏差。",
+            "detail_zh": "自信的人不害怕暴露不足，因此更愿意主动寻求反馈、正视困难，而不是像自卑者那样回避信息、放大障碍，这使认知更接近客观。",
+            "keywords_en": [
+              "openness to feedback",
+              "cognitive bias reduction",
+              "courage to face facts"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "二者协同形成‘认知—行动—验证’的良性循环。",
+            "detail_zh": "例如创业者既客观分析市场风险，又自信地推进计划，在行动中获取真实反馈，进一步校准认知、增强信心，逐步攻克难关。",
+            "keywords_en": [
+              "virtuous cycle",
+              "action-oriented validation",
+              "adaptive confidence"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "因此，面对挑战应同时培养自信与客观精神，二者缺一不可。",
+            "detail_zh": "这直接回应主旨：既不要放大障碍，也不要低估自身，而是让自信与客观相互支撑，形成稳健的应对心态。",
+            "keywords_en": [
+              "balanced mindset",
+              "mutual reinforcement",
+              "resilient response"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免将二者简单并列，要突出‘协同’机制，否则易与D1、D2重复。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "社会比较视角下的心态失衡与矫正",
+        "core_idea_zh": "过度关注他人优势会导致心态失衡，矫正之道是回归自身目标与客观标准。",
+        "relevance_reason_zh": "从社会比较角度解释为何守门员和前锋都会因对方而紧张，拓展主旨的社会心理维度。",
+        "logic_relation": "other",
+        "paragraph_function": "impact",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "挑战场景中，人们习惯将他人视为威胁，放大对方优势。",
+            "detail_zh": "守门员看到前锋的敏捷，前锋看到守门员的高大，双方都聚焦于对方的强项，而忽略其弱点，导致心理压力倍增。",
+            "keywords_en": [
+              "threat perception",
+              "opponent focus",
+              "advantage magnification"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "这种比较引发焦虑，干扰正常发挥。",
+            "detail_zh": "过度关注对手会使注意力从自身任务转移，动作变形、决策犹豫，正如考生总盯着别人的复习进度，反而打乱自己的节奏。",
+            "keywords_en": [
+              "attention diversion",
+              "performance anxiety",
+              "comparison trap"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "矫正方法是设定内在标准，专注于可控因素。",
+            "detail_zh": "运动员可专注于自己的技术动作而非对手，考生可制定个人复习计划而非攀比进度；通过关注可控因素，减少对外部比较的依赖。",
+            "keywords_en": [
+              "internal standards",
+              "controllable factors",
+              "self-referenced goals"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "回归自身目标后，心态趋于平稳，自信与客观得以恢复。",
+            "detail_zh": "当人不再被他人优势吓倒，便能客观评估双方实力，既看到困难也看到机会，从而自信应对，契合主旨。",
+            "keywords_en": [
+              "stable mindset",
+              "objective evaluation",
+              "confidence recovery"
+            ]
+          }
+        ],
+        "risk_note_zh": "需明确社会比较只是心态失衡的一个来源，不能替代对‘放大困难’和‘低估自身’的直接分析，例证要简短。"
       },
       {
         "direction_id": "D5",
-        "title": "行动是打破畏缩循环的关键",
-        "core_idea_zh": "与其在想象中放大困难，不如先采取行动，行动本身会修正认知、重建自信。",
-        "relevance_reason_zh": "从“避免畏缩”的实践层面回应主旨，强调知行合一。",
+        "title": "压力情境下的认知重构与行动策略",
+        "core_idea_zh": "高压下人们容易灾难化想象，通过认知重构和行动分解可恢复自信与客观。",
+        "relevance_reason_zh": "将图画中的点球决战视为高压情境的缩影，提供可操作的心态调整方法，使主旨落地。",
         "logic_relation": "causal",
         "paragraph_function": "suggestion",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "畏缩往往源于行动前的过度想象",
-            "detail_zh": "还没开始就预设失败，困难在想象中不断膨胀",
+            "content_zh": "高压会触发灾难化思维，把可能的小失误想象成不可承受的后果。",
+            "detail_zh": "点球决战中，球员可能把一次射失想象成‘全队失败’，这种灾难化想象放大了压力，导致动作僵硬。",
             "keywords_en": [
-              "hesitation",
-              "imagination",
-              "fear of failure"
+              "catastrophic thinking",
+              "pressure amplification",
+              "worst-case scenario"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "行动能提供真实反馈，纠正认知偏差",
-            "detail_zh": "真正去做才发现困难没有想象中大",
+            "content_zh": "认知重构要求用概率思维替代灾难化想象。",
+            "detail_zh": "问自己‘最坏结果发生的真实概率有多大？’‘即使发生，我能承受吗？’通过理性评估，把想象拉回现实，降低焦虑。",
             "keywords_en": [
-              "action",
-              "feedback",
-              "correct perception"
+              "probability thinking",
+              "cognitive reframing",
+              "rational evaluation"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "行动带来的小成就会强化自信",
-            "detail_zh": "每一次实践都是对“我能行”的验证",
+            "content_zh": "行动分解将庞大挑战拆为可执行步骤，用行动替代空想。",
+            "detail_zh": "例如把‘通过考试’拆解为每日复习章节，把‘赢得比赛’拆解为每次训练目标；每完成一步就获得掌控感，自信随之增强。",
             "keywords_en": [
-              "practice",
-              "build confidence",
-              "proof"
+              "action breakdown",
+              "sense of control",
+              "stepwise execution"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "认知重构与行动分解共同作用，使人既客观看待困难又保持自信。",
+            "detail_zh": "这直接落实主旨：不放大障碍、不低估自身，在压力下仍能稳健行动。",
+            "keywords_en": [
+              "stress resilience",
+              "objective outlook",
+              "confident action"
             ]
           }
         ],
-        "risk_note_zh": "需与D2区分：D2强调自信的培养，D5强调行动优先，避免重复。"
+        "risk_note_zh": "避免写成纯心理技巧清单，需与图画场景结合，且例证要简洁，防止偏离‘自信与客观’的主题。"
       }
     ]
   },
@@ -246,128 +299,175 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "描述图画并引出主旨",
-        "core_idea_zh": "简要描述点球决战中守门员与前锋的不同心态，点明面对挑战时应保持自信、客观看待困难的主旨。",
+        "paragraph_function": "图画描述与主旨引出",
+        "core_idea_zh": "简要描述点球决战中守门员与前锋的不同心态，点明图画寓意：面对挑战应保持自信、客观看待困难。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "描述图画场景：点球决战中，守门员认为自己渺小，前锋认为守门员巨大。",
-            "detail_zh": "用简洁的语言描述图画中的两个人物及其心理活动，突出对比。",
+            "content_zh": "描述图画核心场景",
+            "detail_zh": "图画展示点球决战时刻：守门员站在球门前，身体紧绷，表情紧张，似乎将球门无限放大；而前锋则从容自信，目光坚定，将守门员视为渺小障碍。",
             "keywords_en": [
               "penalty shootout",
               "goalkeeper",
               "striker",
-              "insignificant",
-              "giant"
+              "tensed up",
+              "confident"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "点明图画寓意：面对挑战时，人们往往主观放大困难，导致畏缩；应保持自信，客观看待障碍。",
-            "detail_zh": "从图画对比中提炼出普遍心理现象，引出文章主旨。",
+            "content_zh": "揭示图画象征意义",
+            "detail_zh": "守门员因主观想象放大困难而畏缩，前锋因客观评估自身能力而自信，寓意面对挑战时心态决定成败。",
             "keywords_en": [
-              "exaggerate",
-              "obstacles",
-              "self-confidence",
-              "objective perspective"
-            ],
-            "task_refs": []
-          }
-        ],
-        "writing_notes": [
-          "描述图画要简洁，避免过多细节。",
-          "主旨句要明确，为下文分析做铺垫。"
-        ],
-        "required_coverage": [],
-        "relation_zh": "第一段描述图画并引出主旨，为第二段的分析论证提供基础。"
-      },
-      {
-        "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段",
-        "paragraph_function": "分析论证主旨",
-        "core_idea_zh": "分析主观放大困难的危害及保持自信、客观看待困难的重要性，并用例子支持。",
-        "logic_nodes": [
-          {
-            "node_id": "N1",
-            "content_zh": "分析主观放大困难的心理机制：人们常因不自信而高估挑战，导致畏缩不前。",
-            "detail_zh": "解释为什么人们会放大困难，如缺乏自信、过度关注负面因素等。",
-            "keywords_en": [
-              "overestimate",
-              "lack of confidence",
-              "fear",
-              "hesitation"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "阐述保持自信、客观看待困难的好处：有助于冷静应对，发挥正常水平。",
-            "detail_zh": "说明自信和客观视角如何帮助人们克服挑战。",
-            "keywords_en": [
-              "confidence",
-              "calmness",
-              "performance",
-              "overcome"
+              "magnify obstacles",
+              "underestimate oneself",
+              "objective assessment",
+              "self-confidence"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "举例支持：如运动员在比赛中保持自信，或学生在考试中客观看待难度。",
-            "detail_zh": "用具体例子证明观点，例子要简洁且有说服力。",
+            "content_zh": "引出文章主旨",
+            "detail_zh": "指出图画旨在提醒人们：面对挑战应保持自信，客观看待困难，既不放大障碍也不低估自身。",
             "keywords_en": [
-              "example",
-              "athlete",
-              "student",
-              "exam",
-              "competition"
+              "face challenges",
+              "stay confident",
+              "view difficulties objectively"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "分析要深入，避免空泛。",
-          "例子要贴切，与主旨紧密相关。"
+          "描述图画时使用现在时，突出对比",
+          "避免过度细节，聚焦心态差异",
+          "主旨句需明确点出自信与客观"
         ],
         "required_coverage": [],
-        "relation_zh": "第二段承接第一段的主旨，进行深入分析论证，为第三段的总结做铺垫。"
+        "relation_zh": "为第二段分析论证提供现象基础，并引出核心论点。"
       },
       {
-        "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段",
-        "paragraph_function": "总结并给出建议",
-        "core_idea_zh": "总结全文，强调面对挑战时应保持自信、客观看待困难，并给出简要建议。",
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证：自信与客观看待困难的重要性及机制",
+        "core_idea_zh": "自信能激发潜能、促进积极行动，而客观看待困难能避免不必要的焦虑，二者共同助力成功。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "重申主旨：面对挑战，自信和客观视角至关重要。",
-            "detail_zh": "用简洁的语言总结全文观点。",
+            "content_zh": "分论点一：自信是成功的基石",
+            "detail_zh": "自信使人敢于设定高目标并付诸行动，缺乏自信则导致畏缩不前，错失机会。",
             "keywords_en": [
-              "in conclusion",
               "self-confidence",
-              "objective view"
+              "cornerstone of success",
+              "set ambitious goals",
+              "take action"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "给出建议：如何培养自信和客观看待困难的能力。",
-            "detail_zh": "提出具体可行的建议，如积极自我暗示、理性分析等。",
+            "content_zh": "观点解释：自信如何激发潜能",
+            "detail_zh": "心理学研究表明，自信能降低焦虑、增强动力，使人在压力下保持专注，从而发挥最佳水平。",
             "keywords_en": [
-              "suggestion",
-              "positive self-talk",
-              "rational analysis"
+              "psychological research",
+              "reduce anxiety",
+              "enhance motivation",
+              "stay focused"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "分论点二：客观看待困难避免主观放大",
+            "detail_zh": "许多困难并非不可逾越，而是被想象放大；理性分析困难能制定可行策略，减少无谓恐惧。",
+            "keywords_en": [
+              "objective analysis",
+              "magnify difficulties",
+              "rational strategies",
+              "unnecessary fear"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "例证：体育竞技中的心态对比",
+            "detail_zh": "如点球决战中，自信的前锋更可能进球，而过度紧张的守门员易失误；类似地，考试或求职中自信者表现更佳。",
+            "keywords_en": [
+              "sports competition",
+              "perform better",
+              "choke under pressure",
+              "job interview"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系",
+            "detail_zh": "因此，自信与客观评估相辅相成，共同帮助人们有效应对挑战，实现目标。",
+            "keywords_en": [
+              "complement each other",
+              "cope with challenges",
+              "achieve goals"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "总结要简洁有力。",
-          "建议要具体，避免泛泛而谈。"
+          "分论点之间用逻辑连接词过渡",
+          "例证需简洁，紧扣心态对比",
+          "避免与第一段描述重复"
         ],
         "required_coverage": [],
-        "relation_zh": "第三段总结全文，呼应第一段主旨，并给出建议，使文章结构完整。"
+        "relation_zh": "承接第一段主旨，深入论证自信与客观的重要性，为第三段总结升华做铺垫。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结建议与升华",
+        "core_idea_zh": "重申自信与客观看待困难的价值，建议培养积极心态，在挑战中成长。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "总结核心观点",
+            "detail_zh": "面对挑战，我们应保持自信，理性分析困难，既不夸大障碍也不低估自身。",
+            "keywords_en": [
+              "in conclusion",
+              "stay confident",
+              "rational analysis"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出建议",
+            "detail_zh": "通过设定合理目标、积极自我暗示、积累成功经验来增强自信，同时学会客观评估任务难度。",
+            "keywords_en": [
+              "set reasonable goals",
+              "positive self-talk",
+              "accumulate successful experiences"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "升华主题",
+            "detail_zh": "真正的成长源于在挑战中不断调整心态，以自信和理性为双翼，飞越困难之山。",
+            "keywords_en": [
+              "personal growth",
+              "adjust mindset",
+              "soar over difficulties"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "避免空喊口号，建议需具体可行",
+          "升华可联系个人发展或社会进步",
+          "保持与全文语气一致"
+        ],
+        "required_coverage": [],
+        "relation_zh": "呼应第一段主旨，总结第二段论证，并提升至人生成长层面，使文章结构完整。"
       }
     ]
   },
@@ -377,98 +477,107 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "图画场景引入",
+          "function_label_zh": "图画核心场景引入",
           "function_type": "claim",
-          "english": "As is vividly depicted in the drawing, a penalty shootout is unfolding between a goalkeeper and a striker.",
-          "meaning_zh": "正如画中所生动描绘的，一名守门员和一名前锋之间正在进行点球决战。",
-          "logic_explanation_zh": "以图画描述句开篇，直接引入点球决战场景，为后续对比两人心态做铺垫。",
+          "english": "As is vividly depicted in the drawing, a tense penalty shootout is unfolding on the field.",
+          "meaning_zh": "正如图画生动描绘的那样，球场上正上演着一场紧张的点球决战。",
+          "logic_explanation_zh": "开篇点明图画的核心场景，为后续对比守门员与前锋的心态提供画面基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
           "source_refs": [
-            "As is vividly depicted in the drawing"
+            "图画描述开头句式"
           ],
           "replaceable_parts": [
-            "a penalty shootout",
-            "a goalkeeper and a striker"
+            "a tense penalty shootout",
+            "on the field"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "守门员心态描述",
+          "function_label_zh": "守门员状态描写",
           "function_type": "claim",
-          "english": "Standing before the goal, the goalkeeper feels remarkably insignificant, as if he were facing an overwhelming task.",
-          "meaning_zh": "站在球门前，守门员觉得自己微不足道，仿佛面对一项压倒性的任务。",
-          "logic_explanation_zh": "具体描述守门员的主观心理，突出其自我渺小化的心态，与前锋形成对比。",
+          "english": "Standing before the goal, the goalkeeper looks extremely tensed up, as if the goal were magnified to an overwhelming size.",
+          "meaning_zh": "站在球门前，守门员显得极度紧张，仿佛球门被放大到了令人难以承受的程度。",
+          "logic_explanation_zh": "具体描写守门员紧绷的状态，体现其主观放大困难的心理，与前锋形成对比。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "addition",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "图画细节描写句式"
+          ],
           "replaceable_parts": [
-            "remarkably insignificant",
-            "an overwhelming task"
+            "the goalkeeper",
+            "tensed up",
+            "magnified to an overwhelming size"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "前锋心态描述",
+          "function_label_zh": "前锋状态描写",
           "function_type": "claim",
-          "english": "By contrast, the striker perceives the goalkeeper as a giant blocking his way to success.",
-          "meaning_zh": "相比之下，前锋则把守门员视为阻挡自己通往成功的巨人。",
-          "logic_explanation_zh": "用对比连接词引出前锋的主观心理，与守门员形成鲜明反差，强化图画中的心理错位。",
+          "english": "In sharp contrast, the striker stands calm and confident, with his eyes fixed firmly on the goal and the keeper reduced to a tiny obstacle.",
+          "meaning_zh": "与之形成鲜明对比的是，前锋镇定自信，目光坚定地锁定球门，将守门员视为渺小的障碍。",
+          "logic_explanation_zh": "通过对比突出前锋从容自信的心态，完成图画中两种心态的对照描写。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "contrast",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "对比描写句式"
+          ],
           "replaceable_parts": [
-            "a giant blocking his way to success"
+            "the striker",
+            "calm and confident",
+            "a tiny obstacle"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "寓意提炼",
-          "function_type": "claim",
-          "english": "The contrast reveals a common tendency to exaggerate obstacles in the face of challenges.",
-          "meaning_zh": "这一对比揭示了人们在面对挑战时往往会夸大障碍的普遍倾向。",
-          "logic_explanation_zh": "从图画对比中提炼普遍心理现象，完成从描述到寓意的过渡。",
+          "function_label_zh": "象征意义揭示",
+          "function_type": "explanation",
+          "english": "The drawing is intended to reveal that those who magnify obstacles out of imagination tend to shrink back, while those who assess themselves objectively can stay self-confident.",
+          "meaning_zh": "这幅图画旨在揭示：因主观想象而放大障碍的人往往会畏缩不前，而客观评估自身的人则能保持自信。",
+          "logic_explanation_zh": "由画面描写转向寓意分析，点明守门员与前锋不同心态背后的深层含义。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "explanation",
           "source_type": "library_adapted",
           "source_refs": [
-            "a common tendency to"
+            "寓意揭示句式"
           ],
           "replaceable_parts": [
-            "exaggerate obstacles",
-            "in the face of challenges"
+            "magnify obstacles",
+            "shrink back",
+            "assess themselves objectively"
           ]
         },
         {
           "sentence_id": "S05",
-          "function_label_zh": "主旨点明",
+          "function_label_zh": "文章主旨引出",
           "function_type": "claim",
-          "english": "Therefore, we should maintain self-confidence and view difficulties from an objective perspective rather than shrink from them.",
-          "meaning_zh": "因此，我们应保持自信，客观看待困难，而不是畏缩不前。",
-          "logic_explanation_zh": "在寓意基础上提出文章主旨，明确自信与客观视角的重要性，为下文论证做铺垫。",
+          "english": "Therefore, the picture serves as a reminder that when facing challenges, we should stay confident and view difficulties objectively, neither exaggerating barriers nor underestimating ourselves.",
+          "meaning_zh": "因此，这幅图画提醒我们：面对挑战时应保持自信、客观看待困难，既不夸大障碍，也不低估自己。",
+          "logic_explanation_zh": "在寓意分析基础上引出全文主旨，为第二段的分析论证确立核心论点。",
           "maps_to_node_ids": [
-            "N2"
+            "N3"
           ],
-          "relation_to_previous": "result",
+          "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
           "source_refs": [
-            "maintain self-confidence",
-            "from an objective perspective"
+            "主旨句句式"
           ],
           "replaceable_parts": [
-            "view difficulties",
-            "shrink from them"
+            "stay confident",
+            "view difficulties objectively",
+            "exaggerating barriers",
+            "underestimating ourselves"
           ]
         }
       ]
@@ -478,131 +587,166 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "点明心理机制",
+          "function_label_zh": "分论点一提出",
           "function_type": "claim",
-          "english": "In many cases, people tend to overestimate the difficulty of a task simply because they lack confidence in themselves.",
-          "meaning_zh": "在很多情况下，人们往往仅仅因为缺乏自信就高估任务的难度。",
-          "logic_explanation_zh": "本段首句直接切入N1，点出“主观放大困难”的心理根源在于缺乏自信，为后文分析危害做铺垫。",
+          "english": "Self-confidence serves as the cornerstone of success, enabling individuals to set ambitious goals and take bold action.",
+          "meaning_zh": "自信是成功的基石，使人能够设定远大目标并采取果断行动。",
+          "logic_explanation_zh": "本段开篇提出第一个分论点，明确自信的基础性作用，为后续机制解释和例证奠定论证方向。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_matched",
+          "source_refs": [
+            "self-confidence cornerstone of success"
+          ],
           "replaceable_parts": [
-            "overestimate the difficulty of a task",
-            "lack confidence in themselves"
+            "set ambitious goals",
+            "take bold action"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "解释危害后果",
-          "function_type": "result",
-          "english": "Such a mindset gives rise to unnecessary fear and hesitation, which in turn prevents them from taking the first step.",
-          "meaning_zh": "这种心态会引发不必要的恐惧和犹豫，进而使他们无法迈出第一步。",
-          "logic_explanation_zh": "紧接首句，说明放大困难带来的直接后果——恐惧与犹豫，导致畏缩不前，完成N1中“导致畏缩不前”的逻辑。",
+          "function_label_zh": "反面后果补充",
+          "function_type": "claim",
+          "english": "Without it, people tend to shrink from challenges and let valuable opportunities slip away.",
+          "meaning_zh": "缺乏自信，人们往往在挑战面前退缩，让宝贵的机会白白流失。",
+          "logic_explanation_zh": "从反面补充说明缺乏自信的后果，与上一句形成正反对比，强化分论点一的说服力。",
           "maps_to_node_ids": [
             "N1"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "shrink from challenges",
+            "opportunities slip away"
+          ],
+          "replaceable_parts": [
+            "shrink from challenges",
+            "slip away"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "机制解释引入",
+          "function_type": "explanation",
+          "english": "Psychological research indicates that self-confidence can reduce anxiety and enhance motivation, helping people stay focused under pressure.",
+          "meaning_zh": "心理学研究表明，自信能够降低焦虑、增强动力，帮助人们在压力下保持专注。",
+          "logic_explanation_zh": "引入心理学研究证据，从机制层面解释自信为何能发挥作用，支撑分论点一。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [
+            "psychological research",
+            "reduce anxiety",
+            "enhance motivation"
+          ],
+          "replaceable_parts": [
+            "stay focused under pressure"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "机制结果说明",
+          "function_type": "explanation",
+          "english": "As a result, they are more likely to perform at their best when it matters most.",
+          "meaning_zh": "因此，他们更有可能在关键时刻发挥出最佳水平。",
+          "logic_explanation_zh": "承接上一句的机制解释，说明自信带来的最终效果，完成对N2的论证闭环。",
+          "maps_to_node_ids": [
+            "N2"
           ],
           "relation_to_previous": "result",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "unnecessary fear and hesitation",
-            "taking the first step"
-          ]
-        },
-        {
-          "sentence_id": "S03",
-          "function_label_zh": "转向正面论述",
-          "function_type": "claim",
-          "english": "By contrast, confidence and an objective view of challenges enable people to stay calm and perform at their normal level.",
-          "meaning_zh": "相反，自信和客观看待挑战能使人保持冷静并发挥正常水平。",
-          "logic_explanation_zh": "用对比过渡到N2，从反面危害转向正面好处，指出自信与客观视角的积极作用。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "contrast",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "confidence and an objective view",
-            "stay calm and perform at their normal level"
-          ]
-        },
-        {
-          "sentence_id": "S04",
-          "function_label_zh": "阐释正面机制",
-          "function_type": "explanation",
-          "english": "With a clear and rational assessment, they are more likely to focus on solutions rather than being overwhelmed by imagined obstacles.",
-          "meaning_zh": "通过清晰理性的评估，他们更可能专注于解决方案，而不是被想象的障碍所压倒。",
-          "logic_explanation_zh": "进一步解释N2，说明自信和客观视角如何帮助人们克服挑战——聚焦解决方案而非被想象障碍压倒。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "explanation",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "clear and rational assessment",
-            "focus on solutions",
-            "imagined obstacles"
+            "perform at their best",
+            "when it matters most"
           ]
         },
         {
           "sentence_id": "S05",
-          "function_label_zh": "引出例证",
+          "function_label_zh": "分论点二提出",
           "function_type": "claim",
-          "english": "A typical example is an athlete who remains confident before a major competition.",
-          "meaning_zh": "一个典型的例子是运动员在大赛前保持自信。",
-          "logic_explanation_zh": "从理论分析过渡到N3，用运动员的例子具体支撑观点，使论证更有说服力。",
+          "english": "Equally important is the ability to view difficulties objectively rather than magnify them in our imagination.",
+          "meaning_zh": "同样重要的是客观看待困难的能力，而非在想象中将其放大。",
+          "logic_explanation_zh": "用Equally important过渡到第二个分论点，提出客观看待困难的重要性，与分论点一形成并列递进。",
           "maps_to_node_ids": [
             "N3"
           ],
-          "relation_to_previous": "example",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "view difficulties objectively",
+            "magnify them in our imagination"
+          ],
           "replaceable_parts": [
-            "an athlete",
-            "a major competition"
+            "in our imagination"
           ]
         },
         {
           "sentence_id": "S06",
-          "function_label_zh": "展开例证细节",
-          "function_type": "example",
-          "english": "Instead of exaggerating the strength of opponents, he or she evaluates the situation objectively and concentrates on executing the trained skills.",
-          "meaning_zh": "他/她不会夸大对手的实力，而是客观评估形势，专注于执行训练过的技能。",
-          "logic_explanation_zh": "具体展开运动员例子，说明客观看待困难、保持自信如何帮助其在比赛中正常发挥，完成N3的例证功能。",
+          "function_label_zh": "分论点二展开",
+          "function_type": "explanation",
+          "english": "Many obstacles are not insurmountable but are exaggerated by fear; rational analysis helps us devise feasible strategies and dispel unnecessary anxiety.",
+          "meaning_zh": "许多障碍并非不可逾越，而是被恐惧夸大；理性分析帮助我们制定可行策略、消除不必要的焦虑。",
+          "logic_explanation_zh": "具体阐释分论点二的内涵，说明困难被主观放大的机制及理性分析的作用，深化N3论证。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "source_type": "library_adapted",
+          "source_refs": [
+            "not insurmountable",
+            "rational analysis",
+            "feasible strategies",
+            "unnecessary anxiety"
+          ],
           "replaceable_parts": [
-            "exaggerating the strength of opponents",
-            "evaluates the situation objectively",
-            "executing the trained skills"
+            "exaggerated by fear",
+            "dispel unnecessary anxiety"
           ]
         },
         {
           "sentence_id": "S07",
-          "function_label_zh": "例证回扣主旨",
-          "function_type": "conclusion",
-          "english": "This example clearly shows that an objective and confident attitude is the key to turning challenges into opportunities.",
-          "meaning_zh": "这个例子清楚地表明，客观自信的态度是将挑战转化为机遇的关键。",
-          "logic_explanation_zh": "总结例子并回扣N2和N3，强调自信与客观态度的重要性，为第三段总结做铺垫。",
+          "function_label_zh": "例证引入",
+          "function_type": "example",
+          "english": "A telling example can be found in sports competition, such as a penalty shootout.",
+          "meaning_zh": "体育竞技中有一个很有说服力的例子，比如点球决战。",
+          "logic_explanation_zh": "引入体育竞技的具体场景作为例证，将抽象论点落到具体情境，增强论证的可感性。",
           "maps_to_node_ids": [
-            "N2",
-            "N3"
+            "N4"
           ],
-          "relation_to_previous": "conclusion",
-          "source_type": "ai_generated",
-          "source_refs": [],
+          "relation_to_previous": "example",
+          "source_type": "library_matched",
+          "source_refs": [
+            "sports competition",
+            "penalty shootout"
+          ],
           "replaceable_parts": [
-            "an objective and confident attitude",
-            "turning challenges into opportunities"
+            "penalty shootout"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "例证对比展开",
+          "function_type": "example",
+          "english": "A confident striker is far more likely to score, whereas an overly nervous goalkeeper tends to choke under pressure.",
+          "meaning_zh": "自信的前锋更可能进球，而过度紧张的守门员则容易在压力下失误。",
+          "logic_explanation_zh": "通过自信前锋与紧张守门员的对比，具体展示心态差异对表现的影响，紧扣N4的心态对比要求。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "confident striker",
+            "choke under pressure"
+          ],
+          "replaceable_parts": [
+            "striker",
+            "goalkeeper"
           ]
         }
       ]
@@ -612,73 +756,96 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "总结主旨",
+          "function_label_zh": "总结核心观点",
           "function_type": "claim",
-          "english": "In conclusion, self-confidence and an objective view are of vital importance when we are faced with challenges.",
-          "meaning_zh": "总之，当我们面对挑战时，自信和客观的看法至关重要。",
-          "logic_explanation_zh": "本句位于段首，用简洁的语言重申全文主旨，呼应第一段，起到总结全文的作用。",
+          "english": "In conclusion, when confronted with challenges, we should stay confident and analyze difficulties rationally, neither exaggerating obstacles nor underestimating ourselves.",
+          "meaning_zh": "总之，面对挑战时，我们应保持自信、理性分析困难，既不夸大障碍，也不低估自己。",
+          "logic_explanation_zh": "作为第三段首句，用 In conclusion 收束全文，重申第一段主旨与第二段论证的核心立场，完成观点总结。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "none",
+          "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
           "source_refs": [
-            "library_matched: 总结句型 'In conclusion, ... are of vital importance'"
+            "conclusion_summary_template"
           ],
           "replaceable_parts": [
-            "self-confidence and an objective view",
-            "are of vital importance",
-            "when we are faced with challenges"
+            "stay confident",
+            "analyze difficulties rationally",
+            "exaggerating obstacles",
+            "underestimating ourselves"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "给出建议一",
-          "function_type": "suggestion",
-          "english": "Therefore, it is advisable for us to engage in positive self-talk to build up confidence.",
-          "meaning_zh": "因此，建议我们进行积极的自我暗示来建立自信。",
-          "logic_explanation_zh": "本句紧接主旨，提出第一个具体建议（积极自我暗示），使总结段具有指导意义。",
+          "function_label_zh": "提出具体建议之一",
+          "function_type": "recommendation",
+          "english": "To build genuine confidence, we can set reasonable goals, practice positive self-talk, and accumulate successful experiences step by step.",
+          "meaning_zh": "为了建立真正的自信，我们可以设定合理目标、进行积极的自我暗示，并一步步积累成功经验。",
+          "logic_explanation_zh": "紧接总结句，从“应保持自信”落到可操作的做法，给出三条具体可行的建议，避免空喊口号。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "result",
-          "source_type": "library_adapted",
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
           "source_refs": [
-            "library_matched: 建议句型 'it is advisable for us to...'"
+            "suggestion_measures_template"
           ],
           "replaceable_parts": [
-            "engage in positive self-talk",
-            "build up confidence"
+            "set reasonable goals",
+            "positive self-talk",
+            "accumulate successful experiences"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "给出建议二",
-          "function_type": "suggestion",
-          "english": "In addition, we should analyze difficulties rationally instead of exaggerating them.",
-          "meaning_zh": "此外，我们应该理性分析困难，而不是夸大困难。",
-          "logic_explanation_zh": "本句补充第二个建议（理性分析），与上一句形成并列，共同构成具体可行的行动建议。",
+          "function_label_zh": "提出具体建议之二",
+          "function_type": "recommendation",
+          "english": "Meanwhile, we should learn to assess the difficulty of a task objectively rather than let imagination magnify it.",
+          "meaning_zh": "同时，我们应学会客观评估任务的难度，而不是让想象将其放大。",
+          "logic_explanation_zh": "补充建议的另一面——客观评估任务难度，与 S02 的增强自信形成“心态+认知”的双重建议，呼应 N2。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "objective_assessment_template"
+          ],
+          "replaceable_parts": [
+            "assess the difficulty of a task objectively",
+            "let imagination magnify it"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "升华主题",
+          "function_type": "conclusion",
+          "english": "Real personal growth comes from constantly adjusting our mindset in the face of challenges, soaring over the mountain of difficulties on the wings of confidence and rationality.",
+          "meaning_zh": "真正的个人成长源于在挑战中不断调整心态，以自信和理性为双翼飞越困难之山。",
+          "logic_explanation_zh": "由具体建议上升到人生成长层面，用“双翼飞越困难之山”的比喻收束全文，呼应图画寓意并提升立意。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "analyze difficulties rationally",
-            "instead of exaggerating them"
+            "adjusting our mindset",
+            "the mountain of difficulties",
+            "confidence and rationality"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:36:58",
+  "generated_at": "2026-11-30 23:13:41",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",
   "validation_status": "passed",
   "review_status": "pending",
-  "confidence": "high",
+  "confidence": "medium",
   "source_refs": [],
   "engines": {
     "topic": "llm",

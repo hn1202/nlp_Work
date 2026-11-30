@@ -6,12 +6,12 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "画面标题为“选课进行时”，呈现选课场景：学生争相选择标注为容易拿高分的课程，而回避标注为有难度、偏创新的课程；画面通过课程标签与学生的选择行为形成对比。",
-    "core_message_zh": "部分学生在选课时功利地追逐高分、回避挑战，反映出应试功利心态对创新与真才实学的侵蚀。",
-    "message_reason_zh": "画面将“易拿高分”与“有难度创新”两类课程并置，学生的选择倾向直接体现重分数轻挑战的取向；标题“选课进行时”点明这是现实中的普遍现象。",
+    "visual_info_zh": "画面标题为“选课进行时”，显示学生在选课场景中争抢容易拿高分的课程，而回避有难度的创新课程；可观察信息包括选课行为、课程难度差异与学生对分数/学分的偏好。",
+    "core_message_zh": "学生选课时应避免只追求高分与轻松，而应重视有挑战性的创新课程对能力成长的价值。",
+    "message_reason_zh": "画面通过“争抢易拿高分课”与“回避有难度创新课”的对比，直接呈现了功利化选课倾向；这一行为对比支持对学习动机与课程选择价值的反思。",
     "alternative_angles_zh": [
-      "选课制度与评价体系应改革，避免以分数为唯一导向，引导学生重视能力培养。",
-      "学生应理性规划学业，在分数与成长之间寻求平衡，而非一味逃避挑战。"
+      "批评高校课程评价与学分制度诱导学生功利选课，呼吁改革考核方式。",
+      "强调创新课程本身应提升教学质量与吸引力，而非单方面指责学生。"
     ],
     "requirements_zh": [
       "简要描述图画内容。",
@@ -20,12 +20,16 @@
     ],
     "deviation_traps": [
       {
-        "direction": "泛泛讨论教育公平或课程设置问题",
-        "reason": "画面焦点是学生选课时的功利选择，而非制度公平或课程数量，偏离核心对比。"
+        "direction": "泛泛讨论“教育重要性”或“大学生活规划”，不紧扣选课行为与课程难度/分数对比。",
+        "reason": "脱离画面核心对比，未回应“易拿高分课 vs 有难度创新课”的选课冲突。"
       },
       {
-        "direction": "单纯批评学生不努力或赞扬创新课程",
-        "reason": "未抓住“重高分轻挑战”的功利心态这一核心矛盾，流于表面道德评判。"
+        "direction": "把主旨写成“学生应遵守纪律/尊重老师”等道德品质话题。",
+        "reason": "图画并非人物行为道德叙事，而是课程选择中的功利倾向与创新挑战，套用道德品质逻辑会偏题。"
+      },
+      {
+        "direction": "只描述选课场景并罗列“要努力学习”，不阐释分数导向与创新课程回避之间的张力。",
+        "reason": "缺少对画面寓意的提炼，未完成“interpret the meaning”的要求。"
       }
     ],
     "confidence": "high",
@@ -35,208 +39,207 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "从“分数逻辑”到“能力逻辑”：评价标准错位",
-        "core_idea_zh": "学生回避难课并非天生懒惰，而是当“绩点”成为唯一硬通货时，理性选择必然指向易得高分；问题出在评价标准单一，而非个体道德。",
-        "relevance_reason_zh": "直接回应主旨中“功利追逐高分”的根源，把批判从学生个人转向制度性评价标准，深化“应试功利心态”的分析。",
-        "logic_relation": "causal",
+        "title": "短期功利与长期发展的冲突",
+        "core_idea_zh": "学生选课时的功利化倾向源于对短期高分的追逐，却忽视了长期能力发展，这种短视行为将削弱未来竞争力。",
+        "relevance_reason_zh": "直接回应主旨中“避免只追求高分与轻松”的批判，揭示其背后的时间维度矛盾。",
+        "logic_relation": "contrast",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "绩点被用作保研、求职、评奖的通用货币",
-            "detail_zh": "当所有出路都以一个数字筛选，学生只能围绕数字做最优解",
+            "content_zh": "分论点：选课中的功利主义表现为对即时回报的过度重视。",
+            "detail_zh": "学生将课程视为获取高绩点的工具，而非知识探索的途径，这种心态导致他们系统性地回避需要投入更多时间与精力的创新课程。",
             "keywords_en": [
-              "GPA-driven",
-              "single metric",
-              "screening"
+              "utilitarian approach",
+              "immediate returns",
+              "grade-oriented mindset"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "难课投入高但分数回报不确定，易课投入低而回报确定",
-            "detail_zh": "在风险规避下，选易课是理性计算而非兴趣表达",
+            "content_zh": "机制：短期收益的诱惑扭曲了课程选择的价值判断。",
+            "detail_zh": "当学生以“是否容易得高分”作为唯一标准时，他们会低估挑战性课程带来的认知负荷与思维训练，而这些恰恰是能力提升的关键。行为经济学中的“现时偏向”解释了这种偏好：人们倾向于高估即时收益、低估延迟回报。",
             "keywords_en": [
-              "risk aversion",
-              "uncertain return",
-              "rational calculation"
+              "present bias",
+              "cognitive load",
+              "delayed gratification"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "单一评价标准挤压了以能力成长为目标的选课空间",
-            "detail_zh": "创新课的价值在于思维训练，却无法在分数上即时兑现",
+            "content_zh": "例证：逃避创新课程的学生在毕业求职时面临能力短板。",
+            "detail_zh": "雇主越来越看重解决复杂问题的能力与创新思维，而这些能力恰恰需要在有难度的课程中通过项目实践、批判性讨论和反复试错来培养。只选“水课”的学生简历上缺乏有说服力的能力证明。",
             "keywords_en": [
-              "narrow evaluation",
-              "capability growth",
-              "crowded out"
+              "problem-solving skills",
+              "innovative thinking",
+              "employability"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "联系中心论点：因此，选课应平衡短期成绩与长期能力积累。",
+            "detail_zh": "这一对比论证强化了主旨：真正的教育价值在于为未来做准备，而非仅仅优化当下的成绩单。",
+            "keywords_en": [
+              "long-term development",
+              "educational value",
+              "balanced choice"
             ]
           }
         ],
-        "risk_note_zh": "需避免写成“取消绩点”的极端主张；应落在“多元评价”而非否定考试本身。"
+        "risk_note_zh": "需避免将短期利益完全否定，应强调平衡而非极端，否则论证可能显得偏激。"
       },
       {
         "direction_id": "D2",
-        "title": "挑战的“延迟回报”：创新课价值的时间错配",
-        "core_idea_zh": "创新课的价值不在学期末的分数，而在数年后才显现的思维方式和解决问题的能力；学生用短期分数衡量长期收益，必然低估难课。",
-        "relevance_reason_zh": "解释主旨中“回避挑战”的认知机制，说明功利心态的本质是时间贴现，而非简单的怕苦。",
-        "logic_relation": "progressive",
+        "title": "挑战性课程对认知能力的塑造机制",
+        "core_idea_zh": "有难度的创新课程通过提供适度的认知挑战，激发深度学习，从而实质性地提升学生的思维能力和问题解决能力。",
+        "relevance_reason_zh": "从认知科学角度解释为何挑战性课程具有成长价值，为主旨提供机制性支撑。",
+        "logic_relation": "causal",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "难课的收益是延迟的、隐性的、难以量化的",
-            "detail_zh": "批判性思维、跨学科视野在求职面试中才慢慢兑现",
+            "content_zh": "分论点：认知挑战是深度学习的必要条件。",
+            "detail_zh": "当课程内容略高于学生当前水平时，学生需要调动更多认知资源进行理解、整合与应用，这一过程促进了知识的内化与迁移。",
             "keywords_en": [
-              "delayed payoff",
-              "intangible benefit",
-              "long-term"
+              "cognitive challenge",
+              "deep learning",
+              "knowledge internalization"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "分数是即时的、显性的、可比较的",
-            "detail_zh": "学期结束即结算，形成强烈的短期激励",
+            "content_zh": "机制：适度困难触发“ desirable difficulty ”效应，增强记忆与理解。",
+            "detail_zh": "认知心理学研究表明，学习过程中适度的困难（如需要反复思考的问题、复杂的项目任务）虽然短期内降低表现，但长期来看显著提升记忆保持与概念理解。创新课程通常设计此类任务，迫使学生在挣扎中成长。",
             "keywords_en": [
-              "immediate reward",
-              "visible",
-              "short-term incentive"
+              "desirable difficulty",
+              "retention",
+              "conceptual understanding"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "用短期标尺衡量长期投资，必然得出“难课不划算”的错误结论",
-            "detail_zh": "时间错配导致系统性低估挑战性课程",
+            "content_zh": "例证：项目式创新课程中的试错过程培养批判性思维。",
+            "detail_zh": "例如，一门需要设计实验并分析失败原因的课程，学生通过不断提出假设、验证和修正，逐渐形成系统性思维和抗挫折能力，这些是传统讲授型课程难以提供的。",
             "keywords_en": [
-              "time mismatch",
-              "systematic underestimation",
-              "myopia"
+              "project-based learning",
+              "trial and error",
+              "critical thinking"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "联系中心论点：因此，选择挑战性课程是对认知能力的投资。",
+            "detail_zh": "这一因果链表明，逃避困难课程看似轻松，实则放弃了能力成长的关键机会，从而论证了主旨的合理性。",
+            "keywords_en": [
+              "cognitive investment",
+              "ability growth",
+              "learning opportunity"
             ]
           }
         ],
-        "risk_note_zh": "不要滑向“读书无用”或“分数无用”；应强调两类回报并存，只是周期不同。"
+        "risk_note_zh": "需注意“适度挑战”的边界，避免过度强调困难而忽视学生承受力，但考研作文中可简化处理。"
       },
       {
         "direction_id": "D3",
-        "title": "同辈压力与信息不对称：选课中的“羊群效应”",
-        "core_idea_zh": "许多学生并非自己计算过得失，而是看到“大家都选水课”便跟随；选课口碑在小圈子里传播，放大了功利选择的传染性。",
-        "relevance_reason_zh": "从社会心理层面补充主旨，说明功利心态如何通过群体行为被复制和强化，而非仅是个体选择。",
+        "title": "创新课程与未来社会需求的结构性匹配",
+        "core_idea_zh": "在快速变化的就业市场中，创新课程所培养的创造力、适应力和跨学科思维正是未来社会最需要的核心素养，而“高分水课”无法提供这些。",
+        "relevance_reason_zh": "从社会需求角度论证挑战性创新课程的价值，将个人选课行为与宏观趋势联系起来，深化主旨。",
+        "logic_relation": "progressive",
+        "paragraph_function": "impact",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "分论点：未来职场对能力的需求已从知识记忆转向创新与适应。",
+            "detail_zh": "自动化与人工智能正在取代常规性工作，雇主更看重批判性思维、创造力、协作与复杂问题解决等软技能，这些能力无法通过轻松获得高分的课程来培养。",
+            "keywords_en": [
+              "future workplace",
+              "soft skills",
+              "adaptability"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "机制：创新课程通过跨学科整合与真实问题解决模拟未来工作场景。",
+            "detail_zh": "这类课程通常要求学生整合不同领域的知识、团队协作并产出原创方案，其评估方式多元（如项目展示、作品集），更贴近实际工作表现，而非单一考试分数。",
+            "keywords_en": [
+              "interdisciplinary integration",
+              "authentic assessment",
+              "teamwork"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "例证：科技公司招聘时重视项目经验与创新思维，而非绩点。",
+            "detail_zh": "许多知名企业（如谷歌、腾讯）在招聘中采用能力导向的面试，考察候选人的实际问题解决能力和创新项目经历，成绩单上的高分课程列表反而显得单薄。",
+            "keywords_en": [
+              "competency-based hiring",
+              "project experience",
+              "innovative mindset"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "联系中心论点：因此，选课应着眼于未来能力储备，而非当下分数。",
+            "detail_zh": "这一递进论证将个人选择置于社会变迁的背景下，强化了主旨的现实意义和紧迫性。",
+            "keywords_en": [
+              "future-oriented choice",
+              "capability building",
+              "relevance"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免过度贬低传统课程，应强调创新课程的补充价值，而非完全替代。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "同辈压力与选课从众心理的负面影响",
+        "core_idea_zh": "学生争抢“水课”的行为很大程度上受同辈压力和从众心理驱动，这种社会性因素加剧了逃避挑战的倾向，需要通过理性反思来克服。",
+        "relevance_reason_zh": "从社会心理角度解释主旨现象背后的群体动力，提供新的分析维度。",
         "logic_relation": "parallel",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "选课信息主要来自学长学姐和社交群的口碑",
-            "detail_zh": "“给分高、事少”成为流传最广的标签",
+            "content_zh": "分论点：选课决策常受同辈群体行为的影响。",
+            "detail_zh": "当学生观察到周围同学纷纷选择容易得高分的课程时，会倾向于模仿以避免“落后”或被视为异类，这种从众行为在信息不充分时尤为明显。",
             "keywords_en": [
-              "word of mouth",
-              "peer information",
-              "label"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "个体在不确定中倾向于模仿多数人的选择",
-            "detail_zh": "跟随大众可降低决策焦虑和被嘲笑的社交成本",
-            "keywords_en": [
-              "herd behavior",
-              "uncertainty",
-              "social cost"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "羊群效应使功利选课从个人策略升级为群体规范",
-            "detail_zh": "不跟随者反而被视为“不懂事”，进一步压缩挑战空间",
-            "keywords_en": [
-              "group norm",
               "peer pressure",
-              "self-reinforcing"
-            ]
-          }
-        ],
-        "risk_note_zh": "避免把学生写成盲目从众的群像而失去批判分寸；应指出信息环境可被引导。"
-      },
-      {
-        "direction_id": "D4",
-        "title": "课程供给端的责任：创新课为何“叫好不叫座”",
-        "core_idea_zh": "学生回避难课，也反映部分创新课程设计粗糙、考核方式单一、支持不足；若难课只意味着高投入低回报，功利选择便难以避免。",
-        "relevance_reason_zh": "把主旨的分析视角从学生转向课程供给，指出“侵蚀创新”不只是学生心态问题，也是教学制度需要回应的信号。",
-        "logic_relation": "contrast",
-        "paragraph_function": "impact",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "部分创新课以“难”为标签，却缺少清晰的能力培养路径",
-            "detail_zh": "学生感受到的是负担而非成长，自然用脚投票",
-            "keywords_en": [
-              "poorly designed",
-              "unclear path",
-              "burden"
+              "herd mentality",
+              "social influence"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "考核仍以期末论文或考试为主，过程性反馈不足",
-            "detail_zh": "高投入无法转化为可见进步，进一步强化“不划算”的判断",
+            "content_zh": "机制：从众心理降低了个体对课程价值的独立判断。",
+            "detail_zh": "社会心理学中的“信息性社会影响”表明，当个体不确定如何选择时，会将他人的行为视为正确行为的参考。学生因此可能忽视自身兴趣与长远发展，盲目跟风。",
             "keywords_en": [
-              "summative assessment",
-              "little feedback",
-              "visible progress"
+              "informational social influence",
+              "independent judgment",
+              "conformity"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "供给端不改进，仅靠呼吁学生“勇敢选难课”难以奏效",
-            "detail_zh": "需要课程设计、助教支持与评价方式的配套改革",
+            "content_zh": "例证：选课季的“水课”抢课潮与创新课程冷清形成对比。",
+            "detail_zh": "校园中常见热门“水课”瞬间满员，而需要投入的研讨课或项目课无人问津，许多学生事后承认是“看别人选才选的”，反映出从众心理的支配作用。",
             "keywords_en": [
-              "course design",
-              "teaching support",
-              "matching reform"
-            ]
-          }
-        ],
-        "risk_note_zh": "不能把责任全部推给教师或学校而弱化学生的主体选择；应保持双向归因。"
-      },
-      {
-        "direction_id": "D5",
-        "title": "“真才实学”的可迁移性：难课训练的是迁移能力",
-        "core_idea_zh": "难课真正给予学生的是面对陌生问题时的分析框架与抗挫力，这种能力可迁移到职场和科研；易得高分的水课只提供一次性分数。",
-        "relevance_reason_zh": "从能力属性层面正面论证主旨中“真才实学”的含义，为批判功利选课提供建设性落点。",
-        "logic_relation": "progressive",
-        "paragraph_function": "suggestion",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "难课通常要求自主阅读、建模、辩论和反复修改",
-            "detail_zh": "这些训练形成的是可复用的方法论而非知识点",
-            "keywords_en": [
-              "transferable skill",
-              "analytical framework",
-              "iterative work"
+              "course enrollment rush",
+              "bandwagon effect",
+              "regret"
             ]
           },
           {
-            "node_id": "N2",
-            "content_zh": "水课的高分依赖记忆与套路，离开考场即失效",
-            "detail_zh": "分数漂亮但无法解释新问题，能力沉淀有限",
+            "node_id": "N4",
+            "content_zh": "联系中心论点：因此，学生应警惕从众心理，基于自身发展理性选课。",
+            "detail_zh": "这一分析揭示了主旨现象的社会成因，并呼吁个体独立思考，从而支持了重视挑战性课程的主张。",
             "keywords_en": [
-              "rote learning",
-              "short shelf life",
-              "limited transfer"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "把选课标准从“好不好拿分”转为“能不能长本事”，才是对主旨的正面回应",
-            "detail_zh": "建议学生每学期至少选一门挑战性课程，并主动寻求反馈",
-            "keywords_en": [
-              "challenge-oriented",
-              "capability first",
-              "seek feedback"
+              "rational decision-making",
+              "independent thinking",
+              "self-awareness"
             ]
           }
         ],
-        "risk_note_zh": "建议项不宜写成唯一正确答案；需承认个体处境差异，避免说教口吻。"
+        "risk_note_zh": "需避免将同辈压力绝对化，应承认其普遍性但强调个体能动性，否则可能显得说教。"
       }
     ]
   },
@@ -245,153 +248,165 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "简要描述图画内容，点明其讽刺对象",
-        "core_idea_zh": "学生选课时争抢“易拿高分”课程、回避有挑战性的创新课程，画面呈现功利选课现象",
+        "paragraph_function": "图画描述与主旨引出",
+        "core_idea_zh": "简要描述图画内容：学生选课时争抢易拿高分的课程，回避有难度的创新课程，并点明其反映的选课功利化问题。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "总体场景：选课进行时，学生围在选课系统/课程表前",
-            "detail_zh": "用一句话交代时间、地点与人物，营造真实画面感，避免逐人罗列",
+            "content_zh": "描述图画中的对比场景",
+            "detail_zh": "图画中，一群学生蜂拥向标有“易拿高分”的课程，而另一门标有“创新挑战”的课程前却门可罗雀，形成鲜明对比。",
             "keywords_en": [
-              "course selection",
-              "students",
-              "crowd around",
-              "course list"
+              "crowd toward",
+              "easy high scores",
+              "shy away from",
+              "innovative challenging courses"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "对比细节：热门课标注“easy high scores”，冷门课标注“challenging/innovative”",
-            "detail_zh": "抓住图中文字或标签形成鲜明对比，用while/whereas连接两类课程",
+            "content_zh": "点明图画象征意义",
+            "detail_zh": "这一场景象征当前学生选课时功利化倾向：只追求分数与轻松，忽视挑战性课程对能力成长的价值。",
             "keywords_en": [
-              "easy high scores",
-              "challenging courses",
-              "innovative courses",
-              "contrast"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "学生反应：争抢前者、回避后者",
-            "detail_zh": "用动作描写（rush to, shy away from）强化讽刺意味，为下文揭示寓意铺垫",
-            "keywords_en": [
-              "rush to",
-              "shy away from",
-              "avoid",
-              "compete for"
+              "symbolize",
+              "utilitarian tendency",
+              "course selection",
+              "pursuit of scores"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "描述控制在3句左右，不做主观评论，把评论留给第二、三段",
-          "突出对比而非平均用力，关键词“easy high scores”与“challenging”必须出现",
-          "避免逐字翻译图中所有文字，选取最能体现主旨的标签"
+          "描述图画时使用一般现在时，突出对比",
+          "避免过度细节，用简洁语言概括核心冲突",
+          "自然过渡到主旨，为下文分析做铺垫"
         ],
         "required_coverage": [],
-        "relation_zh": "为第二段揭示寓意提供画面依据，形成“现象—本质”的递进"
+        "relation_zh": "本段为全文引入，通过图画描述引出主旨，为第二段的分析论证提供基础。"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "揭示图画寓意，分析功利选课心态的根源与危害",
-        "core_idea_zh": "功利选课折射应试功利心态，它使学生逃避挑战，侵蚀创新精神与真才实学",
+        "paragraph_function": "分析论证：阐述功利化选课的危害与挑战性课程的价值",
+        "core_idea_zh": "分析学生回避挑战性课程的原因及其负面影响，论证创新课程对能力成长和长远发展的重要性。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "点明寓意：选课行为折射出以分数为导向的功利心态",
-            "detail_zh": "用This cartoon reveals that...句式把画面上升为普遍心态，避免停留在选课本身",
+            "content_zh": "分论点：功利化选课源于对短期利益的追逐",
+            "detail_zh": "学生倾向于选择易拿高分的课程，是因为他们更看重绩点、奖学金等短期可见回报，而忽视长期能力积累。",
             "keywords_en": [
-              "utilitarian mentality",
-              "score-oriented",
-              "reveal",
-              "reflect"
+              "short-term benefits",
+              "GPA",
+              "scholarship",
+              "instant gratification"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "分析根源：就业竞争与绩点压力使学生把分数置于能力之上",
-            "detail_zh": "用一因果句解释为何学生偏爱易拿高分的课，增强论证现实感",
+            "content_zh": "观点解释：这种选择导致能力发展失衡",
+            "detail_zh": "一味回避挑战会使学生缺乏批判性思维、问题解决能力等核心素养，难以适应未来社会对创新人才的需求。",
             "keywords_en": [
-              "GPA pressure",
-              "job market competition",
-              "pragmatic",
-              "short-sighted"
+              "critical thinking",
+              "problem-solving skills",
+              "core competencies",
+              "talent demand"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "指出危害：回避挑战导致创新能力与真才实学被侵蚀",
-            "detail_zh": "从个人成长与社会需求两个层面展开，用rather than结构对比分数与能力",
+            "content_zh": "原因或机制：挑战性课程如何促进成长",
+            "detail_zh": "创新课程通常涉及复杂问题与跨学科知识，能激发深度学习，锻炼学生应对不确定性的能力，从而提升综合素质。",
             "keywords_en": [
-              "avoid challenges",
-              "undermine creativity",
-              "true competence",
-              "innovation"
+              "deep learning",
+              "interdisciplinary knowledge",
+              "cope with uncertainty",
+              "comprehensive qualities"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "例证或应用场景：现实中的成功案例",
+            "detail_zh": "许多杰出人才在求学阶段主动选择高难度课程，正是这些挑战塑造了他们的创新思维与坚韧品格，为职业发展奠定基础。",
+            "keywords_en": [
+              "outstanding talents",
+              "innovative thinking",
+              "resilience",
+              "career development"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：重视挑战性课程的价值",
+            "detail_zh": "因此，学生应转变观念，在选课时平衡分数与成长，主动拥抱挑战性创新课程，以培养未来所需的核心竞争力。",
+            "keywords_en": [
+              "shift mindset",
+              "balance scores and growth",
+              "embrace challenges",
+              "core competitiveness"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "寓意要与第一段细节呼应，不能另起炉灶",
-          "分析控制在2—3句，因果链清晰，不堆砌抽象大词",
-          "可适度使用让步（Admittedly...）增强思辨性，但篇幅有限，点到即止"
+          "使用因果、对比等逻辑连接词使论证连贯",
+          "每个节点需具体展开，避免空泛",
+          "例证可简要提及，不必详细叙述",
+          "注意与第一段图画描述呼应"
         ],
         "required_coverage": [],
-        "relation_zh": "承接第一段现象，完成“由表及里”的解读，为第三段评论提供论证基础"
+        "relation_zh": "本段承接第一段的主旨，深入分析功利化选课的原因、危害及挑战性课程的价值，为第三段的总结建议提供论据支撑。"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "给出个人评论与建议，收束全文",
-        "core_idea_zh": "学生应理性选课、勇于挑战，学校应优化评价机制，让教育回归能力培养",
+        "paragraph_function": "总结建议与升华",
+        "core_idea_zh": "总结全文，呼吁学生树立长远眼光，重视挑战性课程对个人成长和社会创新的意义。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "表明立场：选课应兼顾兴趣与挑战，而非只看分数",
-            "detail_zh": "用In my view...直接亮明态度，回应第二段危害",
+            "content_zh": "重申主旨",
+            "detail_zh": "选课不应仅以分数为导向，而应关注课程对能力提升的实质作用。",
             "keywords_en": [
-              "in my view",
-              "interest",
-              "challenge",
-              "beyond scores"
+              "not merely score-oriented",
+              "substantial role",
+              "capacity building"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "提出建议：学生主动选择有难度的课程，学校完善考核方式",
-            "detail_zh": "从学生与学校两个主体各给一条可操作建议，避免空喊口号",
+            "content_zh": "提出建议",
+            "detail_zh": "学生应主动选择有挑战性的创新课程，在克服困难中实现自我突破。",
             "keywords_en": [
-              "take challenging courses",
-              "assessment system",
-              "evaluate comprehensively"
+              "take initiative",
+              "challenging innovative courses",
+              "self-breakthrough"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "升华收束：教育的价值在于培养真才实学与创新精神",
-            "detail_zh": "用一句凝练的总结句回扣主旨，呼应图画中的“innovative courses”",
+            "content_zh": "升华意义",
+            "detail_zh": "这种选择不仅关乎个人发展，更关系到国家创新人才的培养与社会的长远进步。",
             "keywords_en": [
-              "true competence",
-              "innovation",
-              "value of education"
+              "personal development",
+              "cultivation of innovative talents",
+              "long-term social progress"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "建议要具体可操作，避免“we should pay attention to”式空话",
-          "结尾句回扣主旨词（competence/innovation），形成首尾呼应",
-          "全段控制在3句左右，保证全文160—200词"
+          "避免空喊口号，将建议与个人和社会层面结合",
+          "语言简洁有力，呼应前文",
+          "可适当使用强调句式增强说服力"
         ],
         "required_coverage": [],
-        "relation_zh": "在前两段描述与分析基础上提出对策与升华，完成“现象—本质—对策”的完整闭环"
+        "relation_zh": "本段总结全文，在第二段论证的基础上提出建议并升华主题，使文章结构完整、逻辑闭环。"
       }
     ]
   },
@@ -401,63 +416,42 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "总体场景描述",
+          "function_label_zh": "图画描述：对比场景",
           "function_type": "claim",
-          "english": "As is vividly depicted in the cartoon, a crowd of students are gathering around the course selection system, staring at the course list with great anxiety.",
-          "meaning_zh": "正如漫画生动描绘的那样，一群学生正围在选课系统前，焦虑地盯着课程列表。",
-          "logic_explanation_zh": "开篇交代时间、地点与人物，营造真实画面感，为后续对比细节提供场景基础。",
+          "english": "In the picture, a crowd of students is rushing toward a course labeled \"Easy High Scores\", while another course marked \"Innovative Challenge\" stands almost deserted.",
+          "meaning_zh": "图画中，一群学生蜂拥向标有“易拿高分”的课程，而另一门标有“创新挑战”的课程前却门可罗雀。",
+          "logic_explanation_zh": "本句直接描述图画中的核心对比场景，为引出象征意义提供事实基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library: cartoon description opening"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
             "a crowd of students",
-            "the course selection system",
-            "the course list"
+            "rushing toward",
+            "Easy High Scores",
+            "Innovative Challenge"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "对比细节描述",
+          "function_label_zh": "点明象征意义",
           "function_type": "claim",
-          "english": "While some courses are labeled as \"easy high scores\", others are marked as \"challenging and innovative\".",
-          "meaning_zh": "一些课程被标注为“轻松拿高分”，而另一些则被标记为“具有挑战性和创新性”。",
-          "logic_explanation_zh": "通过while连接两类课程标签，形成鲜明对比，直接呼应图画中的文字信息，为揭示讽刺对象做铺垫。",
+          "english": "This scene vividly symbolizes the utilitarian tendency in students' course selection, where the pursuit of high scores and ease often outweighs the value of challenging courses for personal growth.",
+          "meaning_zh": "这一场景生动地象征了学生选课中的功利化倾向：对高分和轻松的追求常常超过了对挑战性课程促进个人成长价值的重视。",
+          "logic_explanation_zh": "本句从图画描述过渡到深层含义，点明选课功利化问题，为下文分析做铺垫。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "contrast",
-          "source_type": "library_matched",
-          "source_refs": [
-            "library: contrast structure with while"
-          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "easy high scores",
-            "challenging and innovative"
-          ]
-        },
-        {
-          "sentence_id": "S03",
-          "function_label_zh": "学生反应描述",
-          "function_type": "claim",
-          "english": "Consequently, students rush to compete for the former, while shying away from the latter.",
-          "meaning_zh": "因此，学生们争相抢购前者，而对后者避之不及。",
-          "logic_explanation_zh": "用动作描写强化讽刺意味，点明学生对两类课程的不同态度，为第二段揭示功利心态的寓意提供直接依据。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "result",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library: action verbs rush to, shy away from"
-          ],
-          "replaceable_parts": [
-            "rush to compete for",
-            "shying away from"
+            "utilitarian tendency",
+            "pursuit of high scores and ease",
+            "challenging courses",
+            "personal growth"
           ]
         }
       ]
@@ -467,79 +461,151 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "点明寓意",
+          "function_label_zh": "提出分论点",
           "function_type": "claim",
-          "english": "This cartoon reveals that the way students choose courses reflects a score-oriented and utilitarian mentality.",
-          "meaning_zh": "这幅漫画揭示出，学生选课的方式折射出一种以分数为导向的功利心态。",
-          "logic_explanation_zh": "承接第一段对画面的描述，用This cartoon reveals that...把选课现象上升为普遍心态，完成由表及里的过渡，直接落实N1。",
+          "english": "To begin with, the tendency to avoid challenging courses stems from students' pursuit of short-term benefits.",
+          "meaning_zh": "首先，回避挑战性课程的趋势源于学生对短期利益的追求。",
+          "logic_explanation_zh": "本句提出第一个分论点，指出功利化选课的根本原因，为后续解释和论证奠定基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "This cartoon reveals that..."
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "choose courses",
-            "score-oriented and utilitarian mentality"
+            "the tendency to avoid challenging courses",
+            "students' pursuit of short-term benefits"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "分析根源",
-          "function_type": "cause",
-          "english": "Behind this tendency lies the fierce competition in the job market and the heavy pressure of GPA, which push students to put grades above genuine ability.",
-          "meaning_zh": "这一倾向的背后是就业市场的激烈竞争和绩点的沉重压力，它们迫使学生把分数置于真实能力之上。",
-          "logic_explanation_zh": "用因果句解释学生为何偏爱易拿高分的课程，为N1的心态提供现实根源，增强论证的现实感，落实N2。",
+          "function_label_zh": "解释分论点",
+          "function_type": "explanation",
+          "english": "Specifically, many students give priority to courses that are easy to pass and can boost their GPA or scholarship applications, while neglecting the accumulation of long-term abilities.",
+          "meaning_zh": "具体而言，许多学生优先选择容易通过并能提升绩点或奖学金申请的课程，而忽视了长期能力的积累。",
+          "logic_explanation_zh": "本句具体解释分论点，说明学生如何追求短期利益（如绩点、奖学金）而忽视长期能力，使论证更具体。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "cause",
+          "relation_to_previous": "explanation",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "fierce competition in the job market",
-            "heavy pressure of GPA",
-            "put grades above genuine ability"
+            "easy to pass",
+            "boost their GPA or scholarship applications",
+            "accumulation of long-term abilities"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "指出危害",
-          "function_type": "result",
-          "english": "As a result, students tend to avoid challenging courses, which gradually undermines their creativity and true competence rather than strengthening them.",
-          "meaning_zh": "结果，学生往往回避有挑战性的课程，这逐渐侵蚀而非增强了他们的创新能力与真才实学。",
-          "logic_explanation_zh": "由N2的功利根源推出N3的危害，用rather than结构对比分数与能力，从个人成长层面说明逃避挑战的后果。",
+          "function_label_zh": "指出负面影响",
+          "function_type": "claim",
+          "english": "Such a choice inevitably leads to an imbalance in students' ability development.",
+          "meaning_zh": "这种选择不可避免地导致学生能力发展失衡。",
+          "logic_explanation_zh": "本句提出功利化选课导致的负面结果，即能力发展失衡，作为第二个分论点，承上启下。",
           "maps_to_node_ids": [
-            "N3"
+            "N2"
           ],
           "relation_to_previous": "result",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "rather than结构"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "avoid challenging courses",
-            "undermines their creativity and true competence"
+            "imbalance in students' ability development"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "危害延伸至社会需求",
-          "function_type": "result",
-          "english": "In the long run, such short-sighted choices may weaken the innovation that society urgently needs.",
-          "meaning_zh": "从长远看，这种短视的选择可能削弱社会迫切需要的创新能力。",
-          "logic_explanation_zh": "把N3的危害从个人层面延伸到社会需求层面，补足“个人成长与社会需求两个层面”的分析，收束本段论证。",
+          "function_label_zh": "具体阐述负面影响",
+          "function_type": "explanation",
+          "english": "By consistently shying away from challenges, students may fail to develop critical thinking and problem-solving skills, which are essential for meeting the demand for innovative talents in the future society.",
+          "meaning_zh": "通过一味回避挑战，学生可能无法培养批判性思维和问题解决能力，而这些能力对于满足未来社会对创新人才的需求至关重要。",
+          "logic_explanation_zh": "本句具体说明能力发展失衡的表现和后果，解释为什么回避挑战会导致核心素养缺失，从而论证危害。",
           "maps_to_node_ids": [
-            "N3"
+            "N2"
           ],
-          "relation_to_previous": "addition",
+          "relation_to_previous": "explanation",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "short-sighted choices",
-            "the innovation that society urgently needs"
+            "critical thinking and problem-solving skills",
+            "demand for innovative talents"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "解释挑战性课程的作用机制",
+          "function_type": "explanation",
+          "english": "In contrast, challenging and innovative courses often involve complex problems and interdisciplinary knowledge, which can stimulate deep learning and train students to cope with uncertainty.",
+          "meaning_zh": "相反，具有挑战性的创新课程通常涉及复杂问题和跨学科知识，能够激发深度学习并锻炼学生应对不确定性的能力。",
+          "logic_explanation_zh": "本句通过对比，解释挑战性课程如何促进成长，说明其机制，为论证其价值提供依据。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "complex problems and interdisciplinary knowledge",
+            "stimulate deep learning",
+            "cope with uncertainty"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "总结挑战性课程的价值",
+          "function_type": "claim",
+          "english": "Therefore, such courses can significantly enhance students' comprehensive qualities and better prepare them for future challenges.",
+          "meaning_zh": "因此，这类课程能够显著提升学生的综合素质，并使他们更好地为未来挑战做好准备。",
+          "logic_explanation_zh": "本句总结挑战性课程对能力成长的积极影响，强化分论点，并与前句形成因果关系。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "comprehensive qualities",
+            "prepare them for future challenges"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "举例论证",
+          "function_type": "example",
+          "english": "For instance, many outstanding talents actively chose demanding courses during their university years, and these challenges shaped their innovative thinking and resilience, laying a solid foundation for their career development.",
+          "meaning_zh": "例如，许多杰出人才在大学期间主动选择高难度课程，这些挑战塑造了他们的创新思维和坚韧品格，为职业发展奠定了坚实基础。",
+          "logic_explanation_zh": "本句通过现实案例具体证明挑战性课程对长远发展的积极作用，增强论证的说服力。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "example",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "outstanding talents",
+            "demanding courses",
+            "innovative thinking and resilience",
+            "career development"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "联系中心论点提出建议",
+          "function_type": "conclusion",
+          "english": "In light of the above analysis, students should shift their mindset and balance scores with personal growth, actively embracing challenging innovative courses to cultivate core competitiveness.",
+          "meaning_zh": "综上所述，学生应转变观念，平衡分数与个人成长，主动拥抱挑战性创新课程，以培养核心竞争力。",
+          "logic_explanation_zh": "本句基于前文分析得出结论，提出学生应转变观念、拥抱挑战的建议，直接呼应中心论点，完成本段论证。",
+          "maps_to_node_ids": [
+            "N5"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "shift their mindset",
+            "balance scores with personal growth",
+            "embrace challenging innovative courses",
+            "core competitiveness"
           ]
         }
       ]
@@ -549,69 +615,65 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "表明立场",
+          "function_label_zh": "重申主旨",
           "function_type": "claim",
-          "english": "In my view, course selection should balance genuine interest with intellectual challenge rather than be reduced to a calculation of grades.",
-          "meaning_zh": "在我看来，选课应兼顾真正的兴趣与智力挑战，而不应沦为对分数的算计。",
-          "logic_explanation_zh": "用In my view直接亮明态度，回应第二段所揭示的功利心态危害，为下文建议奠定立场基础。",
+          "english": "In conclusion, course selection should not be merely score-oriented; what truly counts is the substantial role a course plays in building students' capacity.",
+          "meaning_zh": "总之，选课不应仅仅以分数为导向，真正重要的是课程在学生能力培养方面所起的实质作用。",
+          "logic_explanation_zh": "作为第三段首句，用 In conclusion 收束全文，并直接重申第二段的核心论点，完成从论证到总结的过渡。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "none",
+          "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
-          "source_refs": [
-            "library: 立场表达句 In my view..."
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "balance genuine interest with intellectual challenge",
-            "a calculation of grades"
+            "course selection",
+            "score-oriented",
+            "building students' capacity"
           ]
         },
         {
           "sentence_id": "S02",
           "function_label_zh": "提出建议",
           "function_type": "recommendation",
-          "english": "Accordingly, students should actively take challenging courses that stretch their abilities, while universities ought to refine their assessment systems to evaluate learners comprehensively instead of merely rewarding high scores.",
-          "meaning_zh": "因此，学生应主动选择能拓展能力的挑战性课程，而高校则应完善考核体系，全面评价学习者，而非仅仅奖励高分。",
-          "logic_explanation_zh": "从学生与学校两个主体各给一条可操作建议，将N1的立场落实为具体行动，避免空喊口号。",
+          "english": "Therefore, students should take the initiative to choose challenging innovative courses and strive for self-breakthrough by overcoming difficulties along the way.",
+          "meaning_zh": "因此，学生应主动选择有挑战性的创新课程，并在克服困难的过程中努力实现自我突破。",
+          "logic_explanation_zh": "在重申主旨之后，用 Therefore 引出具体行动建议，把抽象立场转化为学生可执行的选课行为。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "result",
           "source_type": "library_adapted",
-          "source_refs": [
-            "library: 建议句 students should... while universities ought to..."
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "take challenging courses that stretch their abilities",
-            "refine their assessment systems",
-            "evaluate learners comprehensively"
+            "take the initiative",
+            "challenging innovative courses",
+            "self-breakthrough"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "升华收束",
-          "function_type": "conclusion",
-          "english": "Ultimately, the true value of education lies not in accumulating impressive transcripts but in cultivating genuine competence and the courage to innovate.",
-          "meaning_zh": "归根结底，教育的真正价值不在于积累光鲜的成绩单，而在于培养真才实学与创新勇气。",
-          "logic_explanation_zh": "用凝练的总结句回扣主旨词competence与innovate，呼应图画中的“innovative courses”，完成全文“现象—本质—对策”的闭环。",
+          "function_label_zh": "升华意义",
+          "function_type": "claim",
+          "english": "Such a choice matters not only to personal development but also to the cultivation of innovative talents and the long-term progress of society.",
+          "meaning_zh": "这样的选择不仅关乎个人发展，也关系到创新人才的培养和社会的长远进步。",
+          "logic_explanation_zh": "用 not only...but also 结构把建议从个人层面提升到国家与社会层面，呼应题目要求并增强结尾的说服力。",
           "maps_to_node_ids": [
             "N3"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "addition",
           "source_type": "library_adapted",
-          "source_refs": [
-            "library: 结尾升华句 the true value of education lies not in... but in..."
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "accumulating impressive transcripts",
-            "cultivating genuine competence and the courage to innovate"
+            "personal development",
+            "cultivation of innovative talents",
+            "long-term progress of society"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:57:39",
+  "generated_at": "2026-11-30 23:38:17",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

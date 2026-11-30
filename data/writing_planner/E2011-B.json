@@ -6,30 +6,26 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "画面主体为一艘游船行驶在水面上，船后水面漂浮着大量垃圾（塑料瓶、包装袋等），形成一条明显的垃圾带；图注为“旅程之‘余’”，暗示游客在旅行中留下的废弃物。",
-    "core_message_zh": "旅游中的环保意识与公德心缺失，呼吁游客在享受美景的同时保护环境、带走垃圾。",
-    "message_reason_zh": "游船代表旅游活动，船后漂浮的垃圾直接对应“旅程之余”的图注，说明游客在旅行过程中随意丢弃垃圾、破坏景区环境；画面通过“游船—垃圾带”的对比，直观呈现旅游行为与环境污染的因果关联。",
+    "visual_info_zh": "游船在水面航行，船尾水面漂浮着大量垃圾（塑料瓶、包装袋等），画面配有图注“旅程之‘余’”。",
+    "core_message_zh": "旅游中的不文明行为造成环境污染，呼吁游客提升环保意识与公德心，文明出行。",
+    "message_reason_zh": "游船代表旅游活动，船后漂浮的垃圾是游客随意丢弃的“余物”，图注“旅程之‘余’”以双关点明旅游留下的不应是垃圾。",
     "alternative_angles_zh": [
-      "从景区管理角度立意：景区应加强垃圾处理设施与监管，而非仅归咎游客个人。",
-      "从可持续旅游发展角度立意：旅游经济开发与生态保护需平衡，避免过度商业化导致环境退化。"
+      "旅游开发与生态保护的矛盾，倡导可持续旅游发展。",
+      "个人公德与社会责任：小行为汇聚大影响，文明素养需从点滴做起。"
     ],
     "requirements_zh": [
-      "简要描述图画内容（游船、水面垃圾、图注）。",
-      "阐释图画的寓意（旅游环保与公德问题）。",
-      "给出自己的评论（如建议、呼吁或反思）。"
+      "简要描述图画内容。",
+      "阐释图画的深层含义。",
+      "给出自己的评论。"
     ],
     "deviation_traps": [
       {
-        "direction": "泛泛谈论环境保护的重要性，脱离“旅游”场景。",
-        "reason": "图画核心是旅游活动中的垃圾问题，若只谈全球变暖、工业污染等，未扣住“旅程之余”的特定情境，属于偏题。"
+        "direction": "泛泛谈论环境保护的重要性，脱离旅游场景。",
+        "reason": "图画核心是旅游中的垃圾问题，若只谈环保不结合旅游，未抓住“旅程之‘余’”的特定指向。"
       },
       {
-        "direction": "将主旨定为“游客素质低”并进行道德批判，忽略环保意识与公德的具体指向。",
-        "reason": "图画重点在于旅游行为留下的垃圾污染，而非单纯批判个人品德；过度道德化会偏离“环保与公德”的双重内涵。"
-      },
-      {
-        "direction": "只描述游船和垃圾，不提炼寓意或只谈旅游乐趣。",
-        "reason": "题目要求explain its intended meaning，仅描述画面或谈旅游正面体验，未完成寓意阐释，属于任务缺失。"
+        "direction": "将主旨定为“旅游业促进经济发展”或“游船安全”。",
+        "reason": "画面突出的是垃圾污染，而非经济或安全，偏离了图画的批判意图。"
       }
     ],
     "confidence": "high",
@@ -39,258 +35,207 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "从“无痕旅游”到“文明自觉”：把带走垃圾变成旅游的基本礼仪",
-        "core_idea_zh": "旅游垃圾问题表面是卫生习惯，实质是公共文明素养的缺口；应把“无痕旅游”确立为游客的基本礼仪，让保护环境成为出行前的自觉约定。",
-        "relevance_reason_zh": "直接回应图画中游船过后漂浮垃圾的场景，把“带走垃圾”从临时行为提升为文明规范，紧扣环保意识与公德心缺失的主旨。",
-        "logic_relation": "progressive",
+        "title": "从‘破窗效应’看环境失范的扩散机制",
+        "core_idea_zh": "旅游环境中的不文明行为会通过‘破窗效应’被模仿和放大，个体乱扔垃圾看似微小，却会降低他人对环境的责任感，最终导致污染蔓延。",
+        "relevance_reason_zh": "直接解释图画中游船过后垃圾漂浮的成因，揭示不文明行为如何从个体扩散为群体现象，紧扣‘反思旅游中的环保与公德’主旨。",
+        "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "图画中游船驶过、水面漂浮垃圾，说明垃圾并非无处可放，而是被随手丢弃。",
-            "detail_zh": "描述画面时突出“船走后留下垃圾”的对比，点出行为习惯问题。",
+            "content_zh": "破窗效应：环境中的失序信号会诱发更多失序行为",
+            "detail_zh": "心理学研究表明，当人们看到环境中已有垃圾或破坏痕迹时，会认为‘乱扔没关系’，从而降低自我约束。游船甲板上若已有垃圾，后来者更可能随手丢弃，形成恶性循环。",
             "keywords_en": [
-              "littering",
-              "scenic spot",
-              "left behind"
+              "broken windows theory",
+              "disorder signal",
+              "lower self-restraint"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "随手丢弃的背后是“反正有人清理”的依赖心理和公共责任感的缺位。",
-            "detail_zh": "分析游客把清洁责任推给景区管理者的心理，指出公德心缺失。",
+            "content_zh": "旅游场景的匿名性与从众心理加剧破窗效应",
+            "detail_zh": "游客处于陌生环境，身份匿名感强，且看到他人乱扔时容易从众。游船空间封闭、监管困难，个体责任分散，使得‘别人扔我也扔’的心理迅速蔓延。",
             "keywords_en": [
-              "reliance on cleaners",
-              "public responsibility",
-              "civic awareness"
+              "anonymity in tourism",
+              "herd mentality",
+              "diffusion of responsibility"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "“无痕旅游”理念要求游客把垃圾带走、把美景留下，这是文明旅游的基本礼仪。",
-            "detail_zh": "提出无痕旅游概念，说明其核心是尊重自然与他人。",
+            "content_zh": "从个体失范到集体污染：垃圾漂浮是破窗效应的可见后果",
+            "detail_zh": "图画中水面漂浮的垃圾正是破窗效应累积的结果：第一个人扔下瓶子未被制止，第二个人便扔下塑料袋，最终整片水域被污染。这证明不文明行为若不及时纠正，会从个体行为演变为群体灾难。",
             "keywords_en": [
-              "leave no trace",
-              "basic etiquette",
-              "respect for nature"
+              "individual misconduct",
+              "collective pollution",
+              "visible consequence"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "当带走垃圾成为普遍礼仪，旅游才能真正实现人与自然的和谐。",
-            "detail_zh": "收束到文明自觉与可持续旅游的关系。",
+            "content_zh": "启示：及时修复‘破窗’才能阻断污染扩散",
+            "detail_zh": "要遏制旅游污染，需在第一个‘破窗’出现时就干预——如设置醒目提示、及时清理垃圾、鼓励游客互相提醒，从而重建环境秩序感，呼应提升公德心的主旨。",
             "keywords_en": [
-              "civilized tourism",
-              "harmony",
-              "sustainable travel"
+              "timely intervention",
+              "restore order",
+              "environmental awareness"
             ]
           }
         ],
-        "risk_note_zh": "需避免只谈“不要乱扔垃圾”而忽略“文明自觉”的升华，否则论证停留在表层。"
+        "risk_note_zh": "需避免过度展开心理学理论，应始终围绕旅游场景和图画内容，否则易偏离‘环保与公德’主题。"
       },
       {
         "direction_id": "D2",
-        "title": "美景的“隐性成本”：旅游垃圾如何反噬旅游体验与目的地经济",
-        "core_idea_zh": "游客丢弃的垃圾不仅污染水面，还会抬高景区清理成本、损害目的地形象，最终反噬游客自身的旅游体验和当地旅游经济。",
-        "relevance_reason_zh": "从图画中的水面垃圾出发，揭示环保缺失的实际后果，强化“保护环境就是保护旅游本身”的主旨。",
-        "logic_relation": "causal",
-        "paragraph_function": "impact",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "游船经过后水面漂浮的垃圾直接破坏了景观的视觉美感。",
-            "detail_zh": "描述画面中清澈水面与漂浮垃圾的反差。",
-            "keywords_en": [
-              "floating waste",
-              "visual beauty",
-              "polluted water"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "景区为清理垃圾需投入额外人力物力，运营成本上升。",
-            "detail_zh": "说明垃圾清理对景区管理的经济负担。",
-            "keywords_en": [
-              "clean-up cost",
-              "extra labor",
-              "management burden"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "垃圾堆积损害目的地口碑，游客减少，当地旅游收入下降。",
-            "detail_zh": "分析环境恶化对旅游经济的连锁影响。",
-            "keywords_en": [
-              "reputation damage",
-              "fewer visitors",
-              "tourism revenue"
-            ]
-          },
-          {
-            "node_id": "N4",
-            "content_zh": "最终受损的是游客自己：花钱旅游却看不到美景，形成恶性循环。",
-            "detail_zh": "点明因果链回到游客自身，形成反讽。",
-            "keywords_en": [
-              "vicious cycle",
-              "lost experience",
-              "self-defeating"
-            ]
-          }
-        ],
-        "risk_note_zh": "因果链需保持一条主线，不要把“清理成本”“口碑下降”“游客减少”拆成并列论点，否则结构松散。"
-      },
-      {
-        "direction_id": "D3",
-        "title": "从“各扫门前雪”到“共同守护”：旅游环保需要游客、景区与制度三方合力",
-        "core_idea_zh": "旅游垃圾问题不能只靠游客自觉，也不能全推给景区管理；需要游客自律、景区配套与制度约束三方协同，才能形成长效保护机制。",
-        "relevance_reason_zh": "图画暴露的是个体公德缺失，但解决之道需超越个体指责，呼应主旨中“呼吁游客保护环境”的同时补充制度视角。",
-        "logic_relation": "parallel",
-        "paragraph_function": "suggestion",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "游客层面：应增强环保意识，主动带走垃圾、减少一次性用品。",
-            "detail_zh": "提出游客可操作的自律行为。",
-            "keywords_en": [
-              "self-discipline",
-              "carry away trash",
-              "reduce disposable items"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "景区层面：应合理设置垃圾桶、加强提示与巡查，降低游客乱扔的便利性。",
-            "detail_zh": "说明景区配套对行为引导的作用。",
-            "keywords_en": [
-              "waste facilities",
-              "clear signs",
-              "patrols"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "制度层面：可通过文明旅游公约、适度惩戒等方式形成外部约束。",
-            "detail_zh": "补充规则与约束的必要性。",
-            "keywords_en": [
-              "tourism code",
-              "moderate penalties",
-              "external restraint"
-            ]
-          },
-          {
-            "node_id": "N4",
-            "content_zh": "三方合力才能让“带走垃圾”从个别行为变成社会常态。",
-            "detail_zh": "收束到协同治理与长效机制。",
-            "keywords_en": [
-              "joint efforts",
-              "long-term mechanism",
-              "social norm"
-            ]
-          }
-        ],
-        "risk_note_zh": "三个层面需并列展开，避免写成“先游客、再景区、最后制度”的连续因果步骤；建议项不宜写成唯一正确答案。"
-      },
-      {
-        "direction_id": "D4",
-        "title": "“方便”与“责任”的失衡：旅游消费主义下的环境代价",
-        "core_idea_zh": "现代旅游追求便利与即时满足，一次性用品和随手丢弃成为“方便”的代价；环保公德缺失本质上是消费便利与生态责任之间的失衡。",
-        "relevance_reason_zh": "从图画中游船旅游的休闲场景切入，揭示垃圾背后的消费习惯，深化主旨中环保意识缺失的社会根源。",
+        "title": "公德心作为公共物品：个体便利与集体成本的失衡",
+        "core_idea_zh": "乱扔垃圾是游客将个人便利凌驾于公共环境之上的行为，反映了公德心缺失导致的‘公地悲剧’——个体享受旅游便利，却让社会承担环境治理成本。",
+        "relevance_reason_zh": "从经济学视角剖析不文明行为的深层动机，揭示环保意识与公德心缺失如何造成公共环境受损，直接呼应主旨中的‘公德心’与‘环保意识’。",
         "logic_relation": "contrast",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "游船旅游代表轻松惬意的消费体验，但画面中的垃圾揭示了这种便利的另一面。",
-            "detail_zh": "用画面中的休闲与污染形成对照。",
+            "content_zh": "公共环境是典型的公共物品，具有非排他性和竞争性",
+            "detail_zh": "清洁的水域和景区环境人人可享，但维护成本由社会共同承担。游客乱扔垃圾时，个人获得了便利，却将清理成本转嫁给景区管理方和其他游客，形成成本与收益的错配。",
             "keywords_en": [
-              "leisure travel",
-              "convenience",
-              "hidden cost"
+              "public goods",
+              "non-excludability",
+              "cost shifting"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "一次性水瓶、包装袋等让游客“用完即弃”，方便了个人却加重了环境负担。",
-            "detail_zh": "分析一次性消费与垃圾产生的关系。",
+            "content_zh": "公德心缺失导致‘公地悲剧’：个体理性引发集体非理性",
+            "detail_zh": "每个游客都认为‘我扔一点没关系’，但当成千上万游客都这样想时，公共环境便迅速恶化。图画中游船过后垃圾漂浮，正是个体理性选择叠加成集体环境灾难的缩影。",
             "keywords_en": [
-              "single-use items",
-              "throwaway culture",
-              "environmental burden"
+              "tragedy of the commons",
+              "individual rationality",
+              "collective irrationality"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "当便利优先于责任，公共环境就成为个人方便的牺牲品。",
-            "detail_zh": "点明便利与责任的失衡。",
+            "content_zh": "公德心是内化的约束机制，能弥补外部监管的不足",
+            "detail_zh": "在旅游场景中，监管难以全覆盖，此时公德心便成为关键的自律力量。具备公德心的游客会主动带走垃圾、提醒他人，从而降低社会管理成本，维护公共环境。",
             "keywords_en": [
-              "priority of convenience",
-              "neglected responsibility",
-              "public cost"
+              "internalized constraint",
+              "self-discipline",
+              "civic virtue"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "真正的旅游品质应包含对自然的敬畏，把责任纳入消费选择。",
-            "detail_zh": "收束到责任消费与旅游品质。",
+            "content_zh": "启示：提升公德心是解决旅游污染的长效机制",
+            "detail_zh": "仅靠罚款和监管无法根治问题，唯有通过教育引导游客认识到个人行为的外部性，将公德心内化为行动自觉，才能从源头减少不文明行为，实现文明出行。",
             "keywords_en": [
-              "responsible consumption",
-              "reverence for nature",
-              "quality tourism"
+              "internalize civic virtue",
+              "long-term solution",
+              "civilized travel"
             ]
           }
         ],
-        "risk_note_zh": "对比需围绕“便利与责任”展开，避免泛泛批评消费主义而脱离旅游垃圾的具体场景。"
+        "risk_note_zh": "经济学概念不宜过多，重点应落在‘公德心’与‘环保意识’上，避免写成纯经济学分析。"
       },
       {
-        "direction_id": "D5",
-        "title": "美景是公共财富：旅游环保中的代际公平与共享责任",
-        "core_idea_zh": "自然景观不是某一批游客的私有消费品，而是当代与后代共享的公共财富；乱扔垃圾是对公共资源和后代权益的侵占。",
-        "relevance_reason_zh": "把图画中的水面垃圾上升到公共资源与代际公平层面，拓展主旨中“保护环境”的道义高度。",
-        "logic_relation": "other",
-        "paragraph_function": "conclusion",
+        "direction_id": "D3",
+        "title": "旅游作为文明互鉴的窗口：环保意识是国民素养的海外名片",
+        "core_idea_zh": "游客在旅游中的行为不仅关乎个人形象，更折射国民文明素养；提升环保意识与公德心，是向世界展示文明大国形象、促进文明互鉴的重要途径。",
+        "relevance_reason_zh": "将旅游不文明行为的影响从环境层面提升到国家形象与文明素养层面，深化主旨中‘文明出行’的内涵，使论证更具高度。",
+        "logic_relation": "progressive",
+        "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "图画中的湖光山色属于所有游客，也属于尚未到来的人。",
-            "detail_zh": "从画面美景引出公共财富属性。",
+            "content_zh": "旅游是跨文化交往的窗口，游客行为是国民素养的直观体现",
+            "detail_zh": "当游客在景区乱扔垃圾时，不仅污染了环境，更向他人传递了‘缺乏公德’的信号。尤其在涉外旅游中，个体行为常被放大为国民素质的缩影，影响国家形象。",
             "keywords_en": [
-              "public treasure",
-              "shared landscape",
-              "future visitors"
+              "cross-cultural window",
+              "national image",
+              "individual behavior amplified"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "随手丢弃垃圾是把公共资源当作私人垃圾桶，侵占了他人享受美景的权利。",
-            "detail_zh": "分析乱扔行为对他人权益的损害。",
+            "content_zh": "环保意识与公德心是文明素养的核心要素，构成‘软实力’",
+            "detail_zh": "一个国家的文明程度不仅体现在经济数据上，更体现在公民的日常行为中。游客自觉带走垃圾、爱护环境，展现的是对公共规则的尊重，这种软实力比宣传更具说服力。",
             "keywords_en": [
-              "private dumping",
-              "infringe on others",
-              "equal access"
+              "civic literacy",
+              "soft power",
+              "respect for public rules"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "若每批游客都留下垃圾，后代将失去同样的美景，形成代际不公。",
-            "detail_zh": "说明代际公平的维度。",
+            "content_zh": "文明出行促进文明互鉴：良好行为赢得尊重，形成正向循环",
+            "detail_zh": "当游客展现出环保意识和公德心时，会赢得当地居民和其他游客的尊重，促进文化交流的良性互动。反之，不文明行为则引发反感与冲突，损害文明互鉴的基础。",
             "keywords_en": [
-              "intergenerational equity",
-              "lost heritage",
-              "future generations"
+              "mutual learning among civilizations",
+              "positive cycle",
+              "cultural exchange"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "保护旅游环境是共享责任，也是对后代的一份承诺。",
-            "detail_zh": "收束到共享责任与可持续传承。",
+            "content_zh": "启示：提升环保意识是文明出行的必修课，关乎国家形象",
+            "detail_zh": "因此，游客应意识到自身行为的环境与社会影响，主动提升环保意识与公德心，让每一次出行都成为展示文明素养的窗口，呼应主旨中‘文明出行’的呼吁。",
             "keywords_en": [
-              "shared responsibility",
-              "commitment",
-              "sustainable legacy"
+              "environmental awareness",
+              "civilized travel",
+              "national image"
             ]
           }
         ],
-        "risk_note_zh": "代际公平角度较抽象，需始终回扣图画中的具体垃圾场景，避免写成空泛的环保口号。"
+        "risk_note_zh": "需避免空谈国家形象而忽略图画中的环境问题，应始终以垃圾漂浮为切入点，将环境行为与文明素养紧密关联。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "从‘方便’到‘责任’：旅游消费伦理的缺失与重建",
+        "core_idea_zh": "游客乱扔垃圾源于将旅游视为纯粹消费享受，忽视了作为环境使用者的责任；重建旅游消费伦理，需从‘享受者’转变为‘守护者’，将环保意识融入旅游行为。",
+        "relevance_reason_zh": "从消费伦理角度剖析不文明行为的观念根源，提出责任意识的培养路径，紧扣主旨中‘提升环保意识与公德心’的要求。",
+        "logic_relation": "parallel",
+        "paragraph_function": "suggestion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "旅游消费主义将‘享受’置于‘责任’之上，导致行为失范",
+            "detail_zh": "现代旅游常被包装为放松享受的消费产品，游客倾向于认为‘我花了钱就该被服务’，从而忽视了对环境的基本责任。乱扔垃圾正是这种‘消费心态’的外化。",
+            "keywords_en": [
+              "consumerism in tourism",
+              "enjoyment over responsibility",
+              "misplaced mindset"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "环境是旅游体验的基础，破坏环境等于透支旅游价值",
+            "detail_zh": "游客扔掉的垃圾污染水域，直接破坏了自己和他人的旅游体验。若环境持续恶化，旅游目的地将失去吸引力，最终损害游客自身利益。这揭示了享受与责任的对立统一。",
+            "keywords_en": [
+              "environment as foundation",
+              "overdraw tourism value",
+              "self-defeating behavior"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "重建旅游消费伦理：从‘享受者’到‘守护者’的角色转变",
+            "detail_zh": "游客应意识到自己是环境的使用者和守护者，而非单纯的消费者。通过行前教育、景区提示和同伴监督，引导游客将带走垃圾、爱护环境视为旅游的基本礼仪。",
+            "keywords_en": [
+              "role shift",
+              "guardian of environment",
+              "basic etiquette"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "启示：环保意识应成为旅游消费伦理的核心，文明出行始于责任",
+            "detail_zh": "只有当游客将环保意识内化为消费伦理的一部分，才能从根本上杜绝乱扔垃圾等不文明行为，实现真正的文明出行，回应图画对公德心的呼唤。",
+            "keywords_en": [
+              "environmental ethics",
+              "civilized travel",
+              "sense of responsibility"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免过度批判消费主义而偏离环保主题，应聚焦于游客责任意识的缺失与重建，始终围绕‘环保与公德’。"
       }
     ]
   },
@@ -298,154 +243,176 @@
     "paragraphs": [
       {
         "paragraph_id": "P1",
-        "paragraph_name_zh": "第一段：图画描述",
-        "paragraph_function": "简要描述图画内容，引出核心矛盾",
-        "core_idea_zh": "游船驶过后水面漂浮大量垃圾，美景与污染形成鲜明对比",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "图画描述与主旨引出",
+        "core_idea_zh": "简要描述游船过后水面漂浮垃圾的场景，点明图画讽刺旅游中不文明行为造成环境污染，引出环保意识与公德心缺失的主旨。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "描述游船与游客",
-            "detail_zh": "游船上游客正在观光，画面呈现轻松愉快的旅游场景",
+            "content_zh": "图画核心场景：游船与水面垃圾",
+            "detail_zh": "描述一艘游船驶过，船尾留下漂浮的塑料瓶、食品包装等垃圾，水面与自然风光形成反差。",
             "keywords_en": [
-              "cruise boat",
-              "tourists",
-              "sightseeing",
+              "tour boat",
+              "floating litter",
+              "plastic bottles",
               "scenic spot"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "描述水面垃圾",
-            "detail_zh": "船后水面漂浮着塑料瓶、塑料袋等废弃物，与周围自然景色形成反差",
+            "content_zh": "图画标题与讽刺意味",
+            "detail_zh": "点出标题“旅程之‘余’”，暗示游客留下的不是美好回忆而是垃圾，讽刺旅游中的不文明行为。",
             "keywords_en": [
-              "litter",
-              "floating garbage",
-              "plastic bottles",
-              "water surface"
+              "leftover",
+              "uncivilized behavior",
+              "ironic title"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "点出图画标题与寓意",
-            "detail_zh": "标题“旅程之‘余’”暗示游客留下的不是美好回忆而是垃圾",
-            "keywords_en": [
-              "leftover",
-              "aftermath",
-              "title",
-              "ironic contrast"
-            ],
-            "task_refs": []
-          }
-        ],
-        "writing_notes": [
-          "描述要简洁，2-3句即可，不要逐物罗列",
-          "用对比手法突出美景与垃圾的反差",
-          "避免主观评论，留到第二段分析"
-        ],
-        "required_coverage": [],
-        "relation_zh": "为第二段的分析论证提供事实依据和问题情境"
-      },
-      {
-        "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段：分析论证",
-        "paragraph_function": "解释图画寓意，分析环保意识与公德心缺失的原因及危害",
-        "core_idea_zh": "旅游中乱扔垃圾反映部分游客环保意识淡薄和公德心缺失，既破坏生态又损害旅游体验",
-        "logic_nodes": [
-          {
-            "node_id": "N1",
-            "content_zh": "点明寓意",
-            "detail_zh": "图画讽刺部分游客在享受自然美景时忽视环境保护，缺乏公德心",
+            "content_zh": "引出主旨：环保意识与公德心缺失",
+            "detail_zh": "将图画信息上升为环保意识淡薄和公共道德缺失的问题，为下文分析做铺垫。",
             "keywords_en": [
               "environmental awareness",
               "public morality",
-              "lack of responsibility",
-              "irony"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "分析原因",
-            "detail_zh": "从个人素质、管理缺位、从众心理等角度简要分析乱扔垃圾的成因",
-            "keywords_en": [
-              "personal quality",
-              "inadequate management",
-              "herd mentality",
-              "convenience"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "说明危害",
-            "detail_zh": "垃圾污染水体、破坏生态、影响其他游客体验，最终损害旅游业可持续发展",
-            "keywords_en": [
-              "pollution",
-              "ecological damage",
-              "tourism experience",
-              "sustainable development"
+              "civilized tourism"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "分析要有层次，避免空泛口号",
-          "原因和危害各点到即可，不必展开过长",
-          "关键词要能自然衔接，体现逻辑推进"
+          "描述图画要简洁，避免逐物罗列，突出对比和讽刺。",
+          "主旨句要明确，直接点出环保与公德问题。",
+          "控制篇幅，为第二段分析留足空间。"
         ],
         "required_coverage": [],
-        "relation_zh": "承接第一段的现象描述，揭示深层原因，为第三段建议做铺垫"
+        "relation_zh": "第一段描述图画并引出主旨，为第二段的分析论证提供具体情境和问题指向。"
       },
       {
-        "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段：总结建议",
-        "paragraph_function": "提出呼吁与建议，总结全文",
-        "core_idea_zh": "游客应增强环保意识、带走垃圾，景区应加强管理与宣传，共同守护旅游环境",
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证：原因、机制与例证",
+        "core_idea_zh": "从个人公德缺失、管理约束不足和环保教育欠缺三个层面分析旅游不文明行为造成污染的原因，并说明其危害，强调提升环保意识与公德心的必要性。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "个人层面建议",
-            "detail_zh": "游客应自觉带走垃圾、减少一次性用品，把环保意识落实到行动",
+            "content_zh": "分论点一：个人公德心与环保意识淡薄",
+            "detail_zh": "部分游客只图自身方便，将垃圾随手抛入水中，缺乏对自然环境的敬畏和公共责任感，这是污染行为的直接原因。",
             "keywords_en": [
-              "take away rubbish",
-              "eco-friendly",
-              "consciousness into action"
+              "lack of public morality",
+              "throw rubbish casually",
+              "convenience-oriented",
+              "environmental responsibility"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "管理层面建议",
-            "detail_zh": "景区应增设垃圾设施、加强宣传引导和违规惩戒",
+            "content_zh": "分论点二：景区管理与约束机制不足",
+            "detail_zh": "一些景区垃圾桶设置不足、监管处罚不严，对不文明行为缺乏有效约束，客观上纵容了乱扔垃圾的现象。",
             "keywords_en": [
-              "waste facilities",
-              "public education",
-              "regulation",
-              "management"
+              "insufficient management",
+              "inadequate facilities",
+              "weak supervision",
+              "penalty mechanism"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "总结升华",
-            "detail_zh": "只有人人守护环境，才能让美景长存，旅游才能真正成为美好体验",
+            "content_zh": "原因或机制：环保教育缺位导致意识薄弱",
+            "detail_zh": "长期以来环保教育偏重口号、缺乏实践引导，游客未养成文明出行习惯，导致在旅游场景中公德意识容易松懈。",
             "keywords_en": [
-              "preserve the environment",
-              "lasting beauty",
-              "shared responsibility"
+              "environmental education",
+              "habit formation",
+              "civilized travel",
+              "awareness gap"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "例证或应用场景：水面垃圾的实际危害",
+            "detail_zh": "漂浮垃圾不仅破坏景观美感，还可能被水生动物误食，污染水源，增加清理成本，最终损害旅游地的可持续发展。",
+            "keywords_en": [
+              "landscape damage",
+              "wildlife ingestion",
+              "water pollution",
+              "sustainable tourism"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：文明出行是环保与公德的双重要求",
+            "detail_zh": "上述原因表明，治理旅游污染既需要游客提升个人公德与环保意识，也需要管理方完善约束，二者共同指向文明出行的中心论点。",
+            "keywords_en": [
+              "civilized tourism",
+              "dual requirement",
+              "collective effort"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "建议要具体可操作，避免空喊口号",
-          "结尾可呼应标题“旅程之余”，形成首尾照应",
-          "控制篇幅，2-3句收束全文"
+          "三个分论点之间要有层次：个人、管理、教育，避免重复。",
+          "每个节点要具体解释“如何/为什么”，不能只写抽象标题。",
+          "例证要贴近图画场景，增强说服力。",
+          "最后一句回扣中心论点，保持逻辑闭环。"
         ],
         "required_coverage": [],
-        "relation_zh": "回应第二段的问题分析，提出解决方向，完成全文闭环"
+        "relation_zh": "第二段承接第一段的问题，深入分析原因与危害，为第三段提出建议和升华做论证准备。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结建议与升华",
+        "core_idea_zh": "提出提升环保意识与公德心的具体建议，呼吁游客文明出行，升华到个人责任与可持续旅游的关系。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "建议一：加强环保宣传与公德教育",
+            "detail_zh": "景区和社会应通过标识提醒、志愿引导等方式强化游客的环保意识，让文明出行成为自觉习惯。",
+            "keywords_en": [
+              "public awareness campaigns",
+              "volunteer guidance",
+              "conscious habit"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "建议二：完善管理与约束机制",
+            "detail_zh": "增设垃圾回收设施，对不文明行为进行劝导和适度处罚，形成有效的外部约束。",
+            "keywords_en": [
+              "waste recycling facilities",
+              "reasonable penalties",
+              "external restraint"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "升华：个人公德与可持续旅游",
+            "detail_zh": "文明出行不仅关乎个人形象，更关系到旅游资源的可持续利用和代际公平，每个游客都应承担起守护自然的责任。",
+            "keywords_en": [
+              "sustainable tourism",
+              "intergenerational equity",
+              "individual responsibility",
+              "guardian of nature"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "建议要具体可行，避免空喊口号。",
+          "升华要自然，从个人行为上升到可持续发展和责任意识。",
+          "结尾简洁有力，呼应主旨。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "第三段在前两段描述和分析的基础上提出建议并升华，完成“描述—分析—总结”的完整逻辑链条。"
       }
     ]
   },
@@ -455,104 +422,112 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "图画总体描述",
+          "function_label_zh": "图画核心场景引入",
           "function_type": "claim",
-          "english": "As is vividly depicted in the drawing, a cruise boat is carrying a group of tourists through a beautiful scenic spot.",
-          "meaning_zh": "正如画中生动描绘的那样，一艘游船正载着一群游客穿行于美丽的景区之中。",
-          "logic_explanation_zh": "开篇点明画面主体，交代游船与游客的观光场景，为后文垃圾的出现提供对照背景。",
+          "english": "As is vividly depicted in the cartoon, a tour boat is gliding across a scenic lake, leaving a trail of floating litter such as plastic bottles and food wrappers in its wake.",
+          "meaning_zh": "正如漫画生动描绘的那样，一艘游船正驶过风景秀丽的湖面，船尾留下一串漂浮的垃圾，如塑料瓶和食品包装。",
+          "logic_explanation_zh": "开篇直接呈现图画核心场景，用游船与漂浮垃圾的并置为下文讽刺意味和主旨引出提供具体画面。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
-          "source_refs": [
-            "图画作文开头功能句"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "a cruise boat",
-            "a group of tourists",
-            "a beautiful scenic spot"
+            "a tour boat",
+            "a scenic lake",
+            "plastic bottles and food wrappers"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "游客状态描写",
-          "function_type": "claim",
-          "english": "On the deck, the visitors are enjoying the sightseeing with relaxed smiles, apparently immersed in the pleasant journey.",
-          "meaning_zh": "甲板上，游客们带着轻松的笑容欣赏风景，显然沉浸在愉快的旅途中。",
-          "logic_explanation_zh": "进一步渲染轻松愉快的旅游氛围，与下文水面垃圾形成强烈反差。",
+          "function_label_zh": "场景对比强化",
+          "function_type": "contrast",
+          "english": "The beautiful natural scenery stands in sharp contrast to the ugly mess left behind by the passengers.",
+          "meaning_zh": "美丽的自然风光与乘客留下的丑陋垃圾形成鲜明对比。",
+          "logic_explanation_zh": "通过对比手法强化画面冲击力，突出不文明行为对环境的破坏，为揭示讽刺意味做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "addition",
-          "source_type": "ai_generated",
+          "relation_to_previous": "contrast",
+          "source_type": "library_matched",
           "source_refs": [],
           "replaceable_parts": [
-            "On the deck",
-            "with relaxed smiles",
-            "the pleasant journey"
+            "The beautiful natural scenery",
+            "the ugly mess"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "垃圾场景描写",
+          "function_label_zh": "标题点明讽刺",
           "function_type": "claim",
-          "english": "However, behind the boat, the water surface is covered with floating litter such as plastic bottles and plastic bags.",
-          "meaning_zh": "然而，在船后，水面上漂浮着塑料瓶、塑料袋等垃圾。",
-          "logic_explanation_zh": "用转折引出核心矛盾，将美景与污染并置，点出游客留下的废弃物。",
+          "english": "The ironic title \"Leftover\" suggests that what tourists leave behind is not pleasant memories but rubbish.",
+          "meaning_zh": "讽刺性的标题“余”暗示游客留下的不是美好回忆，而是垃圾。",
+          "logic_explanation_zh": "借助图画标题揭示讽刺意味，将画面信息从描述层面提升到对不文明行为的批评层面。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "contrast",
+          "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [
-            "对比转折功能句"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "behind the boat",
-            "plastic bottles and plastic bags",
-            "floating litter"
+            "Leftover",
+            "pleasant memories",
+            "rubbish"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "反差强化描写",
-          "function_type": "claim",
-          "english": "This shabby scene stands in sharp contrast to the picturesque natural surroundings.",
-          "meaning_zh": "这一不堪的场景与如画的自然风光形成了鲜明对比。",
-          "logic_explanation_zh": "强化美景与垃圾之间的视觉反差，突出问题的严重性。",
+          "function_label_zh": "讽刺对象说明",
+          "function_type": "explanation",
+          "english": "This scene sharply criticizes the uncivilized behavior of some tourists who care little about the environment.",
+          "meaning_zh": "这一场景尖锐批评了一些游客不关心环境的不文明行为。",
+          "logic_explanation_zh": "明确点出图画讽刺的对象，把标题的讽刺意味转化为对游客行为的直接批评，衔接下文主旨。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "explanation",
           "source_type": "library_matched",
-          "source_refs": [
-            "对比强化功能句"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "This shabby scene",
-            "the picturesque natural surroundings"
+            "uncivilized behavior",
+            "some tourists"
           ]
         },
         {
           "sentence_id": "S05",
-          "function_label_zh": "标题点题",
+          "function_label_zh": "主旨引出",
           "function_type": "claim",
-          "english": "The ironic title \"Leftover\" suggests that what these tourists leave behind is not pleasant memories but heaps of garbage.",
-          "meaning_zh": "颇具讽刺意味的标题“余”暗示这些游客留下的不是美好回忆，而是成堆的垃圾。",
-          "logic_explanation_zh": "借助标题点明图画寓意，将描述收束到“旅游公德缺失”这一核心问题上，为第二段分析做铺垫。",
+          "english": "What the drawing intends to convey is that many travelers lack environmental awareness and a sense of public morality.",
+          "meaning_zh": "这幅图画想要传达的是，许多游客缺乏环保意识和公德心。",
+          "logic_explanation_zh": "将图画信息上升为环保意识淡薄和公德心缺失的主旨，为第二段的原因分析与建议论证提供问题指向。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
-          "source_refs": [
-            "标题寓意功能句"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "The ironic title",
-            "pleasant memories",
-            "heaps of garbage"
+            "environmental awareness",
+            "a sense of public morality"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "主旨延伸呼吁",
+          "function_type": "claim",
+          "english": "Therefore, it is high time that tourists improved their environmental awareness and behaved in a civilized way while traveling.",
+          "meaning_zh": "因此，游客是时候提升环保意识并在旅游中文明出行了。",
+          "logic_explanation_zh": "在主旨基础上发出呼吁，点明文明旅游的必要性，自然收束第一段并引出下文的讨论。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "improved their environmental awareness",
+            "behaved in a civilized way"
           ]
         }
       ]
@@ -562,11 +537,11 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "点明寓意",
+          "function_label_zh": "引出第一分论点",
           "function_type": "claim",
-          "english": "The cartoon is intended to satirize those tourists who enjoy the beauty of nature while turning a blind eye to environmental protection.",
-          "meaning_zh": "这幅漫画意在讽刺那些享受自然美景却对环境保护视而不见的游客。",
-          "logic_explanation_zh": "开宗明义点出图画的讽刺寓意，把第一段的现象描述引向深层含义，为下文分析原因和危害奠定基调。",
+          "english": "At the individual level, the lack of public morality and environmental awareness among some tourists is the direct cause of this pollution.",
+          "meaning_zh": "在个人层面，部分游客公德心与环保意识的缺失是这种污染的直接原因。",
+          "logic_explanation_zh": "承接第一段描述的问题，开启第二段原因分析，先点明个人层面的直接原因，为后续展开具体行为做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
@@ -574,17 +549,18 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "satirize",
-            "turning a blind eye to"
+            "At the individual level",
+            "the lack of public morality and environmental awareness",
+            "the direct cause of this pollution"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "揭示公德心缺失",
-          "function_type": "claim",
-          "english": "What such behavior reveals is not merely a weak awareness of environmental protection but also a lack of public morality and a sense of responsibility.",
-          "meaning_zh": "这种行为暴露的不仅是环保意识淡薄，更是公德心和责任感的缺失。",
-          "logic_explanation_zh": "在点明讽刺对象后进一步揭示其本质，把“乱扔垃圾”上升到环保意识与公德心层面，深化N1的寓意。",
+          "function_label_zh": "具体解释个人行为",
+          "function_type": "explanation",
+          "english": "Seeking only their own convenience, such visitors casually throw rubbish into the water instead of carrying it to a bin.",
+          "meaning_zh": "这些游客只图自身方便，随手把垃圾抛入水中，而不是带到垃圾桶。",
+          "logic_explanation_zh": "对第一分论点进行具体化解释，说明“公德缺失”如何转化为乱扔垃圾的行为，使论证落地。",
           "maps_to_node_ids": [
             "N1"
           ],
@@ -592,99 +568,121 @@
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "a weak awareness of environmental protection",
-            "a lack of public morality"
+            "Seeking only their own convenience",
+            "casually throw rubbish into the water",
+            "instead of carrying it to a bin"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "分析原因一：个人素质",
-          "function_type": "cause",
-          "english": "To begin with, some individuals place their own convenience above the public interest and simply leave their waste behind after a picnic or a hike.",
-          "meaning_zh": "首先，一些人把个人便利置于公共利益之上，野餐或徒步后随手丢弃垃圾。",
-          "logic_explanation_zh": "从个人素质角度分析乱扔垃圾的成因，是N2原因分析的第一个层次，用“To begin with”开启并列原因。",
+          "function_label_zh": "深化个人原因",
+          "function_type": "explanation",
+          "english": "Behind this behavior lies a weak sense of responsibility for nature and for the public good.",
+          "meaning_zh": "这种行为背后是对自然和公共利益的责任感淡薄。",
+          "logic_explanation_zh": "进一步揭示个人行为背后的观念根源，把“乱扔垃圾”上升到责任意识层面，增强分析深度。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "cause",
+          "relation_to_previous": "explanation",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "place their own convenience above the public interest",
-            "leave their waste behind"
+            "a weak sense of responsibility",
+            "for nature and for the public good"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "分析原因二：管理缺位",
-          "function_type": "cause",
-          "english": "In addition, inadequate management in many scenic spots, such as the shortage of rubbish bins and the absence of effective supervision, makes the problem even worse.",
-          "meaning_zh": "此外，许多景区管理不到位，如垃圾桶不足、缺乏有效监管，使问题更加严重。",
-          "logic_explanation_zh": "从管理缺位角度补充第二个原因，与S03构成并列递进，使原因分析有层次而不空泛。",
+          "function_label_zh": "引出第二分论点",
+          "function_type": "claim",
+          "english": "In addition, insufficient management in some scenic areas objectively encourages such uncivilized behavior.",
+          "meaning_zh": "此外，一些景区管理不足客观上纵容了这种不文明行为。",
+          "logic_explanation_zh": "从个人层面转向管理层面，提出第二个原因，使原因分析具有层次感。",
           "maps_to_node_ids": [
             "N2"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "inadequate management",
-            "the shortage of rubbish bins",
-            "the absence of effective supervision"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "分析原因三：从众心理",
-          "function_type": "cause",
-          "english": "Worse still, the herd mentality leads some visitors to follow the bad example of others, believing that a single piece of litter does no harm.",
-          "meaning_zh": "更糟的是，从众心理使一些游客效仿他人的不良行为，认为随手丢一点垃圾无伤大雅。",
-          "logic_explanation_zh": "补充从众心理这一深层原因，用“Worse still”递进，完成N2原因分析，并为转入危害做铺垫。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "the herd mentality",
-            "a single piece of litter does no harm"
-          ]
-        },
-        {
-          "sentence_id": "S06",
-          "function_label_zh": "说明危害：生态破坏",
-          "function_type": "result",
-          "english": "Such irresponsible behavior inevitably pollutes water bodies and damages the local ecosystem.",
-          "meaning_zh": "这种不负责任的行为必然污染水体、破坏当地生态系统。",
-          "logic_explanation_zh": "由原因自然转入危害，先指出对生态环境的直接破坏，是N3危害分析的第一层。",
-          "maps_to_node_ids": [
-            "N3"
-          ],
-          "relation_to_previous": "result",
-          "source_type": "ai_generated",
-          "source_refs": [],
-          "replaceable_parts": [
-            "pollutes water bodies",
-            "damages the local ecosystem"
-          ]
-        },
-        {
-          "sentence_id": "S07",
-          "function_label_zh": "说明危害：旅游体验与可持续发展",
-          "function_type": "result",
-          "english": "It also spoils the experience of other visitors and, in the long run, undermines the sustainable development of the tourism industry.",
-          "meaning_zh": "它还破坏其他游客的体验，从长远看损害旅游业的可持续发展。",
-          "logic_explanation_zh": "在生态危害基础上进一步说明对游客体验和旅游业可持续发展的影响，完成N3危害分析，为第三段提出建议做铺垫。",
-          "maps_to_node_ids": [
-            "N3"
           ],
           "relation_to_previous": "addition",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "spoils the experience of other visitors",
-            "the sustainable development of the tourism industry"
+            "insufficient management in some scenic areas",
+            "objectively encourages",
+            "uncivilized behavior"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "解释管理不足的表现",
+          "function_type": "explanation",
+          "english": "Inadequate facilities, such as too few rubbish bins, and weak supervision with light penalties leave littering largely unchecked.",
+          "meaning_zh": "垃圾桶过少等设施不足，以及监管薄弱、处罚过轻，使乱扔垃圾行为基本得不到约束。",
+          "logic_explanation_zh": "具体说明管理不足的两个表现——设施不足与监管处罚不力，解释其如何纵容不文明行为。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "Inadequate facilities",
+            "too few rubbish bins",
+            "weak supervision with light penalties",
+            "leave littering largely unchecked"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "引出第三分论点",
+          "function_type": "claim",
+          "english": "More fundamentally, the absence of effective environmental education has left many tourists with weak awareness and poor travel habits.",
+          "meaning_zh": "更根本的是，有效环保教育的缺位使许多游客意识薄弱、出行习惯不佳。",
+          "logic_explanation_zh": "从管理层面深入到教育根源，提出第三个原因，并用“More fundamentally”体现层次递进。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "More fundamentally",
+            "the absence of effective environmental education",
+            "weak awareness and poor travel habits"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "解释教育缺位的机制",
+          "function_type": "explanation",
+          "english": "For a long time, environmental education has relied on slogans rather than practical guidance, so visitors have not formed the habit of civilized travel.",
+          "meaning_zh": "长期以来，环保教育依赖口号而非实践引导，因此游客没有养成文明出行的习惯。",
+          "logic_explanation_zh": "解释教育缺位如何导致意识薄弱：重口号轻实践，未能促成习惯养成，完成因果链条。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "relied on slogans rather than practical guidance",
+            "have not formed the habit of civilized travel"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "引出例证",
+          "function_type": "example",
+          "english": "The harm of such behavior is concrete: floating rubbish spoils the beauty of the landscape and may be swallowed by aquatic animals.",
+          "meaning_zh": "这种行为的危害是具体的：漂浮垃圾破坏景观美感，还可能被水生动物误食。",
+          "logic_explanation_zh": "从原因分析转向危害说明，用图画场景中的水面垃圾作为例证，增强说服力。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "floating rubbish spoils the beauty of the landscape",
+            "swallowed by aquatic animals"
           ]
         }
       ]
@@ -694,11 +692,11 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "个人层面建议",
+          "function_label_zh": "提出宣传与教育建议",
           "function_type": "claim",
-          "english": "To begin with, tourists should take the initiative to carry away their own rubbish and cut down on disposable items, turning environmental awareness into concrete action.",
-          "meaning_zh": "首先，游客应主动带走自己的垃圾、减少一次性用品，把环保意识转化为具体行动。",
-          "logic_explanation_zh": "承接第二段对游客公德缺失的问题分析，从个人层面提出可操作的建议，开启本段解决方案的论述。",
+          "english": "To begin with, public awareness campaigns and volunteer guidance should be strengthened in tourist attractions.",
+          "meaning_zh": "首先，景区应加强环保宣传和志愿引导。",
+          "logic_explanation_zh": "本句直接提出第一个具体建议，即通过宣传和志愿引导提升游客环保意识，对应节点N1。",
           "maps_to_node_ids": [
             "N1"
           ],
@@ -706,17 +704,36 @@
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "take the initiative to carry away their own rubbish",
-            "cut down on disposable items"
+            "public awareness campaigns",
+            "volunteer guidance",
+            "tourist attractions"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "管理层面建议",
+          "function_label_zh": "说明宣传与教育的目的",
+          "function_type": "explanation",
+          "english": "By doing so, visitors can gradually develop a conscious habit of civilized travel.",
+          "meaning_zh": "通过这种方式，游客可以逐渐养成文明出行的自觉习惯。",
+          "logic_explanation_zh": "本句解释上一句建议的目的，即让文明出行成为自觉习惯，进一步展开节点N1。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "conscious habit",
+            "civilized travel"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "提出管理与约束建议",
           "function_type": "claim",
-          "english": "Meanwhile, scenic spots are expected to install more waste facilities, strengthen public education and enforce stricter regulations against littering.",
-          "meaning_zh": "与此同时，景区应增设垃圾设施、加强宣传教育，并对乱扔垃圾行为实施更严格的惩戒。",
-          "logic_explanation_zh": "在个人建议基础上补充管理层面的对策，使解决方案更完整，回应景区管理缺位的深层原因。",
+          "english": "In addition, it is advisable to install more waste recycling facilities and to impose reasonable penalties on uncivilized behaviors.",
+          "meaning_zh": "此外，建议增设更多垃圾回收设施，并对不文明行为进行适度处罚。",
+          "logic_explanation_zh": "本句提出第二个具体建议，即完善设施和约束机制，对应节点N2。",
           "maps_to_node_ids": [
             "N2"
           ],
@@ -724,18 +741,36 @@
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "install more waste facilities",
-            "strengthen public education",
-            "enforce stricter regulations"
+            "waste recycling facilities",
+            "reasonable penalties",
+            "uncivilized behaviors"
           ]
         },
         {
-          "sentence_id": "S03",
-          "function_label_zh": "总结升华",
-          "function_type": "conclusion",
-          "english": "Only when everyone takes environmental protection as a shared responsibility can the lasting beauty of tourist destinations be preserved and every journey become a truly pleasant experience.",
-          "meaning_zh": "只有人人把环保视为共同责任，旅游目的地的持久之美才能得以保存，每一次旅程也才能成为真正美好的体验。",
-          "logic_explanation_zh": "用only倒装句收束全文，将个人与管理建议上升为共同责任，呼应标题“旅程之余”，完成全文闭环。",
+          "sentence_id": "S04",
+          "function_label_zh": "说明约束机制的作用",
+          "function_type": "explanation",
+          "english": "Such measures can provide effective external restraint and encourage responsible behavior.",
+          "meaning_zh": "这些措施可以提供有效的外部约束，鼓励负责任的行为。",
+          "logic_explanation_zh": "本句解释上一句建议的作用，即形成外部约束，进一步展开节点N2。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "external restraint",
+            "responsible behavior"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "升华到个人责任与可持续旅游",
+          "function_type": "claim",
+          "english": "Ultimately, civilized travel is not only about personal image but also about sustainable tourism and intergenerational equity.",
+          "meaning_zh": "最终，文明出行不仅关乎个人形象，更关乎可持续旅游和代际公平。",
+          "logic_explanation_zh": "本句将话题从具体建议升华到可持续旅游和代际公平，对应节点N3。",
           "maps_to_node_ids": [
             "N3"
           ],
@@ -743,14 +778,34 @@
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "takes environmental protection as a shared responsibility",
-            "the lasting beauty of tourist destinations"
+            "personal image",
+            "sustainable tourism",
+            "intergenerational equity"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "呼吁个人承担责任",
+          "function_type": "conclusion",
+          "english": "Therefore, every tourist should act as a guardian of nature and shoulder the responsibility for protecting tourist resources.",
+          "meaning_zh": "因此，每位游客都应成为自然的守护者，承担起保护旅游资源的责任。",
+          "logic_explanation_zh": "本句基于上一句的升华，发出呼吁，强调个人责任，收束全文，对应节点N3。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "guardian of nature",
+            "shoulder the responsibility",
+            "tourist resources"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:44:49",
+  "generated_at": "2026-11-30 23:22:39",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

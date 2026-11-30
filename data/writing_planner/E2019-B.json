@@ -6,12 +6,12 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "画面为登山途中场景：一名登山者显得疲惫、有放弃倾向，另一名同伴递水并给予鼓励；图注为“途中”。",
+    "visual_info_zh": "画面为登山途中场景：一名登山者显得疲惫、有放弃倾向，另一名同伴递水并给予鼓励；画面配有标题“途中”。",
     "core_message_zh": "在追求目标的艰难途中，同伴的鼓励与支持能帮助人克服疲惫、坚持前行。",
-    "message_reason_zh": "画面通过“疲惫欲放弃”与“递水鼓励”的行为对比，直接呈现困境中外部支持的作用；图注“途中”把场景限定为过程而非终点，指向坚持与互助。",
+    "message_reason_zh": "画面通过“疲惫欲放弃”与“递水鼓励”的行为对比，直观呈现了困境中外部支持的作用；标题“途中”提示关注过程而非终点，支持“坚持与互助”的立意。",
     "alternative_angles_zh": [
-      "强调坚持与目标感：疲惫时仍不放弃，靠内在意志走向目标。",
-      "强调合作共赢：旅途中的相互扶持使双方都能走得更远。"
+      "坚持与目标感：强调个人在疲惫时仍需自我激励、不轻言放弃。",
+      "合作共赢：突出同伴间相互扶持对完成共同旅程的重要性。"
     ],
     "requirements_zh": [
       "简要描述图画内容。",
@@ -20,16 +20,16 @@
     ],
     "deviation_traps": [
       {
-        "direction": "把主旨写成“登山运动的好处”或“户外锻炼的重要性”。",
-        "reason": "画面重点不在运动本身，而在途中疲惫与同伴鼓励的行为关系。"
+        "direction": "单纯描写登山运动或户外锻炼的好处",
+        "reason": "偏离图画“途中互助与坚持”的寓意，将象征性场景误读为具体体育活动。"
       },
       {
-        "direction": "只写“坚持就是胜利”，完全忽略同伴递水鼓励这一关键行为。",
-        "reason": "遗漏画面核心对比信息，未体现支持与鼓励在坚持过程中的作用。"
+        "direction": "只谈个人奋斗、完全忽略同伴鼓励",
+        "reason": "遗漏画面中“递水鼓励”的关键行为对比，立意不完整。"
       },
       {
-        "direction": "套用“诚信”“孝道”等道德品质模板。",
-        "reason": "画面未提供此类道德行为线索，属于脱离图画信息的模板化偏题。"
+        "direction": "泛泛谈论友谊或人际关系，不联系“途中/目标/坚持”",
+        "reason": "脱离标题“途中”与登山语境，主旨泛化，未能扣住坚持与目标感。"
       }
     ],
     "confidence": "high",
@@ -39,208 +39,258 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "同伴鼓励作为情绪支撑：把“想放弃”转化为“再走一步”",
-        "core_idea_zh": "在艰难途中，同伴递水与鼓励首先发挥情绪调节作用，缓解疲惫带来的挫败感，使人从放弃边缘回到继续行动的状态。",
-        "relevance_reason_zh": "直接对应图画中登山者疲惫欲放弃、同伴递水鼓励的场景，紧扣“鼓励帮助克服疲惫、坚持前行”的主旨。",
+        "title": "同伴鼓励作为情绪调节的外部资源",
+        "core_idea_zh": "同伴的鼓励通过提供情绪支持与认知重评，帮助个体将疲惫重新解释为可克服的暂时状态，从而维持坚持行为。",
+        "relevance_reason_zh": "直接对应图画中递水与鼓励的场景，解释为何外部支持能改变个体对困难的感知，紧扣主旨。",
         "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "长途攀登消耗体力，疲惫容易引发“我不行了”的消极判断。",
-            "detail_zh": "描写登山者气喘吁吁、想要停下的状态，说明疲惫不仅是身体反应，也会动摇信心。",
+            "content_zh": "情绪支持降低威胁感知",
+            "detail_zh": "当个体收到同伴的言语鼓励（如“你能行”）和具体帮助（递水）时，大脑的威胁反应减弱，焦虑和放弃念头被抑制，注意力从疲劳感转向目标。",
             "keywords_en": [
-              "exhaustion",
-              "self-doubt",
-              "give up"
+              "emotional support",
+              "threat perception",
+              "reduce anxiety"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "同伴递水与一句鼓励，提供即时情绪支撑，打断消极自我暗示。",
-            "detail_zh": "递水是具体关怀，鼓励话语是心理支持，两者共同让人感到“不是一个人在扛”。",
+            "content_zh": "认知重评改变困难解释",
+            "detail_zh": "同伴的鼓励促使个体对当前困境进行重新解释：将“我撑不住了”转化为“这是暂时的，我能继续”，这种认知重评是坚持行为的关键心理机制。",
             "keywords_en": [
-              "emotional support",
-              "a bottle of water",
-              "encouraging words"
+              "cognitive reappraisal",
+              "reinterpret difficulty",
+              "sustain persistence"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "情绪恢复后，人更愿意再迈出一步，坚持行为得以延续。",
-            "detail_zh": "从“想放弃”到“再试一次”的转变，说明鼓励通过情绪机制促成坚持。",
+            "content_zh": "例证：登山场景中的递水与鼓励",
+            "detail_zh": "图中登山者疲惫时，同伴递水并说鼓励的话，这一具体行为同时提供生理补给与心理支持，使登山者恢复信心继续攀登，直观展示外部支持如何转化为坚持动力。",
             "keywords_en": [
-              "regain confidence",
-              "take one more step",
-              "perseverance"
+              "offer water",
+              "words of encouragement",
+              "restore confidence"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点的联系",
+            "detail_zh": "该方向从心理机制上说明同伴支持为何有效，论证了外部鼓励是克服疲惫、坚持目标的重要资源，直接支撑主旨。",
+            "keywords_en": [
+              "external resource",
+              "overcome fatigue",
+              "goal persistence"
             ]
           }
         ],
-        "risk_note_zh": "不要写成“鼓励万能论”，需承认鼓励只是起点，后续仍需个人行动；避免过度展开心理学理论。"
+        "risk_note_zh": "需避免过度心理学化，保持与图画场景的紧密联系，防止脱离“同伴支持”这一核心。"
       },
       {
         "direction_id": "D2",
-        "title": "目标感与陪伴的互补：同伴提醒“为什么出发”",
-        "core_idea_zh": "同伴的支持不仅是安慰，更能在疲惫时帮助人重新聚焦目标，提醒登山者山顶的意义，从而把注意力从当下痛苦转向长远方向。",
-        "relevance_reason_zh": "主旨强调“追求目标的艰难途中”，同伴鼓励与目标感结合，能解释为何支持能转化为持续前行的动力。",
+        "title": "目标感与同伴支持的双重驱动",
+        "core_idea_zh": "清晰的目标感提供内在方向，同伴支持提供外在动力，二者结合形成更持久的坚持力。",
+        "relevance_reason_zh": "图画中登山者有登顶目标，同伴鼓励强化了目标承诺，二者共同作用，深化主旨。",
         "logic_relation": "progressive",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "疲惫时人的注意力容易收缩到眼前的痛苦，忘记最初的目标。",
-            "detail_zh": "登山者只感到腿酸、路远，目标变得模糊，放弃的念头随之增强。",
+            "content_zh": "目标感赋予行为意义",
+            "detail_zh": "明确的目标（如登顶）让个体将当前疲惫视为实现目标的必要代价，从而提升忍耐力；目标越清晰，坚持的意愿越强。",
             "keywords_en": [
-              "lose sight of the goal",
-              "immediate pain",
-              "fading motivation"
+              "sense of purpose",
+              "clear goal",
+              "meaningful sacrifice"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "同伴的鼓励往往包含对目标的提醒，帮助人重新看见“山顶”和“为什么出发”。",
-            "detail_zh": "同伴可以说“快到山顶了”或“我们一路走来不容易”，把注意力拉回长远意义。",
+            "content_zh": "同伴支持强化目标承诺",
+            "detail_zh": "同伴的鼓励不仅提供情感安慰，还通过社会承诺机制增强个体对目标的责任感——不想让同伴失望，从而更坚定地继续前行。",
             "keywords_en": [
-              "remind of the goal",
-              "long-term purpose",
-              "refocus"
+              "social commitment",
+              "reinforce goal",
+              "sense of responsibility"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "目标感被重新激活后，疲惫仍在，但人更愿意为有意义的目标承受当下困难。",
-            "detail_zh": "坚持不是不累，而是因为目标清晰而选择继续，体现支持与目标感的互补。",
+            "content_zh": "例证：登山途中相互扶持",
+            "detail_zh": "图中同伴递水时可能说“我们一起到山顶”，这既提醒了共同目标，又强化了伙伴关系，使登山者将疲惫转化为共同奋斗的动力。",
             "keywords_en": [
-              "sense of purpose",
-              "willingness to endure",
-              "keep going"
+              "mutual support",
+              "shared goal",
+              "team spirit"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点的联系",
+            "detail_zh": "该方向说明目标感与同伴支持如何协同作用，论证了二者结合能更有效帮助人克服疲惫、坚持前行，是对主旨的深化。",
+            "keywords_en": [
+              "combined effect",
+              "perseverance",
+              "overcome exhaustion"
             ]
           }
         ],
-        "risk_note_zh": "避免把“目标感”写成独立于同伴的另一个主题；重点应落在同伴如何帮助恢复目标感，而非空谈目标的重要性。"
+        "risk_note_zh": "需平衡目标感与同伴支持的关系，避免只谈目标而忽略同伴，或反之。"
       },
       {
         "direction_id": "D3",
-        "title": "从受助到互助：鼓励在途中形成正向循环",
-        "core_idea_zh": "同伴鼓励不仅帮助当下受助者，也会让受助者在恢复后反过来支持他人，形成“被鼓励—再鼓励他人”的互助循环，使坚持从个人行为变成群体力量。",
-        "relevance_reason_zh": "图画中两人同行，递水鼓励具有互动性；把主旨从单次帮助扩展到互助循环，仍紧扣“同伴支持帮助坚持前行”。",
-        "logic_relation": "progressive",
+        "title": "社会支持在压力应对中的缓冲作用",
+        "core_idea_zh": "社会支持作为压力缓冲器，能减轻困难情境对个体的负面影响，提升坚持的可能性。",
+        "relevance_reason_zh": "图画中同伴的支持正是一种社会支持，缓冲了登山疲惫带来的压力，与主旨高度契合。",
+        "logic_relation": "parallel",
         "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "受助者在疲惫时得到递水与鼓励，感受到被支持的力量。",
-            "detail_zh": "描写受助者接过水、重新站起的瞬间，强调支持的实际效果。",
+            "content_zh": "压力缓冲模型",
+            "detail_zh": "根据压力缓冲模型，社会支持能在个体面对压力时提供保护，减少压力对身心健康的损害，使个体更有资源应对挑战。",
             "keywords_en": [
-              "receive support",
-              "feel encouraged",
-              "regain strength"
+              "stress-buffering model",
+              "social support",
+              "protective factor"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "恢复后的受助者更可能关注同伴状态，在对方疲惫时主动递水或鼓励。",
-            "detail_zh": "互助不是单向施舍，而是角色可能互换：今天你帮我，明天我帮你。",
+            "content_zh": "支持行为降低放弃倾向",
+            "detail_zh": "同伴递水、鼓励等具体支持行为，直接缓解了生理疲劳和心理压力，降低了放弃的冲动，使个体能够继续朝向目标。",
             "keywords_en": [
-              "role reversal",
-              "mutual help",
-              "pass on encouragement"
+              "reduce dropout intention",
+              "relieve fatigue",
+              "continue toward goal"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "这种互助循环增强团队韧性，使群体在艰难途中更可能共同坚持到目标。",
-            "detail_zh": "从两人互助扩展到团队氛围，说明鼓励具有传染性和持续性。",
+            "content_zh": "例证：登山中的支持网络",
+            "detail_zh": "登山者并非孤身一人，同伴的存在构成了一个微型支持网络，在困难时刻提供帮助，这种支持网络在现实生活中同样重要，如学习小组、工作团队。",
             "keywords_en": [
-              "positive cycle",
-              "team resilience",
-              "move forward together"
+              "support network",
+              "study group",
+              "work team"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点的联系",
+            "detail_zh": "该方向从社会支持理论角度论证了同伴支持为何能帮助人克服疲惫、坚持前行，为图画寓意提供了理论支撑。",
+            "keywords_en": [
+              "theoretical support",
+              "persist under pressure",
+              "companionship"
             ]
           }
         ],
-        "risk_note_zh": "不要写成“团队合作”泛论；必须围绕“鼓励—坚持”的循环展开，避免偏离图画中递水鼓励的核心动作。"
+        "risk_note_zh": "避免过度理论化，需结合图画具体场景，保持论证的可读性。"
       },
       {
         "direction_id": "D4",
-        "title": "外部支持与内在意志的配合：鼓励是“点火”，坚持靠“添柴”",
-        "core_idea_zh": "同伴鼓励能帮助人跨过放弃的临界点，但真正持续前行仍需个人意志参与；外部支持与内在坚持相互配合，才能把一时感动转化为长期行动。",
-        "relevance_reason_zh": "主旨强调鼓励帮助坚持，但若只写外部支持会显得单薄；补充内在意志的作用，使论证更完整且不偏离主旨。",
+        "title": "对比：孤立无援与同伴支持的坚持差异",
+        "core_idea_zh": "通过对比孤立无援与有同伴支持两种情境，突显同伴支持在坚持过程中的关键作用。",
+        "relevance_reason_zh": "图画中若没有同伴递水鼓励，登山者可能放弃，对比能强化主旨。",
         "logic_relation": "contrast",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "在疲惫欲放弃的临界点，外部鼓励能提供关键推动，让人重新起步。",
-            "detail_zh": "递水与鼓励像“点火”，在最低落时给人一次重新选择坚持的机会。",
+            "content_zh": "孤立无援时更易放弃",
+            "detail_zh": "当个体独自面对困难时，缺乏外部鼓励和帮助，疲劳和压力更容易累积，导致放弃的可能性增加。",
             "keywords_en": [
-              "critical moment",
-              "external support",
-              "restart"
+              "lack of support",
+              "give up easily",
+              "accumulated fatigue"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "但鼓励的效果不会自动持续，后续路程仍需个人意志来维持行动。",
-            "detail_zh": "同伴不能替自己走路，每一步仍需自己迈出，说明内在意志不可替代。",
+            "content_zh": "同伴支持提升坚持概率",
+            "detail_zh": "相反，有同伴提供鼓励和实际帮助时，个体获得情感和工具性支持，坚持的概率显著提高。",
             "keywords_en": [
-              "inner willpower",
-              "personal effort",
-              "sustained action"
+              "presence of companion",
+              "increase persistence",
+              "instrumental support"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "外部支持与内在意志配合，才能把“被鼓励的一刻”转化为“坚持到底的过程”。",
-            "detail_zh": "鼓励点燃动力，意志维持行动，二者结合才形成稳定坚持。",
+            "content_zh": "例证：图中对比暗示",
+            "detail_zh": "图中登山者疲惫欲放弃，但同伴递水鼓励，这一场景暗示了如果没有同伴，登山者可能已经放弃，对比突显了支持的重要性。",
             "keywords_en": [
-              "combined effect",
-              "turn encouragement into action",
-              "persist to the end"
+              "implied contrast",
+              "without support",
+              "with support"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点的联系",
+            "detail_zh": "通过对比，更鲜明地论证了同伴支持在克服疲惫、坚持前行中的不可或缺性，强化了主旨。",
+            "keywords_en": [
+              "indispensable role",
+              "contrast highlights",
+              "perseverance"
             ]
           }
         ],
-        "risk_note_zh": "对比不等于否定同伴支持；不能写成“鼓励无用、只能靠自己”，否则偏离主旨。重点在“配合”，而非二选一。"
+        "risk_note_zh": "对比需基于图画合理推断，避免虚构极端情境，保持论证的合理性。"
       },
       {
         "direction_id": "D5",
-        "title": "途中而非终点：鼓励让“过程”本身变得可承受",
-        "core_idea_zh": "目标的意义不仅在山顶，也在攀登途中；同伴鼓励改善的是“途中的体验”，让艰难过程变得可承受、可分享，从而使人更愿意坚持走下去。",
-        "relevance_reason_zh": "题目关键词是“途中”，主旨也强调“追求目标的艰难途中”；从过程体验角度切入，能避免只写“成功需要坚持”的空泛结论。",
-        "logic_relation": "parallel",
-        "paragraph_function": "explain",
+        "title": "建议：如何构建有效的同伴支持",
+        "core_idea_zh": "在追求目标的过程中，主动建立和利用同伴支持网络，可以更有效地克服困难、坚持到底。",
+        "relevance_reason_zh": "图画展示了同伴支持的价值，由此提出建议，使文章从分析转向应用，紧扣主旨。",
+        "logic_relation": "other",
+        "paragraph_function": "suggestion",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "人们常把注意力放在终点，却忽略漫长途中才是坚持真正发生的场所。",
-            "detail_zh": "登山的大部分时间在路上，疲惫、犹豫、想放弃也都发生在途中。",
+            "content_zh": "主动寻求支持",
+            "detail_zh": "个体应主动向同伴表达自己的困难和需求，而不是独自硬撑；主动寻求支持能更快获得帮助，避免因孤立而放弃。",
             "keywords_en": [
-              "on the way",
-              "the journey",
-              "process"
+              "seek support actively",
+              "express difficulties",
+              "avoid isolation"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "同伴递水与鼓励直接改善途中体验，让艰难过程不再孤独难熬。",
-            "detail_zh": "一句“慢慢来”或一次递水，不能缩短路程，却能改变走路时的心情。",
+            "content_zh": "提供支持与接受支持并重",
+            "detail_zh": "支持是双向的，在他人需要时提供帮助，也能增强彼此信任，形成良性循环，使支持网络更稳固。",
             "keywords_en": [
-              "shared burden",
-              "companionship",
-              "make the journey bearable"
+              "give and receive support",
+              "mutual trust",
+              "virtuous cycle"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "当过程变得可承受，人更可能持续前行并最终接近目标。",
-            "detail_zh": "坚持不是靠终点幻想支撑，而是靠途中一次次被支持的经验累积。",
+            "content_zh": "例证：学习中的互助小组",
+            "detail_zh": "在学习或工作中，建立互助小组，成员间分享资源、鼓励打气，能有效提高坚持度和成功率，类似登山中的同伴支持。",
             "keywords_en": [
-              "sustainable effort",
-              "keep moving",
-              "reach the summit"
+              "study group",
+              "share resources",
+              "encourage each other"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "与中心论点的联系",
+            "detail_zh": "该方向将图画寓意转化为实际行动建议，强调同伴支持的可构建性，使文章更具现实意义，呼应主旨。",
+            "keywords_en": [
+              "practical implication",
+              "build support network",
+              "achieve goals"
             ]
           }
         ],
-        "risk_note_zh": "不要写成“享受过程、不在乎结果”的鸡汤；需保留目标导向，强调鼓励让过程可承受，从而服务于坚持前行。"
+        "risk_note_zh": "建议需具体可行，避免空泛口号，且要与图画场景自然衔接。"
       }
     ]
   },
@@ -248,169 +298,166 @@
     "paragraphs": [
       {
         "paragraph_id": "P1",
-        "paragraph_name_zh": "第一段：图画描述",
-        "paragraph_function": "简要描述图画内容，为下文揭示寓意做铺垫",
-        "core_idea_zh": "两名登山者在陡峭山路上艰难前行，一人疲惫欲放弃，另一人递水并给予鼓励",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "图画描述与主旨引出",
+        "core_idea_zh": "简要描述图画内容：登山者疲惫欲放弃，同伴递水鼓励，并点明其象征意义——同伴支持在艰难征途中的关键作用。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "场景与人物",
-            "detail_zh": "点明地点（陡峭山路/登山途中）和人物（两名登山者），营造艰难氛围",
+            "content_zh": "图画核心场景",
+            "detail_zh": "描述登山者弯腰喘息、面露疲态，同伴伸手递水并拍肩鼓励的瞬间，突出‘途中’的艰难与互助。",
             "keywords_en": [
-              "steep mountain path",
-              "two climbers",
-              "exhausted",
-              "struggling"
+              "exhausted climber",
+              "offer water",
+              "encouraging pat",
+              "steep path"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "关键动作与对比",
-            "detail_zh": "一人弯腰喘息、面露疲态欲停下；另一人递出水瓶、拍肩鼓励，形成放弃与坚持的对比",
+            "content_zh": "象征意义点题",
+            "detail_zh": "将图画场景引申为人生追求目标的征途，指出同伴的鼓励与支持能帮助人克服疲惫、坚持前行。",
             "keywords_en": [
-              "bend over",
-              "panting",
-              "hand over a water bottle",
-              "encourage",
-              "pat on the shoulder"
-            ],
-            "task_refs": []
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "点出图画主旨",
-            "detail_zh": "用一句话概括图画传递的核心信息：同伴的支持让人在艰难途中重获力量",
-            "keywords_en": [
+              "symbolize",
               "companionship",
-              "support",
-              "regain strength",
-              "keep going"
+              "perseverance",
+              "goal pursuit"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "描述要简洁，2-3句为宜，不堆砌细节",
-          "使用现在时描述图画",
-          "避免逐字翻译，用概括性语言突出对比",
-          "最后一句自然过渡到寓意，但不在本段展开分析"
+          "描述图画时使用现在时，语言简洁，避免细节堆砌。",
+          "点题句需自然过渡，从具体画面上升到抽象寓意。"
         ],
         "required_coverage": [],
-        "relation_zh": "为第二段揭示寓意提供事实依据，是全文的引入段"
+        "relation_zh": "为第二段的分析论证提供具体情境和论点基础。"
       },
       {
         "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段：寓意阐释",
-        "paragraph_function": "揭示图画的深层含义，分析同伴鼓励与支持在追求目标过程中的重要作用",
-        "core_idea_zh": "在追求目标的艰难途中，同伴的鼓励与支持能帮助人克服疲惫与动摇，坚持前行",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证：同伴支持为何能助人坚持",
+        "core_idea_zh": "从心理机制、实际帮助和例证三个层面论证同伴的鼓励与支持如何帮助人克服疲惫、坚持目标。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "点明寓意",
-            "detail_zh": "明确指出图画象征追求目标途中的困境与同伴支持的价值",
+            "content_zh": "分论点：情感支持缓解心理疲惫",
+            "detail_zh": "同伴的鼓励能提供情感慰藉，降低孤独感和焦虑，从而增强心理韧性，使人更有动力继续前行。",
             "keywords_en": [
-              "symbolize",
-              "pursuit of goals",
-              "companionship",
-              "encouragement"
+              "emotional support",
+              "psychological resilience",
+              "reduce anxiety",
+              "boost motivation"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "分析疲惫与动摇的普遍性",
-            "detail_zh": "说明长路漫漫，人难免感到疲惫、怀疑甚至想放弃，这是普遍心理",
+            "content_zh": "观点解释：实际帮助降低行动阻力",
+            "detail_zh": "同伴递水、分担负重等具体行动直接缓解身体疲劳，使坚持变得可行；同时，同伴的示范和陪伴也能激发模仿与坚持的意愿。",
             "keywords_en": [
-              "long journey",
-              "fatigue",
-              "self-doubt",
-              "give up"
+              "practical assistance",
+              "share the burden",
+              "role modeling",
+              "sustained effort"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "论证同伴支持的作用机制",
-            "detail_zh": "同伴的鼓励提供情感支撑，帮助人重新审视目标、恢复信心，从而继续前行",
+            "content_zh": "原因或机制：社会支持理论视角",
+            "detail_zh": "根据社会支持理论，来自同伴的工具性和情感性支持能提升个体的自我效能感，使人更相信自己能完成目标，从而在困难面前不轻言放弃。",
             "keywords_en": [
-              "emotional support",
-              "restore confidence",
-              "regain momentum",
-              "persevere"
+              "social support theory",
+              "self-efficacy",
+              "instrumental support",
+              "emotional support"
             ],
             "task_refs": []
           },
           {
             "node_id": "N4",
-            "content_zh": "适度延伸（可选）",
-            "detail_zh": "可简要联系学习、科研或人生道路上的类似情境，增强说服力，但不展开举例",
+            "content_zh": "例证或应用场景：备考与科研中的同伴互助",
+            "detail_zh": "以考研备考为例，研友之间的相互监督、资料分享和情绪疏导，能帮助考生度过瓶颈期；科研团队中同伴的讨论与鼓励同样能推动研究者突破难关。",
             "keywords_en": [
-              "academic pursuit",
-              "life journey",
-              "mutual support"
+              "study partner",
+              "mutual supervision",
+              "peer encouragement",
+              "overcome bottlenecks"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系",
+            "detail_zh": "上述分析表明，同伴的鼓励与支持并非可有可无的辅助，而是帮助个体在艰难征途中克服疲惫、坚持目标的重要力量，呼应图画主旨。",
+            "keywords_en": [
+              "indispensable",
+              "perseverance",
+              "companionship",
+              "goal attainment"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "寓意阐释要紧扣图画，不脱离“途中”“鼓励”“坚持”三个关键词",
-          "分析要有层次：先点明寓意，再分析困境，最后论证支持的作用",
-          "避免空泛说教，用具体逻辑链条支撑观点",
-          "控制篇幅，3-4句为宜"
+          "主体段需层次分明，每个节点用过渡词衔接，避免逻辑跳跃。",
+          "例证要具体且贴近考研语境，增强说服力。",
+          "理论引用点到为止，不必展开，重在解释机制。"
         ],
         "required_coverage": [],
-        "relation_zh": "承接第一段的图画描述，由表及里揭示寓意，为第三段评论做铺垫"
+        "relation_zh": "承接第一段的主旨，为第三段的总结与建议提供论证支撑。"
       },
       {
         "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段：评论与建议",
-        "paragraph_function": "给出个人评论，提出珍惜同伴支持、主动给予鼓励的建议，收束全文",
-        "core_idea_zh": "我们应珍惜并主动给予同伴支持，在追求目标的路上相互鼓励、共同前行",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结与建议：升华同伴支持的价值",
+        "core_idea_zh": "重申同伴支持在追求目标过程中的重要性，并建议个人主动寻求和给予支持，同时强调内在目标感与外在支持相结合才能走得更远。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "个人评论",
-            "detail_zh": "表明对图画寓意的认同，强调同伴支持的可贵",
+            "content_zh": "总结核心观点",
+            "detail_zh": "再次强调在艰难征途中，同伴的鼓励与支持是克服疲惫、坚持前行的重要保障，呼应图画寓意。",
             "keywords_en": [
-              "valuable",
-              "mutual encouragement",
-              "indispensable"
+              "in conclusion",
+              "companionship",
+              "perseverance",
+              "essential"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "行动建议",
-            "detail_zh": "提出具体建议：既要学会接受帮助，也要主动鼓励他人",
+            "content_zh": "提出建议",
+            "detail_zh": "建议个人在追求目标时主动建立互助关系，既乐于接受他人的鼓励，也慷慨给予支持；同时保持内在的目标感，将外在支持转化为持续行动的动力。",
             "keywords_en": [
-              "offer support",
-              "be grateful",
-              "lend a hand",
-              "reach out"
+              "seek support",
+              "offer encouragement",
+              "sense of purpose",
+              "sustained action"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "总结升华",
-            "detail_zh": "用一句话收束，强调相互支持让人走得更远",
+            "content_zh": "升华主题",
+            "detail_zh": "指出真正的坚持源于内心的目标感与同伴的温暖同行相结合，唯有如此，才能在漫长而艰难的征途上走得更稳、更远。",
             "keywords_en": [
-              "go further together",
-              "perseverance",
-              "shared journey"
+              "inner drive",
+              "warm companionship",
+              "long journey",
+              "go further"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "评论要简洁有力，避免重复第二段内容",
-          "建议要具体可感，不空喊口号",
-          "结尾句可适当升华，但不冗长",
-          "全文控制在160-200词，本段2-3句为宜"
+          "结尾避免空喊口号，应结合具体建议和深层思考。",
+          "升华句要简洁有力，回扣图画中的‘途中’意象。"
         ],
         "required_coverage": [],
-        "relation_zh": "在第二段寓意分析的基础上给出个人评论与建议，完成全文收束"
+        "relation_zh": "对第二段论证进行总结，并提升至行动建议与价值升华，完成全文闭环。"
       }
     ]
   },
@@ -420,57 +467,67 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "场景引入",
+          "function_label_zh": "图画核心场景描述",
           "function_type": "claim",
-          "english": "As is vividly depicted in the cartoon, two climbers are struggling forward along a steep mountain path.",
-          "meaning_zh": "正如漫画生动描绘的那样，两名登山者正沿着陡峭的山路艰难前行。",
-          "logic_explanation_zh": "开篇点明图画中的地点与人物，营造艰难氛围，完成对场景与人物（N1）的交代，为下文动作对比做铺垫。",
+          "english": "As is vividly depicted in the drawing, an exhausted climber bends over on a steep path, panting heavily with a weary expression.",
+          "meaning_zh": "如图所示，一位疲惫的登山者在陡峭的小路上弯着腰，气喘吁吁，面露倦容。",
+          "logic_explanation_zh": "开篇直接描述图画中最突出的视觉元素，为后续描述同伴的鼓励行为做铺垫，并呼应N1中‘登山者疲惫’的细节。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_adapted",
-          "source_refs": [],
+          "source_refs": [
+            "library_cartoon_description"
+          ],
           "replaceable_parts": [
-            "two climbers",
-            "a steep mountain path"
+            "exhausted climber",
+            "steep path",
+            "panting heavily",
+            "weary expression"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "动作对比描述",
+          "function_label_zh": "同伴鼓励行为描述",
           "function_type": "claim",
-          "english": "One of them bends over, panting heavily and seemingly about to give up, while the other hands him a water bottle and pats him on the shoulder with words of encouragement.",
-          "meaning_zh": "其中一人弯腰喘息、似乎想要放弃，而另一人则递给他一瓶水，拍着他的肩膀给予鼓励。",
-          "logic_explanation_zh": "通过“欲放弃”与“递水鼓励”的对比，具体呈现图画的关键动作（N2），突出放弃与坚持之间的张力。",
+          "english": "At this very moment, a companion reaches out to offer him a bottle of water while giving him an encouraging pat on the shoulder.",
+          "meaning_zh": "就在此时，一位同伴伸手递给他一瓶水，同时在他肩上鼓励地拍了拍。",
+          "logic_explanation_zh": "紧接着描述图画中同伴的援助动作，与S01形成对比，突出‘互助’主题，完整呈现N1的核心场景。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
           "relation_to_previous": "addition",
           "source_type": "library_adapted",
-          "source_refs": [],
+          "source_refs": [
+            "library_cartoon_description"
+          ],
           "replaceable_parts": [
-            "bends over, panting heavily",
-            "hands him a water bottle",
-            "pats him on the shoulder"
+            "companion",
+            "offer him a bottle of water",
+            "encouraging pat on the shoulder"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "主旨点明",
-          "function_type": "conclusion",
-          "english": "Simple as the picture is, it conveys a meaningful message: companionship and support from others can help us regain strength and keep going on a difficult journey.",
-          "meaning_zh": "图画虽简单，却传递了一个有意义的道理：同伴的陪伴与支持能帮助我们在艰难旅途中重获力量、坚持前行。",
-          "logic_explanation_zh": "用一句话概括图画传递的核心信息（N3），由具体画面自然过渡到寓意，为第二段展开分析提供依据。",
+          "function_label_zh": "象征意义点题",
+          "function_type": "claim",
+          "english": "This touching scene symbolizes the journey of pursuing goals in life, where companionship and support from others can help us overcome fatigue and persevere.",
+          "meaning_zh": "这一感人场景象征着人生追求目标的征途，同伴的鼓励与支持能帮助我们克服疲惫、坚持前行。",
+          "logic_explanation_zh": "从具体画面上升到抽象寓意，点明图画的主旨，完成N2的象征意义阐释，并为第二段的分析论证提供论点基础。",
           "maps_to_node_ids": [
-            "N3"
+            "N2"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [],
+          "source_refs": [
+            "library_symbolic_meaning"
+          ],
           "replaceable_parts": [
+            "touching scene",
+            "pursuing goals in life",
             "companionship and support",
-            "regain strength and keep going"
+            "overcome fatigue and persevere"
           ]
         }
       ]
@@ -480,65 +537,156 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "点明寓意",
+          "function_label_zh": "分论点：情感支持缓解心理疲惫",
           "function_type": "claim",
-          "english": "The picture symbolizes the hardships we encounter in the pursuit of our goals and the value of companionship and encouragement along the way.",
-          "meaning_zh": "这幅图象征着我们在追求目标过程中遇到的艰难，以及途中陪伴与鼓励的价值。",
-          "logic_explanation_zh": "开宗明义，将图画中的具体场景抽象为“追求目标途中的困境与同伴支持”这一核心寓意，为后续分析奠定方向。",
+          "english": "Emotional support from companions can significantly alleviate psychological fatigue.",
+          "meaning_zh": "同伴的情感支持能显著缓解心理疲劳。",
+          "logic_explanation_zh": "本句提出第一个分论点，指出情感支持对缓解心理疲惫的作用，为后续解释机制做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_adapted",
-          "source_refs": [],
+          "source_type": "library_matched",
+          "source_refs": [
+            "library_emotional_support_claim"
+          ],
           "replaceable_parts": [
-            "the hardships we encounter",
-            "the value of companionship and encouragement"
+            "Emotional support",
+            "psychological fatigue"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "分析疲惫与动摇的普遍性",
+          "function_label_zh": "解释情感支持机制",
           "function_type": "explanation",
-          "english": "Since the journey toward any meaningful goal is often long and demanding, it is natural for people to feel exhausted, doubt themselves, and even think about giving up.",
-          "meaning_zh": "由于通往任何有意义目标的道路往往漫长而艰辛，人们感到疲惫、怀疑自己甚至想要放弃是很自然的。",
-          "logic_explanation_zh": "承接寓意，解释为什么同伴支持是必要的：先说明长路漫漫导致疲惫与自我怀疑的普遍心理，为下文论证支持的作用提供前提。",
+          "english": "Encouraging words reduce loneliness and anxiety, thereby strengthening mental resilience and boosting motivation to persevere.",
+          "meaning_zh": "鼓励的话语能减少孤独感和焦虑，从而增强心理韧性并提升坚持的动力。",
+          "logic_explanation_zh": "本句具体解释情感支持如何起作用，说明其降低孤独焦虑、增强韧性和动力的机制，支撑分论点。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "cause",
+          "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [],
+          "source_refs": [
+            "library_emotional_support_explanation"
+          ],
           "replaceable_parts": [
-            "long and demanding",
-            "feel exhausted, doubt themselves"
+            "Encouraging words",
+            "loneliness and anxiety",
+            "mental resilience",
+            "motivation"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "论证同伴支持的作用机制",
+          "function_label_zh": "观点解释：实际帮助降低行动阻力",
           "function_type": "claim",
-          "english": "Encouragement from companions, however, provides emotional support that helps individuals restore confidence and regain momentum to persevere.",
-          "meaning_zh": "然而，同伴的鼓励提供了情感支持，帮助个人恢复信心、重拾前行的动力并坚持下去。",
-          "logic_explanation_zh": "针对上一句提出的疲惫与动摇问题，给出同伴支持这一解决机制，形成“问题—对策”的逻辑链条，突出鼓励的实际作用。",
+          "english": "In addition to emotional comfort, practical assistance from peers directly reduces physical strain and makes sustained effort more feasible.",
+          "meaning_zh": "除了情感慰藉，同伴的实际帮助能直接减轻身体疲劳，使持续努力更可行。",
+          "logic_explanation_zh": "本句从情感支持转向实际帮助，提出第二个分论点，说明具体行动如何降低行动阻力。",
           "maps_to_node_ids": [
-            "N3"
+            "N2"
           ],
-          "relation_to_previous": "contrast",
-          "source_type": "library_matched",
-          "source_refs": [],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library_practical_assistance_claim"
+          ],
           "replaceable_parts": [
-            "restore confidence",
-            "regain momentum"
+            "practical assistance",
+            "physical strain",
+            "sustained effort"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "适度延伸",
-          "function_type": "claim",
-          "english": "This holds true in academic pursuit and in life's journey as well, where mutual support often makes the difference between quitting and moving forward.",
-          "meaning_zh": "这一点在学术追求和人生旅途中同样成立，相互支持往往决定了是放弃还是继续前行。",
-          "logic_explanation_zh": "将论证从图画情境适度延伸到学习与人生道路，增强说服力，同时不展开具体例子，保持篇幅紧凑，并为第三段评论做铺垫。",
+          "function_label_zh": "具体例证实际帮助",
+          "function_type": "example",
+          "english": "For instance, a companion offering water or sharing the burden can ease fatigue and inspire the individual to keep going.",
+          "meaning_zh": "例如，同伴递水或分担负重能缓解疲劳，并激励个人继续前行。",
+          "logic_explanation_zh": "本句通过具体例子说明实际帮助的形式和效果，使分论点更具说服力。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "example",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "offering water",
+            "sharing the burden",
+            "ease fatigue",
+            "keep going"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "原因或机制：社会支持理论视角",
+          "function_type": "cause",
+          "english": "According to social support theory, both instrumental and emotional support from peers enhance self-efficacy, enabling individuals to believe in their ability to achieve goals.",
+          "meaning_zh": "根据社会支持理论，同伴的工具性和情感性支持能提升自我效能感，使个体相信自己有能力实现目标。",
+          "logic_explanation_zh": "本句引入社会支持理论，从理论角度解释同伴支持为何有效，为论证提供学术依据。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "cause",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library_social_support_theory"
+          ],
+          "replaceable_parts": [
+            "social support theory",
+            "instrumental and emotional support",
+            "self-efficacy"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "理论解释坚持机制",
+          "function_type": "explanation",
+          "english": "This heightened self-efficacy makes people less likely to give up when confronted with difficulties.",
+          "meaning_zh": "这种增强的自我效能感使人们在面对困难时更不容易放弃。",
+          "logic_explanation_zh": "本句进一步解释自我效能感如何影响坚持行为，将理论与实际行为联系起来。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "heightened self-efficacy",
+            "give up",
+            "difficulties"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "例证或应用场景：备考与科研中的同伴互助",
+          "function_type": "example",
+          "english": "Take exam preparation as an example: study partners can supervise each other, share materials, and provide emotional relief, helping candidates overcome bottlenecks.",
+          "meaning_zh": "以备考为例，学习伙伴可以相互监督、分享资料并提供情绪疏导，帮助考生克服瓶颈。",
+          "logic_explanation_zh": "本句以考研备考为例，具体展示同伴支持在现实场景中的应用，增强论证的针对性。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "example",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library_exam_preparation_example"
+          ],
+          "replaceable_parts": [
+            "exam preparation",
+            "study partners",
+            "supervise",
+            "share materials"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "扩展例证到科研场景",
+          "function_type": "addition",
+          "english": "Similarly, in research teams, peer discussion and encouragement can drive researchers to break through obstacles.",
+          "meaning_zh": "同样，在科研团队中，同伴的讨论和鼓励能推动研究者突破障碍。",
+          "logic_explanation_zh": "本句将例证从备考扩展到科研场景，说明同伴支持在不同领域的普遍适用性。",
           "maps_to_node_ids": [
             "N4"
           ],
@@ -546,9 +694,9 @@
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "academic pursuit",
-            "life's journey",
-            "mutual support"
+            "research teams",
+            "peer discussion",
+            "break through obstacles"
           ]
         }
       ]
@@ -558,70 +706,82 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "个人评论",
+          "function_label_zh": "总结核心观点",
           "function_type": "claim",
-          "english": "From my perspective, the value of mutual encouragement can hardly be overstated, for it is indispensable to anyone striving toward a demanding goal.",
-          "meaning_zh": "在我看来，相互鼓励的价值怎么强调都不为过，因为对任何追求艰巨目标的人来说它都不可或缺。",
-          "logic_explanation_zh": "承接第二段的寓意分析，直接表明对图画寓意的认同，确立本段评论基调，并引出同伴支持可贵这一核心观点。",
+          "english": "In conclusion, companionship and encouragement from peers are essential for overcoming fatigue and persevering on a demanding journey toward a goal.",
+          "meaning_zh": "总之，同伴的陪伴与鼓励对于在追求目标的艰难征途中克服疲惫、坚持前行至关重要。",
+          "logic_explanation_zh": "用In conclusion引出对全文核心观点的总结，直接呼应图画寓意，完成从第二段论证到第三段收束的过渡。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "none",
+          "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
-          "source_refs": [
-            "mutual encouragement",
-            "indispensable"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "mutual encouragement",
-            "a demanding goal"
+            "companionship and encouragement from peers",
+            "overcoming fatigue and persevering"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "行动建议",
+          "function_label_zh": "提出建议一：主动寻求并给予支持",
           "function_type": "recommendation",
-          "english": "Therefore, we should learn to be grateful for the support we receive and, in turn, reach out to lend a hand to those who are struggling.",
-          "meaning_zh": "因此，我们应学会感激所获得的帮助，并反过来主动向那些正在挣扎的人伸出援手。",
-          "logic_explanation_zh": "在认同寓意的基础上提出具体可行的建议，既强调接受帮助时的感恩，也强调主动给予支持，落实行动层面。",
+          "english": "Therefore, individuals should actively build mutually supportive relationships, readily accepting encouragement from others while generously offering it in return.",
+          "meaning_zh": "因此，个人应主动建立互助关系，既乐于接受他人的鼓励，也慷慨地给予回报。",
+          "logic_explanation_zh": "基于S01的总结，用Therefore自然过渡到行动建议，落实N2中“主动建立互助关系、既接受也给予支持”的要求。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "result",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "be grateful",
-            "reach out",
-            "lend a hand"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "those who are struggling"
+            "actively build mutually supportive relationships",
+            "readily accepting encouragement",
+            "generously offering it in return"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "总结升华",
+          "function_label_zh": "提出建议二：保持内在目标感",
+          "function_type": "recommendation",
+          "english": "Meanwhile, they should maintain a clear sense of purpose and turn external support into sustained action.",
+          "meaning_zh": "同时，他们应保持清晰的目标感，并将外在支持转化为持续的行动。",
+          "logic_explanation_zh": "用Meanwhile补充N2的第二层建议，强调内在目标感与外在支持的结合，使建议更完整。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a clear sense of purpose",
+            "turn external support into sustained action"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "升华主题",
           "function_type": "conclusion",
-          "english": "Only by supporting each other can we go further together on the shared journey toward our goals.",
-          "meaning_zh": "只有相互支持，我们才能在通往目标的共同旅程中一起走得更远。",
-          "logic_explanation_zh": "用一句话收束全文，将建议升华为相互支持使人走得更远的道理，呼应主旨并完成段落收尾。",
+          "english": "Ultimately, true perseverance stems from the combination of inner drive and warm companionship, which enables one to go further and steadier on a long and arduous journey.",
+          "meaning_zh": "归根结底，真正的坚持源于内在动力与温暖同行的结合，唯有如此，人才能在漫长而艰难的征途上走得更稳、更远。",
+          "logic_explanation_zh": "用Ultimately收束全段，将内在目标感与同伴支持相融合，回扣图画中“途中”的意象，完成主题升华与全文闭环。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
-          "source_refs": [
-            "go further together",
-            "shared journey"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "toward our goals"
+            "inner drive and warm companionship",
+            "go further and steadier",
+            "a long and arduous journey"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:29:11",
+  "generated_at": "2026-11-30 23:40:24",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

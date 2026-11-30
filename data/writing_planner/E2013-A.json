@@ -9,128 +9,64 @@
     "letter_type_zh": "邀请信",
     "recipient_zh": "你所在学院的一位外教",
     "purpose_zh": "邀请外教担任即将举行的英语演讲比赛的评委。",
-    "tone_zh": "礼貌、正式、诚恳",
+    "tone_zh": "礼貌、正式而友好（师生/同事式正式邀请）",
     "task_points": [
       {
         "task_id": "T1",
         "source_text": "Write an e-mail of about 100 words to a foreign teacher in your college",
         "requirement_level": "required",
-        "content_goal_zh": "以电子邮件形式写给本学院的一位外教，篇幅约100词。"
+        "content_goal_zh": "以电子邮件形式写给本院一位外教，篇幅约100词。"
       },
       {
         "task_id": "T2",
         "source_text": "inviting him/her to be a judge for the upcoming English speech contest",
         "requirement_level": "required",
-        "content_goal_zh": "明确邀请对方担任即将举行的英语演讲比赛的评委。"
+        "content_goal_zh": "明确发出邀请，请对方担任即将举行的英语演讲比赛的评委。"
       },
       {
         "task_id": "T3",
         "source_text": "You should include the details you think necessary",
         "requirement_level": "required",
-        "content_goal_zh": "自行补充认为必要的细节（如比赛时间、地点、评委职责等），使邀请信息完整可执行。"
+        "content_goal_zh": "自行补充认为必要的细节（如比赛时间、地点、评委职责/流程等），使邀请信息完整可执行。"
       },
       {
         "task_id": "T4",
         "source_text": "Do not sign your own name at the end of the e-mail. Use “Li Ming” instead.",
         "requirement_level": "required",
-        "content_goal_zh": "邮件结尾不得署真实姓名，须以“Li Ming”署名。"
+        "content_goal_zh": "结尾不得署真实姓名，统一以“Li Ming”署名。"
       },
       {
         "task_id": "T5",
         "source_text": "Do not write the address.",
         "requirement_level": "required",
-        "content_goal_zh": "不写地址信息。"
+        "content_goal_zh": "不写地址（不写收件人/发件人地址）。"
       },
       {
         "task_id": "T6",
-        "source_text": "inviting him/her to be a judge for the upcoming English speech contest",
+        "source_text": "inviting him/her to be a judge for the upcoming English speech contest（结合“details you think necessary”）",
         "requirement_level": "recommended",
-        "content_goal_zh": "可简要说明邀请理由（如外教的语言优势、评委经验等），增强说服力。"
+        "content_goal_zh": "简要说明邀请理由/对方担任评委的合适性（如外教语言与教学背景），以增强说服力。"
       }
     ],
     "format_risks": [
-      "缺少称呼（如 Dear Professor/Sir or Madam），或称呼过于随意。",
-      "结尾未使用“Li Ming”署名，或误签本人真实姓名。",
-      "误写地址信息（Directions 明确要求不写地址）。",
-      "未采用电子邮件格式（如缺少主题行、称呼、正文、结尾敬语、署名等基本要素）。"
+      "缺少邮件称呼（如 Dear Mr./Ms. ...），或称呼过于随意/不礼貌。",
+      "结尾未按要求使用“Li Ming”署名，或误签本人真实姓名。",
+      "误写地址（收件人或发件人地址），违反“Do not write the address”。",
+      "未体现电子邮件基本格式（称呼—正文—结束语—署名），写成普通短文。"
     ],
     "omission_risks": [
-      "未明确邀请对方担任英语演讲比赛评委。",
-      "未交代比赛的必要细节（如时间、地点），导致邀请信息不完整。",
-      "未说明比赛名称或性质（English speech contest）。",
-      "遗漏署名“Li Ming”。"
+      "只写“邀请”而未明确“担任英语演讲比赛评委”这一核心身份。",
+      "遗漏“即将举行/upcoming”的比赛背景，未说明比赛名称或性质。",
+      "未写自认为必要的细节（如时间、地点、评委安排），导致邀请不可执行。",
+      "未说明邀请理由或对方为何适合担任评委，说服力不足。"
     ]
   },
   "mode_a": {
     "organizations": [
       {
         "direction_id": "D1",
-        "title": "标准三段式：问候+邀请+细节+期待回复",
-        "purpose_zh": "以清晰礼貌的邮件结构完成邀请，并给出必要细节便于对方决策。",
-        "task_refs": [
-          "T1",
-          "T2",
-          "T3",
-          "T4",
-          "T5"
-        ],
-        "content_plan": [
-          {
-            "node_id": "N1",
-            "content_zh": "礼貌问候并自我介绍（如学生会代表/组织者）",
-            "detail_zh": "开头点明身份，建立联系，避免突兀。",
-            "keywords_en": [
-              "Dear Professor",
-              "I am",
-              "organizer"
-            ]
-          },
-          {
-            "node_id": "N2",
-            "content_zh": "明确邀请对方担任英语演讲比赛评委",
-            "detail_zh": "直接表达邀请意图，点明比赛名称。",
-            "keywords_en": [
-              "invite",
-              "judge",
-              "English speech contest"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "补充比赛时间、地点、评委职责等必要细节",
-            "detail_zh": "给出具体时间、地点、评审任务（如评分、点评），使邀请可执行。",
-            "keywords_en": [
-              "time",
-              "venue",
-              "evaluate",
-              "comment"
-            ]
-          },
-          {
-            "node_id": "N4",
-            "content_zh": "表达期待回复并致谢",
-            "detail_zh": "礼貌收尾，询问是否方便参加。",
-            "keywords_en": [
-              "look forward to",
-              "reply",
-              "thank you"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "以“Li Ming”署名",
-            "detail_zh": "结尾使用指定署名，不写地址。",
-            "keywords_en": [
-              "Li Ming"
-            ]
-          }
-        ],
-        "risk_note_zh": "细节过多可能超词数；需确保时间地点具体但不冗长。"
-      },
-      {
-        "direction_id": "D2",
-        "title": "理由先行式：强调外教优势+邀请+细节",
-        "purpose_zh": "通过说明邀请理由增强说服力，再给出细节，体现对收件人价值的认可。",
+        "title": "标准三段式：目的—细节—期待",
+        "purpose_zh": "以清晰礼貌的邮件结构发出邀请，提供比赛关键信息，并表达期待回复。",
         "task_refs": [
           "T1",
           "T2",
@@ -142,113 +78,157 @@
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "问候并简要说明写信目的",
-            "detail_zh": "开门见山但保留理由铺垫。",
+            "content_zh": "开头问候并说明写信目的：邀请对方担任英语演讲比赛评委。",
+            "detail_zh": "用礼貌称呼（如Dear Professor Smith）开头，直接表明邀请意图，语气正式而友好，与交际目的直接对应。",
             "keywords_en": [
-              "Dear",
-              "writing to"
+              "invite",
+              "judge",
+              "English speech contest"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "说明邀请理由（外教语言优势/评委经验）",
-            "detail_zh": "突出对方作为母语者或经验评委的独特价值。",
+            "content_zh": "补充比赛必要细节：时间、地点、评委职责或流程。",
+            "detail_zh": "具体说明比赛将于何时何地举行，评委需要评分或提问等，信息完整可执行，体现对任务细节的考虑。",
             "keywords_en": [
-              "native speaker",
-              "experience",
-              "expertise"
+              "time",
+              "venue",
+              "judging",
+              "scoring"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "正式发出评委邀请",
-            "detail_zh": "在理由后自然引出邀请。",
+            "content_zh": "简要说明邀请理由：外教的语言背景和教学经验使其成为理想评委。",
+            "detail_zh": "用一两句话称赞对方资质，增强说服力，语气真诚尊重，服务于邀请目的。",
             "keywords_en": [
-              "invite you to serve as judge"
+              "experience",
+              "native speaker",
+              "qualified"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "提供比赛关键细节（时间、地点、评审形式）",
-            "detail_zh": "简洁列出必要信息，便于对方安排。",
+            "content_zh": "结尾表达期待回复并礼貌署名Li Ming。",
+            "detail_zh": "表示希望对方能接受邀请并等待回复，署名统一用Li Ming，不写地址，语气礼貌得体。",
             "keywords_en": [
-              "scheduled for",
-              "at",
-              "judging criteria"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "期待回复并署名“Li Ming”",
-            "detail_zh": "礼貌结束，使用指定署名。",
-            "keywords_en": [
-              "await your reply",
+              "look forward to",
+              "reply",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "理由部分不宜过长，避免挤占细节空间；需确保邀请明确。"
+        "risk_note_zh": "细节过多可能超出100词限制；需确保不写地址且署名正确。"
       },
       {
-        "direction_id": "D3",
-        "title": "细节前置式：先给比赛信息再邀请",
-        "purpose_zh": "先提供比赛背景和细节，再提出邀请，降低对方决策成本。",
+        "direction_id": "D2",
+        "title": "细节前置式：先给信息再发邀请",
+        "purpose_zh": "先陈述比赛安排以引起对方兴趣，再明确提出评委邀请，使邀请更具说服力。",
         "task_refs": [
           "T1",
           "T2",
           "T3",
           "T4",
-          "T5"
+          "T5",
+          "T6"
         ],
         "content_plan": [
           {
             "node_id": "N1",
-            "content_zh": "问候并介绍比赛背景",
-            "detail_zh": "说明比赛即将举行，引出细节。",
+            "content_zh": "开头问候并简要介绍比赛背景（即将举行的英语演讲比赛）。",
+            "detail_zh": "用友好问候开头，说明比赛即将举办，为后续邀请做铺垫，语气自然。",
             "keywords_en": [
-              "Dear",
-              "upcoming English speech contest"
+              "upcoming",
+              "English speech contest"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "列出比赛时间、地点、规模等细节",
-            "detail_zh": "先给信息，让对方了解活动。",
+            "content_zh": "列出比赛具体细节：时间、地点、评委职责。",
+            "detail_zh": "清晰列出关键信息，使对方了解活动安排，体现邀请的诚意和可执行性。",
             "keywords_en": [
-              "will be held",
-              "on",
-              "in"
+              "schedule",
+              "location",
+              "duties"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "基于细节提出评委邀请",
-            "detail_zh": "自然过渡到邀请，说明评委职责。",
+            "content_zh": "正式发出邀请并说明理由：请对方担任评委，因其语言和教学背景合适。",
+            "detail_zh": "在细节基础上明确提出邀请，并称赞对方资质，语气诚恳，直接对应交际目的。",
             "keywords_en": [
               "invite you",
               "judge",
-              "evaluate"
+              "suitable"
             ]
           },
           {
             "node_id": "N4",
-            "content_zh": "询问是否接受并期待回复",
-            "detail_zh": "礼貌询问，留出拒绝余地。",
+            "content_zh": "结尾期待回复并署名Li Ming。",
+            "detail_zh": "表达希望对方接受邀请并等待答复，署名Li Ming，不写地址，保持礼貌。",
             "keywords_en": [
-              "if available",
-              "let me know"
-            ]
-          },
-          {
-            "node_id": "N5",
-            "content_zh": "署名“Li Ming”",
-            "detail_zh": "不写地址，使用指定署名。",
-            "keywords_en": [
+              "hope",
+              "reply",
               "Li Ming"
             ]
           }
         ],
-        "risk_note_zh": "细节前置可能显得像通知而非邀请；需在邀请处加强礼貌语气。"
+        "risk_note_zh": "细节前置可能导致邀请意图出现较晚，需确保开头点明比赛性质；控制词数。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "理由强化式：突出对方合适性再提邀请",
+        "purpose_zh": "先强调外教担任评委的合适性，再提出邀请并补充细节，增强说服力。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "开头问候并直接说明邀请意图，同时点明对方适合担任评委的理由。",
+            "detail_zh": "用礼貌称呼开头，直接邀请并简要称赞对方语言教学背景，语气尊重，快速切入主题。",
+            "keywords_en": [
+              "invite",
+              "judge",
+              "experience"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "补充比赛必要细节：时间、地点、评委职责。",
+            "detail_zh": "具体说明比赛安排和评委任务，使邀请信息完整，便于对方决策。",
+            "keywords_en": [
+              "time",
+              "place",
+              "responsibilities"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "再次表达对对方参与的期待和感谢。",
+            "detail_zh": "用简短语句表达希望对方接受邀请，并预致感谢，语气热情得体。",
+            "keywords_en": [
+              "appreciate",
+              "honored",
+              "accept"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "结尾期待回复并署名Li Ming。",
+            "detail_zh": "礼貌收尾，表示等待回复，署名Li Ming，不写地址。",
+            "keywords_en": [
+              "look forward to",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "理由部分不宜过长，避免挤占细节空间；需确保所有任务点覆盖。"
       }
     ]
   },
@@ -257,13 +237,13 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "开头段：问候并直接发出邀请",
-        "core_idea_zh": "向外教致以问候，明确邀请其担任即将举行的英语演讲比赛评委。",
+        "paragraph_function": "开头问候并说明写信目的，发出邀请",
+        "core_idea_zh": "礼貌问候外教，直接表明邀请其担任英语演讲比赛评委",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "问候外教",
-            "detail_zh": "使用正式礼貌的称呼，如Dear Professor [Name]，并表达问候。",
+            "content_zh": "称呼与问候",
+            "detail_zh": "使用正式礼貌的称呼，如'Dear Professor [Last Name]'或'Dear Sir/Madam'（若不知姓名），并附简短问候，如'I hope this email finds you well.'，语气友好而尊重。",
             "keywords_en": [
               "Dear Professor",
               "I hope this email finds you well"
@@ -274,11 +254,12 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "表明写信目的：邀请担任评委",
-            "detail_zh": "直接说明邀请对方担任即将举行的英语演讲比赛的评委。",
+            "content_zh": "表明邀请目的",
+            "detail_zh": "直接说明写信目的是邀请对方担任即将举行的英语演讲比赛的评委，使用礼貌请求句式，如'I am writing to invite you to serve as a judge for the upcoming English Speech Contest.'，语气诚恳正式。",
             "keywords_en": [
-              "invite you to be a judge",
-              "upcoming English speech contest"
+              "I am writing to invite you",
+              "serve as a judge",
+              "upcoming English Speech Contest"
             ],
             "task_refs": [
               "T2"
@@ -286,29 +267,30 @@
           }
         ],
         "writing_notes": [
-          "称呼使用正式头衔，避免直呼其名。",
-          "开门见山点明邀请意图，避免冗长铺垫。"
+          "称呼后使用逗号，首段开门见山，避免冗长铺垫",
+          "使用正式但友好的语气，体现对外教的尊重"
         ],
         "required_coverage": [
           "T1",
           "T2"
         ],
-        "relation_zh": "作为邮件开头，建立联系并引出核心请求，为第二段补充细节做铺垫。"
+        "relation_zh": "作为邮件开头，引出后续具体细节"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "主体段：补充必要细节并说明邀请理由",
-        "core_idea_zh": "提供比赛的具体信息（时间、地点、评委职责等），并简要说明邀请理由以增强说服力。",
+        "paragraph_function": "补充比赛细节并说明邀请理由",
+        "core_idea_zh": "提供比赛时间、地点、评委职责等必要细节，并简要说明外教适合担任评委的理由",
         "logic_nodes": [
           {
             "node_id": "N1",
             "content_zh": "比赛时间与地点",
-            "detail_zh": "说明比赛将于何时何地举行，例如下周五下午2点在图书馆报告厅。",
+            "detail_zh": "明确比赛的具体时间（如'next Friday, June 15th, from 2:00 to 4:00 p.m.'）和地点（如'in the main auditorium'），信息清晰具体，便于对方安排。",
             "keywords_en": [
-              "The contest will be held",
-              "at 2 p.m. next Friday",
-              "in the lecture hall"
+              "next Friday",
+              "June 15th",
+              "2:00 to 4:00 p.m.",
+              "main auditorium"
             ],
             "task_refs": [
               "T3"
@@ -316,11 +298,11 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "评委职责",
-            "detail_zh": "简要说明评委需要评分、点评等职责。",
+            "content_zh": "评委职责与流程",
+            "detail_zh": "简要说明评委的主要任务，如评分、点评等，例如'Judges will be responsible for scoring the contestants and offering brief comments.'，语气客观清晰。",
             "keywords_en": [
-              "judge the contestants' performance",
-              "provide comments"
+              "responsible for scoring",
+              "offering brief comments"
             ],
             "task_refs": [
               "T3"
@@ -328,11 +310,11 @@
           },
           {
             "node_id": "N3",
-            "content_zh": "邀请理由（建议补充）",
-            "detail_zh": "提及外教的语言优势或经验，说明为何适合担任评委。",
+            "content_zh": "邀请理由（合适性）",
+            "detail_zh": "简要说明为何邀请对方，如外教的语言背景和教学经验使其成为理想评委，例如'Given your expertise in English language teaching, we believe your presence would greatly benefit the contestants.'，语气赞赏而真诚。",
             "keywords_en": [
-              "your expertise in English",
-              "your experience as a judge"
+              "expertise in English language teaching",
+              "your presence would greatly benefit"
             ],
             "task_refs": [
               "T6"
@@ -340,28 +322,29 @@
           }
         ],
         "writing_notes": [
-          "细节应具体但简洁，避免过多展开。",
-          "理由部分一两句话即可，不必长篇论述。"
+          "细节应具体但简洁，避免过多罗列",
+          "理由部分要简短，一两句即可，不展开长篇议论"
         ],
         "required_coverage": [
           "T3",
           "T6"
         ],
-        "relation_zh": "承接第一段的邀请，提供必要信息使邀请可执行，并增强说服力。"
+        "relation_zh": "承接第一段邀请，提供支撑信息，增强说服力"
       },
       {
         "paragraph_id": "P3",
         "paragraph_name_zh": "第三段",
-        "paragraph_function": "结尾段：表达期待并署名",
-        "core_idea_zh": "表达希望对方接受的愿望，并按要求以“Li Ming”署名，不写地址。",
+        "paragraph_function": "结尾表达期待并礼貌署名",
+        "core_idea_zh": "表达希望对方接受的愿望，请求回复，并以'Li Ming'署名",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "表达期待回复",
-            "detail_zh": "礼貌地表示期待对方接受邀请并回复。",
+            "content_zh": "表达期待与请求回复",
+            "detail_zh": "礼貌表达希望对方接受邀请并期待回复，如'We would be honored if you could accept this invitation. Please let us know your decision at your earliest convenience.'，语气诚恳礼貌。",
             "keywords_en": [
-              "look forward to your reply",
-              "hope you can join us"
+              "We would be honored",
+              "accept this invitation",
+              "let us know your decision"
             ],
             "task_refs": [
               "T2"
@@ -369,8 +352,8 @@
           },
           {
             "node_id": "N2",
-            "content_zh": "署名“Li Ming”",
-            "detail_zh": "结尾使用“Yours sincerely, Li Ming”，不写真实姓名和地址。",
+            "content_zh": "署名",
+            "detail_zh": "使用'Li Ming'署名，不写真实姓名，也不写地址，如'Yours sincerely, Li Ming'，格式规范。",
             "keywords_en": [
               "Yours sincerely",
               "Li Ming"
@@ -382,14 +365,15 @@
           }
         ],
         "writing_notes": [
-          "署名严格使用“Li Ming”，不得出现真实姓名。",
-          "不写地址信息。"
+          "结尾保持简洁，不添加无关内容",
+          "署名严格按照要求使用'Li Ming'，不写地址"
         ],
         "required_coverage": [
+          "T2",
           "T4",
           "T5"
         ],
-        "relation_zh": "总结邮件，礼貌收尾，并落实署名和地址的格式要求。"
+        "relation_zh": "总结全文，礼貌收尾，落实署名要求"
       }
     ]
   },
@@ -399,18 +383,18 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "正式称呼与问候",
+          "function_label_zh": "称呼与问候",
           "function_type": "claim",
           "english": "Dear Professor Smith, I hope this email finds you well.",
           "meaning_zh": "尊敬的史密斯教授，希望您一切安好。",
-          "logic_explanation_zh": "以正式头衔称呼外教并致以礼貌问候，建立得体的沟通基调，为下文发出邀请做铺垫。",
+          "logic_explanation_zh": "作为邮件开头，使用正式礼貌的称呼并附上简短问候，建立友好而尊重的语气，为后续发出邀请做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
           "source_type": "library_matched",
           "source_refs": [
-            "library:email_greeting_formal"
+            "library_greeting_formal"
           ],
           "replaceable_parts": [
             "Professor Smith"
@@ -418,22 +402,21 @@
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "表明写信目的：邀请担任评委",
+          "function_label_zh": "表明邀请目的",
           "function_type": "claim",
-          "english": "I am writing to invite you to serve as a judge for the upcoming English speech contest to be held in our college.",
-          "meaning_zh": "我写信是想邀请您担任即将在我院举行的英语演讲比赛的评委。",
-          "logic_explanation_zh": "开门见山点明邮件核心请求，直接对应题目要求的邀请意图，避免冗长铺垫。",
+          "english": "I am writing to invite you to serve as a judge for the upcoming English Speech Contest.",
+          "meaning_zh": "我写信是想邀请您担任即将举行的英语演讲比赛的评委。",
+          "logic_explanation_zh": "在问候之后直接点明写信目的，用礼貌请求句式发出邀请，语气诚恳正式，完成本段核心交际任务。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "library_adapted",
+          "source_type": "library_matched",
           "source_refs": [
-            "library:invitation_purpose_statement"
+            "library_invitation_judge"
           ],
           "replaceable_parts": [
-            "English speech contest",
-            "our college"
+            "the upcoming English Speech Contest"
           ]
         }
       ]
@@ -445,61 +428,55 @@
           "sentence_id": "S01",
           "function_label_zh": "说明比赛时间地点",
           "function_type": "claim",
-          "english": "The contest will be held at 2 p.m. next Friday in the lecture hall of the library.",
-          "meaning_zh": "比赛将于下周五下午两点在图书馆报告厅举行。",
-          "logic_explanation_zh": "承接第一段的邀请，首先给出比赛的具体时间和地点，使邀请具备可执行性，为外教安排日程提供依据。",
+          "english": "The contest will be held next Friday, June 15th, from 2:00 to 4:00 p.m. in the main auditorium.",
+          "meaning_zh": "比赛将于下周五6月15日下午2点至4点在主礼堂举行。",
+          "logic_explanation_zh": "承接第一段的邀请，首先提供比赛的具体时间和地点，让对方能据此安排日程，是邀请函中必要的支撑信息。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "none",
-          "source_type": "library_matched",
-          "source_refs": [
-            "library_invitation_time_place"
-          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
           "replaceable_parts": [
-            "at 2 p.m. next Friday",
-            "in the lecture hall of the library"
+            "next Friday, June 15th",
+            "2:00 to 4:00 p.m.",
+            "the main auditorium"
           ]
         },
         {
           "sentence_id": "S02",
           "function_label_zh": "说明评委职责",
           "function_type": "claim",
-          "english": "As a judge, you would be expected to score the contestants' performance and offer brief comments on their speeches.",
-          "meaning_zh": "作为评委，您需要为参赛者的表现打分，并对他们的演讲做简要点评。",
-          "logic_explanation_zh": "在明确时间地点后，进一步说明评委的具体职责，让外教清楚自己需要承担的工作，降低其决策的不确定性。",
+          "english": "As a judge, you would be responsible for scoring the contestants and offering brief comments on their performances.",
+          "meaning_zh": "作为评委，您将负责为参赛者评分，并对他们的表现做简短点评。",
+          "logic_explanation_zh": "在交代时间地点后，进一步说明评委的具体任务，让对方清楚受邀后需要做什么，消除其疑虑。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library_judge_duties"
-          ],
+          "source_type": "library_matched",
+          "source_refs": [],
           "replaceable_parts": [
-            "score the contestants' performance",
-            "offer brief comments"
+            "scoring the contestants",
+            "offering brief comments"
           ]
         },
         {
           "sentence_id": "S03",
           "function_label_zh": "说明邀请理由",
           "function_type": "claim",
-          "english": "Given your expertise in English and your experience as a judge, we believe your presence would greatly benefit the participants.",
-          "meaning_zh": "鉴于您在英语方面的专业素养和担任评委的经验，我们相信您的出席将让参赛者受益匪浅。",
-          "logic_explanation_zh": "在提供必要细节之后，补充邀请理由，强调外教的语言优势与评委经验，增强邀请的说服力，呼应本段增强说服力的写作目的。",
+          "english": "Given your expertise in English language teaching, we believe your presence would greatly benefit the contestants.",
+          "meaning_zh": "鉴于您在英语教学方面的专业素养，我们相信您的出席将让参赛者受益匪浅。",
+          "logic_explanation_zh": "在提供细节之后，补充说明为何特别邀请这位外教，以赞赏而真诚的语气增强说服力，呼应邀请目的。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "cause",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library_invitation_reason"
-          ],
+          "source_type": "library_matched",
+          "source_refs": [],
           "replaceable_parts": [
-            "your expertise in English",
-            "your experience as a judge",
-            "greatly benefit the participants"
+            "your expertise in English language teaching",
+            "your presence would greatly benefit the contestants"
           ]
         }
       ]
@@ -509,44 +486,63 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "表达期待回复",
+          "function_label_zh": "表达荣幸与期待接受",
           "function_type": "claim",
-          "english": "I look forward to your reply and hope you can join us as a judge.",
-          "meaning_zh": "我期待您的回复，并希望您能加入我们担任评委。",
-          "logic_explanation_zh": "礼貌地表达期待对方接受邀请并回复，直接落实N1节点。",
+          "english": "We would be honored if you could accept this invitation.",
+          "meaning_zh": "如果您能接受这一邀请，我们将深感荣幸。",
+          "logic_explanation_zh": "承接前文邀请内容，礼貌表达希望对方接受邀请的愿望，落实节点N1中'表达期待'的要求。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "none",
+          "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [
-            "library_invitation_ending_01"
+            "library_invitation_closing"
           ],
           "replaceable_parts": [
-            "join us as a judge"
+            "accept this invitation"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "署名",
-          "function_type": "conclusion",
+          "function_label_zh": "请求尽早回复",
+          "function_type": "request",
+          "english": "Please let us know your decision at your earliest convenience.",
+          "meaning_zh": "请在您方便时尽早告知我们您的决定。",
+          "logic_explanation_zh": "在表达期待之后，明确提出请求回复，语气礼貌，落实节点N1中'请求回复'的要求。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library_invitation_closing"
+          ],
+          "replaceable_parts": [
+            "your decision"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "礼貌署名",
+          "function_type": "closing",
           "english": "Yours sincerely, Li Ming",
-          "meaning_zh": "您真诚的，李明",
-          "logic_explanation_zh": "使用正式署名格式，落实N2节点，满足题目署名要求。",
+          "meaning_zh": "您诚挚的，李明。",
+          "logic_explanation_zh": "以规范的书信结尾格式署名，使用题目要求的'Li Ming'，不写地址，落实节点N2的署名要求。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_matched",
           "source_refs": [
-            "library_letter_closing_01"
+            "library_letter_closing"
           ],
           "replaceable_parts": []
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:47:35",
+  "generated_at": "2026-11-30 23:25:45",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",

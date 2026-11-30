@@ -6,241 +6,240 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "画面为赛龙舟场景：水面上龙舟队奋力划桨，岸上村民驻足观看并赞叹龙舟队壮大；图注或文字提示社区凝聚力与传统文化的活态传承。",
-    "core_message_zh": "传统民俗活动如赛龙舟能凝聚社区力量，并让传统文化在当代生活中活态传承。",
-    "message_reason_zh": "画面中龙舟队齐心协力、岸上村民共同关注，直接体现社区凝聚力；赛龙舟作为传统节庆活动被群众参与和赞叹，说明传统文化仍在当下延续。",
+    "visual_info_zh": "画面为赛龙舟场景：水面上龙舟队奋力划桨，岸上村民驻足观看并赞叹龙舟队壮大；图注或文字提示与龙舟、社区、传统节日相关。",
+    "core_message_zh": "传统节日活动（赛龙舟）在社区参与中焕发活力，体现社区凝聚力与传统文化的活态传承。",
+    "message_reason_zh": "龙舟队壮大与村民赞叹形成呼应，说明传统活动吸引广泛参与；赛龙舟作为集体项目，天然承载协作与社区认同。",
     "alternative_angles_zh": [
-      "团队合作与集体精神的重要性：龙舟竞渡需要队员协同一致，可引申为合作共赢。",
-      "传统节庆文化的当代价值：村民围观赞叹体现传统活动对社区认同的维系作用。"
+      "团队合作与集体精神：龙舟竞渡需要整齐划一的协作，可立意于合作共赢。",
+      "传统文化在当代的传承与创新：传统节日活动持续吸引民众，可立意于文化自信与活态保护。"
     ],
     "requirements_zh": [
       "简要描述图画内容。",
-      "阐释图画隐含意义。",
+      "阐释图画的隐含意义。",
       "给出个人评论。"
     ],
     "deviation_traps": [
       {
-        "direction": "单纯描写龙舟比赛过程或比赛胜负",
-        "reason": "题目要求阐释隐含意义，停留在比赛表层描述会偏离对社区凝聚力与传统文化传承的立意。"
+        "direction": "仅泛泛谈传统文化重要性，脱离社区参与和活态传承。",
+        "reason": "画面突出村民赞叹与队伍壮大，核心在社区凝聚力与传统的当代活力，泛谈文化会丢失画面支撑。"
       },
       {
-        "direction": "泛泛谈论传统文化保护而不联系社区凝聚力",
-        "reason": "画面同时呈现龙舟队与岸上村民的互动，忽略社区凝聚力会遗漏图画的关键对比信息。"
+        "direction": "套用个人道德品质（如勤奋、坚持）逻辑。",
+        "reason": "图画是集体节日活动场景，非人物道德寓言，套用品质逻辑会偏离社区与传统主题。"
       },
       {
-        "direction": "套用个人道德品质（如勤奋、坚持）逻辑",
-        "reason": "图画核心是集体民俗活动与社区文化传承，而非个人品德说教，套用道德品质逻辑会偏离主题。"
+        "direction": "只描述赛龙舟热闹场面，不提炼意义。",
+        "reason": "题目要求阐释隐含意义并评论，停留在表层描述未完成论证任务。"
       }
     ],
-    "confidence": "high",
-    "uncertainty_note_zh": ""
+    "confidence": "medium",
+    "uncertainty_note_zh": "真题图片细节与图注文字未能完整获取，画面关键信息基于中文主题摘要推断；若原图有明确图注或对比元素，核心主旨可能需微调。"
   },
   "mode_a": {
     "directions": [
       {
         "direction_id": "D1",
-        "title": "参与感：从旁观到共划，民俗凝聚力的生成机制",
-        "core_idea_zh": "龙舟赛的凝聚力并非来自观看，而来自共同参与——当村民从岸上观望变为上船划桨，传统才真正把人绑在一起。",
-        "relevance_reason_zh": "直接回应主旨中“凝聚社区力量”的成因，解释为何民俗活动有黏合作用。",
+        "title": "参与式传承：从旁观到共划的文化活化机制",
+        "core_idea_zh": "传统文化只有通过社区成员的亲身参与（而非被动观赏）才能获得生命力，赛龙舟中村民从岸上赞叹到下水共划的转变，正是文化活态传承的关键机制。",
+        "relevance_reason_zh": "直接回应主旨中“社区参与”与“活态传承”的因果关系，解释为何参与比观看更能让传统节日焕发活力。",
         "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "岸上赞叹与船上协作形成对比：观看只产生欣赏，参与才产生归属",
-            "detail_zh": "可写图中岸上村民的赞叹是起点，但真正的团结发生在同一条船上、同一节奏里",
+            "content_zh": "参与将文化从“遗产”转化为“实践”，使传统节日成为可体验的日常活动。",
+            "detail_zh": "当村民亲自划桨、击鼓、协作时，龙舟不再是博物馆中的展品，而是身体力行的集体仪式；这种具身参与让文化记忆通过肌肉和节奏被内化，而非仅靠文字或观看传递。",
             "keywords_en": [
-              "participation",
-              "sense of belonging",
-              "teamwork"
+              "embodied participation",
+              "living heritage",
+              "cultural practice"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "共同目标与统一节奏让陌生人变成协作者",
-            "detail_zh": "鼓点统一动作，输赢共担，个体在集体中找到位置",
+            "content_zh": "参与门槛的降低和角色的多样化扩大了传承的群众基础。",
+            "detail_zh": "赛龙舟中，划手、鼓手、后勤、观众等不同角色让男女老少都能找到参与位置；岸上村民的赞叹转化为实际加入，使传承群体从少数专业者扩展为整个社区，形成“人人可参与”的传承生态。",
             "keywords_en": [
-              "shared goal",
-              "rhythm",
-              "cooperation"
+              "inclusive participation",
+              "community-wide engagement",
+              "role diversification"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "这种参与经验外溢为日常社区信任",
-            "detail_zh": "一次划船的合作习惯会延续到邻里互助与公共事务",
+            "content_zh": "参与式传承形成代际互动，使文化在交流中更新而非僵化。",
+            "detail_zh": "年轻人在与长辈同船训练中学习技巧和故事，长辈从年轻人的热情中获得坚持动力；这种双向交流让传统在保持核心的同时吸收新元素（如新口号、新训练方式），实现活态延续。",
             "keywords_en": [
-              "trust",
-              "community bond",
-              "everyday life"
+              "intergenerational exchange",
+              "cultural renewal",
+              "adaptive tradition"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "因此，社区参与不是传统的附加项，而是其焕发活力的内在要求。",
+            "detail_zh": "赛龙舟的案例表明，当参与从旁观变为共划，传统文化便从被保护的客体变为主体间共享的实践，社区凝聚力也在共同行动中自然生成。",
+            "keywords_en": [
+              "participation as prerequisite",
+              "shared practice",
+              "vitality through involvement"
             ]
           }
         ],
-        "risk_note_zh": "若只写“要参与”而忽略参与如何转化为凝聚力，易流于口号；需点明机制。"
+        "risk_note_zh": "需避免将“参与”泛化为一切社会活动，应始终锚定在传统节日和社区文化语境中，防止偏题到一般性团队合作。"
       },
       {
         "direction_id": "D2",
-        "title": "代际传递：龙舟作为文化记忆的活载体",
-        "core_idea_zh": "龙舟队壮大意味着老中青同场，传统通过身体实践而非书本说教完成代际传递。",
-        "relevance_reason_zh": "支撑主旨中“活态传承”，说明传承的具体路径是代际共同实践。",
-        "logic_relation": "progressive",
+        "title": "仪式性协作：龙舟竞渡如何生成社区凝聚力",
+        "core_idea_zh": "赛龙舟的仪式化协作（统一鼓点、同步划桨）创造了超越日常交往的情感联结，使社区凝聚力在集体节奏中自然生成。",
+        "relevance_reason_zh": "紧扣主旨中“社区凝聚力”的形成机制，解释龙舟活动为何能增强社区团结，而非仅停留在描述热闹场面。",
+        "logic_relation": "parallel",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "龙舟技艺与仪式由长辈示范、晚辈模仿而延续",
-            "detail_zh": "造船、击鼓、下水仪式等细节在共同劳动中传递",
+            "content_zh": "龙舟竞渡要求身体同步，这种同步行为产生“我们感”的心理效应。",
+            "detail_zh": "划手必须跟随同一鼓点、保持同一频率，这种身体协调会触发心理学中的“行为同步效应”，使参与者感到彼此相似、目标一致，从而增强群体认同和信任。",
             "keywords_en": [
-              "pass down",
-              "elder guidance",
-              "imitation"
+              "behavioral synchrony",
+              "sense of we-ness",
+              "group identification"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "年轻人加入使传统获得当代形式与活力",
-            "detail_zh": "新队员带来新训练方式与传播手段，传统不被冻结",
+            "content_zh": "共同目标（赢得比赛）将个人利益暂时置于集体之下，强化合作规范。",
+            "detail_zh": "在训练和比赛中，个人速度必须服从团队节奏，任何一人抢拍都会拖累全船；这种即时反馈让合作从抽象口号变为可感知的规则，村民在反复实践中内化“集体优先”的规范。",
             "keywords_en": [
-              "younger generation",
-              "revitalize",
-              "living tradition"
+              "shared goal",
+              "cooperative norms",
+              "collective priority"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "代际共处强化家庭与村落的情感纽带",
-            "detail_zh": "父子同船、邻里助威，文化认同与亲情同步加深",
+            "content_zh": "岸上村民的赞叹和助威形成“观众—参与者”的情感循环，扩大凝聚范围。",
+            "detail_zh": "岸上人群的欢呼不仅激励划手，也让观看者通过情感投入成为活动的一部分；这种共同关注和情绪共振将凝聚力从船上扩展到整个社区，形成“全村一条心”的氛围。",
             "keywords_en": [
-              "generation gap",
-              "emotional tie",
-              "cultural identity"
+              "emotional resonance",
+              "audience involvement",
+              "community-wide solidarity"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "仪式性协作因此成为社区凝聚力的生成器，而非单纯的文化表演。",
+            "detail_zh": "赛龙舟的协作不是演给外人看的节目，而是村民在共同行动中真实体验到的团结；这种体验比任何说教都更能巩固社区关系，使凝聚力在日常中延续。",
+            "keywords_en": [
+              "ritual collaboration",
+              "solidarity generator",
+              "lived unity"
             ]
           }
         ],
-        "risk_note_zh": "避免写成“保护文化遗产”的泛论；须紧扣“活态”即人在做、在传。"
+        "risk_note_zh": "避免将凝聚力简单归因于“热闹气氛”，需具体解释同步行为和心理机制，否则论证会流于表面。"
       },
       {
         "direction_id": "D3",
-        "title": "地方认同：龙舟如何把“一个村”变成“我们”",
-        "core_idea_zh": "龙舟赛以地方符号划定共同体边界，使村民在对外竞赛中确认“我们是谁”。",
-        "relevance_reason_zh": "从身份认同层面解释社区凝聚力的来源，与主旨互补而非重复。",
-        "logic_relation": "parallel",
+        "title": "代际传递与创新：年轻力量让传统节日“逆生长”",
+        "core_idea_zh": "传统节日的活态传承需要年轻一代的加入，而年轻人并非简单复制传统，而是在参与中注入新形式和新意义，使龙舟文化实现“逆生长”。",
+        "relevance_reason_zh": "从代际维度补充主旨，说明活态传承不仅是“保留”，更是“更新”，而社区凝聚力在代际合作中得到加强。",
+        "logic_relation": "progressive",
         "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "队名、队服、口号等符号强化集体身份",
-            "detail_zh": "图中壮大的队伍本身就是可见的身份标志",
+            "content_zh": "年轻人参与传统活动时，会带入新的传播方式和组织形态。",
+            "detail_zh": "例如，年轻村民用短视频记录训练过程、用社交媒体组织报名、设计更时尚的队服；这些新元素降低了参与门槛，吸引更多同龄人关注，使龙舟队从“中老年活动”变为“全村潮流”。",
             "keywords_en": [
-              "local identity",
-              "symbol",
-              "collective pride"
+              "youth participation",
+              "new media promotion",
+              "organizational innovation"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "与邻村竞赛形成“我们—他们”的良性互动",
-            "detail_zh": "竞争不撕裂，反而在规则与尊重中加深联结",
+            "content_zh": "代际合作让传统在保持核心认同的同时获得形式更新。",
+            "detail_zh": "长辈传授划桨技巧和龙舟典故，年轻人负责宣传和后勤创新；两代人各展所长，传统核心（如团结、祈福）被保留，而表现形式（如传播渠道、活动周边）被刷新，形成“老树新枝”的活态传承。",
             "keywords_en": [
-              "friendly rivalry",
-              "mutual respect",
-              "boundary"
+              "intergenerational collaboration",
+              "core preservation",
+              "form renewal"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "认同感转化为对家乡的归属与责任",
-            "detail_zh": "外出务工者返乡参赛、捐资支持等可作延伸",
+            "content_zh": "年轻人的加入反过来增强长辈的传承信心，形成正向循环。",
+            "detail_zh": "当长辈看到年轻人主动学习、甚至带朋友加入，他们会感到传统“有人接棒”，从而更愿意投入时间和精力；这种信心又激励年轻人更深入参与，使传承从“任务”变为“共同事业”。",
             "keywords_en": [
-              "attachment",
-              "hometown",
-              "responsibility"
+              "positive feedback loop",
+              "confidence in transmission",
+              "shared cause"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "因此，活态传承的关键在于代际之间的双向给予，而非单向传递。",
+            "detail_zh": "赛龙舟的案例显示，传统节日的活力来自年轻人带来的新血和长辈积淀的底蕴相互激荡；社区凝聚力也在这种代际合作中变得更加包容和持久。",
+            "keywords_en": [
+              "bidirectional transmission",
+              "mutual enrichment",
+              "inclusive cohesion"
             ]
           }
         ],
-        "risk_note_zh": "若过度强调竞争对立可能偏离“凝聚”主旨；须落在良性互动与归属感上。"
+        "risk_note_zh": "需避免将“年轻化”等同于“娱乐化”或“商业化”，应强调在保留文化核心前提下的形式创新，否则可能偏离“传承”主旨。"
       },
       {
         "direction_id": "D4",
-        "title": "现代处境：民俗为何在城市化中反而更需要",
-        "core_idea_zh": "流动社会与屏幕化生活削弱了面对面联结，龙舟等集体民俗提供了稀缺的真实共处场景。",
-        "relevance_reason_zh": "从社会背景解释传统民俗在当代复兴的原因，深化主旨的现实意义。",
+        "title": "公共空间与集体记忆：龙舟竞渡作为社区认同的年度锚点",
+        "core_idea_zh": "赛龙舟在固定的公共空间（河流、码头）年度重复举行，将抽象的文化认同转化为可感知的集体记忆，使社区凝聚力获得时空锚点。",
+        "relevance_reason_zh": "从空间和记忆维度深化主旨，解释传统节日活动为何能持续凝聚社区，而非一次性热闹。",
         "logic_relation": "contrast",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "人口流动与个体化使社区关系变得松散",
-            "detail_zh": "邻里陌生、代际分居，日常缺少共同活动",
+            "content_zh": "龙舟活动将河流和码头转化为临时的“文化剧场”，激活公共空间的社会意义。",
+            "detail_zh": "平日可能被忽视的河道，在赛龙舟时成为全村关注的焦点；岸边观赛、码头集结、水上竞渡等空间使用方式，让公共空间承载集体情感，成为社区认同的物质载体。",
             "keywords_en": [
-              "mobility",
-              "individualism",
-              "loose ties"
+              "cultural theater",
+              "public space activation",
+              "material anchor"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "线上社交无法替代共同在场的身体经验",
-            "detail_zh": "屏幕连接信息，却难以产生同舟共济的情感",
+            "content_zh": "年度重复的仪式形成“集体记忆”，使社区认同跨越时间延续。",
+            "detail_zh": "每年端午的龙舟赛成为村民共同的时间坐标，人们通过回忆往年比赛、期待来年赛事，将个人生命史与社区历史交织；这种重复不是简单循环，而是每年叠加新故事，使记忆不断丰富。",
             "keywords_en": [
-              "face-to-face",
-              "physical presence",
-              "screen life"
+              "collective memory",
+              "annual ritual",
+              "temporal anchor"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "龙舟等节庆提供周期性、低门槛的共处契机",
-            "detail_zh": "一年一次的赛事足以重建联系并延续记忆",
+            "content_zh": "共同记忆反过来强化社区边界和归属感，尤其在人员流动背景下。",
+            "detail_zh": "外出务工的村民往往在端午返乡参赛或观赛，龙舟成为他们与家乡保持联系的纽带；共同记忆让“我们村”的意识在流动中依然稳固，凝聚力不因地理分散而削弱。",
             "keywords_en": [
-              "festival",
-              "low threshold",
-              "rebuild connection"
-            ]
-          }
-        ],
-        "risk_note_zh": "不宜写成对现代生活的全面批判；应定位为“补充与修复”，保持平衡。"
-      },
-      {
-        "direction_id": "D5",
-        "title": "可持续之道：让凝聚力不只在端午一天",
-        "core_idea_zh": "民俗的生命力取决于日常化与制度化支持，否则凝聚力只是节庆当天的短暂高潮。",
-        "relevance_reason_zh": "回应主旨的延续性问题，把“活态传承”落到可操作的层面。",
-        "logic_relation": "progressive",
-        "paragraph_function": "suggestion",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "节庆热度易退，需常态化的训练与组织",
-            "detail_zh": "俱乐部、训练日、青少年队伍让参与不止于节日",
-            "keywords_en": [
-              "regular practice",
-              "club",
-              "youth team"
+              "sense of belonging",
+              "community boundary",
+              "migrant reconnection"
             ]
           },
           {
-            "node_id": "N2",
-            "content_zh": "社区与学校、公共空间提供支持性条件",
-            "detail_zh": "场地、安全、经费与课程让传统可被持续接触",
+            "node_id": "N4",
+            "content_zh": "因此，传统节日的活态传承需要空间和时间的双重锚定，才能持续生成凝聚力。",
+            "detail_zh": "赛龙舟的成功在于它同时提供了固定场所（河流）和固定周期（每年端午），使文化实践有处可依、有期可待；这种双重锚定让社区凝聚力从抽象概念变为可重复体验的现实。",
             "keywords_en": [
-              "public support",
-              "school program",
-              "facility"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "在保留仪式内核的前提下允许形式创新",
-            "detail_zh": "新赛制、新传播方式服务于人，而非取代传统内核",
-            "keywords_en": [
-              "core ritual",
-              "innovation",
-              "sustainability"
+              "spatial-temporal anchoring",
+              "repeatable experience",
+              "sustained cohesion"
             ]
           }
         ],
-        "risk_note_zh": "建议项不是唯一正确方向；须避免写成政策清单，保持与图画和主旨的关联。"
+        "risk_note_zh": "避免过度强调空间决定论，需说明空间只有通过人的活动和记忆才产生意义，否则论证会偏向城市规划而非文化传承。"
       }
     ]
   },
@@ -248,165 +247,179 @@
     "paragraphs": [
       {
         "paragraph_id": "P1",
-        "paragraph_name_zh": "第一段（图画描述）",
-        "paragraph_function": "简要描述图画内容，点明画面中的核心对比与场景要素，为下文揭示寓意做铺垫",
-        "core_idea_zh": "画面呈现赛龙舟的热闹场景：龙舟队规模壮大，岸上村民驻足赞叹，传统民俗活动在当代社区中焕发生机",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "图画描述",
+        "core_idea_zh": "简要描述赛龙舟场景及村民赞叹，引出传统文化活力与社区凝聚力主题",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "点明画面主题与场景",
-            "detail_zh": "用一句话交代图画展示的是端午节赛龙舟的场面，营造节日氛围",
+            "content_zh": "描述画面主体：龙舟队奋力划桨，队伍壮大",
+            "detail_zh": "用现在时描述图中龙舟竞渡的激烈场面，突出队员动作整齐、士气高昂，暗示参与人数增多。",
             "keywords_en": [
               "dragon boat race",
-              "Dragon Boat Festival",
-              "lively scene"
+              "rowing vigorously",
+              "enlarged team",
+              "competitive scene"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "描述龙舟队的壮大",
-            "detail_zh": "突出船上划手人数众多、动作整齐、气势昂扬，体现团队协作与集体力量",
+            "content_zh": "描述岸上村民的反应：赞叹龙舟队壮大",
+            "detail_zh": "刻画村民聚集岸边，面带笑容，手指龙舟，相互交谈，表达对队伍壮大的惊叹与自豪。",
             "keywords_en": [
-              "a large team of paddlers",
-              "rowing in unison",
-              "teamwork",
-              "vigorous"
+              "villagers on the bank",
+              "express admiration",
+              "growing team",
+              "proud smiles"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "描述岸上村民的反应",
-            "detail_zh": "村民驻足观看、赞叹不已，暗示活动对社区成员的吸引力与凝聚力",
+            "content_zh": "点明图画寓意：传统节日活动焕发活力，社区凝聚力增强",
+            "detail_zh": "由画面现象过渡到深层含义，指出赛龙舟不仅是传统习俗，更成为凝聚社区成员、传承文化的重要载体。",
             "keywords_en": [
-              "villagers on the bank",
-              "watch with admiration",
-              "gather around"
+              "traditional festival activity",
+              "renewed vitality",
+              "community cohesion",
+              "cultural heritage"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "描述要简洁，2-3句即可，避免逐个人物细节罗列",
-          "使用现在时或现在进行时描述画面",
-          "可适当加入氛围词（cheerful, bustling）增强画面感，但不要过度渲染",
-          "最后一句可自然过渡到寓意，如'This vivid scene reveals something deeper'"
+          "描述需简洁，避免流水账，突出与主旨相关的细节。",
+          "使用现在进行时和生动动词增强画面感。",
+          "最后一句自然引出寓意，为下文分析铺垫。"
         ],
         "required_coverage": [],
-        "relation_zh": "为第二段揭示寓意提供画面依据，图画描述中的'壮大''赞叹'两个要素分别对应第二段的'社区凝聚'与'文化传承'两条分析线索"
+        "relation_zh": "本段为图画描述段，通过客观呈现画面内容，为第二段的分析论证提供事实基础，并点明主旨，与后文形成总分关系。"
       },
       {
         "paragraph_id": "P2",
-        "paragraph_name_zh": "第二段（寓意阐释）",
-        "paragraph_function": "揭示图画深层含义，从社区凝聚力和传统文化活态传承两个维度展开分析论证",
-        "core_idea_zh": "赛龙舟等传统民俗活动既是凝聚社区情感的重要纽带，也是传统文化在当代生活中活态传承的有效载体",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证",
+        "core_idea_zh": "分析赛龙舟等传统活动如何促进社区凝聚力与文化活态传承，并举例论证",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "提出核心论点",
-            "detail_zh": "点明图画寓意：传统民俗活动具有凝聚人心与传承文化的双重价值",
+            "content_zh": "分论点：传统节日活动是增强社区凝聚力的有效纽带",
+            "detail_zh": "赛龙舟需要团队协作和集体训练，村民在共同参与中增进交流与合作，形成强烈的归属感和集体荣誉感。",
             "keywords_en": [
-              "traditional folk activities",
-              "cohesion",
-              "cultural heritage"
+              "traditional festival activities",
+              "effective bond",
+              "community cohesion",
+              "sense of belonging"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "分析社区凝聚力维度",
-            "detail_zh": "说明赛龙舟需要众人协作，村民共同参与、共同观看，在集体活动中增进邻里感情与社区认同",
+            "content_zh": "观点解释：参与过程强化人际联系与互助精神",
+            "detail_zh": "准备龙舟赛涉及造船、训练、后勤等环节，男女老少各尽所能，在互动中打破隔阂，重建亲密邻里关系。",
             "keywords_en": [
-              "collective participation",
-              "sense of belonging",
-              "neighborhood bonds",
-              "community identity"
+              "interpersonal connections",
+              "mutual assistance",
+              "neighborhood relations",
+              "collaborative preparation"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "分析文化活态传承维度",
-            "detail_zh": "指出传统民俗不是博物馆里的陈列品，而是在当代人亲身参与中得以延续和焕新，实现活态传承",
+            "content_zh": "原因或机制：传统文化通过集体仪式实现活态传承",
+            "detail_zh": "赛龙舟作为非物质文化遗产，其生命力在于民众的广泛参与；年长者传授技艺，年轻人亲身体验，文化在代际互动中得以延续和创新。",
             "keywords_en": [
               "living heritage",
-              "pass down",
-              "revitalize",
-              "contemporary life"
+              "collective ritual",
+              "intergenerational transmission",
+              "cultural continuity"
             ],
             "task_refs": []
           },
           {
             "node_id": "N4",
-            "content_zh": "将两个维度统一起来",
-            "detail_zh": "说明社区凝聚与文化传承相互促进：人们因参与而认同文化，因认同文化而更紧密地团结在一起",
+            "content_zh": "例证或应用场景：其他传统节日活动的类似作用",
+            "detail_zh": "如春节舞狮、端午包粽子等社区活动，同样吸引居民共同参与，在欢乐氛围中增强文化认同和社会团结。",
             "keywords_en": [
-              "mutually reinforce",
-              "cultural confidence",
-              "shared experience"
+              "Spring Festival lion dance",
+              "community events",
+              "cultural identity",
+              "social solidarity"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：传统活动焕发活力，助力社区与文化双赢",
+            "detail_zh": "赛龙舟等活动的复兴不仅传承了文化，更激活了社区内生凝聚力，形成良性循环，印证了传统与现代生活的融合。",
+            "keywords_en": [
+              "revitalization",
+              "win-win situation",
+              "integration of tradition and modern life",
+              "sustainable community development"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "避免空泛说理，每个论点需有具体展开（如'协作''共同参与'等可操作细节）",
-          "两个维度之间要有逻辑衔接，不要简单并列",
-          "控制篇幅，2-3个逻辑节点展开充分即可，不堆砌论点",
-          "可使用'On the one hand... On the other hand...'或'More importantly...'等衔接手段"
+          "每个节点需具体展开，避免空泛，使用因果、举例等论证方法。",
+          "注意逻辑衔接，使用过渡词如 furthermore, for instance, consequently。",
+          "关键词英文搭配需准确，可适当使用考研高频词汇。"
         ],
         "required_coverage": [],
-        "relation_zh": "承接第一段的画面描述，将'壮大'解读为社区凝聚、将'赞叹'解读为文化认同；同时为第三段的总结建议提供论证基础"
+        "relation_zh": "本段为分析论证段，承接第一段的主旨，从社区凝聚力和文化传承两个维度深入剖析，并通过例证强化观点，为第三段的总结建议提供依据。"
       },
       {
         "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段（总结与建议）",
-        "paragraph_function": "总结全文观点，提出个人评论与建议，呼应主旨并升华主题",
-        "core_idea_zh": "应珍视并积极参与传统民俗活动，让社区更团结、让传统文化在当代生活中持续焕发生命力",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结建议",
+        "core_idea_zh": "总结传统活动对社区与文化的双重价值，提出促进参与的建议，升华至文化自信与社会和谐",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "重申核心观点",
-            "detail_zh": "用一句话概括：传统民俗活动兼具社会凝聚与文化传承的双重意义，值得重视",
+            "content_zh": "总结观点：传统节日活动是社区凝聚与文化传承的重要载体",
+            "detail_zh": "重申赛龙舟等活动的意义，强调其不仅丰富精神生活，更在潜移默化中强化社会纽带。",
             "keywords_en": [
-              "attach importance to",
-              "traditional folk culture",
-              "social cohesion"
+              "carrier of cohesion and heritage",
+              "enrich spiritual life",
+              "strengthen social bonds"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "提出个人建议",
-            "detail_zh": "呼吁社区、学校和家庭鼓励人们尤其是年轻一代参与传统民俗活动，在体验中增强文化认同",
+            "content_zh": "提出建议：鼓励社区创新形式，吸引更多年轻人参与",
+            "detail_zh": "建议利用新媒体宣传、组织体验工作坊、将传统元素融入现代设计，让年轻人乐于参与并传播。",
             "keywords_en": [
-              "encourage participation",
-              "young generation",
-              "cultural identity",
-              "community events"
+              "innovative forms",
+              "engage young people",
+              "new media promotion",
+              "experiential workshops"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "展望升华",
-            "detail_zh": "以积极展望收尾：当传统融入当代生活，文化便能生生不息，社区也能更加和谐",
+            "content_zh": "升华意义：文化自信与社会和谐",
+            "detail_zh": "传统活动的蓬勃开展彰显文化自信，促进社区和谐，为构建和谐社会提供精神动力。",
             "keywords_en": [
-              "integrate into modern life",
-              "sustainable vitality",
-              "harmonious community"
+              "cultural confidence",
+              "social harmony",
+              "spiritual impetus",
+              "harmonious society"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "总结不要重复第二段原话，换一种表达方式收束",
-          "建议要具体可感，避免'政府应该重视'等空话",
-          "结尾句可适当升华，但不要拔得过高，保持与图画场景的呼应",
-          "全文控制在160-200词，第三段约3-4句为宜"
+          "总结需简洁有力，避免重复前文。",
+          "建议应具体可行，体现考生思考深度。",
+          "升华部分要自然，与主旨紧密呼应，避免空喊口号。"
         ],
         "required_coverage": [],
-        "relation_zh": "对第二段分析论证的收束与升华，将'凝聚社区'与'活态传承'两条线索汇聚为'参与民俗活动'的行动建议，完成'描述—分析—评论'的完整逻辑闭环"
+        "relation_zh": "本段为总结建议段，呼应第一段的主旨和第二段的分析，提出建设性意见并升华主题，使文章结构完整、逻辑闭环。"
       }
     ]
   },
@@ -416,87 +429,100 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "点明画面主题与场景",
+          "function_label_zh": "描述画面主体动作",
           "function_type": "claim",
-          "english": "As is vividly depicted in the picture, a lively dragon boat race is taking place on a river during the Dragon Boat Festival.",
-          "meaning_zh": "正如图画中生动描绘的那样，端午节期间河面上正在进行一场热闹的赛龙舟活动。",
-          "logic_explanation_zh": "开篇用一句话交代图画展示的是端午节赛龙舟的场面，点明主题并营造节日氛围，为后续描述龙舟队和岸上村民做铺垫。",
+          "english": "In the picture, a dragon boat team is rowing vigorously, with every member pulling the oars in perfect unison.",
+          "meaning_zh": "图中，一支龙舟队正奋力划桨，每位队员都整齐划一地拉动船桨。",
+          "logic_explanation_zh": "开篇直接呈现画面核心场景，用现在进行时营造现场感，为后续描述队伍壮大和村民反应奠定基础。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library: cartoon description opening"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "a lively dragon boat race",
-            "on a river",
-            "during the Dragon Boat Festival"
+            "a dragon boat team",
+            "rowing vigorously",
+            "in perfect unison"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "描述龙舟队的壮大",
+          "function_label_zh": "补充队伍壮大细节",
           "function_type": "claim",
-          "english": "On the boat, a large team of paddlers are rowing in unison, their movements vigorous and full of collective strength.",
-          "meaning_zh": "船上，一大群划手正整齐划一地划桨，动作刚劲有力，充满集体力量。",
-          "logic_explanation_zh": "具体描述龙舟队人数众多、动作整齐、气势昂扬，突出团队协作与集体力量，为第二段'社区凝聚'的分析线索提供画面依据。",
+          "english": "Compared with previous years, the team has grown noticeably larger, suggesting that more community members are joining this traditional activity.",
+          "meaning_zh": "与往年相比，队伍明显壮大，这表明越来越多的社区成员参与到这一传统活动中来。",
+          "logic_explanation_zh": "在主体动作基础上补充队伍规模变化，呼应节点中“队伍壮大”的细节，并自然引出参与人数增多的暗示。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
           "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library: teamwork description"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "a large team of paddlers",
-            "rowing in unison",
-            "vigorous"
+            "grown noticeably larger",
+            "more community members"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "描述岸上村民的反应",
+          "function_label_zh": "描述岸上村民反应",
           "function_type": "claim",
-          "english": "Meanwhile, villagers on the bank gather around and watch with admiration, cheering for the paddlers.",
-          "meaning_zh": "与此同时，岸上的村民聚在一起，满怀赞叹地观看，为划手们加油喝彩。",
-          "logic_explanation_zh": "描述村民驻足观看、赞叹不已的反应，暗示活动对社区成员的吸引力与凝聚力，为第二段'文化传承'的分析线索提供画面依据。",
+          "english": "On the bank, villagers gather in small groups, pointing at the boat with proud smiles and exchanging words of admiration.",
+          "meaning_zh": "岸上，村民们三五成群地聚集，面带自豪的微笑指着龙舟，互相交流着赞叹之词。",
+          "logic_explanation_zh": "将视线从水面转向岸边，刻画村民的赞叹反应，为点明社区凝聚力主题提供画面依据。",
           "maps_to_node_ids": [
-            "N3"
+            "N2"
           ],
           "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "library: bystander description"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "villagers on the bank",
-            "gather around",
-            "watch with admiration"
+            "villagers gather in small groups",
+            "proud smiles",
+            "words of admiration"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "过渡到寓意",
-          "function_type": "conclusion",
-          "english": "This vivid scene reveals something deeper about the role of traditional folk activities in contemporary community life.",
-          "meaning_zh": "这一生动的场景揭示了传统民俗活动在当代社区生活中所扮演角色的更深层含义。",
-          "logic_explanation_zh": "用过渡句自然收束图画描述，引出下文对'社区凝聚'与'文化传承'两条分析线索的揭示，起到承上启下的作用。",
+          "function_label_zh": "点明村民赞叹的具体内容",
+          "function_type": "claim",
+          "english": "Their animated conversation clearly shows how impressed they are by the growing team and the spirited scene.",
+          "meaning_zh": "他们热烈的交谈清楚地表明，他们对不断壮大的队伍和激昂的场面深感赞叹。",
+          "logic_explanation_zh": "进一步解释村民反应的内涵，将“赞叹”具体化，使画面描述与深层寓意之间的衔接更加自然。",
           "maps_to_node_ids": [
-            "N1",
-            "N2",
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "animated conversation",
+            "growing team",
+            "spirited scene"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "揭示图画寓意",
+          "function_type": "claim",
+          "english": "This lively scene reveals that traditional festival activities like dragon boat racing are gaining renewed vitality and strengthening community cohesion.",
+          "meaning_zh": "这一生动场景表明，像赛龙舟这样的传统节日活动正焕发新的活力，并增强社区凝聚力。",
+          "logic_explanation_zh": "由画面现象过渡到深层含义，点明传统活动活力与社区凝聚力两大主题，为第二段分析论证提供论点。",
+          "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "conclusion",
-          "source_type": "library_matched",
+          "source_type": "library_adapted",
           "source_refs": [
-            "library: transition to implied meaning"
+            "traditional festival activity",
+            "renewed vitality",
+            "community cohesion"
           ],
           "replaceable_parts": [
-            "traditional folk activities",
-            "contemporary community life"
+            "dragon boat racing",
+            "gaining renewed vitality",
+            "strengthening community cohesion"
           ]
         }
       ]
@@ -506,77 +532,118 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "提出核心论点",
+          "function_label_zh": "分论点提出",
           "function_type": "claim",
-          "english": "The picture conveys a clear message: traditional folk activities such as dragon boat racing carry the dual value of bringing people together and passing on cultural heritage.",
-          "meaning_zh": "这幅图画传递了一个明确的信息：赛龙舟等传统民俗活动具有凝聚人心与传承文化的双重价值。",
-          "logic_explanation_zh": "本句是第二段的总起句，直接点明图画寓意，为下文从社区凝聚力和文化传承两个维度展开分析提供统领。",
+          "english": "Traditional festival activities such as dragon boat racing serve as an effective bond that strengthens community cohesion.",
+          "meaning_zh": "赛龙舟等传统节日活动是增强社区凝聚力的有效纽带。",
+          "logic_explanation_zh": "本段首句直接提出分论点，将传统节日活动定位为增强社区凝聚力的纽带，为后续解释和举例提供论证方向。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "ai_generated",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "traditional folk activities such as dragon boat racing",
-            "bringing people together and passing on cultural heritage"
+            "dragon boat racing",
+            "community cohesion"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "分析社区凝聚力维度",
+          "function_label_zh": "观点解释",
           "function_type": "explanation",
-          "english": "On the one hand, dragon boat racing requires collective participation: villagers row in the same boat and cheer from the shore, which strengthens neighborhood bonds and builds a strong sense of belonging.",
-          "meaning_zh": "一方面，赛龙舟需要众人协作：村民们同舟共济、在岸边呐喊助威，这增进了邻里感情，也建立了强烈的归属感。",
-          "logic_explanation_zh": "本句从社区凝聚力维度展开论证，用'同舟共济''岸边助威'等具体细节说明集体活动如何增进邻里感情与社区认同。",
+          "english": "Since a dragon boat team depends on close teamwork and regular collective training, villagers naturally communicate and cooperate more with one another, which fosters a strong sense of belonging and collective honor.",
+          "meaning_zh": "由于龙舟队依赖紧密的团队协作和定期的集体训练，村民之间自然会增进交流与合作，从而形成强烈的归属感和集体荣誉感。",
+          "logic_explanation_zh": "本句具体解释分论点，说明赛龙舟为何能增强凝聚力：团队协作和集体训练促进交流合作，进而形成归属感和荣誉感。",
           "maps_to_node_ids": [
+            "N1",
             "N2"
           ],
           "relation_to_previous": "explanation",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "collective participation",
-            "strengthens neighborhood bonds",
-            "builds a strong sense of belonging"
+            "close teamwork",
+            "regular collective training",
+            "sense of belonging"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "分析文化活态传承维度",
+          "function_label_zh": "机制展开",
           "function_type": "explanation",
-          "english": "On the other hand, such customs are by no means exhibits in a museum; rather, they are living heritage that is passed down and revitalized through people's hands-on involvement in contemporary life.",
-          "meaning_zh": "另一方面，这类习俗绝非博物馆里的陈列品，而是通过人们在当代生活中的亲身参与得以延续和焕新的活态遗产。",
-          "logic_explanation_zh": "本句从文化传承维度展开论证，用'博物馆陈列品'与'活态遗产'的对比突出传统民俗在当代参与中延续的特点。",
+          "english": "Preparations for the race, ranging from boat building and training to logistics, involve people of all ages, and this collaborative process breaks down barriers and rebuilds intimate neighborhood relations.",
+          "meaning_zh": "赛前准备从造船、训练到后勤，涉及男女老少，这一协作过程打破了隔阂，重建了亲密的邻里关系。",
+          "logic_explanation_zh": "本句进一步展开参与过程的具体环节，说明协作准备如何强化人际联系与互助精神，深化对N2的论证。",
           "maps_to_node_ids": [
-            "N3"
+            "N2"
           ],
           "relation_to_previous": "addition",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "exhibits in a museum",
-            "living heritage",
-            "hands-on involvement in contemporary life"
+            "boat building and training",
+            "collaborative process",
+            "neighborhood relations"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "统一两个维度",
-          "function_type": "conclusion",
-          "english": "More importantly, these two dimensions mutually reinforce each other: people come to identify with their culture through shared experience, and this cultural confidence in turn binds the community more closely together.",
-          "meaning_zh": "更重要的是，这两个维度相互促进：人们通过共同经历逐渐认同自己的文化，而这种文化自信又反过来把社区更紧密地团结在一起。",
-          "logic_explanation_zh": "本句将社区凝聚与文化传承两个维度统一起来，说明二者相互促进的关系，完成本段论证的收束并为第三段总结建议作铺垫。",
+          "function_label_zh": "原因分析",
+          "function_type": "cause",
+          "english": "More importantly, as an intangible cultural heritage, dragon boat racing draws its vitality from broad public participation, in which the elderly pass on skills and the young gain first-hand experience, allowing the culture to continue and innovate through intergenerational interaction.",
+          "meaning_zh": "更重要的是，作为非物质文化遗产，赛龙舟的生命力源于民众的广泛参与；年长者传授技艺，年轻人亲身体验，文化在代际互动中得以延续和创新。",
+          "logic_explanation_zh": "本句从文化传承维度分析机制，指出集体仪式如何实现活态传承，将论证从社区凝聚力推进到文化延续层面。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "intangible cultural heritage",
+            "intergenerational interaction",
+            "living heritage"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "举例论证",
+          "function_type": "example",
+          "english": "For instance, community events such as lion dances during the Spring Festival and rice dumpling making at the Dragon Boat Festival similarly attract residents to participate together, enhancing cultural identity and social solidarity in a joyful atmosphere.",
+          "meaning_zh": "例如，春节舞狮、端午包粽子等社区活动同样吸引居民共同参与，在欢乐氛围中增强文化认同和社会团结。",
+          "logic_explanation_zh": "本句用其他传统节日活动的例子佐证前述观点，说明赛龙舟并非孤例，增强论证的普遍性和说服力。",
           "maps_to_node_ids": [
             "N4"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "example",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "mutually reinforce each other",
-            "identify with their culture through shared experience",
-            "cultural confidence"
+            "lion dances",
+            "rice dumpling making",
+            "cultural identity"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "回扣中心论点",
+          "function_type": "conclusion",
+          "english": "Consequently, the revitalization of activities like dragon boat racing not only preserves cultural heritage but also activates a community's inner cohesion, creating a win-win situation that reflects the integration of tradition and modern life.",
+          "meaning_zh": "因此，赛龙舟等活动的复兴不仅传承了文化遗产，还激活了社区内生凝聚力，形成良性循环，体现了传统与现代生活的融合。",
+          "logic_explanation_zh": "本句总结全段论证，将社区凝聚力和文化传承两个维度收束到中心论点，指出传统活动复兴带来的双赢局面，为第三段评论作铺垫。",
+          "maps_to_node_ids": [
+            "N5",
+            "N1",
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "revitalization",
+            "win-win situation",
+            "integration of tradition and modern life"
           ]
         }
       ]
@@ -586,99 +653,90 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "重申核心观点",
+          "function_label_zh": "总结观点",
           "function_type": "claim",
-          "english": "In light of the above analysis, it is fair to conclude that traditional folk activities such as dragon boat racing deserve our serious attention, for they serve both as a bond of social cohesion and as a living carrier of cultural heritage.",
-          "meaning_zh": "综上所述，可以公正地得出结论：像赛龙舟这样的传统民俗活动值得我们认真重视，因为它们既是社会凝聚力的纽带，也是文化遗产的活态载体。",
-          "logic_explanation_zh": "用一句话收束第二段的两条论证线索（社会凝聚与文化传承），换用'deserve our serious attention'和'bond...living carrier'等表达避免重复前文原话，完成N1的重申功能。",
+          "english": "In conclusion, traditional festival activities such as dragon boat racing serve as vital carriers of community cohesion and cultural heritage.",
+          "meaning_zh": "总之，像赛龙舟这样的传统节日活动是社区凝聚力和文化遗产的重要载体。",
+          "logic_explanation_zh": "本句作为第三段首句，总结全文观点，呼应第一段主旨和第二段分析，明确传统活动的双重价值。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "conclusion",
           "source_type": "library_adapted",
-          "source_refs": [
-            "conclusion_pattern_in_light_of",
-            "attach_importance_paraphrase"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
+            "traditional festival activities",
             "dragon boat racing",
-            "social cohesion",
-            "cultural heritage"
+            "community cohesion and cultural heritage"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "提出个人建议（呼吁参与）",
-          "function_type": "recommendation",
-          "english": "Therefore, communities, schools and families should join hands to encourage participation in these folk events, especially among the young generation, so that they can strengthen their cultural identity through first-hand experience.",
-          "meaning_zh": "因此，社区、学校和家庭应携手鼓励人们尤其是年轻一代参与这些民俗活动，使他们能通过亲身体验增强文化认同。",
-          "logic_explanation_zh": "由N1的观点自然过渡到行动层面，给出具体可感的建议主体（社区、学校、家庭）与对象（年轻一代），并以目的状语说明参与的价值，落实N2。",
+          "function_label_zh": "解释总结观点",
+          "function_type": "explanation",
+          "english": "They not only enrich our spiritual life but also strengthen social bonds in a subtle and lasting way.",
+          "meaning_zh": "它们不仅丰富我们的精神生活，还以潜移默化且持久的方式加强社会纽带。",
+          "logic_explanation_zh": "本句进一步解释S01的观点，具体说明传统活动如何丰富精神生活和强化社会纽带，使总结更具说服力。",
           "maps_to_node_ids": [
-            "N2"
+            "N1"
           ],
-          "relation_to_previous": "result",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "suggestion_should_join_hands",
-            "encourage_participation_pattern"
-          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [],
           "replaceable_parts": [
-            "communities, schools and families",
-            "folk events",
-            "cultural identity"
+            "enrich our spiritual life",
+            "strengthen social bonds"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "具体化建议（体验式参与）",
-          "function_type": "elaboration",
-          "english": "For instance, organizing dragon boat teams or festival workshops on campus would allow students to feel the spirit of teamwork and tradition rather than merely read about it in textbooks.",
-          "meaning_zh": "例如，在校园里组织龙舟队或节庆工作坊，能让学生感受到团队合作与传统的精神，而不只是在课本上读到它们。",
-          "logic_explanation_zh": "用'For instance'将S02的抽象建议落到可操作的具体做法上，呼应图画中的赛龙舟场景，使建议不流于空话，进一步充实N2。",
+          "function_label_zh": "提出建议",
+          "function_type": "recommendation",
+          "english": "To keep such traditions alive, communities should adopt innovative forms to engage young people, such as using new media for promotion and organizing experiential workshops.",
+          "meaning_zh": "为了让这些传统保持活力，社区应采取创新形式吸引年轻人参与，例如利用新媒体宣传和组织体验工作坊。",
+          "logic_explanation_zh": "本句从总结转向建议，提出具体可行的措施，体现考生思考深度，并为下文升华做铺垫。",
           "maps_to_node_ids": [
             "N2"
           ],
-          "relation_to_previous": "example",
-          "source_type": "ai_generated",
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "dragon boat teams or festival workshops",
-            "on campus",
-            "teamwork and tradition"
+            "innovative forms",
+            "engage young people",
+            "new media for promotion",
+            "experiential workshops"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "展望升华",
-          "function_type": "conclusion",
-          "english": "Only when such traditions are integrated into modern life can they retain sustainable vitality and help build a more harmonious community.",
-          "meaning_zh": "只有当这些传统融入现代生活，它们才能保持持久的生命力，并有助于建设更加和谐的社区。",
-          "logic_explanation_zh": "以'Only when...can...'倒装句收束全文，把'活态传承'与'社区和谐'两条线索汇聚为积极展望，呼应图画场景并完成N3的升华，不拔高过度。",
+          "function_label_zh": "升华意义",
+          "function_type": "claim",
+          "english": "The vigorous development of these activities demonstrates cultural confidence and provides spiritual impetus for building a harmonious society.",
+          "meaning_zh": "这些活动的蓬勃发展彰显了文化自信，并为构建和谐社会提供了精神动力。",
+          "logic_explanation_zh": "本句将建议提升到文化自信与社会和谐的高度，自然呼应主旨，避免空喊口号，完成段落升华。",
           "maps_to_node_ids": [
             "N3"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "result",
           "source_type": "library_adapted",
-          "source_refs": [
-            "only_when_inversion_pattern",
-            "sustainable_vitality_collocation"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "modern life",
-            "sustainable vitality",
-            "harmonious community"
+            "cultural confidence",
+            "spiritual impetus",
+            "harmonious society"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 19:06:17",
+  "generated_at": "2026-11-30 23:49:12",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",
   "validation_status": "passed",
   "review_status": "pending",
-  "confidence": "high",
+  "confidence": "medium",
   "source_refs": [],
   "engines": {
     "topic": "llm",

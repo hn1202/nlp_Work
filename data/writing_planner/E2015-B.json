@@ -6,12 +6,12 @@
   "f1_analysis": {
     "task_type": "Postgrad1B_Cartoon",
     "type_zh": "图画作文",
-    "visual_info_zh": "围桌聚餐的众人各自低头看手机，彼此无交流，桌上餐食被冷落。",
-    "core_message_zh": "智能手机在便利生活的同时，正在侵蚀面对面的人际交流与情感联结。",
-    "message_reason_zh": "聚餐本是社交场合，画面中却人人沉浸屏幕、互不交谈，形成强烈反差；这一对比直观指向科技对现实社交的隔阂效应。",
+    "visual_info_zh": "围桌聚餐的多人各自低头看手机，彼此无交流；桌上摆着餐食；图注为“手机时代的聚会”。",
+    "core_message_zh": "智能手机在便利生活的同时，正在侵蚀面对面聚餐中的真实交流，造成人际隔阂。",
+    "message_reason_zh": "画面把“聚会”与“各自刷手机、互不交谈”并置，形成强烈反差；图注“手机时代的聚会”直接点明时代语境，指向科技对社交质量的负面影响。",
     "alternative_angles_zh": [
-      "过度依赖手机导致真实社交能力退化，应警惕技术对生活方式的异化。",
-      "科技使用需有边界意识，在聚会等场合应主动放下手机、回归当下。"
+      "科技改变社交方式，应理性看待手机使用而非全盘否定。",
+      "现代人需在数字生活与现实社交之间建立边界与自律。"
     ],
     "requirements_zh": [
       "简要描述图画内容。",
@@ -20,16 +20,16 @@
     ],
     "deviation_traps": [
       {
-        "direction": "泛泛论述科技发展利弊，脱离聚餐场景。",
-        "reason": "题目要求基于图画阐释寓意，脱离画面具体情境会失去针对性。"
+        "direction": "泛泛讨论“科技是双刃剑”而不落到聚餐场景与面对面交流。",
+        "reason": "脱离画面核心对比（聚会却各自刷手机），未回应图注所指的具体社交隔阂。"
       },
       {
-        "direction": "将主旨定为‘珍惜粮食’或‘餐桌礼仪’。",
-        "reason": "画面核心是手机造成的交流隔阂，而非食物浪费或礼仪规范。"
+        "direction": "把主旨写成“要珍惜粮食/餐桌礼仪”或“手机品牌/功能优劣”。",
+        "reason": "画面主体行为是刷手机导致无交流，而非餐饮浪费或产品评价，立意偏离可观察信息。"
       },
       {
-        "direction": "只描述手机功能或沉迷手机的危害，不涉及人际联结。",
-        "reason": "图画对比的是‘聚会’与‘各自刷手机’，落脚点应在人际隔阂而非单纯手机使用。"
+        "direction": "只描述画面并罗列手机好处，不做寓意阐释与评论。",
+        "reason": "未完成题目要求的“interpret its intended meaning”和“give your comments”。"
       }
     ],
     "confidence": "high",
@@ -39,208 +39,257 @@
     "directions": [
       {
         "direction_id": "D1",
-        "title": "在场却缺席：身体共处与注意力分离的悖论",
-        "core_idea_zh": "智能手机制造了一种“物理在场、心理缺席”的新型社交状态，人们虽同桌而坐，注意力却各自流散于屏幕，聚会的仪式感被消解。",
-        "relevance_reason_zh": "直接对应图画中围桌却各自刷手机的场景，揭示科技隔阂的具体机制——不是人不在一起，而是注意力不在一起。",
+        "title": "从“在场缺席”到“共处孤独”：手机如何重构社交注意力",
+        "core_idea_zh": "智能手机通过持续争夺注意力，使人在物理共处时陷入“精神缺席”，将聚餐从情感交流场域降格为各自刷屏的沉默空间。",
+        "relevance_reason_zh": "直接回应图画中“围桌却各自刷手机”的核心矛盾，揭示科技隔阂的注意力机制，为批判性解读提供心理学依据。",
         "logic_relation": "causal",
         "paragraph_function": "analyze",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "聚餐本应是身体与注意力同时到场的情感仪式",
-            "detail_zh": "说明传统聚会的意义在于共同关注同一话题、共享当下时刻",
+            "content_zh": "手机通过即时通知与算法推荐持续捕获注意力，形成“注意力碎片化”",
+            "detail_zh": "每一次推送、点赞和短视频滑动都触发多巴胺奖励回路，使大脑习惯于高频刺激，难以在低刺激的面对面交谈中维持专注。",
             "keywords_en": [
-              "shared attention",
-              "physical presence",
-              "ritual of gathering"
+              "attention fragmentation",
+              "instant notifications",
+              "dopamine-driven feedback loop"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "手机把注意力切割成互不相交的私人空间",
-            "detail_zh": "每个人沉浸在自己的信息流中，共同话题被屏幕取代",
+            "content_zh": "注意力被手机占据导致“物理在场、精神缺席”的社交状态",
+            "detail_zh": "当个体频繁查看手机时，眼神接触和回应延迟减少，同桌者感知到情感投入不足，对话从连贯叙事退化为碎片化寒暄。",
             "keywords_en": [
-              "fragmented attention",
-              "private screen",
-              "absent presence"
+              "physically present but mentally absent",
+              "reduced eye contact",
+              "fragmented conversation"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "结果是“在一起却更孤独”的社交悖论",
-            "detail_zh": "身体距离很近，心理距离却被屏幕拉远，情感联结弱化",
+            "content_zh": "这种状态使聚餐的社交功能从“情感联结”退化为“共同刷屏”",
+            "detail_zh": "原本用于分享近况、增进感情的餐桌时间，被各自浏览信息取代，群体归属感被削弱，形成“共处孤独”的悖论。",
             "keywords_en": [
-              "together alone",
-              "emotional distance",
-              "weakened bond"
+              "shared solitude",
+              "erosion of emotional bonding",
+              "hollowed-out social ritual"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "由此论证：手机便利并未自动带来更深的连接，反而在面对面场景中制造了新的隔阂",
+            "detail_zh": "这一机制直接支撑主旨——科技侵蚀真实交流，且这种侵蚀是隐蔽的、日常化的，因而更值得警惕。",
+            "keywords_en": [
+              "hidden erosion of face-to-face communication",
+              "paradox of connectivity"
             ]
           }
         ],
-        "risk_note_zh": "需避免只描述现象而不点明“注意力分离”这一机制，否则易流于表面。"
+        "risk_note_zh": "需避免将论证滑向“手机有害论”的泛化批判，应聚焦于“注意力争夺”这一具体机制，否则易偏离“聚餐隔阂”的图画语境。"
       },
       {
         "direction_id": "D2",
-        "title": "效率逻辑对情感时间的殖民",
-        "core_idea_zh": "智能手机把“随时在线、即时响应”的效率逻辑带入私人聚会，使本应松弛的情感时间被工作与信息的即时性侵占。",
-        "relevance_reason_zh": "从社会层面解释为何人们在聚会中仍放不下手机——不是自制力差，而是效率文化对休闲时间的渗透。",
+        "title": "便利的代价：即时连接如何削弱深度对话的耐心与能力",
+        "core_idea_zh": "智能手机提供的即时满足培养了人们对“快速回应”的依赖，使人们在聚餐中失去进行慢速、深度对话的耐心，从而加剧人际隔阂。",
+        "relevance_reason_zh": "从能力退化的角度解释图画中沉默刷屏的深层原因，与主旨“侵蚀真实交流”形成因果递进，避免与D1的注意力机制重复。",
         "logic_relation": "progressive",
         "paragraph_function": "explain",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "手机承载着工作、社交、信息的多重即时义务",
-            "detail_zh": "消息提示让人产生“必须立刻回应”的压力",
+            "content_zh": "手机通讯的即时性塑造了“秒回”的社交期待，使人们习惯于短平快的交流节奏",
+            "detail_zh": "消息已读回执、在线状态等功能强化了即时响应的压力，用户逐渐将“快速回复”等同于“有效沟通”，对延迟容忍度下降。",
             "keywords_en": [
-              "instant response",
-              "always online",
-              "efficiency mindset"
+              "instant gratification",
+              "real-time response expectation",
+              "short-form communication"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "这种效率逻辑侵入原本属于放松的聚会时间",
-            "detail_zh": "休闲被切碎，情感交流让位于事务处理",
+            "content_zh": "这种节奏迁移到线下聚餐，导致人们对面对面交谈中必要的停顿、倾听和深入追问失去耐心",
+            "detail_zh": "深度对话需要轮流发言、容忍沉默、进行追问和共情回应，而这些在手机使用中被视为“低效”，于是人们更倾向低头刷屏而非投入交谈。",
             "keywords_en": [
-              "colonized leisure",
-              "fragmented time",
-              "intrusion"
+              "patience for deep conversation",
+              "listening and follow-up",
+              "tolerance for silence"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "情感联结需要无目的的共处时间，而效率逻辑恰恰排斥它",
-            "detail_zh": "点明二者本质冲突，深化对隔阂根源的理解",
+            "content_zh": "耐心与深度对话能力的退化，使聚餐中的交流停留在表面寒暄，难以触及真实情感",
+            "detail_zh": "当同桌者都期待快速切换话题或查看手机时，对话难以进入个人近况、困惑与支持的层面，情感联结因此变得浅薄。",
             "keywords_en": [
-              "purposeless togetherness",
-              "quality time",
-              "emotional connection"
+              "superficial small talk",
+              "emotional depth",
+              "shallow bonding"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "由此说明：手机便利的代价是深度交流能力的萎缩，这正是图画中隔阂的能力根源",
+            "detail_zh": "该方向将主旨从“现象描述”推进到“能力退化”的解释层面，使论证更具纵深感。",
+            "keywords_en": [
+              "cost of convenience",
+              "atrophy of conversational depth",
+              "erosion of real communication"
             ]
           }
         ],
-        "risk_note_zh": "不宜写成对工作压力的泛泛抱怨，须始终扣住“聚会场景中的手机使用”。"
+        "risk_note_zh": "需将“耐心退化”与“注意力碎片化”区分开：前者强调对话节奏与深度能力，后者强调注意力被捕获，避免两个方向论证重叠。"
       },
       {
         "direction_id": "D3",
-        "title": "便利的代价：技术便利与情感成本的权衡",
-        "core_idea_zh": "智能手机确实带来沟通便利，但便利并不等于亲密；人们用低成本的联系替代了高成本的深度交流，情感质量随之下降。",
-        "relevance_reason_zh": "回应主旨中“便利生活的同时侵蚀情感联结”的双面性，避免一边倒批判科技。",
+        "title": "对比视角：手机作为“社交拐杖”与“社交屏障”的双重角色",
+        "core_idea_zh": "手机在聚餐中既可能被用作缓解社交焦虑的“拐杖”，也可能固化为阻断真实交流的“屏障”，关键在于使用情境与自我调节。",
+        "relevance_reason_zh": "通过对比手机在社交中的双重功能，避免单向度批判，使论证更辩证，同时紧扣“便利与隔阂并存”的主旨张力。",
         "logic_relation": "contrast",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "手机在社交场合具有“缓冲焦虑”的功能：面对不熟悉的人或尴尬沉默时，刷手机成为回避压力的低成本策略",
+            "detail_zh": "对于社交焦虑者，低头看手机可以暂时逃避眼神接触和即兴发言的压力，起到情绪调节作用，此时手机是“社交拐杖”。",
+            "keywords_en": [
+              "social anxiety buffer",
+              "avoidance strategy",
+              "emotional regulation"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "然而当这种缓冲成为习惯，手机便从“拐杖”固化为“屏障”，持续阻断面对面交流",
+            "detail_zh": "一旦个体在每个社交间隙都条件反射地拿起手机，便失去了练习社交技能和建立深层连接的机会，缓冲工具异化为隔离墙。",
+            "keywords_en": [
+              "habitual checking",
+              "social barrier",
+              "lost opportunities for connection"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "区分两种角色的关键在于使用情境与自我调节：短暂缓冲可接受，持续沉浸则有害",
+            "detail_zh": "例如在等待上菜时短暂查看信息与全程刷屏有本质区别；前者不破坏交流主线，后者则使聚餐名存实亡。",
+            "keywords_en": [
+              "situational use",
+              "self-regulation",
+              "sustained immersion"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "由此论证：手机并非天然是隔阂之源，但缺乏调节的使用习惯会使便利工具滑向交流障碍，呼应主旨的辩证性",
+            "detail_zh": "该对比使文章避免绝对化批判，同时强调自我调节的必要性，为评论部分提供建设性落点。",
+            "keywords_en": [
+              "dual role of technology",
+              "from aid to obstacle",
+              "need for self-regulation"
+            ]
+          }
+        ],
+        "risk_note_zh": "对比需有明确落脚点，不能停留在“手机有好有坏”的泛泛之谈；必须回到“聚餐隔阂”的具体场景，并指出从拐杖到屏障的转化条件。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "仪式感的消解：聚餐作为“共同在场仪式”如何被手机瓦解",
+        "core_idea_zh": "围桌聚餐本是一种强化群体归属的“共同在场仪式”，手机刷屏通过分散共同焦点、消解仪式规则，使这一仪式失去凝聚功能。",
+        "relevance_reason_zh": "从社会学仪式视角解读图画，将“隔阂”具体化为仪式凝聚力的丧失，为评论提供文化层面的深度，与注意力、能力方向形成维度差异。",
+        "logic_relation": "parallel",
         "paragraph_function": "impact",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "手机降低了联系的成本，使人随时可及",
-            "detail_zh": "承认技术红利：跨距离沟通、信息获取更便捷",
+            "content_zh": "聚餐的核心功能不仅是进食，更是通过共同在场、共享话题和相互注视来强化群体归属",
+            "detail_zh": "仪式理论指出，共同焦点和情感连带是群体团结的来源；餐桌上的碰杯、夹菜、交谈都是维系关系的仪式化行为。",
             "keywords_en": [
-              "convenience",
-              "accessibility",
-              "low-cost contact"
+              "co-presence ritual",
+              "shared focus",
+              "group belonging"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "但低成本联系无法替代面对面的深度交流",
-            "detail_zh": "文字与表情包难以传递语气、眼神与共情",
+            "content_zh": "手机刷屏将每个人的注意力引向各自屏幕，瓦解了仪式的“共同焦点”",
+            "detail_zh": "当每个人盯着不同内容时，群体不再共享同一话题和情感节奏，碰杯和交谈被中断，仪式所需的集体专注被碎片化。",
             "keywords_en": [
-              "shallow interaction",
-              "face-to-face communication",
-              "empathy"
+              "fragmented collective focus",
+              "interrupted ritual",
+              "individual screens"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "用便利替代亲密，最终付出的是情感质量的代价",
-            "detail_zh": "点明权衡关系，呼应图画中同桌却疏离的反差",
+            "content_zh": "共同焦点的丧失使聚餐从“凝聚仪式”退化为“物理共处”，群体归属感被削弱",
+            "detail_zh": "参与者虽然同处一桌，却缺乏共同的情感体验，聚餐结束后难以形成“我们一起度过了有意义时光”的集体记忆。",
             "keywords_en": [
-              "trade-off",
-              "emotional cost",
-              "intimacy"
+              "loss of collective memory",
+              "hollow gathering",
+              "weakened solidarity"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "由此揭示：手机对聚餐的侵蚀不仅是交流减少，更是仪式凝聚功能的瓦解，深化主旨的社会文化内涵",
+            "detail_zh": "该方向将“隔阂”从人际层面提升到群体仪式层面，使论证具有文化厚度，同时不脱离图画场景。",
+            "keywords_en": [
+              "erosion of ritual cohesion",
+              "cultural dimension of isolation",
+              "decline of communal dining"
             ]
           }
         ],
-        "risk_note_zh": "须保持辩证，不能写成单纯赞美科技或单纯否定科技。"
+        "risk_note_zh": "仪式理论需用平实语言解释，避免学术术语堆砌；重点应落在“共同焦点丧失”这一可观察现象上，防止论证过于抽象。"
       },
       {
-        "direction_id": "D4",
-        "title": "从“低头”到“抬头”：重建共处规范的可能性",
-        "core_idea_zh": "隔阂并非技术宿命，通过个人自觉与场景规范（如聚会时放下手机），面对面的情感联结可以被重新找回。",
-        "relevance_reason_zh": "在揭示问题之后提供建设性出路，使文章从批判走向可行建议，符合评论部分的需要。",
-        "logic_relation": "progressive",
+        "direction_id": "D5",
+        "title": "建设性出路：以“餐桌规则”重建面对面的交流空间",
+        "core_idea_zh": "要缓解手机造成的聚餐隔阂，需通过自觉的“餐桌规则”（如手机叠放、设定无手机时段）重建共同在场的交流空间，使科技便利不侵占真实连接。",
+        "relevance_reason_zh": "在分析隔阂成因后提供可操作的解决方向，回应主旨的批判意图，使文章从“揭示问题”走向“提出建议”，符合评论部分的写作要求。",
+        "logic_relation": "other",
         "paragraph_function": "suggestion",
         "logic_chain": [
           {
             "node_id": "N1",
-            "content_zh": "技术本身中性，问题在于使用方式与场景边界",
-            "detail_zh": "区分“必要使用”与“习惯性刷屏”",
+            "content_zh": "隔阂的根源在于手机使用缺乏场景边界，因此需要为聚餐场景设立明确的行为规则",
+            "detail_zh": "规则的作用不是禁止手机，而是通过外部约定降低个体在社交压力下查看手机的冲动，为面对面交流保留专注时间。",
             "keywords_en": [
-              "neutral technology",
-              "usage boundary",
-              "digital discipline"
+              "scene-based boundaries",
+              "explicit rules",
+              "protected conversation time"
             ]
           },
           {
             "node_id": "N2",
-            "content_zh": "聚会等情感场景需要被重新确立为“无手机区”",
-            "detail_zh": "提出具体做法：放下手机、专注对话、设定共同规则",
+            "content_zh": "具体规则如“手机叠放中央”“前十分钟不碰手机”等，通过改变物理环境和群体承诺来减少干扰",
+            "detail_zh": "将手机集中放置增加了取用成本，群体共同承诺则形成社会压力，两者结合能有效降低刷屏频率，使对话得以持续。",
             "keywords_en": [
-              "phone-free zone",
-              "presence",
-              "shared rules"
+              "phone stacking",
+              "group commitment",
+              "friction design"
             ]
           },
           {
             "node_id": "N3",
-            "content_zh": "重建共处规范能让技术回归工具本位",
-            "detail_zh": "强调人主导技术，而非被技术主导",
+            "content_zh": "规则的重建使聚餐恢复“共同焦点”，为深度对话和情感联结创造空间",
+            "detail_zh": "当手机不再随时可得，同桌者更可能投入眼神交流、倾听和追问，聚餐的仪式凝聚功能得以部分恢复。",
             "keywords_en": [
-              "human control",
-              "reconnect",
-              "meaningful gathering"
-            ]
-          }
-        ],
-        "risk_note_zh": "建议须具体且克制，不可写成口号式说教，也不宜作为唯一结论。"
-      },
-      {
-        "direction_id": "D5",
-        "title": "代际与群体差异：谁更容易被屏幕困住",
-        "core_idea_zh": "不同年龄与群体对手机的依赖程度不同，年轻人更易陷入“屏幕社交”，而长辈更珍视面对面交流，隔阂因此具有群体维度。",
-        "relevance_reason_zh": "从群体差异角度补充主旨，说明科技隔阂并非均质现象，使论证更有层次。",
-        "logic_relation": "parallel",
-        "paragraph_function": "example",
-        "logic_chain": [
-          {
-            "node_id": "N1",
-            "content_zh": "年轻一代成长于数字环境，习惯以屏幕为社交中介",
-            "detail_zh": "说明其社交模式与手机深度绑定",
-            "keywords_en": [
-              "digital natives",
-              "screen-mediated",
-              "habitual use"
+              "restored shared focus",
+              "deeper conversation",
+              "renewed emotional connection"
             ]
           },
           {
-            "node_id": "N2",
-            "content_zh": "长辈更看重围桌交谈的情感价值",
-            "detail_zh": "对比不同群体对聚会意义的理解差异",
+            "node_id": "N4",
+            "content_zh": "由此说明：面对科技隔阂，个体与群体的自觉规则是可行的应对路径，使主旨从批判走向建设",
+            "detail_zh": "该方向为文章提供积极的评论落点，避免全文停留在悲观批判，同时紧扣“手机时代”的现实语境。",
             "keywords_en": [
-              "face-to-face value",
-              "older generation",
-              "emotional expectation"
-            ]
-          },
-          {
-            "node_id": "N3",
-            "content_zh": "群体差异使隔阂在家庭聚会中尤为明显",
-            "detail_zh": "以家庭聚餐为例，说明代际期待的错位",
-            "keywords_en": [
-              "generation gap",
-              "family gathering",
-              "misaligned expectations"
+              "conscious rules",
+              "reclaiming face-to-face communication",
+              "constructive response"
             ]
           }
         ],
-        "risk_note_zh": "不宜过度概括或标签化某一群体，须以图画场景为落脚点，避免偏离主旨。"
+        "risk_note_zh": "建议需具体可操作，避免空喊“合理使用手机”的口号；规则应聚焦于聚餐场景，不宜扩展为泛泛的数字戒断方案。"
       }
     ]
   },
@@ -249,130 +298,176 @@
       {
         "paragraph_id": "P1",
         "paragraph_name_zh": "第一段",
-        "paragraph_function": "描述图画并点明主旨",
-        "core_idea_zh": "简要描述图画内容：围桌聚餐者各自刷手机，揭示智能手机侵蚀面对面交流的现象。",
+        "paragraph_function": "图画描述与主旨引出",
+        "core_idea_zh": "简要描述图画内容并点明其象征意义：智能手机在便利生活的同时，正在侵蚀面对面聚餐中的真实交流，造成人际隔阂。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "描述图画场景：一群人围坐餐桌，却无人交谈，各自低头看手机。",
-            "detail_zh": "用现在时描述画面，突出对比：聚餐本应交流，却人人沉默刷屏。",
+            "content_zh": "图画信息：围桌聚餐者各自刷手机",
+            "detail_zh": "描述图画中一群人围坐在餐桌旁，但每个人都低头专注于自己的手机，没有人进行眼神交流或对话，桌上食物被忽视。",
             "keywords_en": [
-              "gather around a table",
-              "be glued to smartphones",
-              "silent",
-              "no conversation"
+              "a group of people",
+              "sit around a table",
+              "be glued to their smartphones",
+              "ignore each other",
+              "no eye contact"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "点明图画主旨：智能手机在便利生活的同时，正在侵蚀面对面的人际交流与情感联结。",
-            "detail_zh": "用一句话概括象征意义，避免过度展开，为下文分析留空间。",
+            "content_zh": "主旨点明：科技便利与真实交流的冲突",
+            "detail_zh": "指出图画象征智能手机在带来便利的同时，正在侵蚀面对面聚餐中的真实交流，造成人际隔阂。",
             "keywords_en": [
-              "erode face-to-face communication",
-              "emotional bonds",
+              "symbolize",
               "convenience",
-              "alienation"
+              "erode",
+              "face-to-face communication",
+              "interpersonal alienation"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "描述图画要简洁，抓住核心对比，不要逐人描述。",
-          "主旨句要明确，直接点出科技对人际交流的负面影响。",
-          "避免在第一段展开原因分析，保持段落功能单一。"
+          "描述图画时使用现在进行时，突出场景的即时感。",
+          "避免过度细节，聚焦于手机与人的关系。",
+          "主旨句应清晰点明科技的双刃剑效应。"
         ],
         "required_coverage": [],
-        "relation_zh": "为第二段的分析论证提供现象基础，引出下文对原因和影响的探讨。"
+        "relation_zh": "为第二段的分析论证提供现象基础，并引出核心矛盾。"
       },
       {
         "paragraph_id": "P2",
         "paragraph_name_zh": "第二段",
-        "paragraph_function": "分析论证图画反映的社会现象及其原因",
-        "core_idea_zh": "分析智能手机侵蚀人际交流的原因：科技便利导致依赖、虚拟社交替代真实互动、社会节奏加快使人们忽视深度交流。",
+        "paragraph_function": "分析论证：阐释原因、机制与影响",
+        "core_idea_zh": "分析智能手机侵蚀面对面交流的原因（注意力争夺、社交习惯改变）及其机制（削弱非语言交流、强化孤立感），并举例说明其后果，最终联系中心论点。",
         "logic_nodes": [
           {
             "node_id": "N1",
-            "content_zh": "原因一：智能手机提供即时满足，使人们形成依赖，逐渐忽视身边人。",
-            "detail_zh": "从科技设计角度分析：应用推送、社交媒体的吸引力让人难以放下手机。",
+            "content_zh": "分论点：智能手机争夺注意力资源",
+            "detail_zh": "智能手机通过持续的通知和社交媒体的即时反馈，不断吸引用户的注意力，使人们在聚餐时难以专注于当下的人际互动。",
             "keywords_en": [
-              "instant gratification",
-              "dependency",
-              "neglect",
-              "smartphone addiction"
+              "compete for attention",
+              "constant notifications",
+              "immediate feedback",
+              "distract from",
+              "present moment"
             ],
             "task_refs": []
           },
           {
             "node_id": "N2",
-            "content_zh": "原因二：虚拟社交替代真实互动，削弱情感联结的深度。",
-            "detail_zh": "对比线上点赞与面对面交流的质量差异，说明虚拟互动无法替代真实情感交流。",
+            "content_zh": "观点解释：社交习惯的改变导致交流浅层化",
+            "detail_zh": "人们逐渐习惯于通过文字和表情符号进行交流，而面对面交流需要即时回应和情感投入，这种习惯的改变使得真实对话变得困难。",
             "keywords_en": [
-              "virtual interaction",
-              "superficial",
-              "emotional depth",
-              "replace"
+              "shift in social habits",
+              "superficial communication",
+              "text-based interaction",
+              "emotional engagement",
+              "real conversation"
             ],
             "task_refs": []
           },
           {
             "node_id": "N3",
-            "content_zh": "原因三：快节奏生活使人们习惯碎片化沟通，忽视深度交流的价值。",
-            "detail_zh": "联系社会背景：人们忙于工作，聚餐时仍处理信息，导致交流碎片化。",
+            "content_zh": "原因或机制：削弱非语言交流与共情",
+            "detail_zh": "低头看手机阻碍了眼神接触、面部表情和肢体语言等非语言信号的传递，从而削弱了共情能力和人际连接。",
             "keywords_en": [
-              "fast-paced life",
-              "fragmented communication",
-              "value of deep talk"
-            ],
-            "task_refs": []
-          }
-        ],
-        "writing_notes": [
-          "分析原因要有层次，避免简单罗列，可用递进或并列结构。",
-          "每个原因需简要展开，但不要过度举例，保持篇幅紧凑。",
-          "注意与第一段主旨呼应，确保分析紧扣‘侵蚀交流’这一核心。"
-        ],
-        "required_coverage": [],
-        "relation_zh": "承接第一段的现象描述，深入剖析原因，为第三段的总结和建议提供依据。"
-      },
-      {
-        "paragraph_id": "P3",
-        "paragraph_name_zh": "第三段",
-        "paragraph_function": "总结并给出建议",
-        "core_idea_zh": "总结科技应服务于人而非取代人际交流，建议人们有意识地放下手机，珍惜面对面沟通。",
-        "logic_nodes": [
-          {
-            "node_id": "N1",
-            "content_zh": "总结：科技是工具，不应反客为主，侵蚀人际情感。",
-            "detail_zh": "用一句话重申主旨，强调平衡科技使用与真实交流的重要性。",
-            "keywords_en": [
-              "technology as a tool",
-              "not replace",
-              "balance",
+              "non-verbal cues",
+              "eye contact",
+              "facial expressions",
+              "body language",
+              "empathy",
               "human connection"
             ],
             "task_refs": []
           },
           {
-            "node_id": "N2",
-            "content_zh": "建议：个人应有意识地限制手机使用，在聚会等场合专注当下交流。",
-            "detail_zh": "提出具体可行的建议，如设定无手机时间、主动发起对话等。",
+            "node_id": "N4",
+            "content_zh": "例证或应用场景：聚餐中的沉默与孤立",
+            "detail_zh": "例如，在家庭聚餐或朋友聚会中，人们各自刷手机，导致对话中断，气氛冷淡，甚至产生被忽视的孤独感。",
             "keywords_en": [
-              "set boundaries",
-              "be present",
-              "focus on real conversation",
-              "digital detox"
+              "family dinner",
+              "friends gathering",
+              "silence",
+              "sense of isolation",
+              "feeling ignored"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "与中心论点的联系：科技便利与真实交流的失衡",
+            "detail_zh": "上述分析表明，智能手机在提供便利的同时，确实侵蚀了面对面交流的质量，造成人际隔阂，印证了图画的主旨。",
+            "keywords_en": [
+              "erode the quality of face-to-face communication",
+              "interpersonal alienation",
+              "double-edged sword",
+              "confirm the intended meaning"
             ],
             "task_refs": []
           }
         ],
         "writing_notes": [
-          "总结要简洁有力，避免重复第二段内容。",
-          "建议要具体，不要空泛呼吁，可结合个人行动。",
-          "结尾可适当升华，但不要过度拔高，保持与全文一致。"
+          "使用逻辑连接词（如firstly, moreover, for example）使论证连贯。",
+          "每个节点需具体解释“如何”或“为什么”，避免空泛。",
+          "例证应贴近生活，增强说服力。"
         ],
         "required_coverage": [],
-        "relation_zh": "呼应第一段主旨和第二段分析，提出解决方案，完成文章闭环。"
+        "relation_zh": "承接第一段的现象描述，深入分析原因与机制，为第三段的总结建议提供依据。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结与建议：升华主题",
+        "core_idea_zh": "总结科技应服务于人际连接而非替代它，建议人们有意识地管理手机使用，回归真实交流，以实现科技与人文的平衡。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "总结观点：科技应服务于人际连接",
+            "detail_zh": "重申智能手机是工具，其价值在于促进而非取代真实的人际互动，我们应警惕其反客为主。",
+            "keywords_en": [
+              "tool",
+              "facilitate",
+              "not replace",
+              "human connection",
+              "be aware of"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "建议：有意识地管理手机使用",
+            "detail_zh": "提出在聚餐等社交场合设定“无手机时间”，培养专注当下的习惯，以恢复对话的质量。",
+            "keywords_en": [
+              "set phone-free time",
+              "be present",
+              "cultivate the habit",
+              "restore quality of conversation"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "升华：平衡科技与人文",
+            "detail_zh": "强调在数字时代，保持真实交流的能力是维系人际纽带的关键，呼吁在享受科技便利的同时，不忘人文温度。",
+            "keywords_en": [
+              "digital age",
+              "maintain real communication",
+              "interpersonal bonds",
+              "human touch",
+              "balance"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "避免空喊口号，建议应具体可行。",
+          "升华部分应回扣图画主旨，强调平衡而非否定科技。",
+          "使用正式但有力的语言，如“call for”“highlight”。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "在前两段描述与分析的基础上，提出解决方案并升华主题，完成文章闭环。"
       }
     ]
   },
@@ -382,44 +477,106 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "描述图画场景",
+          "function_label_zh": "图画描述：场景引入",
           "function_type": "claim",
-          "english": "As is vividly depicted in the cartoon, a group of people are gathered around a dining table, yet none of them is talking to others; instead, each is glued to a smartphone.",
-          "meaning_zh": "正如漫画生动描绘的那样，一群人围坐在餐桌旁，却没有人交谈；相反，每个人都盯着智能手机。",
-          "logic_explanation_zh": "本句直接描述图画的核心场景，呈现围桌聚餐却无人交谈、各自刷手机的画面，为点明主旨提供现象基础。",
+          "english": "As is vividly depicted in the cartoon, a group of people are sitting around a dining table.",
+          "meaning_zh": "正如漫画生动描绘的那样，一群人正围坐在餐桌旁。",
+          "logic_explanation_zh": "开篇点明图画核心场景，为后续描述人物行为提供空间背景，引导读者进入画面。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_adapted",
+          "source_type": "library_matched",
           "source_refs": [
-            "library: cartoon_description_opening"
+            "考研英语一图画作文常用开头句"
           ],
           "replaceable_parts": [
             "a group of people",
-            "a dining table",
-            "glued to a smartphone"
+            "a dining table"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "点明图画主旨",
+          "function_label_zh": "图画描述：人物行为细节",
           "function_type": "claim",
-          "english": "This thought-provoking scene reveals that while smartphones bring convenience to our lives, they are eroding face-to-face communication and emotional bonds.",
-          "meaning_zh": "这一发人深省的场景揭示出：智能手机在给我们的生活带来便利的同时，正在侵蚀面对面交流和情感纽带。",
-          "logic_explanation_zh": "本句从图画场景过渡到象征意义，用一句话概括主旨，点明科技对人际交流的负面影响，为第二段的分析论证提供基础。",
+          "english": "However, instead of engaging in conversation, each of them is glued to their smartphone, with their heads lowered and eyes fixed on the screen.",
+          "meaning_zh": "然而，他们并没有交谈，而是每个人都低头盯着手机屏幕，全神贯注。",
+          "logic_explanation_zh": "具体描述人物动作，突出“低头看手机”这一核心行为，与“围坐餐桌”形成对比，暗示交流缺失。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "考研英语一图画描述常用表达"
+          ],
+          "replaceable_parts": [
+            "engaging in conversation",
+            "glued to their smartphone",
+            "heads lowered",
+            "eyes fixed on the screen"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "图画描述：交流缺失与食物被忽视",
+          "function_type": "claim",
+          "english": "No eye contact is made, and the food on the table is largely ignored.",
+          "meaning_zh": "没有人进行眼神交流，桌上的食物也基本被忽视。",
+          "logic_explanation_zh": "进一步强化画面中的冷漠氛围，点明面对面交流的缺失和聚餐目的的异化，为引出象征意义做铺垫。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "考研英语一图画描述常用表达"
+          ],
+          "replaceable_parts": [
+            "No eye contact",
+            "the food on the table",
+            "largely ignored"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "主旨点明：象征意义",
+          "function_type": "claim",
+          "english": "This thought-provoking picture symbolizes the conflict between the convenience of technology and the erosion of face-to-face communication.",
+          "meaning_zh": "这幅发人深省的图画象征着科技便利与面对面交流被侵蚀之间的冲突。",
+          "logic_explanation_zh": "从具体描述过渡到抽象解读，点明图画的核心象征，即科技便利与真实交流的矛盾，为第二段分析提供论点基础。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "explanation",
           "source_type": "library_adapted",
           "source_refs": [
-            "library: cartoon_meaning_statement"
+            "考研英语一图画作文主旨句常用表达"
           ],
           "replaceable_parts": [
-            "smartphones",
-            "face-to-face communication",
-            "emotional bonds"
+            "the convenience of technology",
+            "the erosion of face-to-face communication"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "主旨深化：人际隔阂",
+          "function_type": "claim",
+          "english": "While smartphones bring convenience to our lives, they are gradually eroding real communication during meals and creating interpersonal alienation.",
+          "meaning_zh": "虽然智能手机为我们的生活带来便利，但它们正在逐渐侵蚀聚餐中的真实交流，造成人际隔阂。",
+          "logic_explanation_zh": "进一步阐释象征意义，明确科技的双刃剑效应，点明“人际隔阂”这一后果，完成第一段主旨的完整表达。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "考研英语一图画作文主旨句常用表达"
+          ],
+          "replaceable_parts": [
+            "bring convenience to our lives",
+            "eroding real communication",
+            "creating interpersonal alienation"
           ]
         }
       ]
@@ -429,143 +586,150 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "引出原因分析",
+          "function_label_zh": "分论点提出",
           "function_type": "claim",
-          "english": "Several underlying factors contribute to this disturbing phenomenon.",
-          "meaning_zh": "若干深层因素导致了这一令人不安的现象。",
-          "logic_explanation_zh": "作为第二段的总起句，引出下文对原因的分层分析，承接第一段的现象描述。",
+          "english": "At the root of this phenomenon is the fierce competition smartphones pose for our attention.",
+          "meaning_zh": "这一现象的根源在于智能手机对我们注意力的激烈争夺。",
+          "logic_explanation_zh": "作为第二段首句，直接提出分论点，点明智能手机争夺注意力这一核心原因，为后续解释机制做铺垫。",
           "maps_to_node_ids": [
-            "N1",
-            "N2",
-            "N3"
+            "N1"
           ],
           "relation_to_previous": "none",
-          "source_type": "library_matched",
-          "source_refs": [
-            "原因分析总起句模板"
-          ],
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "Several underlying factors",
-            "this disturbing phenomenon"
+            "fierce competition",
+            "attention"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "原因一：科技即时满足导致依赖",
-          "function_type": "cause",
-          "english": "To begin with, smartphones are designed to offer instant gratification, which gradually breeds a strong dependency on these devices.",
-          "meaning_zh": "首先，智能手机被设计用来提供即时满足，这逐渐使人们对这些设备产生强烈依赖。",
-          "logic_explanation_zh": "从科技设计角度展开第一个原因，说明即时满足如何导致依赖，对应N1的核心内容。",
+          "function_label_zh": "机制解释",
+          "function_type": "explanation",
+          "english": "Constant notifications and the instant feedback of social media keep pulling users away from the present moment, making it hard to focus on the people sitting right across the table.",
+          "meaning_zh": "持续的通知和社交媒体的即时反馈不断把用户从当下拉走，使人难以专注于坐在对面的人。",
+          "logic_explanation_zh": "具体解释N1中“争夺注意力”是如何发生的，说明通知与即时反馈的干扰机制，使分论点落地。",
           "maps_to_node_ids": [
             "N1"
           ],
           "relation_to_previous": "explanation",
           "source_type": "library_adapted",
-          "source_refs": [
-            "instant gratification 搭配依赖表达"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "instant gratification",
-            "breeds a strong dependency"
+            "Constant notifications",
+            "instant feedback",
+            "the present moment"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "原因一的结果：忽视身边人",
-          "function_type": "result",
-          "english": "As a result, people become so absorbed in their screens that they overlook the very individuals sitting beside them.",
-          "meaning_zh": "结果，人们如此专注于屏幕，以至于忽视了就坐在身边的人。",
-          "logic_explanation_zh": "承接上一句的依赖，推出忽视身边人的结果，完成N1因果链的收束。",
+          "function_label_zh": "观点递进",
+          "function_type": "claim",
+          "english": "Moreover, this attention shift has quietly reshaped our social habits.",
+          "meaning_zh": "此外，这种注意力的转移悄然改变了我们的社交习惯。",
+          "logic_explanation_zh": "用Moreover承接上文，从注意力层面过渡到社交习惯层面，引出N2的观点。",
           "maps_to_node_ids": [
-            "N1"
+            "N2"
           ],
-          "relation_to_previous": "result",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "so...that 结果句"
-          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
           "replaceable_parts": [
-            "absorbed in their screens",
-            "overlook the very individuals"
+            "social habits"
           ]
         },
         {
           "sentence_id": "S04",
-          "function_label_zh": "原因二：虚拟社交替代真实互动",
-          "function_type": "cause",
-          "english": "In addition, virtual interaction is increasingly replacing face-to-face communication, yet it remains superficial and lacks genuine emotional depth.",
-          "meaning_zh": "此外，虚拟互动正日益取代面对面交流，然而它流于表面，缺乏真正的情感深度。",
-          "logic_explanation_zh": "引出第二个原因，对比虚拟互动与真实交流的质量差异，对应N2。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [
-            "virtual interaction 对比表达"
-          ],
-          "replaceable_parts": [
-            "virtual interaction",
-            "superficial",
-            "emotional depth"
-          ]
-        },
-        {
-          "sentence_id": "S05",
-          "function_label_zh": "原因二展开：点赞无法替代真实交流",
+          "function_label_zh": "观点解释",
           "function_type": "explanation",
-          "english": "A brief like or emoji can hardly substitute for a warm conversation, which is where true emotional bonds are forged.",
-          "meaning_zh": "一个简短的点赞或表情符号几乎无法替代一次温暖的交谈，而真正的情感纽带正是在交谈中建立的。",
-          "logic_explanation_zh": "具体展开N2，说明线上互动为何无法替代真实交流，强化情感联结被削弱的论点。",
+          "english": "Accustomed to text-based interaction, people increasingly rely on short messages and emojis, whereas real conversation demands immediate response and emotional engagement.",
+          "meaning_zh": "习惯了文字交流的人们越来越依赖短消息和表情符号，而真实对话却需要即时回应和情感投入。",
+          "logic_explanation_zh": "解释N2，说明社交习惯如何由文字交流主导，并对比真实对话的要求，揭示交流浅层化的原因。",
           "maps_to_node_ids": [
             "N2"
           ],
           "relation_to_previous": "explanation",
-          "source_type": "ai_generated",
+          "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "A brief like or emoji",
-            "a warm conversation",
-            "emotional bonds are forged"
+            "text-based interaction",
+            "emojis",
+            "emotional engagement"
           ]
         },
         {
-          "sentence_id": "S06",
-          "function_label_zh": "原因三：快节奏生活导致碎片化沟通",
+          "sentence_id": "S05",
+          "function_label_zh": "机制分析",
           "function_type": "cause",
-          "english": "Finally, the fast-paced life compels people to settle for fragmented communication, even when they gather for meals.",
-          "meaning_zh": "最后，快节奏的生活迫使人们满足于碎片化沟通，即使聚餐时也是如此。",
-          "logic_explanation_zh": "引出第三个原因，联系社会背景说明快节奏生活如何导致碎片化沟通，对应N3。",
+          "english": "Worse still, heads bowed over screens block the non-verbal cues—eye contact, facial expressions and body language—that sustain empathy and human connection.",
+          "meaning_zh": "更糟的是，低头看屏幕阻碍了维系共情与人际连接的非语言信号——眼神接触、面部表情和肢体语言。",
+          "logic_explanation_zh": "从社交习惯进一步深入到交流机制层面，说明手机如何通过阻断非语言信号削弱共情，对应N3。",
           "maps_to_node_ids": [
             "N3"
           ],
           "relation_to_previous": "addition",
           "source_type": "library_adapted",
-          "source_refs": [
-            "fast-paced life 搭配 fragmented communication"
-          ],
+          "source_refs": [],
           "replaceable_parts": [
-            "fast-paced life",
-            "fragmented communication",
-            "gather for meals"
+            "non-verbal cues",
+            "eye contact",
+            "empathy"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "举例说明",
+          "function_type": "example",
+          "english": "A family dinner or a friends' gathering thus often turns into a scene of silence, in which everyone stares at a screen and someone may even feel ignored.",
+          "meaning_zh": "于是家庭聚餐或朋友聚会常常变成一片沉默的场景，人人盯着屏幕，甚至有人感到被忽视。",
+          "logic_explanation_zh": "用贴近生活的例子具体呈现N4，说明非语言交流被削弱后的现实后果，增强说服力。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "example",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "family dinner",
+            "friends' gathering",
+            "feel ignored"
           ]
         },
         {
           "sentence_id": "S07",
-          "function_label_zh": "原因三的结果：忽视深度交流价值",
+          "function_label_zh": "后果说明",
           "function_type": "result",
-          "english": "Consequently, the value of deep talk is largely ignored, and meaningful connection quietly fades away.",
-          "meaning_zh": "因此，深度交谈的价值在很大程度上被忽视，有意义的联结悄然消退。",
-          "logic_explanation_zh": "收束第三个原因，指出碎片化沟通的后果，并与本段核心论点“侵蚀交流”呼应。",
+          "english": "Such moments breed a subtle sense of isolation that no amount of online contact can relieve.",
+          "meaning_zh": "这样的时刻滋生出一种微妙的孤立感，再多的线上联系也无法缓解。",
+          "logic_explanation_zh": "在例证基础上点明孤立感这一后果，深化N4，并为联系中心论点做过渡。",
           "maps_to_node_ids": [
-            "N3"
+            "N4"
           ],
           "relation_to_previous": "result",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "the value of deep talk",
-            "meaningful connection quietly fades away"
+            "sense of isolation",
+            "online contact"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "回扣中心论点",
+          "function_type": "conclusion",
+          "english": "All this confirms that the smartphone is a double-edged sword: while it brings convenience, it erodes the quality of face-to-face communication and breeds interpersonal alienation.",
+          "meaning_zh": "这一切表明，智能手机是一把双刃剑：它在带来便利的同时，侵蚀了面对面交流的质量，造成人际隔阂。",
+          "logic_explanation_zh": "总结全段分析，将注意力争夺、习惯改变与交流削弱统一到中心论点上，呼应图画主旨，对应N5。",
+          "maps_to_node_ids": [
+            "N5"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "double-edged sword",
+            "erodes the quality of face-to-face communication",
+            "interpersonal alienation"
           ]
         }
       ]
@@ -575,47 +739,47 @@
       "sentences": [
         {
           "sentence_id": "S01",
-          "function_label_zh": "重申主旨：科技是工具而非替代品",
+          "function_label_zh": "重申工具属性",
           "function_type": "claim",
-          "english": "In essence, technology should serve as a tool to enhance human connection rather than a substitute that erodes it.",
-          "meaning_zh": "从本质上讲，科技应当作为增进人际联结的工具，而非侵蚀人际联结的替代品。",
-          "logic_explanation_zh": "用一句话重申全文主旨，明确科技的工具属性，为下文提出建议奠定基调，完成对第一段主旨的呼应。",
+          "english": "Smartphones are essentially tools whose value lies in facilitating, rather than replacing, genuine human connection.",
+          "meaning_zh": "智能手机本质上是工具，其价值在于促进而非取代真实的人际连接。",
+          "logic_explanation_zh": "开篇点明手机的工具属性，为后文提出管理建议和升华主题奠定立场基础，直接对应N1的核心观点。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "none",
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "enhance human connection",
-            "erodes it"
+            "Smartphones",
+            "genuine human connection"
           ]
         },
         {
           "sentence_id": "S02",
-          "function_label_zh": "强调平衡科技使用与真实交流",
+          "function_label_zh": "警示反客为主",
           "function_type": "claim",
-          "english": "Therefore, striking a balance between digital convenience and face-to-face communication is of vital importance.",
-          "meaning_zh": "因此，在数字便利与面对面交流之间取得平衡至关重要。",
-          "logic_explanation_zh": "承接上句的工具定位，进一步点明平衡的必要性，将主旨落到可操作的层面，为具体建议做铺垫。",
+          "english": "We should therefore be aware of the risk that this convenient device may overstep its role and dominate our social lives.",
+          "meaning_zh": "因此我们应警惕这一便利设备可能越界并主导我们社交生活的风险。",
+          "logic_explanation_zh": "在肯定工具价值后转折警示其反客为主的危险，强化N1中“警惕”的语义，为下文建议做铺垫。",
           "maps_to_node_ids": [
             "N1"
           ],
-          "relation_to_previous": "result",
-          "source_type": "library_matched",
+          "relation_to_previous": "contrast",
+          "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "digital convenience",
-            "face-to-face communication"
+            "this convenient device",
+            "dominate our social lives"
           ]
         },
         {
           "sentence_id": "S03",
-          "function_label_zh": "提出个人层面建议：设定边界",
+          "function_label_zh": "提出具体建议",
           "function_type": "recommendation",
-          "english": "To this end, individuals should set clear boundaries for phone use, such as keeping devices away during meals or gatherings.",
-          "meaning_zh": "为此，个人应为手机使用设定明确边界，例如在用餐或聚会时把设备放到一边。",
-          "logic_explanation_zh": "从总结过渡到具体建议，提出可操作的边界设定方法，使建议不流于空泛。",
+          "english": "To address this, it is advisable to set phone-free time during gatherings so that people can be fully present with one another.",
+          "meaning_zh": "为此，建议在聚会时设定无手机时间，使人们能够全身心投入彼此的交流。",
+          "logic_explanation_zh": "从问题警示转向解决方案，提出“无手机时间”这一具体可行的措施，落实N2的建议内容。",
           "maps_to_node_ids": [
             "N2"
           ],
@@ -623,51 +787,68 @@
           "source_type": "library_adapted",
           "source_refs": [],
           "replaceable_parts": [
-            "set clear boundaries",
-            "keeping devices away"
-          ]
-        },
-        {
-          "sentence_id": "S04",
-          "function_label_zh": "补充建议：专注当下交流",
-          "function_type": "recommendation",
-          "english": "More importantly, we should consciously focus on the conversation at hand and be fully present with the people around us.",
-          "meaning_zh": "更重要的是，我们应有意识地专注于眼前的对话，全身心投入与身边人的相处。",
-          "logic_explanation_zh": "在边界设定基础上进一步强调主动专注，深化建议内涵，突出\"在场\"的重要性。",
-          "maps_to_node_ids": [
-            "N2"
-          ],
-          "relation_to_previous": "addition",
-          "source_type": "library_adapted",
-          "source_refs": [],
-          "replaceable_parts": [
-            "focus on the conversation at hand",
+            "set phone-free time",
             "be fully present"
           ]
         },
         {
-          "sentence_id": "S05",
-          "function_label_zh": "结尾升华：珍惜真实联结",
-          "function_type": "conclusion",
-          "english": "Only by doing so can we ensure that technology enriches rather than diminishes the genuine bonds that make us human.",
-          "meaning_zh": "只有这样，我们才能确保科技丰富而非削弱那些使我们成为人的真实纽带。",
-          "logic_explanation_zh": "以倒装句收束全文，回扣主旨并适度升华，强调真实人际联结的价值，完成文章闭环。",
+          "sentence_id": "S04",
+          "function_label_zh": "培养习惯与恢复对话",
+          "function_type": "recommendation",
+          "english": "Cultivating the habit of focusing on the here and now will gradually restore the quality of face-to-face conversation.",
+          "meaning_zh": "培养专注当下的习惯将逐步恢复面对面交谈的质量。",
+          "logic_explanation_zh": "进一步说明建议的长期效果，强调习惯培养与对话质量恢复之间的因果联系，深化N2的论证。",
           "maps_to_node_ids": [
-            "N1",
             "N2"
           ],
-          "relation_to_previous": "conclusion",
+          "relation_to_previous": "addition",
           "source_type": "ai_generated",
           "source_refs": [],
           "replaceable_parts": [
-            "enriches rather than diminishes",
-            "genuine bonds"
+            "focusing on the here and now",
+            "restore the quality of face-to-face conversation"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "升华数字时代能力",
+          "function_type": "claim",
+          "english": "In the digital age, the ability to maintain real communication is key to sustaining interpersonal bonds.",
+          "meaning_zh": "在数字时代，保持真实交流的能力是维系人际纽带的关键。",
+          "logic_explanation_zh": "将讨论提升到数字时代的高度，点明真实交流对人际纽带的关键作用，开启N3的升华论述。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "the digital age",
+            "interpersonal bonds"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "呼吁平衡科技与人文",
+          "function_type": "call_to_action",
+          "english": "While enjoying the convenience of technology, we should never lose sight of the human touch that gives it meaning.",
+          "meaning_zh": "在享受科技便利的同时，我们不应忽视赋予其意义的人文温度。",
+          "logic_explanation_zh": "以呼吁收束全文，强调科技与人文的平衡而非否定科技，回扣图画主旨，完成N3的升华与文章闭环。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "the convenience of technology",
+            "the human touch"
           ]
         }
       ]
     }
   },
-  "generated_at": "2026-11-30 18:52:43",
+  "generated_at": "2026-11-30 23:31:30",
   "model": "deepseek-chat",
   "prompt_version": "1.0.0",
   "schema_version": "1.0",
