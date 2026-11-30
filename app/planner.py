@@ -497,3 +497,81 @@ def planner_framework(question, topic, settings=None):
         except Exception:
             pass
     return local_framework(q, topic), "local-rule"
+
+
+# --------------------------------------------------------------------------
+# C 逐句英文功能句（Batch 4）：按需生成，逐句映射 B 节点
+# --------------------------------------------------------------------------
+
+SYS_SENTENCES = (
+    "你是考研英语一写作功能句专家。基于给定段落框架，逐句生成英文功能句。\n"
+    "只输出 JSON：{\"sentences\":[{\"sentence_id\":\"S01\",\"function_label_zh\":\"功能标签\",\"function_type\":\"claim\","
+    "\"english\":\"英文功能句\",\"meaning_zh\":\"中文释义\",\"logic_explanation_zh\":\"该句在本段的逻辑作用\","
+    "\"maps_to_node_ids\":[\"N1\"],\"relation_to_previous\":\"none|explanation|example|cause|result|contrast|addition|conclusion\","
+    "\"source_type\":\"library_matched|library_adapted|ai_generated\",\"source_refs\":[],\"replaceable_parts\":[]}]}\n"
+    "逐句展示，不得输出完整段落或可直接背诵的整段范文；每句必须映射到给定段落的一个或多个逻辑节点（maps_to_node_ids）；"
+    "每句说明「为什么在这里写这句话」（logic_explanation_zh）；英文自然、语法正确、搭配得当，不堆砌生僻词；"
+    "来源标记用 library_matched（库匹配）/ library_adapted（库改写）/ ai_generated（AI 生成）；"
+    "不能映射到节点的句子不得输出。"
+)
+
+
+def local_sentences(para):
+    nodes = para.get("logic_nodes") or []
+    out = []
+    for i, n in enumerate(nodes[:6], 1):
+        kw = (n.get("keywords_en") or ["aspect"])[0]
+        out.append({
+            "sentence_id": "S%02d" % i,
+            "function_label_zh": "功能句",
+            "function_type": "claim",
+            "english": "One notable aspect is %s, which deserves close attention." % (kw or "this point"),
+            "meaning_zh": (n.get("content_zh") or "")[:100],
+            "logic_explanation_zh": "对应节点「%s」的展开句" % (n.get("content_zh") or "")[:40],
+            "maps_to_node_ids": [n.get("node_id")] if n.get("node_id") else [],
+            "relation_to_previous": "addition" if i > 1 else "none",
+            "source_type": "ai_generated", "source_refs": [], "replaceable_parts": [kw or "this point"],
+        })
+    return {"paragraph_id": para.get("paragraph_id"), "sentences": out}
+
+
+def repair_sentences(raw, para):
+    if not isinstance(raw, dict):
+        return local_sentences(para)
+    out = []
+    for i, s in enumerate((raw.get("sentences") or [])[:8], 1):
+        if not isinstance(s, dict) or not s.get("english"):
+            continue
+        out.append({
+            "sentence_id": "S%02d" % i,
+            "function_label_zh": _clean_str(s.get("function_label_zh"), 30) or "功能句",
+            "function_type": _clean_str(s.get("function_type"), 30),
+            "english": _clean_str(s.get("english"), 400),
+            "meaning_zh": _clean_str(s.get("meaning_zh"), 200),
+            "logic_explanation_zh": _clean_str(s.get("logic_explanation_zh"), 200),
+            "maps_to_node_ids": [x for x in (s.get("maps_to_node_ids") or []) if isinstance(x, str)][:6],
+            "relation_to_previous": s.get("relation_to_previous") if s.get("relation_to_previous") in (
+                "none", "explanation", "example", "cause", "result", "contrast", "addition", "conclusion") else "none",
+            "source_type": s.get("source_type") if s.get("source_type") in (
+                "library_matched", "library_adapted", "ai_generated") else "ai_generated",
+            "source_refs": [x for x in (s.get("source_refs") or []) if isinstance(x, str)][:4],
+            "replaceable_parts": [x for x in (s.get("replaceable_parts") or []) if isinstance(x, str)][:4],
+        })
+    if not out:
+        return local_sentences(para)
+    return {"paragraph_id": para.get("paragraph_id"), "sentences": out}
+
+
+def planner_sentences(question, topic, paragraph, settings=None):
+    q = dict(question)
+    section = "A" if str(q.get("task_type", "")).startswith("Postgrad1A") else "B"
+    if settings is not None and llm.configured(settings):
+        try:
+            user = "真题 Directions：%s\n题型：%s\n主旨/目的：%s\n段落框架：%s" % (
+                q.get("prompt_text") or "", q.get("task_type") or "",
+                topic.get("core_message_zh") or topic.get("purpose_zh") or "",
+                json.dumps(paragraph, ensure_ascii=False))
+            return repair_sentences(llm.extract_json(llm.chat(settings, SYS_SENTENCES, user, timeout=120)), paragraph), "llm"
+        except Exception:
+            pass
+    return local_sentences(paragraph), "local-rule"

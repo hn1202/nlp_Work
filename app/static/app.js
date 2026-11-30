@@ -621,7 +621,7 @@ async function renderConceive(q, qid) {
     const d = mode === 'independent'
       ? await post('/api/planner/directions', { question_id: qid, topic: plannerTopic || {} })
       : await post('/api/planner/framework', { question_id: qid, topic: plannerTopic || {} });
-    $('planner-conceive-body').innerHTML = (mode === 'independent' ? renderDirections(d, q) : renderFramework(d, q));
+    $('planner-conceive-body').innerHTML = (mode === 'independent' ? renderDirections(d, q) : renderFramework(d, q, qid));
   } catch (e) {
     $('planner-conceive-body').innerHTML = '<div class="notice">内容构思生成失败：' + esc(e.message) + '</div>';
   }
@@ -646,7 +646,7 @@ function renderDirections(d, q) {
   return `<div class="section-title">${isB ? '差异化思考方向（3-5 个）' : '正文组织方案'} ${badge}</div>${items}`;
 }
 
-function renderFramework(d, q) {
+function renderFramework(d, q, qid) {
   const t = d.data || {};
   const paras = t.paragraphs || [];
   const badge = d.engine === 'llm' ? '<span class="badge ok">模型生成</span>' : '<span class="badge warn">本地规则</span>';
@@ -659,9 +659,63 @@ function renderFramework(d, q) {
       ${nodes ? `<ol>${nodes}</ol>` : ''}
       ${(p.writing_notes || []).length ? `<div class="muted small">提醒：${p.writing_notes.map(esc).join('；')}</div>` : ''}
       ${(p.required_coverage || []).length ? `<div class="notice">覆盖任务点：${p.required_coverage.map(esc).join('、')}</div>` : ''}
+      <div class="toolbar" style="margin-top:8px"><button class="btn ghost small" data-viewc="${esc(p.paragraph_id)}">查看 C · 英文表达参考</button></div>
     </div>`;
   }).join('');
+  setTimeout(() => {
+    document.querySelectorAll('[data-viewc]').forEach(b => b.onclick = () => {
+      const para = paras.find(x => x.paragraph_id === b.dataset.viewc);
+      if (para) openSentenceDrawer(para, q, qid);
+    });
+  }, 0);
   return `<div class="section-title">段落级 B 框架 ${badge}</div>${cards}`;
+}
+
+function openDrawer(title, html) {
+  $('drawer-title').textContent = title;
+  $('drawer-body').innerHTML = html;
+  $('planner-drawer').classList.add('open');
+  $('drawer-mask').classList.add('open');
+}
+function closeDrawer() {
+  $('planner-drawer').classList.remove('open');
+  $('drawer-mask').classList.remove('open');
+}
+$('drawer-close').onclick = closeDrawer;
+$('drawer-mask').onclick = closeDrawer;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('planner-drawer').classList.contains('open')) closeDrawer(); });
+
+const plannerSentenceCache = {};
+function sentenceCacheKey(para) {
+  return para.paragraph_id + ':' + ((para.logic_nodes || []).map(n => n.content_zh).join('|'));
+}
+async function openSentenceDrawer(para, q, qid) {
+  const key = sentenceCacheKey(para);
+  openDrawer('英文表达参考 · ' + (para.paragraph_name_zh || para.paragraph_id), '<div class="skeleton" style="height:160px"></div>');
+  if (plannerSentenceCache[key]) { $('drawer-body').innerHTML = renderSentences(plannerSentenceCache[key]); return; }
+  try {
+    const d = await post('/api/planner/sentences', { question_id: qid, topic: plannerTopic || {}, paragraph: para });
+    plannerSentenceCache[key] = d;
+    $('drawer-body').innerHTML = renderSentences(d);
+  } catch (e) {
+    $('drawer-body').innerHTML = '<div class="notice">生成失败：' + esc(e.message) + '</div><button class="btn ghost" id="drawer-retry">重试</button>';
+    const r = $('drawer-retry'); if (r) r.onclick = () => { delete plannerSentenceCache[key]; openSentenceDrawer(para, q, qid); };
+  }
+}
+function renderSentences(d) {
+  const sents = (d.data && d.data.sentences) || [];
+  const srcZh = { library_matched: '库匹配', library_adapted: '库改写', ai_generated: 'AI 生成' };
+  const relZh = { none: '首句', explanation: '解释', example: '举例', cause: '原因', result: '结果', contrast: '对比', addition: '递进', conclusion: '总结' };
+  const badge = d.engine === 'llm' ? '<span class="badge ok">模型生成</span>' : '<span class="badge warn">本地规则</span>';
+  if (!sents.length) return '<div class="notice">该段暂无功能句。</div>';
+  return badge + sents.map(s => `
+    <div class="drawer-sentence">
+      <div class="tagrow" style="margin-bottom:6px"><span class="tag">${esc(s.sentence_id)}</span><span class="tag">${esc(s.function_label_zh || '')}</span><span class="tag">${esc(relZh[s.relation_to_previous] || '')}</span><span class="badge">${esc(srcZh[s.source_type] || '')}</span></div>
+      <div class="en">${esc(s.english)}</div>
+      ${s.meaning_zh ? `<div class="muted small">${esc(s.meaning_zh)}</div>` : ''}
+      ${s.logic_explanation_zh ? `<div class="muted small">逻辑：${esc(s.logic_explanation_zh)}</div>` : ''}
+      ${(s.maps_to_node_ids || []).length ? `<div class="muted small">映射节点：${s.maps_to_node_ids.map(esc).join('、')}</div>` : ''}
+    </div>`).join('');
 }
 
 function renderTopicHtml(q, d) {

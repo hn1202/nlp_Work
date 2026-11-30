@@ -1229,6 +1229,17 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json({"question_id": qid, "data": data, "engine": engine,
                                        "planner_prompt_ver": planner.PLANNER_PROMPT_VER})
 
+            if path == "/api/planner/sentences":
+                qid = payload.get("question_id")
+                row = conn.execute("SELECT * FROM questions WHERE id=?", (qid,)).fetchone() if qid else None
+                if not row:
+                    return self.send_json({"error": "question_not_found"}, 404)
+                topic = payload.get("topic") or {}
+                para = payload.get("paragraph") or {}
+                data, engine = planner.planner_sentences(dict(row), topic, para, db.get_settings(conn))
+                return self.send_json({"question_id": qid, "data": data, "engine": engine,
+                                       "planner_prompt_ver": planner.PLANNER_PROMPT_VER})
+
             if path == "/api/expression/check":
                 feedback = llm.llm_expression_check(db.get_settings(conn), payload.get("text", ""))
                 conn.execute(

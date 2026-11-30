@@ -112,7 +112,7 @@ def static_checks():
     refs = set(re.findall(r"\$\('([\w-]+)'\)", js))
     dynamic = {"modal-tab-body", "modal-compare", "modal-compare-result", "modal-compare-run",
                "modal-go-correct", "modal-sub-select", "q-to-correct", "q-to-planner", "planner-reanalyze", "planner-to-conceive",
-               "planner-conceive-body", "to-compare", "expr-recite-toggle", "sp-more", "sp-reset-empty", "quiz-reset-empty"}
+               "planner-conceive-body", "drawer-retry", "to-compare", "expr-recite-toggle", "sp-more", "sp-reset-empty", "quiz-reset-empty"}
     missing = sorted(refs - ids - dynamic)
     check("前端 ID 引用完整", not missing, missing)
 
