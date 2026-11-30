@@ -1,0 +1,555 @@
+{
+  "question_id": "E2018-A",
+  "year": 2018,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "邀请信",
+    "recipient_zh": "校内所有国际专家",
+    "purpose_zh": "邀请校内所有国际专家参加毕业典礼，并告知时间、地点及其他相关信息。",
+    "tone_zh": "正式、礼貌、热情",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "Write an email to all international experts on campus inviting them to attend the graduation ceremony.",
+        "requirement_level": "required",
+        "content_goal_zh": "以电子邮件形式向校内所有国际专家发出邀请，邀请其参加毕业典礼。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "In your email you should include time, place and other relevant information about the ceremony.",
+        "requirement_level": "required",
+        "content_goal_zh": "在邮件中写明毕业典礼的时间、地点及其他相关信息。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "You should write about 100 words neatly on the ANSWER SHEET.",
+        "requirement_level": "required",
+        "content_goal_zh": "词数约100词，书写工整于答题卡。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "Do not use your own name at the end of the email. Use “Li Ming” instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "邮件结尾不得使用真实姓名，须以“Li Ming”署名。"
+      }
+    ],
+    "format_risks": [
+      "缺少称呼：未使用恰当称呼（如Dear International Experts）",
+      "缺少落款：未以“Li Ming”署名",
+      "误用真实姓名署名",
+      "邮件格式不完整（无主题行或开头/结尾缺失）"
+    ],
+    "omission_risks": [
+      "遗漏毕业典礼的时间",
+      "遗漏毕业典礼的地点",
+      "遗漏其他相关信息（如活动流程、着装要求、回复确认等）",
+      "遗漏邀请意图的明确表达"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "正式邀请函式：先问候与邀请，再集中信息，最后期待回复",
+        "purpose_zh": "以正式邮件向国际专家发出邀请，清晰告知典礼时间、地点及相关安排，并表达期待回复。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T4"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼与问候：Dear International Experts, 简要问候。",
+            "detail_zh": "使用正式称呼，体现对国际专家的尊重；问候简洁，不展开。",
+            "keywords_en": [
+              "Dear International Experts",
+              "greetings"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "发出邀请：说明写信目的，邀请对方参加毕业典礼。",
+            "detail_zh": "明确写出邀请参加graduation ceremony，点明邀请对象为校内所有国际专家。",
+            "keywords_en": [
+              "invite",
+              "graduation ceremony",
+              "international experts"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "典礼信息：集中写明时间、地点及其他相关信息。",
+            "detail_zh": "时间具体到日期和时刻；地点具体到校园内场所；其他信息可包括典礼流程、着装要求、回复截止日期等，选1-2项即可。",
+            "keywords_en": [
+              "time",
+              "place",
+              "schedule",
+              "dress code",
+              "RSVP"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "期待回复与结尾：表达欢迎，请对方确认出席，署名Li Ming。",
+            "detail_zh": "用礼貌语句请对方回复确认；结尾使用Li Ming，不使用真实姓名。",
+            "keywords_en": [
+              "look forward to",
+              "confirm your attendance",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "信息块集中可能导致时间、地点不够醒目；需确保时间地点具体，避免笼统。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "信息前置式：先列时间地点，再说明邀请与相关安排",
+        "purpose_zh": "以高效方式向国际专家传递典礼核心信息，便于对方快速获取时间地点并决定是否出席。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T4"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼与写信目的：Dear International Experts, 直接说明邀请参加毕业典礼。",
+            "detail_zh": "开门见山点明邀请意图，不铺垫过多。",
+            "keywords_en": [
+              "invite",
+              "graduation ceremony"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "核心信息前置：先写时间与地点。",
+            "detail_zh": "用清晰句式写出典礼日期、时刻和具体地点，便于快速阅读。",
+            "keywords_en": [
+              "time",
+              "place",
+              "venue"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "其他相关信息：补充典礼流程、着装、回复方式等。",
+            "detail_zh": "选择1-2项与出席相关的信息，如典礼后茶歇、请于某日前回复等。",
+            "keywords_en": [
+              "schedule",
+              "dress code",
+              "reply",
+              "RSVP"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "礼貌收尾与署名：表达欢迎并署名Li Ming。",
+            "detail_zh": "简短表达期待对方出席，结尾署名Li Ming。",
+            "keywords_en": [
+              "welcome",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "信息前置可能使邀请语气显得生硬；需在开头和结尾保留礼貌表达。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "流程说明式：以典礼安排为主线，穿插邀请与时间地点",
+        "purpose_zh": "通过介绍毕业典礼安排来邀请国际专家，使邀请更具情境感和吸引力。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T4"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼与背景引入：Dear International Experts, 说明毕业典礼即将举行。",
+            "detail_zh": "简要交代典礼背景，自然引出邀请。",
+            "keywords_en": [
+              "graduation ceremony",
+              "upcoming"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "邀请与时间地点：在介绍安排时写明邀请、时间和地点。",
+            "detail_zh": "将邀请语句与时间地点结合，如“I am writing to invite you to the ceremony, which will be held at [place] on [time].”",
+            "keywords_en": [
+              "invite",
+              "held at",
+              "on"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "其他相关信息：补充典礼流程或特色环节。",
+            "detail_zh": "可写典礼包括致辞、授予学位、合影等，选1-2项，避免过多细节。",
+            "keywords_en": [
+              "speeches",
+              "degree presentation",
+              "group photo"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "回复请求与署名：请对方确认出席，署名Li Ming。",
+            "detail_zh": "礼貌请对方回复确认，结尾署名Li Ming。",
+            "keywords_en": [
+              "confirm",
+              "attendance",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "流程说明过多可能挤占时间地点等必写信息；需确保时间地点明确且突出。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "开头段：表明身份与写信目的，发出邀请",
+        "core_idea_zh": "以毕业典礼组织方身份，向校内所有国际专家发出参加毕业典礼的正式邀请",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明写信人身份或代表方（如毕业典礼委员会）",
+            "detail_zh": "可用On behalf of the Graduation Committee等表达，建立正式邀请背景",
+            "keywords_en": [
+              "on behalf of",
+              "Graduation Committee"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "直接点明邀请目的：邀请所有国际专家参加毕业典礼",
+            "detail_zh": "使用I am writing to invite you to attend the graduation ceremony等句式，明确收件人为校内国际专家",
+            "keywords_en": [
+              "invite",
+              "attend",
+              "graduation ceremony",
+              "international experts"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "称呼可用Dear International Experts或Dear Sir or Madam，体现群发邮件特点",
+          "首段应简洁，避免冗长背景铺垫"
+        ],
+        "required_coverage": [
+          "T1"
+        ],
+        "relation_zh": "为第二段具体信息做铺垫，先发出邀请再补充细节"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "主体段：告知毕业典礼的时间、地点及其他相关信息",
+        "core_idea_zh": "向国际专家提供毕业典礼的具体安排（时间、地点）及相关补充信息，便于其安排出席",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "写明毕业典礼的具体时间",
+            "detail_zh": "给出日期和具体时刻，如at 9:00 a.m. on June 20th, 2025",
+            "keywords_en": [
+              "time",
+              "date",
+              "a.m.",
+              "June"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "写明毕业典礼的具体地点",
+            "detail_zh": "给出校园内具体场所，如in the Main Auditorium of the university",
+            "keywords_en": [
+              "place",
+              "Main Auditorium",
+              "campus"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "补充其他相关信息（建议补充）",
+            "detail_zh": "可提及典礼流程、着装要求、回复确认方式或会后招待会等，如please reply by June 10th或a reception will follow",
+            "keywords_en": [
+              "reception",
+              "RSVP",
+              "dress code",
+              "reply"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "时间地点必须清晰准确，避免模糊表达",
+          "其他相关信息选择1-2项即可，不宜过多导致超词数",
+          "可加入期待回复的礼貌表达，如We look forward to your presence"
+        ],
+        "required_coverage": [
+          "T2"
+        ],
+        "relation_zh": "承接第一段邀请，具体落实邀请内容；为第三段结尾致谢与署名做过渡"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "结尾段：表达期待与感谢，并以指定姓名署名",
+        "core_idea_zh": "礼貌收尾，表达对国际专家出席的期待与感谢，并按要求以Li Ming署名",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表达期待对方出席并感谢",
+            "detail_zh": "使用We would be honored by your presence或Thank you for your consideration等礼貌表达",
+            "keywords_en": [
+              "look forward to",
+              "honored",
+              "thank you"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "以Li Ming署名结尾",
+            "detail_zh": "使用Yours sincerely, Li Ming等正式邮件结尾格式，不得使用真实姓名",
+            "keywords_en": [
+              "Yours sincerely",
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "署名必须为Li Ming，不可使用其他姓名",
+          "结尾礼貌表达应简洁，避免重复邀请内容"
+        ],
+        "required_coverage": [
+          "T4"
+        ],
+        "relation_zh": "总结全文，完成邀请邮件的礼貌收尾与署名要求"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表明身份与代表方",
+          "function_type": "claim",
+          "english": "On behalf of the Graduation Committee of our university, I am writing to extend a formal invitation to all international experts on campus.",
+          "meaning_zh": "我谨代表我校毕业典礼委员会，向校内所有国际专家发出正式邀请。",
+          "logic_explanation_zh": "开篇先交代写信人所属的正式机构身份，为后续邀请建立权威、可信的背景，符合正式邀请邮件的惯例。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:on_behalf_of_invitation"
+          ],
+          "replaceable_parts": [
+            "Graduation Committee",
+            "our university",
+            "all international experts on campus"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "点明邀请目的",
+          "function_type": "claim",
+          "english": "It is my great pleasure to invite you to attend our graduation ceremony, which will be held in the Main Auditorium from 9:00 a.m. to 11:30 a.m. on June 25th.",
+          "meaning_zh": "我很荣幸邀请您参加我校毕业典礼，典礼将于6月25日上午9:00至11:30在主礼堂举行。",
+          "logic_explanation_zh": "在表明身份之后直接点明邀请目的，并顺势交代时间与地点两项必含信息，使邀请具体可执行。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:invite_attend_ceremony"
+          ],
+          "replaceable_parts": [
+            "graduation ceremony",
+            "Main Auditorium",
+            "9:00 a.m. to 11:30 a.m. on June 25th"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "告知典礼时间",
+          "function_type": "claim",
+          "english": "The graduation ceremony is scheduled to take place at 9:00 a.m. on June 20th, 2025.",
+          "meaning_zh": "毕业典礼定于2025年6月20日上午9点举行。",
+          "logic_explanation_zh": "承接第一段的邀请，首先落实逻辑节点N1，向国际专家明确毕业典礼的具体日期与时刻，便于其安排日程。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "9:00 a.m. on June 20th, 2025"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "告知典礼地点",
+          "function_type": "claim",
+          "english": "It will be held in the Main Auditorium of the university.",
+          "meaning_zh": "典礼将在学校主礼堂举行。",
+          "logic_explanation_zh": "在明确时间之后紧接着落实逻辑节点N2，给出校园内的具体场所，使邀请信息完整可执行。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "the Main Auditorium of the university"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "补充会后招待会信息",
+          "function_type": "claim",
+          "english": "A reception will follow the ceremony, where you can meet our graduates and fellow experts.",
+          "meaning_zh": "典礼结束后将举行招待会，届时您可以与我们的毕业生及其他专家交流。",
+          "logic_explanation_zh": "落实逻辑节点N3，补充会后招待会这一相关信息，增强邀请的吸引力并说明出席的附加价值。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "A reception",
+            "meet our graduates and fellow experts"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "请求回复确认",
+          "function_type": "claim",
+          "english": "We would be grateful if you could confirm your attendance by June 10th.",
+          "meaning_zh": "如果您能在6月10日前确认出席，我们将不胜感激。",
+          "logic_explanation_zh": "继续落实逻辑节点N3中的回复确认方式，给出明确的RSVP截止日期，便于主办方统计人数。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "by June 10th"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "表达期待出席",
+          "function_type": "claim",
+          "english": "We look forward to your presence at this memorable occasion.",
+          "meaning_zh": "我们期待您莅临这一难忘的时刻。",
+          "logic_explanation_zh": "以礼貌的期待表达收束主体段，呼应写作提示中的期待回复要求，并为第三段结尾致谢与署名做过渡。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "this memorable occasion"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表达期待与感谢",
+          "function_type": "claim",
+          "english": "We would be honored by your presence and thank you for your consideration.",
+          "meaning_zh": "若您能出席，我们将深感荣幸，并感谢您的考虑。",
+          "logic_explanation_zh": "本句直接实现N1节点，礼貌表达对专家出席的期待与感谢，收束邀请内容。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library_invitation_closing_01"
+          ],
+          "replaceable_parts": [
+            "honored",
+            "thank you for your consideration"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "正式署名",
+          "function_type": "conclusion",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "您诚挚的，李明",
+          "logic_explanation_zh": "本句实现N2节点，使用正式邮件结尾格式并以指定姓名Li Ming署名，完成邮件收尾。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library_email_closing_01"
+          ],
+          "replaceable_parts": []
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:30:22",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}
