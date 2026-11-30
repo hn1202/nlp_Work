@@ -1045,17 +1045,28 @@ async function renderRefCenter(qid) {
   const section = writingQuestion ? writingQuestion.section : 'B';
   const years = [...Array(22)].map((_, i) => 2005 + i);
   body.insertAdjacentHTML('beforeend', `
-    <div class="section-title">历年真题参考</div>
-    <div class="toolbar" style="margin-bottom:6px">
-      <select id="ref-year">${years.map(y => `<option value="${y}"${y === 2021 ? ' selected' : ''}>${y}</option>`).join('')}</select>
-      <select id="ref-section"><option value="B"${section === 'B' ? ' selected' : ''}>大作文</option><option value="A"${section === 'A' ? ' selected' : ''}>小作文</option></select>
-      <select id="ref-kind"><option value="topic">审题定位</option><option value="conceive">内容构思</option></select>
-    </div>
-    <div id="ref-archive-result"><p class="muted small">选择年份与类型查看参考</p></div>
-    <div class="section-title">我的提纲</div>
-    <div id="ref-outlines"><p class="muted small">加载中…</p></div>
-    <div class="section-title">构思笔记</div>
-    <textarea id="ref-notes" rows="5" placeholder="参考资料点「插入」后到这里，可整理成自己的笔记…"></textarea>`);
+    <details class="ref-collapse" open>
+      <summary>历年真题参考</summary>
+      <div class="rc-body">
+        <div class="toolbar" style="margin-bottom:6px">
+          <select id="ref-year">${years.map(y => `<option value="${y}"${y === 2021 ? ' selected' : ''}>${y}</option>`).join('')}</select>
+          <select id="ref-section"><option value="B"${section === 'B' ? ' selected' : ''}>大作文</option><option value="A"${section === 'A' ? ' selected' : ''}>小作文</option></select>
+          <select id="ref-kind"><option value="topic">审题定位</option><option value="conceive">内容构思</option></select>
+        </div>
+        <div id="ref-archive-result"><p class="muted small">选择年份与类型查看参考</p></div>
+      </div>
+    </details>
+    <details class="ref-collapse" open>
+      <summary>我的提纲</summary>
+      <div class="rc-body">
+        <input id="ref-ol-search" type="search" placeholder="搜索提纲名称…" style="width:100%;margin-bottom:8px">
+        <div id="ref-outlines"><p class="muted small">加载中…</p></div>
+      </div>
+    </details>
+    <details class="ref-collapse">
+      <summary>构思笔记</summary>
+      <div class="rc-body"><textarea id="ref-notes" rows="6" placeholder="参考资料点「插入」后到这里，可整理成自己的笔记…"></textarea></div>
+    </details>`);
   const loadArchive = async () => {
     const y = $('ref-year').value, s = $('ref-section').value, k = $('ref-kind').value;
     const d = await api('/api/questions?year=' + y + '&section=' + s);
@@ -1074,14 +1085,19 @@ async function renderRefCenter(qid) {
   $('ref-year').onchange = loadArchive; $('ref-section').onchange = loadArchive; $('ref-kind').onchange = loadArchive;
   loadArchive();
   const ol = await api('/api/outlines');
-  const rows = (ol.outlines || []).slice(0, 8);
-  $('ref-outlines').innerHTML = rows.length ? rows.map(o => `<div class="list-item" data-refol="${o.id}"><div class="title">${esc(o.name)}</div><div class="meta">${o.year || '—'} · ${o.essay_type === 'A' ? '小作文' : '大作文'}</div><div class="toolbar" style="margin:4px 0 0"><button class="btn small ghost" data-refol-view="${o.id}">查看</button><button class="btn small primary" data-refol-insert="${o.id}">插入笔记</button></div></div>`).join('') : '<div class="empty-state"><div class="e-icon">📋</div>还没有提纲，可在写作构思第三步保存</div>';
-  document.querySelectorAll('[data-refol-view]').forEach(b => b.onclick = () => openOutlineModal(b.dataset.refolView));
-  document.querySelectorAll('[data-refol-insert]').forEach(b => b.onclick = async () => {
-    const d = await api('/api/outlines/' + b.dataset.refolInsert);
-    const o = d.outline;
-    if (o && $('ref-notes')) { $('ref-notes').value = ($('ref-notes').value ? $('ref-notes').value + '\n\n' : '') + o.outline_content; toast('已插入构思笔记'); }
-  });
+  const allRows = ol.outlines || [];
+  const renderRefOutlines = (kw) => {
+    const rows = (kw ? allRows.filter(o => (o.name || '').includes(kw)) : allRows).slice(0, 8);
+    $('ref-outlines').innerHTML = rows.length ? rows.map(o => `<div class="list-item" data-refol="${o.id}"><div class="title">${esc(o.name)}</div><div class="meta">${o.year || '—'} · ${o.essay_type === 'A' ? '小作文' : '大作文'}</div><div class="toolbar" style="margin:4px 0 0"><button class="btn small ghost" data-refol-view="${o.id}">查看</button><button class="btn small primary" data-refol-insert="${o.id}">插入笔记</button></div></div>`).join('') : `<div class="empty-state"><div class="e-icon">📋</div>${kw ? '没有匹配的提纲' : '还没有提纲，可在写作构思第三步保存'}</div>`;
+    document.querySelectorAll('[data-refol-view]').forEach(b => b.onclick = () => openOutlineModal(b.dataset.refolView));
+    document.querySelectorAll('[data-refol-insert]').forEach(b => b.onclick = async () => {
+      const d = await api('/api/outlines/' + b.dataset.refolInsert);
+      const o = d.outline;
+      if (o && $('ref-notes')) { $('ref-notes').value = ($('ref-notes').value ? $('ref-notes').value + '\n\n' : '') + o.outline_content; toast('已插入构思笔记'); }
+    });
+  };
+  $('ref-ol-search').addEventListener('input', () => renderRefOutlines($('ref-ol-search').value.trim()));
+  renderRefOutlines('');
 }
 
 function updateWritingCount() {
