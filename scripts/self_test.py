@@ -79,9 +79,8 @@ def static_checks():
         "文档/快捷操作说明.md", "文档/详细设计文档.md",
         "便携版/考研写作工具-便携版.html",
         "prompts/review.txt", "data/template_playbook.json", "examples/e2019_b_candidate.json",
-        "scripts/upgrade_template_builder.py", "scripts/validate_content.py",
+        "scripts/validate_content.py",
         "scripts/test_template_builder.js", "scripts/test_template_builder_api.py",
-        "scripts/integrate_expression_builder.py",
     ]
     check("必要文件齐全", all((ROOT / p).exists() for p in required),
           [p for p in required if not (ROOT / p).exists()])
@@ -93,10 +92,9 @@ def static_checks():
         except Exception as e:
             check("JSON 合法 " + p, False, e)
 
-    py = [ROOT / "app" / n for n in ("db.py", "analysis.py", "llm.py", "server.py")] + \
+    py = [ROOT / "app" / n for n in ("db.py", "analysis.py", "llm.py", "server.py", "planner.py")] + \
          [ROOT / "scripts" / n for n in ("validate.py", "regression.py", "memory.py", "self_test.py", "control.py",
-                                         "upgrade_template_builder.py", "validate_content.py", "test_template_builder_api.py",
-                                         "integrate_expression_builder.py")]
+                                         "validate_content.py", "test_template_builder_api.py")]
     p = run_cmd([sys.executable, "-m", "py_compile"] + [str(x) for x in py])
     check("Python 编译", p.returncode == 0, p.stderr[:200])
 
@@ -113,8 +111,8 @@ def static_checks():
     ids = set(re.findall(r'id="([\w-]+)"', html))
     refs = set(re.findall(r"\$\('([\w-]+)'\)", js))
     dynamic = {"modal-tab-body", "modal-compare", "modal-compare-result", "modal-compare-run",
-               "modal-go-correct", "modal-sub-select", "q-to-correct", "q-to-planner", "to-compare", "expr-recite-toggle",
-               "sp-more", "sp-reset-empty", "quiz-reset-empty"}
+               "modal-go-correct", "modal-sub-select", "q-to-correct", "q-to-planner", "planner-reanalyze", "planner-to-conceive",
+               "to-compare", "expr-recite-toggle", "sp-more", "sp-reset-empty", "quiz-reset-empty"}
     missing = sorted(refs - ids - dynamic)
     check("前端 ID 引用完整", not missing, missing)
 
@@ -203,8 +201,8 @@ def static_checks():
     _plans = _big.get("sentence_plans", {}).get("plans", [])
     _aspects = _big.get("six_aspects", {}).get("aspects", [])
     check("1.27 大作文模板素材已解码并归纳",
-          (ROOT / "scripts" / "pdf_text_extract.py").exists()
-          and (ROOT / "scripts" / "playbook_big27.py").exists()
+          (ROOT / "scripts" / "archive" / "pdf_text_extract.py").exists()
+          and (ROOT / "scripts" / "archive" / "playbook_big27.py").exists()
           and len(_pb.get("source", {}).get("files", [])) == 5
           and len(_plans) == 7 and len(_aspects) == 6
           and bool(_big.get("paragraph_frame")) and bool(_big.get("chart_desc"))

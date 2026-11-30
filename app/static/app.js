@@ -578,24 +578,73 @@ async function renderPlanner() {
       <div class="tagrow"><span class="tag">${q.year}</span><span class="tag">${esc(PLANNER_TYPE_ZH[q.task_type] || q.task_type)}</span><span class="tag">${esc(q.id)}</span></div>
       <h3>${esc(q.topic_zh || '（无中文主题摘要）')}</h3>
       <p class="meta">已载入真实题目上下文 · ${d.essays.length} 篇范文 · 当前步骤 ${step} / 3</p>`;
-    $('planner-body').innerHTML = renderPlannerStep(step, q);
+    await renderPlannerStep(step, q, qid);
   } catch (e) {
     $('planner-body').innerHTML = '<div class="notice">载入题目失败：' + esc(e.message) + '</div>';
   }
 }
 
-function renderPlannerStep(step, q) {
+async function renderPlannerStep(step, q, qid) {
   if (step === 1) {
-    return `
-      <div class="card">
-        <div class="card-head"><h3>① 审题定位</h3><span class="muted small">真实题目上下文已加载</span></div>
-        <div class="section-title">Directions 题目原文</div>
-        <div class="prompt-box">${esc(q.prompt_text || '（来源未给出完整原文）')}</div>
-        <p class="muted small" style="margin-top:12px">审题定位内容（主旨 / 画面或数据信息 / 偏题风险 / 任务点拆解）将在 Batch 2 实现。</p>
-      </div>`;
+    $('planner-body').innerHTML = '<div class="card"><div class="card-head"><h3>① 审题定位</h3><span class="muted small">审题分析中…</span></div><div class="skeleton" style="height:180px"></div></div>';
+    try {
+      const d = await api('/api/planner/topic?question_id=' + encodeURIComponent(qid));
+      $('planner-body').innerHTML = renderTopicHtml(q, d);
+      const re = $('planner-reanalyze'); if (re) re.onclick = () => renderPlannerStep(1, q, qid);
+      const go = $('planner-to-conceive'); if (go) go.onclick = () => plannerSelectStep(2);
+    } catch (e) {
+      $('planner-body').innerHTML = '<div class="notice">审题分析失败：' + esc(e.message) + '</div>';
+    }
+    return;
   }
   const m = PLANNER_STEP_META[step] || { b: '待实现' };
-  return `<div class="empty-state"><div class="e-icon">🔜</div><p style="margin:0 0 6px;font-weight:650">${step === 2 ? '②' : '③'} ${m.b}</p><p class="muted small" style="margin:0;max-width:460px;margin-inline:auto">该步骤（${m.b}）将在后续批次实现。</p></div>`;
+  $('planner-body').innerHTML = `<div class="empty-state"><div class="e-icon">🔜</div><p style="margin:0 0 6px;font-weight:650">${step === 2 ? '②' : '③'} ${m.b}</p><p class="muted small" style="margin:0;max-width:460px;margin-inline:auto">该步骤（${m.b}）将在后续批次实现。</p></div>`;
+}
+
+function renderTopicHtml(q, d) {
+  const t = d.topic || {};
+  const engineBadge = d.engine === 'llm' ? '<span class="badge ok">模型审题</span>' : '<span class="badge warn">本地规则（建议配置模型）</span>';
+  const confBadge = { high: '<span class="badge ok">置信度 高</span>', medium: '<span class="badge warn">置信度 中</span>', low: '<span class="badge warn">置信度 低</span>' }[t.confidence] || '';
+  const proceed = '<button class="btn primary" id="planner-to-conceive">确认审题，进入构思 →</button>';
+  const reanalyze = '<button class="btn ghost small" id="planner-reanalyze">重新分析</button>';
+  let body = '';
+  if (d.section === 'B') {
+    body = `
+      <div class="card">
+        <div class="card-head"><h3>① 审题定位 · 大作文</h3><span>${engineBadge} ${confBadge}</span></div>
+        <div class="tagrow" style="margin-bottom:10px"><span class="tag">${esc(t.type_zh || '')}</span></div>
+        <div class="section-title">画面 / 数据关键信息</div>
+        <div class="prose"><p>${esc(t.visual_info_zh || '（无）')}</p></div>
+        <div class="section-title">推荐核心主旨</div>
+        <div class="prose"><p><b>${esc(t.core_message_zh || '（无）')}</b></p></div>
+        <div class="section-title">主旨解释</div>
+        <div class="prose"><p>${esc(t.message_reason_zh || '（无）')}</p></div>
+        ${(t.alternative_angles_zh || []).length ? `<div class="section-title">其他合理立意</div><ul>${t.alternative_angles_zh.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+        <div class="section-title">题目要求</div><ul>${(t.requirements_zh || []).map(r => `<li>${esc(r)}</li>`).join('') || '<li class="muted">（无）</li>'}</ul>
+        <div class="section-title">偏题风险</div><ul>${(t.deviation_traps || []).map(x => `<li><b>${esc(x.direction)}</b>：${esc(x.reason)}</li>`).join('') || '<li class="muted">（无）</li>'}</ul>
+        ${t.uncertainty_note_zh ? `<div class="notice">${esc(t.uncertainty_note_zh)}</div>` : ''}
+        <div class="toolbar" style="margin-top:14px">${proceed} ${reanalyze}</div>
+      </div>`;
+  } else {
+    const points = (t.task_points || []).map(p => {
+      const lvl = { required: '<span class="badge warn">必写</span>', recommended: '<span class="badge info">建议</span>', optional: '<span class="badge">可选</span>' }[p.requirement_level] || '';
+      return `<li>${lvl} <b>${esc(p.content_goal_zh)}</b>${p.source_text ? `<div class="muted small">依据：${esc(p.source_text)}</div>` : ''}</li>`;
+    }).join('');
+    body = `
+      <div class="card">
+        <div class="card-head"><h3>① 审题定位 · 小作文</h3><span>${engineBadge}</span></div>
+        <div class="tagrow" style="margin-bottom:10px"><span class="tag">${esc(t.type_zh || '')}</span><span class="tag">${esc(t.letter_type_zh || '')}</span></div>
+        <div class="section-title">写作对象</div><div class="prose"><p>${esc(t.recipient_zh || '（无）')}</p></div>
+        <div class="section-title">交际目的</div><div class="prose"><p>${esc(t.purpose_zh || '（无）')}</p></div>
+        <div class="section-title">语气 / 正式程度</div><div class="prose"><p>${esc(t.tone_zh || '（无）')}</p></div>
+        <div class="section-title">任务点拆解（必写 / 建议 / 可选）</div><ul>${points || '<li class="muted">（无任务点）</li>'}</ul>
+        <div class="section-title">格式风险</div><ul>${(t.format_risks || []).map(r => `<li>${esc(r)}</li>`).join('') || '<li class="muted">（无）</li>'}</ul>
+        <div class="section-title">遗漏风险</div><ul>${(t.omission_risks || []).map(r => `<li>${esc(r)}</li>`).join('') || '<li class="muted">（无）</li>'}</ul>
+        <div class="toolbar" style="margin-top:14px">${proceed} ${reanalyze}</div>
+      </div>`;
+  }
+  body += `<div class="card" style="margin-top:14px"><div class="card-head"><h3>Directions 原文</h3></div><div class="prompt-box">${esc(q.prompt_text || '（来源未给出完整原文）')}</div></div>`;
+  return body;
 }
 
 function plannerSelectStep(step) {

@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT))
 import db  # noqa: E402
 import analysis  # noqa: E402
 import llm  # noqa: E402
+import planner  # noqa: E402
 
 PORT = 8765
 HOST = "127.0.0.1"
@@ -860,6 +861,16 @@ class Handler(BaseHTTPRequestHandler):
                     s.pop("stage_c", None)
                 return self.send_json({"question": dict(row), "essays": essays,
                                        "submissions": subs, "f1": f1_analysis(dict(row))})
+            m = re.match(r"^/api/planner/topic$", path)
+            if m:
+                qid = qs.get("question_id", [None])[0]
+                row = conn.execute("SELECT * FROM questions WHERE id=?", (qid,)).fetchone() if qid else None
+                if not row:
+                    return self.send_json({"error": "question_not_found"}, 404)
+                topic, engine = planner.planner_topic(dict(row), db.get_settings(conn))
+                return self.send_json({"question_id": qid, "section": row["section"],
+                                       "topic": topic, "engine": engine,
+                                       "planner_prompt_ver": planner.PLANNER_PROMPT_VER})
             if path == "/api/submissions":
                 rows = db.rows_to_list(conn.execute(
                     "SELECT id,created_at,question_id,section,task_type,word_count,status,title FROM submissions ORDER BY id DESC LIMIT 50"))
