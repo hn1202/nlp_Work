@@ -595,7 +595,10 @@ async function renderPlannerStep(step, q, qid) {
   if (step === 1) {
     $('planner-body').innerHTML = '<div class="card"><div class="card-head"><h3>① 审题定位</h3><span class="muted small">审题分析中…</span></div><div class="skeleton" style="height:180px"></div></div>';
     try {
-      const d = await api('/api/planner/topic?question_id=' + encodeURIComponent(qid));
+      const pc = await api('/api/planner/precomputed?question_id=' + encodeURIComponent(qid));
+      const d = (pc.available && pc.data.f1_analysis)
+        ? { topic: pc.data.f1_analysis, engine: 'precomputed', section: pc.data.section }
+        : await api('/api/planner/topic?question_id=' + encodeURIComponent(qid));
       plannerTopic = d.topic || null;
       $('planner-body').innerHTML = renderTopicHtml(q, d);
       const re = $('planner-reanalyze'); if (re) re.onclick = () => renderPlannerStep(1, q, qid);
@@ -624,9 +627,12 @@ async function renderConceive(q, qid) {
     </div>`;
   document.querySelectorAll('[data-pmode]').forEach(b => b.onclick = () => { plannerMode = b.dataset.pmode; renderConceive(q, qid); });
   try {
-    const d = mode === 'independent'
-      ? await post('/api/planner/directions', { question_id: qid, topic: plannerTopic || {} })
-      : await post('/api/planner/framework', { question_id: qid, topic: plannerTopic || {} });
+    const pc = await api('/api/planner/precomputed?question_id=' + encodeURIComponent(qid));
+    const d = (pc.available && pc.data)
+      ? (mode === 'independent' ? { data: pc.data.mode_a, engine: 'precomputed' } : { data: pc.data.mode_b, engine: 'precomputed' })
+      : (mode === 'independent'
+          ? await post('/api/planner/directions', { question_id: qid, topic: plannerTopic || {} })
+          : await post('/api/planner/framework', { question_id: qid, topic: plannerTopic || {} }));
     if (mode === 'reference') plannerFramework = d;
     $('planner-conceive-body').innerHTML = (mode === 'independent' ? renderDirections(d, q) : renderFramework(d, q, qid));
   } catch (e) {
@@ -701,7 +707,10 @@ async function openSentenceDrawer(para, q, qid) {
   openDrawer('英文表达参考 · ' + (para.paragraph_name_zh || para.paragraph_id), '<div class="skeleton" style="height:160px"></div>');
   if (plannerSentenceCache[key]) { $('drawer-body').innerHTML = renderSentences(plannerSentenceCache[key]); return; }
   try {
-    const d = await post('/api/planner/sentences', { question_id: qid, topic: plannerTopic || {}, paragraph: para });
+    const pc = await api('/api/planner/precomputed?question_id=' + encodeURIComponent(qid));
+    const d = (pc.available && pc.data.mode_c && pc.data.mode_c[para.paragraph_id])
+      ? { data: pc.data.mode_c[para.paragraph_id], engine: 'precomputed' }
+      : await post('/api/planner/sentences', { question_id: qid, topic: plannerTopic || {}, paragraph: para });
     plannerSentenceCache[key] = d;
     $('drawer-body').innerHTML = renderSentences(d);
   } catch (e) {
@@ -727,7 +736,7 @@ function renderSentences(d) {
 
 function renderTopicHtml(q, d) {
   const t = d.topic || {};
-  const engineBadge = d.engine === 'llm' ? '<span class="badge ok">模型审题</span>' : '<span class="badge warn">本地规则（建议配置模型）</span>';
+  const engineBadge = d.engine === 'llm' ? '<span class="badge ok">模型审题</span>' : (d.engine === 'precomputed' ? '<span class="badge ok">本地预生成</span>' : '<span class="badge warn">本地规则（建议配置模型）</span>');
   const confBadge = { high: '<span class="badge ok">置信度 高</span>', medium: '<span class="badge warn">置信度 中</span>', low: '<span class="badge warn">置信度 低</span>' }[t.confidence] || '';
   const proceed = '<button class="btn primary" id="planner-to-conceive">确认审题，进入构思 →</button>';
   const reanalyze = '<button class="btn ghost small" id="planner-reanalyze">重新分析</button>';
