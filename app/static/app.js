@@ -1002,6 +1002,7 @@ let writingQuestion = null;
 const navStack = [];
 function navTo(page, from) { if (from && navStack[navStack.length - 1] !== from) navStack.push(from); navigate(page); }
 function navBack(fb) { navigate(navStack.pop() || fb || 'questions'); }
+function writingContext() { return plannerState(); }
 
 async function renderWriting() {
   const st = writingContext();
