@@ -1218,6 +1218,14 @@ class Handler(BaseHTTPRequestHandler):
                 # R1 双写：同步写入学习数据模型新表（失败不阻断主流程）
                 write_r1_learning_records(conn, sid, result, task_type, essay,
                                           payload.get("question_id"), analysis.word_count(essay))
+                # 批改结果关联：只有完整批改成功（非 halted）才回写 draft 的 submission_id
+                draft_id = payload.get("draft_id")
+                if draft_id and status == "completed":
+                    import hashlib
+                    content_hash = hashlib.sha256((essay or "").encode("utf-8")).hexdigest()
+                    conn.execute(
+                        "UPDATE essay_drafts SET latest_submission_id=?, latest_reviewed_content_hash=?, status='reviewed' WHERE id=?",
+                        (sid, content_hash, draft_id))
                 conn.commit()
                 return self.send_json({"submission_id": sid, "result": result,
                                        "label": "%s · %s" % (title, db.now()[:16]),

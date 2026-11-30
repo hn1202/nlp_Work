@@ -1136,6 +1136,7 @@ $('c-run').onclick = async () => {
     const qid = $('c-question').value || null;
     const d = await post('/api/analyze', {
       essay_text: essay, prompt_text: prompt, task_type: $('c-type').value, question_id: qid,
+      draft_id: writingDraftId || null,
     });
     lastCorrection = {essay, s: d.result.stages, r: d.result, d, qid};
     correctionTab = 'diagnosis';
