@@ -293,7 +293,7 @@ def api_checks(llm_enabled):
     except Exception as e:
         check("服务健康", False, e)
         return
-    check("服务健康", meta.get("version") == "2.12.0", meta.get("version"))
+    check("服务健康", meta.get("version") == "2.13.0", meta.get("version"))
     ctl = str(ROOT / "scripts" / "control.py")
     p = run_cmd([sys.executable, ctl, "status"])
     check("快捷状态可读", p.returncode == 0 and "运行中" in p.stdout and "8765" in p.stdout,
@@ -358,7 +358,7 @@ def api_checks(llm_enabled):
     check("微练习提交留痕", dsub.get("verdict") in {"ok", "needs_review"} and "mastery" in dsub
           and isinstance(req("/api/drill/history").get("history"), list))
     exp = req("/api/export", timeout=30)
-    check("存档导出接口", exp.get("schema_version") == "2.12.0"
+    check("存档导出接口", exp.get("schema_version") == "2.13.0"
           and "submissions" in exp and not (exp.get("settings") or {}).get("api_key"))
     imp = req("/api/import-text", "POST", {"filename": "自检.txt",
              "base64": base64.b64encode("As is depicted, a man climbs a mountain.".encode("utf-8")).decode()}, timeout=15)

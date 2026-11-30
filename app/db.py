@@ -15,7 +15,7 @@ SEED_TOPICS = ROOT / "data" / "topics.json"
 SEED_TEMPLATES = ROOT / "data" / "templates.json"
 
 # 数据库结构版本（R0 起引入）：每次建表/加列/改索引 +1，见 文档/版本管理规范.md
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 def now():

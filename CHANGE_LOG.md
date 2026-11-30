@@ -2,6 +2,24 @@
 
 本文件记录项目每次「需求改动 + prompt 变更」的版本历史，遵循 §8 变更协议：递增版本、记录 expected_regressions、跑回归，失败回滚。
 
+## v2.13.0 — 2026-11-30 · 写作构思工作台（Writing Planner）
+
+**改动范围（新增写作构思工作台，不影响 F3 批改/范文对比/弱项归纳/评审提示词）**：
+
+- 新增 `app/planner.py`：独立构思逻辑（审题/方向/框架/逐句/体检），`PLANNER_PROMPT_VER 1.0.0` 与评审 prompt 完全隔离；LLM 生成 + 本地规则回退。
+- 新增 API：`GET /api/planner/topic`、`POST /api/planner/directions`、`POST /api/planner/framework`、`POST /api/planner/sentences`、`GET/POST /api/planner/draft`、`POST /api/planner/check`（均校验 question_id）。
+- 新增 `planner_drafts` 表（schema 2→3），幂等迁移，不清理既有数据。
+- F7 真题详情新增「写作构思 / Writing Planner」入口；工作台三步（审题定位→内容构思→提纲整理）。
+- 大作文（图画/图表/文字观点）与小作文（书信/通知）分流；模式 A 自主构思 + 模式 B 框架参考；C 右侧抽屉逐句英文参考（按需生成+段落缓存+来源标记）；提纲编辑/体检/保存/复制。
+- 版本 app 2.12.0 → 2.13.0；schema 2 → 3。
+
+**expected_regressions**：
+1. 作文批改/范文对比/弱项归纳三核心功能不变（test_file 三模块 5 篇）。
+2. 各页面 ID 引用完整（ui_contract_check 6/6）。
+3. self_test 78/78 + regression 8/8 无退化。
+
+**验证**：`regression.py` 8/8；`ui_contract_check.py` 6/6；`tests/test_ui_contract.py` 5/5；`self_test.py --no-llm` 78/78 + 27/27；`test_with_test_file.py` 三模块 5 篇全通过。Batch 1-6 独立 commit：`430dcda`/`cbeeefb`/`83da4b4`/`6e1aa1a`/`d7a1561`。
+
 ## v2.12.0 — 2026-11-28 · 核心页面布局重构（UI 深度升级）
 
 **改动范围（纯前端 UI 布局/交互重构，不改后端业务/数据/接口/评审提示词）**：
