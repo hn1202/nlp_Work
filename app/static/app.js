@@ -798,7 +798,6 @@ async function renderOutline(q, qid) {
         <button class="btn ghost" id="outline-save">保存构思</button>
         <button class="btn ghost" id="outline-check">体检</button>
         <button class="btn ghost" id="outline-copy">复制提纲</button>
-        <button class="btn ghost" id="outline-myessays">我的作文</button>
         <button class="btn ghost small" id="outline-back">← 返回构思</button>
         <span id="outline-status" class="muted small"></span>
       </div>
@@ -817,7 +816,6 @@ async function renderOutline(q, qid) {
   $('outline-check').onclick = () => runOutlineCheck(q, qid);
   $('outline-copy').onclick = () => copyOutline();
   $('outline-write').onclick = () => openWriting();
-  $('outline-myessays').onclick = () => navigate('myessays');
   $('outline-back').onclick = () => plannerSelectStep(2);
   try {
     const dd = await api('/api/planner/draft?question_id=' + encodeURIComponent(qid));
@@ -885,6 +883,7 @@ function plannerBack() {
 
 document.querySelectorAll('#planner-steps .step-item').forEach(b => b.addEventListener('click', () => plannerSelectStep(Number(b.dataset.plannerStep))));
 $('planner-back').onclick = plannerBack;
+$('planner-myessays').onclick = () => navigate('myessays');
 
 // ---------- 作文写作工作台 + 我的作文（阶段2）----------
 let writingDraftId = null;
@@ -894,6 +893,7 @@ let writingQuestion = null;
 async function renderWriting() {
   const st = writingContext();
   const qid = st.questionId;
+  await populateWritingInfo(qid);
   if (qid) {
     try {
       const d = await api('/api/questions/' + encodeURIComponent(qid));
@@ -930,24 +930,43 @@ function updateWritingCount() {
   $('writing-wordcount').textContent = wc + ' 词';
 }
 
-async function saveWriting(status) {
-  const title = $('writing-title').value || '未命名作文';
-  const content = $('writing-content').value || '';
-  const st = writingContext();
-  try {
-    const body = { title, content, status: status || 'draft', question_id: st.questionId };
-    if (writingDraftId) body.id = writingDraftId;
-    const r = await post('/api/essay-drafts', body);
-    if (!writingDraftId) writingDraftId = r.draft_id;
-    $('writing-status').textContent = '已保存 ' + new Date().toLocaleTimeString();
-    return r;
-  } catch (e) { $('writing-status').textContent = '保存失败：' + e.message; }
+let saveQueue = Promise.resolve();
+function saveWriting(status) {
+  saveQueue = saveQueue.then(async () => {
+    const title = $('writing-title').value || '未命名作文';
+    const content = $('writing-content').value || '';
+    const qid = ($('writing-qid') && $('writing-qid').value) || null;
+    const section = ($('writing-section') && $('writing-section').value) || '';
+    const year = ($('writing-year') && $('writing-year').value) ? parseInt($('writing-year').value) : null;
+    try {
+      const body = { title, content, status: status || 'writing', question_id: qid, section, year };
+      if (writingDraftId) body.id = writingDraftId;
+      const r = await post('/api/essay-drafts', body);
+      if (!writingDraftId) writingDraftId = r.draft_id;
+      $('writing-status').textContent = '已保存 ' + new Date().toLocaleTimeString();
+      return r;
+    } catch (e) { $('writing-status').textContent = '保存失败：' + e.message; }
+  });
+  return saveQueue;
 }
+
+async function populateWritingInfo(preferQid) {
+  const qs = await api('/api/questions');
+  const years = [...new Set(qs.questions.map(q => q.year))].sort((a, b) => b - a);
+  $('writing-year').innerHTML = '<option value="">—</option>' + years.map(y => `<option value="${y}">${y}</option>`).join('');
+  $('writing-qid').innerHTML = '<option value="">自由练习</option>' + qs.questions.map(q => `<option value="${q.id}" data-year="${q.year}" data-section="${q.section}">${q.year} · ${q.section === 'A' ? '小' : '大'} · ${esc(q.topic_zh || q.id)}</option>`).join('');
+  if (preferQid) { $('writing-qid').value = preferQid; syncWritingInfo(); }
+}
+function syncWritingInfo() {
+  const opt = $('writing-qid').selectedOptions && $('writing-qid').selectedOptions[0];
+  if (opt && opt.value) { $('writing-year').value = opt.dataset.year || ''; $('writing-section').value = opt.dataset.section || ''; }
+}
+$('writing-qid').addEventListener('change', syncWritingInfo);
 
 async function submitWriting() {
   const content = $('writing-content').value || '';
   if (!content.trim()) { toast('正文为空，请先写作'); return; }
-  await saveWriting('completed');
+  await saveWriting('pending');
   const st = writingContext();
   navigate('correction');
   await loadQuestionOptions();
@@ -967,7 +986,7 @@ async function renderMyEssays() {
   if (kw) rows = rows.filter(r => (r.title || '').includes(kw));
   if (status) rows = rows.filter(r => r.status === status);
   if (section) rows = rows.filter(r => r.section === section);
-  const stZh = { draft: '<span class="badge warn">部分草稿</span>', completed: '<span class="badge info">已完成待批改</span>', reviewed: '<span class="badge ok">已完成批改</span>' };
+  const stZh = { writing: '<span class="badge warn">写作中</span>', pending: '<span class="badge info">待批改</span>', reviewing: '<span class="badge info">批改中</span>', completed: '<span class="badge ok">已完成批改</span>' };
   $('me-list').innerHTML = rows.length ? rows.map(r => `<div class="list-item" data-me="${r.id}"><div class="title">${esc(r.title || '未命名')} ${stZh[r.status] || ''}</div><div class="meta">${r.year || '—'} · ${r.section === 'A' ? '小作文' : '大作文'} · ${r.word_count} 词 · ${(r.updated_at || '').slice(0, 16)}${r.has_review ? ' · 已批改' : ''}</div><div class="toolbar" style="margin:6px 0 0"><button class="btn small primary" data-me-open="${r.id}">继续编辑</button><button class="btn small ghost" data-me-del="${r.id}">删除</button></div></div>`).join('') : '<p class="muted">暂无作文记录。</p>';
   document.querySelectorAll('[data-me-open]').forEach(b => b.onclick = () => openEssayDraft(b.dataset.meOpen));
   document.querySelectorAll('[data-me-del]').forEach(b => b.onclick = () => deleteEssayDraft(b.dataset.meDel));
@@ -989,10 +1008,10 @@ async function deleteEssayDraft(id) {
 }
 
 $('writing-back').onclick = () => navigate('questions');
-$('writing-save').onclick = () => saveWriting('draft');
-$('writing-save-exit').onclick = async () => { await saveWriting('completed'); navigate('myessays'); };
+$('writing-save').onclick = () => saveWriting('writing');
+$('writing-save-exit').onclick = async () => { await saveWriting('pending'); navigate('myessays'); };
 $('writing-submit').onclick = submitWriting;
-$('writing-content').addEventListener('input', () => { updateWritingCount(); clearTimeout(writingTimer); writingTimer = setTimeout(() => saveWriting('draft'), 1500); });
+$('writing-content').addEventListener('input', () => { updateWritingCount(); clearTimeout(writingTimer); writingTimer = setTimeout(() => saveWriting('writing'), 1500); });
 $('writing-ref-toggle').onclick = () => { $('writing-ref-body').classList.toggle('hidden'); };
 $('me-search').addEventListener('input', renderMyEssays);
 $('me-status').addEventListener('change', renderMyEssays);

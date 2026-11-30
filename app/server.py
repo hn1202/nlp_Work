@@ -1220,12 +1220,16 @@ class Handler(BaseHTTPRequestHandler):
                                           payload.get("question_id"), analysis.word_count(essay))
                 # 批改结果关联：只有完整批改成功（非 halted）才回写 draft 的 submission_id
                 draft_id = payload.get("draft_id")
-                if draft_id and status == "completed":
-                    import hashlib
-                    content_hash = hashlib.sha256((essay or "").encode("utf-8")).hexdigest()
-                    conn.execute(
-                        "UPDATE essay_drafts SET latest_submission_id=?, latest_reviewed_content_hash=?, status='reviewed' WHERE id=?",
-                        (sid, content_hash, draft_id))
+                if draft_id:
+                    if status == "completed":
+                        import hashlib
+                        content_hash = hashlib.sha256((essay or "").encode("utf-8")).hexdigest()
+                        conn.execute(
+                            "UPDATE essay_drafts SET latest_submission_id=?, latest_reviewed_content_hash=?, status='completed' WHERE id=?",
+                            (sid, content_hash, draft_id))
+                    else:
+                        # HALT / 批改失败：回退为待批改，不产生虚假关联
+                        conn.execute("UPDATE essay_drafts SET status='pending' WHERE id=?", (draft_id,))
                 conn.commit()
                 return self.send_json({"submission_id": sid, "result": result,
                                        "label": "%s · %s" % (title, db.now()[:16]),
@@ -1310,9 +1314,9 @@ class Handler(BaseHTTPRequestHandler):
                 did = payload.get("id")
                 title = (payload.get("title") or "未命名作文").strip()[:200]
                 content = payload.get("content") or ""
-                status = payload.get("status") or "draft"
-                if status not in ("draft", "completed", "reviewed"):
-                    status = "draft"
+                status = payload.get("status") or "writing"
+                if status not in ("writing", "pending", "reviewing", "completed"):
+                    status = "writing"
                 word_count = len(content.split())
                 now = db.now()
                 if did:
@@ -1320,8 +1324,8 @@ class Handler(BaseHTTPRequestHandler):
                     if not row:
                         return self.send_json({"error": "not_found"}, 404)
                     new_status = status
-                    if row["status"] == "reviewed" and content != (row["content"] or ""):
-                        new_status = "completed"  # 正文变化，批改结果过期
+                    if row["status"] == "completed" and content != (row["content"] or ""):
+                        new_status = "writing"  # 已批改作文修改后恢复写作中
                     conn.execute("UPDATE essay_drafts SET title=?, content=?, status=?, word_count=?, updated_at=?, last_saved_at=? WHERE id=?",
                                  (title, content, new_status, word_count, now, now, did))
                     conn.commit()

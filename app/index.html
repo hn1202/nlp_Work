@@ -204,6 +204,11 @@
       <div class="writing-split">
         <div class="writing-editor card">
           <div class="card-head"><h3>作文编辑</h3><span class="muted small" id="writing-wordcount">0 词</span></div>
+          <div class="toolbar" style="margin-bottom:8px">
+            <label class="label inline">年份 <select id="writing-year"><option value="">—</option></select></label>
+            <label class="label inline">类型 <select id="writing-section"><option value="A">A 小作文</option><option value="B">B 大作文</option></select></label>
+            <label class="label inline">真题 <select id="writing-qid"><option value="">自由练习</option></select></label>
+          </div>
           <input id="writing-title" placeholder="作文名称" style="width:100%;margin-bottom:10px">
           <textarea id="writing-content" rows="18" placeholder="在此写作…（自动保存）"></textarea>
           <div class="toolbar" style="margin-top:12px">
@@ -225,7 +230,7 @@
         <div class="card-head"><h3>我的作文</h3><span class="muted small">草稿 / 待批改 / 已完成批改</span></div>
         <div class="toolbar">
           <input id="me-search" type="search" placeholder="搜索作文名称" style="max-width:220px">
-          <select id="me-status"><option value="">全部状态</option><option value="draft">部分草稿</option><option value="completed">已完成待批改</option><option value="reviewed">已完成批改</option></select>
+          <select id="me-status"><option value="">全部状态</option><option value="writing">写作中</option><option value="pending">待批改</option><option value="completed">已完成批改</option></select>
           <select id="me-section"><option value="">全部节次</option><option value="A">A 小作文</option><option value="B">B 大作文</option></select>
         </div>
         <div class="list" id="me-list"><p class="muted">加载中…</p></div>
@@ -239,6 +244,7 @@
           <div class="planner-question" id="planner-question">
             <p class="muted small">尚未载入题目</p>
           </div>
+          <button class="btn ghost" id="planner-myessays" style="margin-left:auto">我的作文</button>
         </div>
         <div class="planner-steps">
           <div class="step-nav" id="planner-steps" role="tablist" aria-label="构思步骤">

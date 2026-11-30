@@ -161,7 +161,7 @@ def init_db():
             year INTEGER,
             task_type TEXT,
             content TEXT NOT NULL DEFAULT '',
-            status TEXT NOT NULL DEFAULT 'draft',
+            status TEXT NOT NULL DEFAULT 'writing',
             word_count INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL,
