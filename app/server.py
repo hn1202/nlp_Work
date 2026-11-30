@@ -884,6 +884,23 @@ class Handler(BaseHTTPRequestHandler):
                     out[k.replace("_json", "")] = safe_json(d.get(k), None)
                     d.pop(k, None)
                 return self.send_json({"question_id": qid, "draft": out})
+            m = re.match(r"^/api/planner/precomputed$", path)
+            if m:
+                qid = qs.get("question_id", [None])[0]
+                data = planner.load_precomputed(qid) if qid else None
+                return self.send_json({"question_id": qid, "available": bool(data), "data": data})
+            m = re.match(r"^/api/essay-drafts$", path)
+            if m:
+                rows = db.rows_to_list(conn.execute("SELECT * FROM essay_drafts ORDER BY updated_at DESC"))
+                for r in rows:
+                    r["has_review"] = bool(r.get("latest_submission_id"))
+                return self.send_json({"drafts": rows})
+            m = re.match(r"^/api/essay-drafts/(\d+)$", path)
+            if m:
+                row = conn.execute("SELECT * FROM essay_drafts WHERE id=?", (m.group(1),)).fetchone()
+                if not row:
+                    return self.send_json({"error": "not_found"}, 404)
+                return self.send_json({"draft": dict(row)})
             if path == "/api/submissions":
                 rows = db.rows_to_list(conn.execute(
                     "SELECT id,created_at,question_id,section,task_type,word_count,status,title FROM submissions ORDER BY id DESC LIMIT 50"))
@@ -1280,6 +1297,43 @@ class Handler(BaseHTTPRequestHandler):
                 topic = payload.get("topic") or {}
                 outline = payload.get("outline") or {}
                 return self.send_json(planner.planner_check(dict(qrow), topic, outline, db.get_settings(conn)))
+
+            if path == "/api/essay-drafts":
+                did = payload.get("id")
+                title = (payload.get("title") or "未命名作文").strip()[:200]
+                content = payload.get("content") or ""
+                status = payload.get("status") or "draft"
+                if status not in ("draft", "completed", "reviewed"):
+                    status = "draft"
+                word_count = len(content.split())
+                now = db.now()
+                if did:
+                    row = conn.execute("SELECT * FROM essay_drafts WHERE id=?", (did,)).fetchone()
+                    if not row:
+                        return self.send_json({"error": "not_found"}, 404)
+                    new_status = status
+                    if row["status"] == "reviewed" and content != (row["content"] or ""):
+                        new_status = "completed"  # 正文变化，批改结果过期
+                    conn.execute("UPDATE essay_drafts SET title=?, content=?, status=?, word_count=?, updated_at=?, last_saved_at=? WHERE id=?",
+                                 (title, content, new_status, word_count, now, now, did))
+                    conn.commit()
+                    return self.send_json({"draft_id": did, "status": new_status, "saved": True})
+                qid = payload.get("question_id")
+                qrow = conn.execute("SELECT * FROM questions WHERE id=?", (qid,)).fetchone() if qid else None
+                cur = conn.execute(
+                    "INSERT INTO essay_drafts(title,question_id,section,year,task_type,content,status,word_count,created_at,updated_at,last_saved_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    (title, qid, qrow["section"] if qrow else (payload.get("section") or ""),
+                     qrow["year"] if qrow else (payload.get("year") or 0),
+                     qrow["task_type"] if qrow else (payload.get("task_type") or ""),
+                     content, status, word_count, now, now, now))
+                conn.commit()
+                return self.send_json({"draft_id": cur.lastrowid, "status": status, "saved": True})
+
+            if path == "/api/essay-drafts/delete":
+                did = payload.get("id")
+                conn.execute("DELETE FROM essay_drafts WHERE id=?", (did,))
+                conn.commit()
+                return self.send_json({"deleted": True, "id": did})
 
             if path == "/api/expression/check":
                 feedback = llm.llm_expression_check(db.get_settings(conn), payload.get("text", ""))

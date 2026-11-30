@@ -12,9 +12,11 @@
 
 import json
 import re
+from pathlib import Path
 
 import llm
 
+ROOT = Path(__file__).resolve().parent.parent  # 项目根目录
 PLANNER_PROMPT_VER = "1.0.0"
 
 TYPE_ZH = {
@@ -635,3 +637,18 @@ def planner_check(question, topic, outline, settings=None):
     else:
         summary = "提纲体检通过，可进入写作"
     return {"checks": checks, "summary_zh": summary}
+
+
+# --------------------------------------------------------------------------
+# 本地预生成数据读取（阶段2 Batch 3）
+# --------------------------------------------------------------------------
+
+def load_precomputed(question_id):
+    """读取本地预生成数据 data/writing_planner/<question_id>.json；不存在返回 None。"""
+    path = ROOT / "data" / "writing_planner" / (question_id + ".json")
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
