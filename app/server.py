@@ -871,6 +871,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json({"question_id": qid, "section": row["section"],
                                        "topic": topic, "engine": engine,
                                        "planner_prompt_ver": planner.PLANNER_PROMPT_VER})
+            m = re.match(r"^/api/planner/draft$", path)
+            if m:
+                qid = qs.get("question_id", [None])[0]
+                row = conn.execute("SELECT * FROM planner_drafts WHERE question_id=? ORDER BY id DESC LIMIT 1", (qid,)).fetchone() if qid else None
+                if not row:
+                    return self.send_json({"question_id": qid, "draft": None})
+                d = dict(row)
+                out = {"question_id": qid, "section": d.pop("section", ""), "planner_mode": d.pop("planner_mode", "reference"),
+                       "updated_at": d.pop("updated_at", "")}
+                for k in ("topic_json", "directions_json", "framework_json", "outline_json"):
+                    out[k.replace("_json", "")] = safe_json(d.get(k), None)
+                    d.pop(k, None)
+                return self.send_json({"question_id": qid, "draft": out})
             if path == "/api/submissions":
                 rows = db.rows_to_list(conn.execute(
                     "SELECT id,created_at,question_id,section,task_type,word_count,status,title FROM submissions ORDER BY id DESC LIMIT 50"))
@@ -1239,6 +1252,34 @@ class Handler(BaseHTTPRequestHandler):
                 data, engine = planner.planner_sentences(dict(row), topic, para, db.get_settings(conn))
                 return self.send_json({"question_id": qid, "data": data, "engine": engine,
                                        "planner_prompt_ver": planner.PLANNER_PROMPT_VER})
+
+            if path == "/api/planner/draft":
+                qid = payload.get("question_id")
+                qrow = conn.execute("SELECT * FROM questions WHERE id=?", (qid,)).fetchone() if qid else None
+                if not qrow:
+                    return self.send_json({"error": "question_not_found"}, 404)
+                mode = payload.get("planner_mode") or "reference"
+                topic_j = json.dumps(payload.get("topic") or {}, ensure_ascii=False)
+                dirs_j = json.dumps(payload.get("directions") or {}, ensure_ascii=False)
+                fw_j = json.dumps(payload.get("framework") or {}, ensure_ascii=False)
+                ol_j = json.dumps(payload.get("outline") or {}, ensure_ascii=False)
+                if conn.execute("SELECT id FROM planner_drafts WHERE question_id=?", (qid,)).fetchone():
+                    conn.execute("UPDATE planner_drafts SET planner_mode=?, topic_json=?, directions_json=?, framework_json=?, outline_json=?, updated_at=? WHERE question_id=?",
+                                 (mode, topic_j, dirs_j, fw_j, ol_j, db.now(), qid))
+                else:
+                    conn.execute("INSERT INTO planner_drafts(question_id,section,planner_mode,topic_json,directions_json,framework_json,outline_json,updated_at) VALUES (?,?,?,?,?,?,?,?)",
+                                 (qid, qrow["section"], mode, topic_j, dirs_j, fw_j, ol_j, db.now()))
+                conn.commit()
+                return self.send_json({"saved": True, "question_id": qid})
+
+            if path == "/api/planner/check":
+                qid = payload.get("question_id")
+                qrow = conn.execute("SELECT * FROM questions WHERE id=?", (qid,)).fetchone() if qid else None
+                if not qrow:
+                    return self.send_json({"error": "question_not_found"}, 404)
+                topic = payload.get("topic") or {}
+                outline = payload.get("outline") or {}
+                return self.send_json(planner.planner_check(dict(qrow), topic, outline, db.get_settings(conn)))
 
             if path == "/api/expression/check":
                 feedback = llm.llm_expression_check(db.get_settings(conn), payload.get("text", ""))

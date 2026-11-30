@@ -552,6 +552,7 @@ const PLANNER_TYPE_ZH = {
 let plannerQuestion = null;
 let plannerTopic = null;
 let plannerMode = 'reference';
+let plannerFramework = null;
 
 function plannerState() { try { return JSON.parse(localStorage.getItem(PLANNER_STATE_KEY) || '{}'); } catch (e) { return {}; } }
 function plannerSaveState(s) { try { localStorage.setItem(PLANNER_STATE_KEY, JSON.stringify(s)); } catch (e) {} }
@@ -601,6 +602,7 @@ async function renderPlannerStep(step, q, qid) {
     return;
   }
   if (step === 2) { await renderConceive(q, qid); return; }
+  if (step === 3) { await renderOutline(q, qid); return; }
   const m = PLANNER_STEP_META[step] || { b: '待实现' };
   $('planner-body').innerHTML = `<div class="empty-state"><div class="e-icon">🔜</div><p style="margin:0 0 6px;font-weight:650">${step === 2 ? '②' : '③'} ${m.b}</p><p class="muted small" style="margin:0;max-width:460px;margin-inline:auto">该步骤（${m.b}）将在后续批次实现。</p></div>`;
 }
@@ -621,6 +623,7 @@ async function renderConceive(q, qid) {
     const d = mode === 'independent'
       ? await post('/api/planner/directions', { question_id: qid, topic: plannerTopic || {} })
       : await post('/api/planner/framework', { question_id: qid, topic: plannerTopic || {} });
+    if (mode === 'reference') plannerFramework = d;
     $('planner-conceive-body').innerHTML = (mode === 'independent' ? renderDirections(d, q) : renderFramework(d, q, qid));
   } catch (e) {
     $('planner-conceive-body').innerHTML = '<div class="notice">内容构思生成失败：' + esc(e.message) + '</div>';
@@ -762,6 +765,93 @@ function renderTopicHtml(q, d) {
   }
   body += `<div class="card" style="margin-top:14px"><div class="card-head"><h3>Directions 原文</h3></div><div class="prompt-box">${esc(q.prompt_text || '（来源未给出完整原文）')}</div></div>`;
   return body;
+}
+
+async function renderOutline(q, qid) {
+  if (!plannerFramework) {
+    try { plannerFramework = await post('/api/planner/framework', { question_id: qid, topic: plannerTopic || {} }); }
+    catch (e) { $('planner-body').innerHTML = '<div class="notice">请先在步骤 2 生成框架。</div>'; return; }
+  }
+  const paras = (plannerFramework.data && plannerFramework.data.paragraphs) || [];
+  const topicCore = (plannerTopic && plannerTopic.core_message_zh) || '';
+  $('planner-body').innerHTML = `
+    <div class="card">
+      <div class="card-head"><h3>③ 提纲整理</h3><span class="muted small">编辑 / 保存 / 体检 / 复制</span></div>
+      <label class="label">核心主旨</label>
+      <input id="outline-topic" value="${esc(topicCore)}" style="width:100%">
+      <div id="outline-paras"></div>
+      <div class="toolbar" style="margin-top:14px">
+        <button class="btn primary" id="outline-save">保存构思</button>
+        <button class="btn ghost" id="outline-check">体检</button>
+        <button class="btn ghost" id="outline-copy">复制提纲</button>
+        <button class="btn ghost small" id="outline-back">← 返回构思</button>
+        <span id="outline-status" class="muted small"></span>
+      </div>
+      <div id="outline-check-result"></div>
+    </div>`;
+  $('outline-paras').innerHTML = paras.map(p => {
+    const nodes = (p.logic_nodes || []).map(n => `<div style="margin:4px 0"><input class="outline-node" data-pid="${esc(p.paragraph_id)}" data-nid="${esc(n.node_id)}" value="${esc(n.content_zh)}" style="width:100%"></div>`).join('');
+    return `<div class="card" style="margin-top:10px">
+      <div class="card-head"><h4>${esc(p.paragraph_name_zh || '')}</h4><span class="tag">${esc(p.paragraph_function || '')}</span></div>
+      <label class="label">核心观点</label>
+      <textarea class="outline-idea" data-pid="${esc(p.paragraph_id)}" rows="2">${esc(p.core_idea_zh || '')}</textarea>
+      <label class="label">论证节点</label>${nodes}
+    </div>`;
+  }).join('');
+  $('outline-save').onclick = () => saveOutline(q, qid);
+  $('outline-check').onclick = () => runOutlineCheck(q, qid);
+  $('outline-copy').onclick = () => copyOutline();
+  $('outline-back').onclick = () => plannerSelectStep(2);
+  try {
+    const dd = await api('/api/planner/draft?question_id=' + encodeURIComponent(qid));
+    if (dd.draft && dd.draft.outline) { $('outline-status').textContent = '已加载历史草稿（' + (dd.draft.updated_at || '').slice(0, 16) + '）'; }
+  } catch (e) {}
+}
+
+function collectOutline() {
+  const paras = (plannerFramework.data && plannerFramework.data.paragraphs) || [];
+  const paragraphs = paras.map(p => {
+    const ideaEl = document.querySelector(`.outline-idea[data-pid="${p.paragraph_id}"]`);
+    const nodes = (p.logic_nodes || []).map(n => {
+      const el = document.querySelector(`.outline-node[data-pid="${p.paragraph_id}"][data-nid="${n.node_id}"]`);
+      return Object.assign({}, n, { content_zh: el ? el.value : n.content_zh });
+    });
+    return { paragraph_id: p.paragraph_id, paragraph_name_zh: p.paragraph_name_zh, paragraph_function: p.paragraph_function,
+             core_idea_zh: ideaEl ? ideaEl.value : (p.core_idea_zh || ''), logic_nodes: nodes,
+             writing_notes: p.writing_notes || [], required_coverage: p.required_coverage || [], relation_zh: p.relation_zh || '' };
+  });
+  return { topic_core: ($('outline-topic') ? $('outline-topic').value : ''), paragraphs };
+}
+
+async function saveOutline(q, qid) {
+  const outline = collectOutline();
+  try {
+    await post('/api/planner/draft', { question_id: qid, planner_mode: plannerMode, topic: plannerTopic || {}, framework: plannerFramework ? plannerFramework.data : {}, outline });
+    $('outline-status').textContent = '已保存 ' + new Date().toLocaleTimeString();
+  } catch (e) { $('outline-status').textContent = '保存失败：' + e.message; }
+}
+
+async function runOutlineCheck(q, qid) {
+  const outline = collectOutline();
+  $('outline-check-result').innerHTML = '<p class="muted small">体检中…</p>';
+  try {
+    const d = await post('/api/planner/check', { question_id: qid, topic: plannerTopic || {}, outline });
+    const st = { ok: '<span class="badge ok">通过</span>', warn: '<span class="badge warn">注意</span>', fail: '<span class="badge" style="background:var(--bad-bg)">问题</span>' };
+    $('outline-check-result').innerHTML = `<div class="notice" style="margin-top:10px">${esc(d.summary_zh || '')}</div>` + (d.checks || []).map(c =>
+      `<div class="list-item" style="cursor:default"><div class="title">${st[c.status] || ''} ${esc(c.item)}</div><div class="meta">${esc(c.detail || '')}</div></div>`).join('');
+  } catch (e) { $('outline-check-result').innerHTML = '<div class="notice">体检失败：' + esc(e.message) + '</div>'; }
+}
+
+function copyOutline() {
+  const o = collectOutline();
+  let text = '【核心主旨】' + (o.topic_core || '') + '\n';
+  o.paragraphs.forEach(p => {
+    text += '\n【' + (p.paragraph_name_zh || '') + '】' + (p.paragraph_function ? '（' + p.paragraph_function + '）' : '') + '\n';
+    text += '观点：' + (p.core_idea_zh || '') + '\n';
+    (p.logic_nodes || []).forEach((n, i) => { text += '  ' + (i + 1) + '. ' + (n.content_zh || '') + '\n'; });
+  });
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('提纲已复制'));
+  else { $('outline-status').textContent = '复制失败'; }
 }
 
 function plannerSelectStep(step) {

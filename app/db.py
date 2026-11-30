@@ -153,6 +153,17 @@ def init_db():
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS planner_drafts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            question_id TEXT NOT NULL,
+            section TEXT NOT NULL,
+            planner_mode TEXT NOT NULL DEFAULT 'reference',
+            topic_json TEXT,
+            directions_json TEXT,
+            framework_json TEXT,
+            outline_json TEXT,
+            updated_at TEXT NOT NULL
+        );
         CREATE INDEX IF NOT EXISTS idx_questions_year_section ON questions(year, section);
         CREATE INDEX IF NOT EXISTS idx_essays_question ON essays(question_id);
         CREATE INDEX IF NOT EXISTS idx_attempts_topic ON practice_attempts(topic_id);

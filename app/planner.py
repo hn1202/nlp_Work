@@ -575,3 +575,63 @@ def planner_sentences(question, topic, paragraph, settings=None):
         except Exception:
             pass
     return local_sentences(paragraph), "local-rule"
+
+
+# --------------------------------------------------------------------------
+# 提纲体检（Batch 5）：切题 / 覆盖 / 完整 / 逻辑 / 重复 / 段落分工 / 英文准备
+# --------------------------------------------------------------------------
+
+def planner_check(question, topic, outline, settings=None):
+    """提纲体检（本地规则，确定性强、可离线）。返回 checks + summary_zh。"""
+    q = dict(question)
+    section = "A" if str(q.get("task_type", "")).startswith("Postgrad1A") else "B"
+    paragraphs = outline.get("paragraphs") or []
+    topic_core = (outline.get("topic_core") or "").strip() or (topic.get("core_message_zh") or "").strip()
+    checks = []
+
+    if not topic_core:
+        checks.append({"item": "切题性", "status": "fail", "detail": "未确认核心主旨", "location": "全局"})
+    else:
+        checks.append({"item": "切题性", "status": "ok", "detail": "已确认主旨", "location": "全局"})
+
+    if len(paragraphs) < 2:
+        checks.append({"item": "内容完整性", "status": "fail", "detail": "段落数不足（%d 段），至少 2 段" % len(paragraphs), "location": "全局"})
+    else:
+        empty = [p.get("paragraph_id") for p in paragraphs if not (p.get("core_idea_zh") or "").strip()]
+        if empty:
+            checks.append({"item": "内容完整性", "status": "warn", "detail": "段落缺核心观点", "location": "、".join(empty)})
+        else:
+            checks.append({"item": "内容完整性", "status": "ok", "detail": "%d 段均有核心观点" % len(paragraphs), "location": "全局"})
+
+    ideas = [(p.get("core_idea_zh") or "").strip() for p in paragraphs if (p.get("core_idea_zh") or "").strip()]
+    dup = sorted({i for i in ideas if ideas.count(i) > 1})
+    if dup:
+        checks.append({"item": "内容重复", "status": "warn", "detail": "段落核心观点重复", "location": "段落"})
+    else:
+        checks.append({"item": "内容重复", "status": "ok", "detail": "段落分工未见明显重复", "location": "段落"})
+
+    no_nodes = [p.get("paragraph_id") for p in paragraphs if not (p.get("logic_nodes") or [])]
+    if no_nodes:
+        checks.append({"item": "论证/信息组织", "status": "warn", "detail": "段落缺论证节点", "location": "、".join(no_nodes)})
+    else:
+        checks.append({"item": "论证/信息组织", "status": "ok", "detail": "各段均有论证节点", "location": "全局"})
+
+    kw = sum(len(n.get("keywords_en") or []) for p in paragraphs for n in (p.get("logic_nodes") or []))
+    checks.append({"item": "英文表达准备度", "status": "ok" if kw else "warn",
+                   "detail": ("已准备 %d 个英文关键词" % kw) if kw else "未准备英文关键词，建议打开 C 参考", "location": "全局"})
+
+    if section == "A":
+        required = [t.get("content_goal_zh") for t in (topic.get("task_points") or []) if t.get("requirement_level") == "required"]
+        if required:
+            checks.append({"item": "Directions 覆盖", "status": "warn" if len(required) > len(paragraphs) else "ok",
+                           "detail": "必写任务点 %d 个，正文 %d 段" % (len(required), len(paragraphs)), "location": "全局"})
+
+    fails = [c for c in checks if c["status"] == "fail"]
+    warns = [c for c in checks if c["status"] == "warn"]
+    if fails:
+        summary = "存在 %d 项问题需处理" % len(fails)
+    elif warns:
+        summary = "基本完成，%d 项可优化" % len(warns)
+    else:
+        summary = "提纲体检通过，可进入写作"
+    return {"checks": checks, "summary_zh": summary}
