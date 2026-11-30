@@ -1209,6 +1209,26 @@ class Handler(BaseHTTPRequestHandler):
                 conn.commit()
                 return self.send_json({"review": review})
 
+            if path == "/api/planner/directions":
+                qid = payload.get("question_id")
+                row = conn.execute("SELECT * FROM questions WHERE id=?", (qid,)).fetchone() if qid else None
+                if not row:
+                    return self.send_json({"error": "question_not_found"}, 404)
+                topic = payload.get("topic") or {}
+                data, engine = planner.planner_directions(dict(row), topic, db.get_settings(conn))
+                return self.send_json({"question_id": qid, "data": data, "engine": engine,
+                                       "planner_prompt_ver": planner.PLANNER_PROMPT_VER})
+
+            if path == "/api/planner/framework":
+                qid = payload.get("question_id")
+                row = conn.execute("SELECT * FROM questions WHERE id=?", (qid,)).fetchone() if qid else None
+                if not row:
+                    return self.send_json({"error": "question_not_found"}, 404)
+                topic = payload.get("topic") or {}
+                data, engine = planner.planner_framework(dict(row), topic, db.get_settings(conn))
+                return self.send_json({"question_id": qid, "data": data, "engine": engine,
+                                       "planner_prompt_ver": planner.PLANNER_PROMPT_VER})
+
             if path == "/api/expression/check":
                 feedback = llm.llm_expression_check(db.get_settings(conn), payload.get("text", ""))
                 conn.execute(

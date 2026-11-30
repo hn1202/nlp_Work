@@ -550,6 +550,8 @@ const PLANNER_TYPE_ZH = {
   Postgrad1B_TextPrompt: 'B节 · 文字观点',
 };
 let plannerQuestion = null;
+let plannerTopic = null;
+let plannerMode = 'reference';
 
 function plannerState() { try { return JSON.parse(localStorage.getItem(PLANNER_STATE_KEY) || '{}'); } catch (e) { return {}; } }
 function plannerSaveState(s) { try { localStorage.setItem(PLANNER_STATE_KEY, JSON.stringify(s)); } catch (e) {} }
@@ -589,6 +591,7 @@ async function renderPlannerStep(step, q, qid) {
     $('planner-body').innerHTML = '<div class="card"><div class="card-head"><h3>① 审题定位</h3><span class="muted small">审题分析中…</span></div><div class="skeleton" style="height:180px"></div></div>';
     try {
       const d = await api('/api/planner/topic?question_id=' + encodeURIComponent(qid));
+      plannerTopic = d.topic || null;
       $('planner-body').innerHTML = renderTopicHtml(q, d);
       const re = $('planner-reanalyze'); if (re) re.onclick = () => renderPlannerStep(1, q, qid);
       const go = $('planner-to-conceive'); if (go) go.onclick = () => plannerSelectStep(2);
@@ -597,8 +600,68 @@ async function renderPlannerStep(step, q, qid) {
     }
     return;
   }
+  if (step === 2) { await renderConceive(q, qid); return; }
   const m = PLANNER_STEP_META[step] || { b: '待实现' };
   $('planner-body').innerHTML = `<div class="empty-state"><div class="e-icon">🔜</div><p style="margin:0 0 6px;font-weight:650">${step === 2 ? '②' : '③'} ${m.b}</p><p class="muted small" style="margin:0;max-width:460px;margin-inline:auto">该步骤（${m.b}）将在后续批次实现。</p></div>`;
+}
+
+async function renderConceive(q, qid) {
+  const mode = plannerMode || 'reference';
+  $('planner-body').innerHTML = `
+    <div class="card">
+      <div class="card-head"><h3>② 内容构思</h3><span class="muted small">框架参考 B（默认） / 自主构思 A</span></div>
+      <div class="seg-nav" style="margin-bottom:14px" role="tablist">
+        <button class="seg-btn ${mode === 'reference' ? 'active' : ''}" data-pmode="reference" role="tab" aria-selected="${mode === 'reference'}">框架参考 B</button>
+        <button class="seg-btn ${mode === 'independent' ? 'active' : ''}" data-pmode="independent" role="tab" aria-selected="${mode === 'independent'}">自主构思 A</button>
+      </div>
+      <div id="planner-conceive-body"><div class="skeleton" style="height:180px"></div></div>
+    </div>`;
+  document.querySelectorAll('[data-pmode]').forEach(b => b.onclick = () => { plannerMode = b.dataset.pmode; renderConceive(q, qid); });
+  try {
+    const d = mode === 'independent'
+      ? await post('/api/planner/directions', { question_id: qid, topic: plannerTopic || {} })
+      : await post('/api/planner/framework', { question_id: qid, topic: plannerTopic || {} });
+    $('planner-conceive-body').innerHTML = (mode === 'independent' ? renderDirections(d, q) : renderFramework(d, q));
+  } catch (e) {
+    $('planner-conceive-body').innerHTML = '<div class="notice">内容构思生成失败：' + esc(e.message) + '</div>';
+  }
+}
+
+function renderDirections(d, q) {
+  const t = d.data || {};
+  const isB = q.section === 'B';
+  const list = isB ? (t.directions || []) : (t.organizations || []);
+  const badge = d.engine === 'llm' ? '<span class="badge ok">模型生成</span>' : '<span class="badge warn">本地规则</span>';
+  if (!list.length) return '<div class="notice">未生成方向，请重试。</div>';
+  const items = list.map(dd => {
+    const chain = (dd.logic_chain || dd.content_plan || []).map((n, i) => `<li><b>${i + 1}. ${esc(n.content_zh || '')}</b>${n.detail_zh ? `<div class="muted small">${esc(n.detail_zh)}</div>` : ''}${(n.keywords_en || []).length ? `<div class="muted small">关键词：${n.keywords_en.map(k => esc(k)).join(' / ')}</div>` : ''}</li>`).join('');
+    return `<div class="list-item" style="cursor:default">
+      <div class="title">${esc(dd.title || '')} ${isB ? `<span class="tag">${esc(dd.logic_relation || '')}</span>` : ''}</div>
+      <div class="meta">${isB ? (dd.core_idea_zh ? esc(dd.core_idea_zh) : '') : (dd.purpose_zh ? esc(dd.purpose_zh) : '')}</div>
+      ${isB && dd.relevance_reason_zh ? `<div class="meta">关联：${esc(dd.relevance_reason_zh)}</div>` : ''}
+      ${chain ? `<ol style="margin:6px 0">${chain}</ol>` : ''}
+      ${dd.risk_note_zh ? `<div class="notice" style="margin:4px 0">${esc(dd.risk_note_zh)}</div>` : ''}
+    </div>`;
+  }).join('');
+  return `<div class="section-title">${isB ? '差异化思考方向（3-5 个）' : '正文组织方案'} ${badge}</div>${items}`;
+}
+
+function renderFramework(d, q) {
+  const t = d.data || {};
+  const paras = t.paragraphs || [];
+  const badge = d.engine === 'llm' ? '<span class="badge ok">模型生成</span>' : '<span class="badge warn">本地规则</span>';
+  if (!paras.length) return '<div class="notice">未生成框架，请重试。</div>';
+  const cards = paras.map(p => {
+    const nodes = (p.logic_nodes || []).map((n, i) => `<li><b>${i + 1}. ${esc(n.content_zh || '')}</b>${n.detail_zh ? `<div class="muted small">${esc(n.detail_zh)}</div>` : ''}${(n.keywords_en || []).length ? `<div class="muted small">关键词：${n.keywords_en.map(k => esc(k)).join(' / ')}</div>` : ''}${(n.task_refs || []).length ? `<div class="muted small">对应任务点：${n.task_refs.map(esc).join('、')}</div>` : ''}</li>`).join('');
+    return `<div class="card" style="margin-top:12px">
+      <div class="card-head"><h4>${esc(p.paragraph_name_zh || '')}</h4><span class="tag">${esc(p.paragraph_function || '')}</span></div>
+      <p class="meta"><b>${esc(p.core_idea_zh || '')}</b></p>
+      ${nodes ? `<ol>${nodes}</ol>` : ''}
+      ${(p.writing_notes || []).length ? `<div class="muted small">提醒：${p.writing_notes.map(esc).join('；')}</div>` : ''}
+      ${(p.required_coverage || []).length ? `<div class="notice">覆盖任务点：${p.required_coverage.map(esc).join('、')}</div>` : ''}
+    </div>`;
+  }).join('');
+  return `<div class="section-title">段落级 B 框架 ${badge}</div>${cards}`;
 }
 
 function renderTopicHtml(q, d) {

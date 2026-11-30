@@ -240,3 +240,260 @@ def planner_topic(question, settings=None):
     if section == "B":
         return local_topic_b(q), "local-rule"
     return local_topic_a(q), "local-rule"
+
+
+# --------------------------------------------------------------------------
+# 内容构思（Batch 3）：模式 A 自主构思（方向）+ 模式 B 框架参考（段落框架）
+# --------------------------------------------------------------------------
+
+SYS_DIRECTIONS_B = (
+    "你是考研英语一大作文构思专家。基于给定真题与已确认的主旨，提供多个真正差异化的思考方向。\n"
+    "只输出 JSON：{\"directions\":[{\"direction_id\":\"D1\",\"title\":\"方向名\",\"core_idea_zh\":\"核心观点\","
+    "\"relevance_reason_zh\":\"与主旨的关联\",\"logic_relation\":\"parallel|causal|progressive|contrast|other\","
+    "\"paragraph_function\":\"analyze|explain|impact|example|suggestion|conclusion\","
+    "\"logic_chain\":[{\"node_id\":\"N1\",\"content_zh\":\"中文论证节点\",\"detail_zh\":\"展开提示\",\"keywords_en\":[\"英文关键词\"]}],"
+    "\"risk_note_zh\":\"适用边界/偏题风险\"}]}\n"
+    "提供 3-5 个真正不同的方向（并列/因果/递进/不同层面），标明逻辑关系；不得把因果链连续步骤误当独立论点；"
+    "每个方向紧扣主旨、有具体内容、英文关键词；不堆砌生僻词；不把建议项写成唯一正确答案。"
+)
+
+SYS_DIRECTIONS_A = (
+    "你是考研英语一小作文构思专家。围绕 Directions 任务点，提供不同的正文组织方案。\n"
+    "只输出 JSON：{\"organizations\":[{\"direction_id\":\"D1\",\"title\":\"正文组织方案名\",\"purpose_zh\":\"该方案对应交际目的\","
+    "\"task_refs\":[\"T1\"],\"content_plan\":[{\"node_id\":\"N1\",\"content_zh\":\"内容块\",\"detail_zh\":\"展开提示\",\"task_ref\":\"T1\",\"keywords_en\":[]}],"
+    "\"risk_note_zh\":\"风险\"}]}\n"
+    "每个方案标注对应任务点（task_ref 来自给定任务点 ID）、交际目的、必写/建议/可选属性；"
+    "不是自由议论文角度，而是围绕 Directions 的不同内容组织方式。"
+)
+
+SYS_FRAMEWORK_B = (
+    "你是考研英语一大作文框架设计专家。基于给定真题、主旨与题型，生成段落级 B 框架。\n"
+    "只输出 JSON：{\"paragraphs\":[{\"paragraph_id\":\"P1\",\"paragraph_name_zh\":\"第一段\",\"paragraph_function\":\"段落功能\","
+    "\"core_idea_zh\":\"核心观点/交际任务\",\"logic_nodes\":[{\"node_id\":\"N1\",\"content_zh\":\"论证/信息节点\","
+    "\"detail_zh\":\"展开提示\",\"keywords_en\":[\"英文关键词\"]}],\"writing_notes\":[\"写作提醒\"],\"relation_zh\":\"与其他段落的逻辑关系\"}]}\n"
+    "图画：图画信息→主旨→分析论证→总结/建议；图表：数据特征→解释趋势→意义/原因/预测；文字观点：观点改写→分析论证→总结。"
+    "一般三段，但不机械套用；内容要能转化为考研英语一篇幅内的文章，不堆砌空泛论点。"
+)
+
+SYS_FRAMEWORK_A = (
+    "你是考研英语一小作文框架设计专家。基于给定真题与任务点，生成正文 B 框架。\n"
+    "只输出 JSON：{\"paragraphs\":[{\"paragraph_id\":\"P1\",\"paragraph_name_zh\":\"第一段\",\"paragraph_function\":\"段落功能\","
+    "\"core_idea_zh\":\"交际任务\",\"logic_nodes\":[{\"node_id\":\"N1\",\"content_zh\":\"信息节点\",\"detail_zh\":\"展开提示\",\"keywords_en\":[],\"task_refs\":[\"T1\"]}],"
+    "\"writing_notes\":[],\"required_coverage\":[\"T1\"],\"relation_zh\":\"与其他段落的关系\"}]}\n"
+    "按应用文类型和 Directions 组织，不硬套大作文三段论证；覆盖所有明确任务点并显示哪些是建议补充；"
+    "每段 core_idea_zh 写清交际任务；不加入与交际目的无关的长篇议论。"
+)
+
+
+def _node(v):
+    if not isinstance(v, dict):
+        return None
+    n = {"node_id": _clean_str(v.get("node_id"), 20) or ("N%d" % (0,)),
+         "content_zh": _clean_str(v.get("content_zh"), 200)}
+    if not n["content_zh"]:
+        return None
+    n["detail_zh"] = _clean_str(v.get("detail_zh"), 200)
+    kw = v.get("keywords_en") or []
+    n["keywords_en"] = [x for x in kw if isinstance(x, str) and x.strip()][:6]
+    return n
+
+
+def repair_directions_b(raw, topic, q):
+    if not isinstance(raw, dict):
+        return local_directions_b(q, topic)
+    out = []
+    for i, d in enumerate((raw.get("directions") or [])[:5], 1):
+        if not isinstance(d, dict) or not d.get("title"):
+            continue
+        chain = [x for x in (_node(n) for n in (d.get("logic_chain") or [])) if x][:5]
+        out.append({
+            "direction_id": "D%d" % i, "title": _clean_str(d.get("title"), 60),
+            "core_idea_zh": _clean_str(d.get("core_idea_zh"), 200),
+            "relevance_reason_zh": _clean_str(d.get("relevance_reason_zh"), 200),
+            "logic_relation": d.get("logic_relation") if d.get("logic_relation") in (
+                "parallel", "causal", "progressive", "contrast", "other") else "parallel",
+            "paragraph_function": _clean_str(d.get("paragraph_function"), 40),
+            "logic_chain": chain, "risk_note_zh": _clean_str(d.get("risk_note_zh"), 200),
+        })
+    if not out:
+        return local_directions_b(q, topic)
+    return {"directions": out}
+
+
+def repair_directions_a(raw, topic, q):
+    if not isinstance(raw, dict):
+        return local_directions_a(q, topic)
+    out = []
+    for i, d in enumerate((raw.get("organizations") or [])[:5], 1):
+        if not isinstance(d, dict) or not d.get("title"):
+            continue
+        plan = [x for x in (_node(n) for n in (d.get("content_plan") or [])) if x][:6]
+        out.append({
+            "direction_id": "D%d" % i, "title": _clean_str(d.get("title"), 60),
+            "purpose_zh": _clean_str(d.get("purpose_zh"), 200),
+            "task_refs": [x for x in (d.get("task_refs") or []) if isinstance(x, str)][:8],
+            "content_plan": plan, "risk_note_zh": _clean_str(d.get("risk_note_zh"), 200),
+        })
+    if not out:
+        return local_directions_a(q, topic)
+    return {"organizations": out}
+
+
+def repair_framework(raw, q, topic):
+    if not isinstance(raw, dict):
+        return local_framework(q, topic)
+    out = []
+    for i, p in enumerate((raw.get("paragraphs") or [])[:4], 1):
+        if not isinstance(p, dict) or not p.get("core_idea_zh"):
+            continue
+        nodes = []
+        for j, n in enumerate(p.get("logic_nodes") or [], 1):
+            x = _node(n)
+            if x:
+                x["node_id"] = "N%d" % j
+                x["task_refs"] = [t for t in (n.get("task_refs") or []) if isinstance(t, str)][:6]
+                nodes.append(x)
+        out.append({
+            "paragraph_id": "P%d" % i, "paragraph_name_zh": _clean_str(p.get("paragraph_name_zh"), 20) or ("第%d段" % i),
+            "paragraph_function": _clean_str(p.get("paragraph_function"), 40),
+            "core_idea_zh": _clean_str(p.get("core_idea_zh"), 200),
+            "logic_nodes": nodes, "writing_notes": _clean_list(p.get("writing_notes"), 4),
+            "required_coverage": [t for t in (p.get("required_coverage") or []) if isinstance(t, str)][:8],
+            "relation_zh": _clean_str(p.get("relation_zh"), 200),
+        })
+    if not out:
+        return local_framework(q, topic)
+    return {"paragraphs": out}
+
+
+def local_directions_b(q, topic):
+    tzh = topic.get("core_message_zh") or q.get("topic_zh") or ""
+    return {"directions": [
+        {"direction_id": "D1", "title": "个人成长层面", "core_idea_zh": "从个体习惯、努力与自律切入论证「%s」" % tzh,
+         "relevance_reason_zh": "把主旨落到具体个人行为，贴近题面", "logic_relation": "parallel",
+         "paragraph_function": "analyze", "logic_chain": [
+             {"node_id": "N1", "content_zh": "现象描述", "detail_zh": "点明主题相关的普遍现象", "keywords_en": ["phenomenon"]},
+             {"node_id": "N2", "content_zh": "原因分析", "detail_zh": "从个人动机/环境解释", "keywords_en": ["motivation"]}],
+         "risk_note_zh": "避免只讲大道理，落到具体行为"},
+        {"direction_id": "D2", "title": "社会价值层面", "core_idea_zh": "从社会影响与共同价值论证「%s」" % tzh,
+         "relevance_reason_zh": "由个人扩展到社会意义", "logic_relation": "progressive",
+         "paragraph_function": "impact", "logic_chain": [
+             {"node_id": "N1", "content_zh": "社会影响", "detail_zh": "说明该主旨对社会的作用", "keywords_en": ["society", "impact"]}],
+         "risk_note_zh": "避免过度拔高、脱离题面"},
+        {"direction_id": "D3", "title": "对比/辩证层面", "core_idea_zh": "从正反对比或条件限定论证「%s」" % tzh,
+         "relevance_reason_zh": "增加论证深度与平衡", "logic_relation": "contrast",
+         "paragraph_function": "analyze", "logic_chain": [
+             {"node_id": "N1", "content_zh": "正面对比", "detail_zh": "正面坚持 vs 反面忽视的后果", "keywords_en": ["contrast"]}],
+         "risk_note_zh": "保持主次，勿喧宾夺主"},
+    ]}
+
+
+def local_directions_a(q, topic):
+    pts = topic.get("task_points") or []
+    return {"organizations": [
+        {"direction_id": "D1", "title": "按 Directions 顺序组织",
+         "purpose_zh": topic.get("purpose_zh") or "完成交际任务",
+         "task_refs": [p.get("task_id") for p in pts if p.get("requirement_level") == "required"],
+         "content_plan": [{"node_id": "N%d" % (i + 1), "content_zh": p.get("content_goal_zh"),
+                           "detail_zh": "按 Directions 原文展开", "keywords_en": [],
+                           "task_ref": p.get("task_id")} for i, p in enumerate(pts)],
+         "risk_note_zh": "逐点覆盖，避免遗漏"},
+        {"direction_id": "D2", "title": "目的→主体→收尾组织",
+         "purpose_zh": topic.get("purpose_zh") or "完成交际任务",
+         "task_refs": [p.get("task_id") for p in pts if p.get("requirement_level") in ("required", "recommended")],
+         "content_plan": [{"node_id": "N1", "content_zh": "表明目的", "detail_zh": "开头点明写信/通知目的", "keywords_en": [], "task_ref": ""},
+                          {"node_id": "N2", "content_zh": "展开任务点", "detail_zh": "主体段逐条完成", "keywords_en": [], "task_ref": ""}],
+         "risk_note_zh": "确保交际目的清晰"},
+    ]}
+
+
+def local_framework(q, topic):
+    task_type = q.get("task_type") or ""
+    if str(task_type).startswith("Postgrad1B"):
+        # 大作文：三段式（描述→分析→总结），图表/文字观点调整
+        if task_type == "Postgrad1B_Chart":
+            p2fn = "解释趋势/现象"
+        elif task_type == "Postgrad1B_TextPrompt":
+            p2fn = "观点分析与论证"
+        else:
+            p2fn = "分析论证"
+        return {"paragraphs": [
+            {"paragraph_id": "P1", "paragraph_name_zh": "第一段", "paragraph_function": "描述",
+             "core_idea_zh": "描述图画/图表/观点的关键信息",
+             "logic_nodes": [{"node_id": "N1", "content_zh": "描述关键信息", "detail_zh": "主体/行为/对比/数据特征",
+                             "keywords_en": ["depict", "describe"], "task_refs": []}],
+             "writing_notes": ["描述要为主旨服务，细节不要多"], "required_coverage": [], "relation_zh": "引出主题"},
+            {"paragraph_id": "P2", "paragraph_name_zh": "第二段", "paragraph_function": p2fn,
+             "core_idea_zh": topic.get("core_message_zh") or "阐释主旨并展开论证",
+             "logic_nodes": [{"node_id": "N1", "content_zh": "阐释主旨", "detail_zh": "解读寓意/趋势", "keywords_en": ["meaning"], "task_refs": []},
+                             {"node_id": "N2", "content_zh": "展开论证", "detail_zh": "原因/影响/举例", "keywords_en": ["reason", "example"], "task_refs": []}],
+             "writing_notes": ["论证紧扣主旨，不空泛"], "required_coverage": [], "relation_zh": "承接第一段，展开主题"},
+            {"paragraph_id": "P3", "paragraph_name_zh": "第三段", "paragraph_function": "总结/建议",
+             "core_idea_zh": "总结升华或提出建议",
+             "logic_nodes": [{"node_id": "N1", "content_zh": "总结/建议", "detail_zh": "呼应主旨，给出态度或建议", "keywords_en": ["conclusion"], "task_refs": []}],
+             "writing_notes": ["收束全文，不引入新论点"], "required_coverage": [], "relation_zh": "收束全文"},
+        ]}
+    # 小作文：首段目的 → 主体任务 → 尾段期望
+    pts = topic.get("task_points") or []
+    body_nodes = [{"node_id": "N%d" % (i + 1), "content_zh": p.get("content_goal_zh"),
+                   "detail_zh": "按 Directions 展开", "keywords_en": [], "task_refs": [p.get("task_id")]}
+                  for i, p in enumerate(pts)]
+    return {"paragraphs": [
+        {"paragraph_id": "P1", "paragraph_name_zh": "首段", "paragraph_function": "表明目的",
+         "core_idea_zh": topic.get("purpose_zh") or "表明写信/通知目的",
+         "logic_nodes": [{"node_id": "N1", "content_zh": "表明目的", "detail_zh": "开门见山说明来意", "keywords_en": [], "task_refs": []}],
+         "writing_notes": ["格式：称呼 + 目的"], "required_coverage": [], "relation_zh": "引出正文"},
+        {"paragraph_id": "P2", "paragraph_name_zh": "主体段", "paragraph_function": "展开任务点",
+         "core_idea_zh": "逐条完成 Directions 任务点",
+         "logic_nodes": body_nodes[:6],
+         "writing_notes": ["覆盖全部必写点"], "required_coverage": [p.get("task_id") for p in pts if p.get("requirement_level") == "required"],
+         "relation_zh": "承接目的，完成任务"},
+        {"paragraph_id": "P3", "paragraph_name_zh": "尾段", "paragraph_function": "期待/礼貌收尾",
+         "core_idea_zh": "表达期待或提供后续",
+         "logic_nodes": [{"node_id": "N1", "content_zh": "期待/收尾", "detail_zh": "表达期待回复或感谢", "keywords_en": [], "task_refs": []}],
+         "writing_notes": ["落款 Li Ming"], "required_coverage": [], "relation_zh": "礼貌收束"},
+    ]}
+
+
+def _call(section, sys_prompt, user, settings):
+    raw = llm.extract_json(llm.chat(settings, sys_prompt, user, timeout=120))
+    return raw
+
+
+def planner_directions(question, topic, settings=None):
+    q = dict(question)
+    section = "A" if str(q.get("task_type", "")).startswith("Postgrad1A") else "B"
+    if settings is not None and llm.configured(settings):
+        try:
+            if section == "B":
+                user = "真题 Directions：%s\n中文主题摘要：%s\n已确认主旨：%s" % (
+                    q.get("prompt_text") or "", q.get("topic_zh") or "", topic.get("core_message_zh") or "")
+                return repair_directions_b(_call(section, SYS_DIRECTIONS_B, user, settings), topic, q), "llm"
+            user = "真题 Directions：%s\n任务点：%s\n交际目的：%s" % (
+                q.get("prompt_text") or "", json.dumps(topic.get("task_points") or [], ensure_ascii=False),
+                topic.get("purpose_zh") or "")
+            return repair_directions_a(_call(section, SYS_DIRECTIONS_A, user, settings), topic, q), "llm"
+        except Exception:
+            pass
+    if section == "B":
+        return local_directions_b(q, topic), "local-rule"
+    return local_directions_a(q, topic), "local-rule"
+
+
+def planner_framework(question, topic, settings=None):
+    q = dict(question)
+    section = "A" if str(q.get("task_type", "")).startswith("Postgrad1A") else "B"
+    if settings is not None and llm.configured(settings):
+        try:
+            if section == "B":
+                user = "真题 Directions：%s\n题型：%s\n主旨：%s\n主题摘要：%s" % (
+                    q.get("prompt_text") or "", q.get("task_type") or "",
+                    topic.get("core_message_zh") or "", q.get("topic_zh") or "")
+                return repair_framework(_call(section, SYS_FRAMEWORK_B, user, settings), q, topic), "llm"
+            user = "真题 Directions：%s\n任务点：%s\n交际目的：%s" % (
+                q.get("prompt_text") or "", json.dumps(topic.get("task_points") or [], ensure_ascii=False),
+                topic.get("purpose_zh") or "")
+            return repair_framework(_call(section, SYS_FRAMEWORK_A, user, settings), q, topic), "llm"
+        except Exception:
+            pass
+    return local_framework(q, topic), "local-rule"
