@@ -125,6 +125,8 @@ const TITLES = {
   knowledge: ['模版库', '常见高级表达 · 模板逻辑'],
   settings: ['设置', '接入 DeepSeek 或兼容 OpenAI 的模型 API'],
   planner: ['写作构思', '从真题出发 · 审题定位 → 内容构思 → 提纲整理'],
+  writing: ['作文写作', '从真题构思到完整写作'],
+  myessays: ['我的作文', '统一管理草稿 / 待批改 / 已完成批改'],
 };
 Object.keys(TITLES).filter(k => k !== 'guide').forEach(k => { TITLES['guide-' + k] = ['使用指引 · ' + TITLES[k][0], '分步操作说明与注意边界']; });
 
@@ -153,6 +155,8 @@ function navigate(page) {
   if (page === 'knowledge') loadKnowledge();
   if (page === 'settings') loadSettings();
   if (page === 'planner') renderPlanner();
+  if (page === 'writing') renderWriting();
+  if (page === 'myessays') renderMyEssays();
 }
 
 document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.page)));
@@ -781,9 +785,11 @@ async function renderOutline(q, qid) {
       <input id="outline-topic" value="${esc(topicCore)}" style="width:100%">
       <div id="outline-paras"></div>
       <div class="toolbar" style="margin-top:14px">
-        <button class="btn primary" id="outline-save">保存构思</button>
+        <button class="btn primary" id="outline-write">进入写作 →</button>
+        <button class="btn ghost" id="outline-save">保存构思</button>
         <button class="btn ghost" id="outline-check">体检</button>
         <button class="btn ghost" id="outline-copy">复制提纲</button>
+        <button class="btn ghost" id="outline-myessays">我的作文</button>
         <button class="btn ghost small" id="outline-back">← 返回构思</button>
         <span id="outline-status" class="muted small"></span>
       </div>
@@ -801,6 +807,8 @@ async function renderOutline(q, qid) {
   $('outline-save').onclick = () => saveOutline(q, qid);
   $('outline-check').onclick = () => runOutlineCheck(q, qid);
   $('outline-copy').onclick = () => copyOutline();
+  $('outline-write').onclick = () => openWriting();
+  $('outline-myessays').onclick = () => navigate('myessays');
   $('outline-back').onclick = () => plannerSelectStep(2);
   try {
     const dd = await api('/api/planner/draft?question_id=' + encodeURIComponent(qid));
@@ -868,6 +876,118 @@ function plannerBack() {
 
 document.querySelectorAll('#planner-steps .step-item').forEach(b => b.addEventListener('click', () => plannerSelectStep(Number(b.dataset.plannerStep))));
 $('planner-back').onclick = plannerBack;
+
+// ---------- 作文写作工作台 + 我的作文（阶段2）----------
+let writingDraftId = null;
+let writingTimer = null;
+let writingQuestion = null;
+
+async function renderWriting() {
+  const st = writingContext();
+  const qid = st.questionId;
+  if (qid) {
+    try {
+      const d = await api('/api/questions/' + encodeURIComponent(qid));
+      writingQuestion = d.question;
+      $('writing-question').innerHTML = `<div class="tagrow"><span class="tag">${d.question.year}</span><span class="tag">${d.question.section === 'A' ? 'A 小作文' : 'B 大作文'}</span><span class="tag">${esc(d.question.id)}</span></div><h3>${esc(d.question.topic_zh || '')}</h3>`;
+      const pc = await api('/api/planner/precomputed?question_id=' + encodeURIComponent(qid));
+      const topic = pc.available ? (pc.data.f1_analysis || {}) : (plannerTopic || {});
+      $('writing-ref-body').innerHTML = `<div class="section-title">Directions</div><div class="prompt-box">${esc(d.question.prompt_text || '')}</div>${topic.core_message_zh ? `<div class="section-title">核心主旨</div><div class="prose"><p>${esc(topic.core_message_zh)}</p></div>` : ''}${(topic.task_points || []).length ? `<div class="section-title">任务点</div><ul>${topic.task_points.map(p => `<li>${esc(p.content_goal_zh)}</li>`).join('')}</ul>` : ''}${pc.available ? '<div class="notice">已加载本地预生成审题</div>' : '<div class="notice">无本地数据，将按需实时生成</div>'}`;
+    } catch (e) { $('writing-question').innerHTML = '<div class="notice">载入题目失败：' + esc(e.message) + '</div>'; }
+  } else {
+    $('writing-question').innerHTML = '<p class="muted small">自由练习作文（未关联真题）</p>';
+    $('writing-ref-body').innerHTML = '';
+  }
+  // 加载草稿
+  if (writingDraftId) {
+    try {
+      const dd = await api('/api/essay-drafts/' + writingDraftId);
+      const dr = dd.draft;
+      if (dr) { $('writing-title').value = dr.title || ''; $('writing-content').value = dr.content || ''; $('writing-status').textContent = '已加载草稿'; }
+    } catch (e) { writingDraftId = null; }
+  } else if (qid) {
+    try {
+      const drafts = await api('/api/essay-drafts');
+      const mine = (drafts.drafts || []).filter(x => x.question_id === qid)[0];
+      if (mine) { writingDraftId = mine.id; $('writing-title').value = mine.title || ''; $('writing-content').value = mine.content || ''; $('writing-status').textContent = '已加载草稿'; }
+      else { $('writing-title').value = (writingQuestion ? writingQuestion.topic_zh : '') + '作文'; }
+    } catch (e) {}
+  }
+  updateWritingCount();
+}
+
+function updateWritingCount() {
+  const wc = ($('writing-content').value || '').split(/\s+/).filter(Boolean).length;
+  $('writing-wordcount').textContent = wc + ' 词';
+}
+
+async function saveWriting(status) {
+  const title = $('writing-title').value || '未命名作文';
+  const content = $('writing-content').value || '';
+  const st = writingContext();
+  try {
+    const body = { title, content, status: status || 'draft', question_id: st.questionId };
+    if (writingDraftId) body.id = writingDraftId;
+    const r = await post('/api/essay-drafts', body);
+    if (!writingDraftId) writingDraftId = r.draft_id;
+    $('writing-status').textContent = '已保存 ' + new Date().toLocaleTimeString();
+    return r;
+  } catch (e) { $('writing-status').textContent = '保存失败：' + e.message; }
+}
+
+async function submitWriting() {
+  const content = $('writing-content').value || '';
+  if (!content.trim()) { toast('正文为空，请先写作'); return; }
+  await saveWriting('completed');
+  const st = writingContext();
+  navigate('correction');
+  await loadQuestionOptions();
+  if (st.questionId) { $('c-question').value = st.questionId; await fillPrompt(); }
+  $('c-essay').value = content;
+  toast('已填入批改页，请确认后开始批改');
+}
+
+function openWriting() { navigate('writing'); }
+
+async function renderMyEssays() {
+  const kw = $('me-search').value.trim();
+  const status = $('me-status').value;
+  const section = $('me-section').value;
+  const d = await api('/api/essay-drafts');
+  let rows = d.drafts || [];
+  if (kw) rows = rows.filter(r => (r.title || '').includes(kw));
+  if (status) rows = rows.filter(r => r.status === status);
+  if (section) rows = rows.filter(r => r.section === section);
+  const stZh = { draft: '<span class="badge warn">部分草稿</span>', completed: '<span class="badge info">已完成待批改</span>', reviewed: '<span class="badge ok">已完成批改</span>' };
+  $('me-list').innerHTML = rows.length ? rows.map(r => `<div class="list-item" data-me="${r.id}"><div class="title">${esc(r.title || '未命名')} ${stZh[r.status] || ''}</div><div class="meta">${r.year || '—'} · ${r.section === 'A' ? '小作文' : '大作文'} · ${r.word_count} 词 · ${(r.updated_at || '').slice(0, 16)}${r.has_review ? ' · 已批改' : ''}</div><div class="toolbar" style="margin:6px 0 0"><button class="btn small primary" data-me-open="${r.id}">继续编辑</button><button class="btn small ghost" data-me-del="${r.id}">删除</button></div></div>`).join('') : '<p class="muted">暂无作文记录。</p>';
+  document.querySelectorAll('[data-me-open]').forEach(b => b.onclick = () => openEssayDraft(b.dataset.meOpen));
+  document.querySelectorAll('[data-me-del]').forEach(b => b.onclick = () => deleteEssayDraft(b.dataset.meDel));
+}
+
+async function openEssayDraft(id) {
+  const d = await api('/api/essay-drafts/' + id);
+  const dr = d.draft;
+  if (!dr) return;
+  writingDraftId = dr.id;
+  if (dr.question_id) plannerSaveState(Object.assign({}, plannerState(), { questionId: dr.question_id }));
+  navigate('writing');
+}
+
+async function deleteEssayDraft(id) {
+  if (!confirm('确认删除这篇作文？关联批改记录不受影响。')) return;
+  await post('/api/essay-drafts/delete', { id });
+  renderMyEssays();
+}
+
+$('writing-back').onclick = () => navigate('questions');
+$('writing-save').onclick = () => saveWriting('draft');
+$('writing-save-exit').onclick = async () => { await saveWriting('completed'); navigate('myessays'); };
+$('writing-submit').onclick = submitWriting;
+$('writing-content').addEventListener('input', () => { updateWritingCount(); clearTimeout(writingTimer); writingTimer = setTimeout(() => saveWriting('draft'), 1500); });
+$('writing-ref-toggle').onclick = () => { $('writing-ref-body').classList.toggle('hidden'); };
+$('me-search').addEventListener('input', renderMyEssays);
+$('me-status').addEventListener('change', renderMyEssays);
+$('me-section').addEventListener('change', renderMyEssays);
 
 async function loadTrends() {
   const d = await api('/api/trends');

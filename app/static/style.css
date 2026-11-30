@@ -684,6 +684,11 @@ mark.g-highlight { background: var(--good-bg); color: var(--good); border: 1px s
 .planner-steps .step-item { flex: 1 1 200px; background: var(--card); }
 .planner-body { min-height: 320px; }
 
+/* 写作工作台（阶段2） */
+.writing-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 18px; align-items: start; }
+.writing-editor textarea { width: 100%; font-size: var(--fs-editor); line-height: 1.7; min-height: 420px; }
+@media (max-width: 1100px) { .writing-split { grid-template-columns: 1fr; } }
+
 /* 右侧抽屉（C 逐句英文表达参考） */
 .drawer-mask { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: var(--z-modal); opacity: 0; pointer-events: none; transition: opacity .24s; }
 .drawer-mask.open { opacity: 1; pointer-events: auto; }

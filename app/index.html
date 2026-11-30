@@ -194,6 +194,44 @@
       <div id="qtab-trend" class="hidden"><div class="card"><div class="card-head"><h3>命题规律（2005—2026）</h3><span class="badge">题库聚类 + 对话沉淀</span></div><div id="trend-box"><p class="muted">加载中…</p></div></div></div>
     </section>
 
+    <section class="page hidden" id="page-writing">
+      <div class="planner-top">
+        <div class="planner-topbar">
+          <button class="btn ghost" id="writing-back">← 返回</button>
+          <div class="planner-question" id="writing-question"><p class="muted small">作文写作</p></div>
+        </div>
+      </div>
+      <div class="writing-split">
+        <div class="writing-editor card">
+          <div class="card-head"><h3>作文编辑</h3><span class="muted small" id="writing-wordcount">0 词</span></div>
+          <input id="writing-title" placeholder="作文名称" style="width:100%;margin-bottom:10px">
+          <textarea id="writing-content" rows="18" placeholder="在此写作…（自动保存）"></textarea>
+          <div class="toolbar" style="margin-top:12px">
+            <button class="btn primary" id="writing-submit">提交批改</button>
+            <button class="btn ghost" id="writing-save">保存</button>
+            <button class="btn ghost" id="writing-save-exit">保存并退出</button>
+            <span class="muted small" id="writing-status"></span>
+          </div>
+        </div>
+        <div class="writing-ref card">
+          <div class="card-head"><h3>题目与构思参考</h3><button class="btn ghost small" id="writing-ref-toggle">折叠</button></div>
+          <div id="writing-ref-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page hidden" id="page-myessays">
+      <div class="card">
+        <div class="card-head"><h3>我的作文</h3><span class="muted small">草稿 / 待批改 / 已完成批改</span></div>
+        <div class="toolbar">
+          <input id="me-search" type="search" placeholder="搜索作文名称" style="max-width:220px">
+          <select id="me-status"><option value="">全部状态</option><option value="draft">部分草稿</option><option value="completed">已完成待批改</option><option value="reviewed">已完成批改</option></select>
+          <select id="me-section"><option value="">全部节次</option><option value="A">A 小作文</option><option value="B">B 大作文</option></select>
+        </div>
+        <div class="list" id="me-list"><p class="muted">加载中…</p></div>
+      </div>
+    </section>
+
     <section class="page hidden" id="page-planner">
       <div class="planner-top">
         <div class="planner-topbar">
