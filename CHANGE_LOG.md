@@ -2,6 +2,23 @@
 
 本文件记录项目每次「需求改动 + prompt 变更」的版本历史，遵循 §8 变更协议：递增版本、记录 expected_regressions、跑回归，失败回滚。
 
+## v2.15.0 — 2026-11-30 · 写作工作台功能闭环优化
+
+**改动范围（写作工作台状态机、作文信息关联、我的作文入口，不改 F3 批改评分/评审提示词）**：
+
+- **作文状态机重构**：`draft/completed/reviewed` → `writing/pending/reviewing/completed`。新建/编辑=writing，提交批改=pending，批改 A/B/C 全成功=completed，HALT/失败回退 pending，修改已批改作文=writing。
+- **保存竞态处理**：保存改用 Promise 队列串行化，较早保存不覆盖较新内容；自动/手动保存共用同一逻辑，状态明确反馈（保存中/已保存/失败）。
+- **作文信息栏**：正式写作页编辑区上方新增年份/作文类型/真题选择（支持自由练习），从真题/构思进入自动传递，重新打开恢复原信息。
+- **我的作文入口**：上移到写作构思页右上角（与审题定位/内容构思/提纲整理平级），删除提纲底部旧入口。
+- 版本 app 2.14.0 → 2.15.0。
+
+**expected_regressions**：
+1. 作文批改/范文对比/弱项归纳三核心功能不变（test_file 三模块 5 篇）。
+2. 各页面 ID 引用完整（ui_contract_check 6/6）。
+3. self_test 78/78 + regression 8/8 无退化。
+
+**验证**：`self_test.py --no-llm` 78/78 + 27/27；`test_with_test_file.py` 三模块 5 篇全通过；状态机全流转 smoke 通过（writing→pending→completed→writing，submission_id 正确回写）。
+
 ## v2.14.0 — 2026-11-30 · 真题构思本地化 + 作文写作闭环（第二阶段）
 
 **改动范围（写作构思本地化 + 完整作文练习闭环，不改 F3 批改评分/评审提示词）**：
