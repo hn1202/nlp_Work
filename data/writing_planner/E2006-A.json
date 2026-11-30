@@ -1,0 +1,617 @@
+{
+  "question_id": "E2006-A",
+  "year": 2006,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "请求信",
+    "recipient_zh": "相关部门（负责希望工程/资助事宜的部门）",
+    "purpose_zh": "请求相关部门帮助寻找一名偏远地区儿童作为资助对象，并说明希望资助的儿童类型及具体资助计划。",
+    "tone_zh": "正式、礼貌、诚恳",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "You want to contribute to Project Hope by offering financial aid to a child in a remote area.",
+        "requirement_level": "required",
+        "content_goal_zh": "表明写信目的：希望向希望工程捐款，资助一名偏远地区儿童。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "Write a letter to the department concerned, asking them to help find a candidate.",
+        "requirement_level": "required",
+        "content_goal_zh": "请求相关部门帮助寻找并推荐一名合适的受助儿童。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "You should specify what kind of child you want to help",
+        "requirement_level": "required",
+        "content_goal_zh": "具体说明希望资助的儿童类型（如年龄、性别、家庭经济状况、所在地区等）。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "how you will carry out your plan",
+        "requirement_level": "required",
+        "content_goal_zh": "说明资助计划的具体实施方式（如资助金额、资助期限、汇款方式、联系方式等）。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "Write your letter in no less than 100 words.",
+        "requirement_level": "required",
+        "content_goal_zh": "书信正文不少于100词。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "Do not sign your own name at the end of the letter; use “Li Ming” instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "落款署名使用“Li Ming”，不得使用本人真实姓名。"
+      }
+    ],
+    "format_risks": [
+      "缺少称呼（如 Dear Sir or Madam,）",
+      "缺少落款（如 Yours sincerely,）",
+      "落款署名未使用“Li Ming”而使用真实姓名或其他名字",
+      "书信中写入地址（Directions 明确要求不写地址）"
+    ],
+    "omission_risks": [
+      "未表明向希望工程捐款资助偏远地区儿童的写信目的",
+      "未请求相关部门帮助寻找受助儿童人选",
+      "未具体说明希望资助的儿童类型",
+      "未说明资助计划的具体实施方式"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "目的—请求—条件—计划直线型",
+        "purpose_zh": "开门见山表明捐款资助意愿，随即请求推荐候选人，再说明受助儿童条件与资助执行方式，形成清晰的事务处理链条。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明写信目的：希望向希望工程捐款，资助一名偏远地区儿童。",
+            "detail_zh": "首句直接点明身份与意图，可用'I am writing to express my wish to contribute to Project Hope by offering financial aid to a child in a remote area.'",
+            "keywords_en": [
+              "contribute to Project Hope",
+              "financial aid",
+              "remote area"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "请求相关部门帮助寻找并推荐一名合适的受助儿童。",
+            "detail_zh": "紧接目的提出请求，可用'I would be grateful if you could help find a suitable candidate for me.'",
+            "keywords_en": [
+              "help find a candidate",
+              "recommend",
+              "suitable child"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "具体说明希望资助的儿童类型：年龄、性别、家庭经济状况、所在地区等。",
+            "detail_zh": "用一至两句列出偏好条件，如'preferably a girl aged 8 to 12 from a poverty-stricken family in a remote mountainous area'，条件不宜过细以免显得挑剔。",
+            "keywords_en": [
+              "preferably",
+              "aged",
+              "poverty-stricken family",
+              "remote mountainous area"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "说明资助计划的具体实施方式：金额、期限、汇款方式、联系方式。",
+            "detail_zh": "分点或连贯说明，如'I plan to donate 1,000 yuan per year for three years, sent by bank transfer once the candidate is confirmed; please contact me at the address below.'",
+            "keywords_en": [
+              "donate",
+              "per year",
+              "for three years",
+              "bank transfer",
+              "contact me"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "礼貌收尾，表达感谢与期待回复。",
+            "detail_zh": "用'I look forward to your reply and would appreciate any assistance you can offer.'收束，落款'Li Ming'。",
+            "keywords_en": [
+              "look forward to your reply",
+              "appreciate"
+            ]
+          }
+        ],
+        "risk_note_zh": "直线型结构若条件与计划写得过细，可能显得像清单；需用连接词保持书信连贯，并确保T3与T4不混淆。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "意愿—条件—请求—计划因果型",
+        "purpose_zh": "先说明资助意愿与受助儿童条件，使请求推荐显得有据可依，再提出请求并交代执行计划，突出请求的合理性。",
+        "task_refs": [
+          "T1",
+          "T3",
+          "T2",
+          "T4"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明写信目的：希望向希望工程捐款，资助一名偏远地区儿童。",
+            "detail_zh": "开篇点明捐款资助意愿，并简要说明动机，如'Knowing that many children in remote areas still need help, I am writing to offer financial aid through Project Hope.'",
+            "keywords_en": [
+              "offer financial aid",
+              "Project Hope",
+              "remote areas"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "具体说明希望资助的儿童类型。",
+            "detail_zh": "在提出请求前先交代条件，如'I would like to help a primary school girl around 10 years old whose family is financially disadvantaged in a remote rural area.'",
+            "keywords_en": [
+              "primary school girl",
+              "around 10 years old",
+              "financially disadvantaged",
+              "remote rural area"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "基于上述条件，请求相关部门帮助寻找并推荐候选人。",
+            "detail_zh": "用因果衔接提出请求，如'Therefore, I sincerely ask your department to help find a candidate who meets these conditions.'",
+            "keywords_en": [
+              "sincerely ask",
+              "help find a candidate",
+              "meet these conditions"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "说明资助计划的具体实施方式。",
+            "detail_zh": "交代金额、期限、汇款与联系方式，如'I will provide 1,200 yuan annually until the child finishes primary school, and I am ready to send the money by postal transfer once the match is confirmed.'",
+            "keywords_en": [
+              "annually",
+              "until",
+              "postal transfer",
+              "once confirmed"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "表达感谢并期待回复。",
+            "detail_zh": "收尾致谢，如'Thank you for your time and assistance. I look forward to hearing from you.'落款'Li Ming'。",
+            "keywords_en": [
+              "thank you",
+              "look forward to hearing from you"
+            ]
+          }
+        ],
+        "risk_note_zh": "先写条件后写请求可能让T2的请求语气被弱化；需用'therefore'等词明确请求仍是核心交际行为。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "请求—计划—条件补充型",
+        "purpose_zh": "先提出帮助寻找候选人的请求并概述资助计划，再补充受助儿童的具体条件，使请求与计划先行、条件作为筛选说明。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T4",
+          "T3"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明写信目的：希望向希望工程捐款，资助一名偏远地区儿童。",
+            "detail_zh": "首句点明捐款资助意愿，如'I am writing to contribute to Project Hope by offering financial aid to a child in a remote area.'",
+            "keywords_en": [
+              "contribute to Project Hope",
+              "financial aid",
+              "remote area"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "请求相关部门帮助寻找并推荐一名合适的受助儿童。",
+            "detail_zh": "直接提出请求，如'Could you please help me find a candidate who is in need of support?'",
+            "keywords_en": [
+              "help me find a candidate",
+              "in need of support"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "说明资助计划的具体实施方式。",
+            "detail_zh": "先交代执行方案，如'I intend to donate 1,000 yuan each year for at least three years and will transfer the money through the bank once you confirm the child.'",
+            "keywords_en": [
+              "donate",
+              "each year",
+              "at least three years",
+              "bank transfer"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "补充说明希望资助的儿童类型，作为筛选候选人的条件。",
+            "detail_zh": "用'As for the child, I hope...'引出条件，如'a boy or girl aged 9 to 12 from a low-income family in a remote area, preferably one who has dropped out or is at risk of dropping out.'",
+            "keywords_en": [
+              "as for the child",
+              "aged",
+              "low-income family",
+              "at risk of dropping out"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "礼貌收尾，表达感谢与期待回复。",
+            "detail_zh": "如'Your help would be greatly appreciated, and I look forward to your reply.'落款'Li Ming'。",
+            "keywords_en": [
+              "greatly appreciated",
+              "look forward to your reply"
+            ]
+          }
+        ],
+        "risk_note_zh": "条件后置可能让T3显得像附加信息；需用'As for the child'等标记词明确其仍是必写内容，避免被误判为遗漏。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "表明写信目的并请求帮助寻找候选人",
+        "core_idea_zh": "向相关部门表明希望向希望工程捐款资助偏远地区儿童，并请求帮助寻找合适的受助儿童。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明写信目的：希望向希望工程捐款，资助一名偏远地区儿童。",
+            "detail_zh": "开篇直接点明写信意图，说明希望参与希望工程并资助偏远地区儿童。",
+            "keywords_en": [
+              "Project Hope",
+              "contribute",
+              "financial aid",
+              "remote area",
+              "child"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "请求相关部门帮助寻找并推荐一名合适的受助儿童。",
+            "detail_zh": "礼貌地请求相关部门协助寻找符合条件的孩子，并推荐合适人选。",
+            "keywords_en": [
+              "department concerned",
+              "help find",
+              "candidate",
+              "recommend"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "开头可使用礼貌称呼，如 Dear Sir or Madam,",
+          "语气应正式、诚恳，体现公益意愿。"
+        ],
+        "required_coverage": [
+          "T1",
+          "T2"
+        ],
+        "relation_zh": "本段为书信开头，点明主旨并引出后续具体说明。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "具体说明希望资助的儿童类型及资助计划实施方式",
+        "core_idea_zh": "详细说明希望资助的儿童类型（如年龄、性别、家庭经济状况、所在地区等）以及资助计划的具体实施方式（如资助金额、期限、汇款方式等）。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "具体说明希望资助的儿童类型。",
+            "detail_zh": "描述希望资助的儿童特征，例如年龄范围、性别偏好、家庭经济困难、位于偏远地区等。",
+            "keywords_en": [
+              "child",
+              "age",
+              "gender",
+              "family",
+              "financial situation",
+              "remote area"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "说明资助计划的具体实施方式。",
+            "detail_zh": "阐述资助金额、资助期限、汇款方式、联系方式等具体安排。",
+            "keywords_en": [
+              "financial aid",
+              "amount",
+              "duration",
+              "remittance",
+              "contact"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "儿童类型和资助方式应具体、可行，避免模糊表述。",
+          "可适当补充个人联系方式以便后续沟通（建议补充）。"
+        ],
+        "required_coverage": [
+          "T3",
+          "T4"
+        ],
+        "relation_zh": "本段承接第一段，对请求进行具体化，为结尾期待回复做铺垫。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "表达感谢并期待回复，规范落款",
+        "core_idea_zh": "感谢相关部门的帮助，表达期待回复的意愿，并以“Li Ming”署名。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表达感谢并期待回复。",
+            "detail_zh": "对相关部门的协助表示感谢，并希望尽快得到回复。",
+            "keywords_en": [
+              "thank",
+              "appreciate",
+              "look forward to",
+              "reply"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "使用“Li Ming”署名。",
+            "detail_zh": "书信结尾落款处使用“Li Ming”，不得使用真实姓名。",
+            "keywords_en": [
+              "Yours sincerely",
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T6"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "结尾礼貌用语应简洁得体。",
+          "署名严格按照要求使用“Li Ming”。"
+        ],
+        "required_coverage": [
+          "T6"
+        ],
+        "relation_zh": "本段收束全文，体现礼貌并完成书信格式要求。"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表明写信目的",
+          "function_type": "claim",
+          "english": "I am writing to express my sincere desire to contribute to Project Hope by offering financial aid to a child in a remote area.",
+          "meaning_zh": "我写信是为了表达我真诚的愿望：通过向偏远地区的一名儿童提供经济资助来为希望工程捐款。",
+          "logic_explanation_zh": "开篇直接点明写信意图，即参与希望工程并资助偏远地区儿童，对应段落核心功能。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "express my sincere desire",
+            "contribute to Project Hope",
+            "offering financial aid",
+            "a child in a remote area"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "请求帮助寻找候选人",
+          "function_type": "request",
+          "english": "I would be grateful if you could help find a suitable candidate and recommend him or her to me.",
+          "meaning_zh": "如果您能帮助寻找一名合适的受助儿童并向我推荐，我将不胜感激。",
+          "logic_explanation_zh": "礼貌地请求相关部门协助寻找并推荐符合条件的儿童，完成段落第二个逻辑节点。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "help find a suitable candidate",
+            "recommend him or her to me"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表明资助对象偏好",
+          "function_type": "claim",
+          "english": "I would like to sponsor a child who is between eight and twelve years old and comes from a remote mountainous area.",
+          "meaning_zh": "我希望资助一名八到十二岁、来自偏远山区的孩子。",
+          "logic_explanation_zh": "直接回应题目要求，具体说明希望资助的儿童类型，为后文补充家庭条件做铺垫。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "eight and twelve",
+            "remote mountainous area"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "补充家庭经济条件",
+          "function_type": "addition",
+          "english": "It would be even better if the candidate is a girl from a low-income family whose parents can hardly afford her schooling.",
+          "meaning_zh": "如果候选人是来自低收入家庭、父母几乎无力承担其学费的女孩，那就更好了。",
+          "logic_explanation_zh": "进一步细化儿童特征，补充性别偏好和家庭经济困难这一关键条件，使请求更具体可行。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a girl",
+            "low-income family",
+            "schooling"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "说明资助金额与期限",
+          "function_type": "claim",
+          "english": "As for my plan, I intend to provide 2,000 yuan each year for three years to cover her tuition and daily expenses.",
+          "meaning_zh": "至于我的计划，我打算每年提供2000元、连续三年，用于支付她的学费和日常开销。",
+          "logic_explanation_zh": "由儿童类型自然过渡到资助方案，明确金额和期限，落实题目中“如何实施计划”的要求。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "2,000 yuan",
+            "three years",
+            "tuition and daily expenses"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "说明汇款方式",
+          "function_type": "explanation",
+          "english": "The money will be sent to the child through your department so that it can be used properly.",
+          "meaning_zh": "款项将通过贵部门转交给孩子，以确保其得到合理使用。",
+          "logic_explanation_zh": "补充资助的具体操作方式，说明汇款渠道，增强方案的可信度与可行性。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "through your department",
+            "used properly"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "提供联系方式",
+          "function_type": "addition",
+          "english": "Please feel free to contact me at liming@email.com if you need any further information.",
+          "meaning_zh": "如需更多信息，请随时通过liming@email.com与我联系。",
+          "logic_explanation_zh": "补充个人联系方式，便于后续沟通，为结尾期待回复做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "liming@email.com"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表达感谢",
+          "function_type": "claim",
+          "english": "I would be truly grateful for your kind assistance in this matter.",
+          "meaning_zh": "对于您在此事上的热心帮助，我将不胜感激。",
+          "logic_explanation_zh": "先对相关部门协助寻找资助对象的帮助表示感谢，落实N1中“感谢”这一要点，为结尾定下礼貌基调。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:gratitude_closing"
+          ],
+          "replaceable_parts": [
+            "kind assistance",
+            "this matter"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "期待回复",
+          "function_type": "claim",
+          "english": "I look forward to hearing from you at your earliest convenience.",
+          "meaning_zh": "期待您尽早回复。",
+          "logic_explanation_zh": "在感谢之后表达期待回复的意愿，完成N1中“希望尽快得到回复”的要求，使结尾语气礼貌而积极。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:look_forward_to"
+          ],
+          "replaceable_parts": [
+            "at your earliest convenience"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "规范落款",
+          "function_type": "conclusion",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "您真诚的，李明。",
+          "logic_explanation_zh": "使用规范的书信结尾敬语并按题目要求以“Li Ming”署名，完成N2的格式要求，收束全文。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:letter_closing_signature"
+          ],
+          "replaceable_parts": []
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:34:04",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

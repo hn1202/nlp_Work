@@ -1,0 +1,721 @@
+{
+  "question_id": "E2005-B",
+  "year": 2005,
+  "section": "B",
+  "task_type": "Postgrad1B_Cartoon",
+  "f1_analysis": {
+    "task_type": "Postgrad1B_Cartoon",
+    "type_zh": "图画作文",
+    "visual_info_zh": "图画中一位老父亲被子女各自成家后的家门拒之门外，子女们分别站在自己家门口，没有接纳老人。",
+    "core_message_zh": "子女成家后不应推卸赡养父母的责任，应弘扬敬老孝亲的传统美德。",
+    "message_reason_zh": "画面通过老父亲被拒之门外的场景，直观呈现了子女在成家后对老人赡养义务的回避；这一行为与敬老孝亲的传统伦理形成反差，支持呼吁赡养父母的主旨。",
+    "alternative_angles_zh": [
+      "现代家庭结构变化下养老责任分配的社会问题",
+      "物质追求与亲情淡漠之间的冲突"
+    ],
+    "requirements_zh": [
+      "描述图画内容",
+      "阐释图画寓意",
+      "给出个人评论"
+    ],
+    "deviation_traps": [
+      {
+        "direction": "泛泛讨论家庭和睦的重要性",
+        "reason": "未紧扣子女拒绝赡养老人这一核心冲突，偏离敬老与赡养义务的主题。"
+      },
+      {
+        "direction": "只批评子女不孝而忽略传统敬老美德的正面呼吁",
+        "reason": "题目要求阐释意义并评论，仅停留在批评层面未体现对敬老传统的倡导，立意不完整。"
+      }
+    ],
+    "confidence": "high",
+    "uncertainty_note_zh": ""
+  },
+  "mode_a": {
+    "directions": [
+      {
+        "direction_id": "D1",
+        "title": "道德滑坡与感恩缺失",
+        "core_idea_zh": "子女拒绝赡养父母反映了感恩之心的缺失和道德滑坡，应加强感恩教育。",
+        "relevance_reason_zh": "直接关联主旨中子女推卸责任的现象，从道德层面解释原因。",
+        "logic_relation": "causal",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "图画中子女将老父亲拒之门外，象征性地表现了他们忘记父母养育之恩。",
+            "detail_zh": "描述图画细节：子女各自站在家门口，父亲被挡在门外，表情无助。",
+            "keywords_en": [
+              "ingratitude",
+              "abandon",
+              "elderly father"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "这种忘恩负义的行为源于感恩教育的缺失和物质主义对家庭关系的侵蚀。",
+            "detail_zh": "分析原因：现代社会快节奏和功利主义导致人们忽视亲情，感恩意识淡薄。",
+            "keywords_en": [
+              "gratitude",
+              "materialism",
+              "family values"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "因此，需要加强感恩教育，弘扬孝道，唤醒子女的责任意识。",
+            "detail_zh": "提出建议：学校和社会应开展感恩教育，媒体宣传孝道典型。",
+            "keywords_en": [
+              "gratitude education",
+              "filial piety",
+              "responsibility"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免将原因全部归咎于外部因素，应强调个人道德选择，否则可能偏题。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "法律与制度保障",
+        "core_idea_zh": "赡养父母不仅是道德义务，更是法律义务，需完善法律保障老年人权益。",
+        "relevance_reason_zh": "从法律角度强化主旨，指出拒绝赡养不仅不道德而且违法。",
+        "logic_relation": "parallel",
+        "paragraph_function": "suggestion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "图画中子女的行为不仅违背道德，也违反法律关于赡养义务的规定。",
+            "detail_zh": "引用相关法律条文，如《老年人权益保障法》规定子女有赡养义务。",
+            "keywords_en": [
+              "legal obligation",
+              "elderly rights",
+              "family law"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "法律制裁与道德教化相结合，才能有效遏制不赡养父母的现象。",
+            "detail_zh": "讨论法律惩罚措施（如罚款、拘留）与道德宣传的互补作用。",
+            "keywords_en": [
+              "legal sanctions",
+              "moral persuasion",
+              "deterrence"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "政府应加强执法，社区应提供调解服务，保障老年人老有所养。",
+            "detail_zh": "建议具体措施：建立老年人维权热线，社区定期走访。",
+            "keywords_en": [
+              "law enforcement",
+              "community service",
+              "support system"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免过度强调法律而忽视道德，需平衡两者，否则可能偏离主旨的敬老传统。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "社会变迁与家庭结构",
+        "core_idea_zh": "社会转型和家庭结构变化导致赡养问题凸显，需适应新形势弘扬孝道。",
+        "relevance_reason_zh": "从社会背景解释现象，使主旨更具时代感。",
+        "logic_relation": "causal",
+        "paragraph_function": "explain",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "城市化与人口流动使子女与父母分居，削弱了传统家庭赡养功能。",
+            "detail_zh": "描述社会现象：年轻人进城工作，空巢老人增多。",
+            "keywords_en": [
+              "urbanization",
+              "migration",
+              "empty nest"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "家庭规模缩小和核心家庭增多，导致赡养责任分散和淡化。",
+            "detail_zh": "分析家庭结构变化：4-2-1家庭结构加重赡养负担。",
+            "keywords_en": [
+              "nuclear family",
+              "dependency ratio",
+              "care burden"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "应探索新型赡养模式，如社区养老和远程关怀，同时强化子女责任。",
+            "detail_zh": "提出解决方案：发展社区养老服务，鼓励子女常回家看看。",
+            "keywords_en": [
+              "community care",
+              "remote support",
+              "filial responsibility"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免将原因完全归咎于社会变迁，忽视个人责任，否则可能削弱主旨。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "代际公平与情感回报",
+        "core_idea_zh": "父母为子女付出毕生心血，子女应给予情感回报，实现代际公平。",
+        "relevance_reason_zh": "从情感和公平角度论证赡养的必要性，深化主旨。",
+        "logic_relation": "progressive",
+        "paragraph_function": "impact",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "父母一生辛勤劳作，为子女成长倾注全部，年老时应得到关爱。",
+            "detail_zh": "描述父母付出：提供教育、照顾孙辈等。",
+            "keywords_en": [
+              "parental sacrifice",
+              "lifelong dedication",
+              "care"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "子女拒绝赡养不仅伤害父母感情，也破坏代际信任和社会和谐。",
+            "detail_zh": "分析后果：老人孤独、抑郁，家庭关系破裂。",
+            "keywords_en": [
+              "emotional damage",
+              "intergenerational trust",
+              "social harmony"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "赡养父母是情感回报，也是为下一代树立榜样，促进代际良性循环。",
+            "detail_zh": "强调示范效应：子女孝顺，孙辈效仿，形成良好家风。",
+            "keywords_en": [
+              "role model",
+              "virtuous cycle",
+              "family tradition"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免过度煽情，需保持理性分析，否则可能显得空洞。"
+      },
+      {
+        "direction_id": "D5",
+        "title": "个人责任与自我实现",
+        "core_idea_zh": "赡养父母是个人责任感的体现，也是自我实现的重要途径。",
+        "relevance_reason_zh": "从个人成长角度阐述赡养对子女自身的意义，提供新视角。",
+        "logic_relation": "contrast",
+        "paragraph_function": "conclusion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "有些人以工作忙、压力大为由推卸赡养责任，这是责任感缺失的表现。",
+            "detail_zh": "列举常见借口：经济压力、时间不足等。",
+            "keywords_en": [
+              "excuse",
+              "irresponsibility",
+              "pressure"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "承担责任虽需付出，但能带来内心的满足和人格的完善。",
+            "detail_zh": "讨论赡养带来的精神回报：父母欣慰、自我价值感提升。",
+            "keywords_en": [
+              "fulfillment",
+              "character development",
+              "inner peace"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "真正的自我实现包括履行家庭责任，而非仅追求个人成功。",
+            "detail_zh": "总结观点：责任与自我实现并不矛盾，而是相辅相成。",
+            "keywords_en": [
+              "self-actualization",
+              "family duty",
+              "balance"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免说教，应结合具体事例，否则可能显得抽象。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "描述图画并点明主旨",
+        "core_idea_zh": "描述图画中子女各自成家却将老父亲拒之门外的场景，点出赡养父母责任被推卸的问题",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "描述图画核心场景",
+            "detail_zh": "图画中一位年迈的父亲站在门外，几扇紧闭的门分别代表已成家的子女，无人愿意接纳他",
+            "keywords_en": [
+              "an elderly father",
+              "stand outside",
+              "closed doors",
+              "grown-up children",
+              "refuse to take him in"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "点明图画寓意",
+            "detail_zh": "由画面引出子女成家后推卸赡养责任的现象，呼应敬老孝亲的传统美德",
+            "keywords_en": [
+              "shirk the duty",
+              "support one's parents",
+              "traditional virtue",
+              "filial piety",
+              "respect the elderly"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "描述图画要简洁，抓住'老父亲被拒门外'这一核心细节，不必罗列所有元素",
+          "由描述自然过渡到寓意，避免只描述不点题",
+          "首段不宜过长，控制在3-4句"
+        ],
+        "required_coverage": [],
+        "relation_zh": "为第二段的分析论证提供话题和问题背景"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证推卸赡养责任的原因与危害，并阐明敬老孝亲的价值",
+        "core_idea_zh": "分析子女推卸赡养责任的原因，指出其违背传统美德与法律义务，并说明敬老孝亲的重要意义",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "分析推卸责任的原因",
+            "detail_zh": "从个人利益考量、家庭矛盾、责任意识淡薄等角度解释子女为何将老人拒之门外",
+            "keywords_en": [
+              "self-interest",
+              "family conflict",
+              "weak sense of responsibility",
+              "avoid burden"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "指出危害与道德法律依据",
+            "detail_zh": "说明推卸赡养责任既伤害老人情感，也违背孝道传统和法律义务",
+            "keywords_en": [
+              "hurt the elderly",
+              "violate filial duty",
+              "legal obligation",
+              "moral decline"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "阐明敬老孝亲的价值",
+            "detail_zh": "强调赡养父母是传统美德，也是社会和谐与家庭伦理的基础",
+            "keywords_en": [
+              "traditional virtue",
+              "family harmony",
+              "social stability",
+              "gratitude to parents"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "原因分析要具体，避免空泛说'社会变了'",
+          "可适当引用孝道传统或法律义务增强说服力",
+          "论证紧扣'推卸责任'与'敬老孝亲'的对比，不偏离主旨"
+        ],
+        "required_coverage": [],
+        "relation_zh": "承接第一段的问题，为第三段的总结建议提供论证基础"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结观点并提出建议",
+        "core_idea_zh": "呼吁子女自觉承担赡养责任，弘扬敬老孝亲的传统美德",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "重申立场",
+            "detail_zh": "再次强调子女成家后不应推卸赡养父母的责任",
+            "keywords_en": [
+              "shoulder the responsibility",
+              "never shirk",
+              "support parents"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出建议或呼吁",
+            "detail_zh": "从个人自觉、社会倡导、法律保障等角度提出可行建议，呼吁弘扬敬老传统",
+            "keywords_en": [
+              "raise awareness",
+              "promote filial piety",
+              "social advocacy",
+              "legal protection"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "总结要简洁有力，避免重复第二段内容",
+          "建议要具体可行，不堆砌口号",
+          "结尾可回扣图画，形成首尾呼应"
+        ],
+        "required_coverage": [],
+        "relation_zh": "对前两段的问题与分析作出回应，收束全文并升华主旨"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "描述图画核心场景",
+          "function_type": "claim",
+          "english": "As is vividly depicted in the drawing, an elderly father stands outside a row of closed doors, each of which represents a grown-up child who refuses to take him in.",
+          "meaning_zh": "正如图画中生动描绘的那样，一位年迈的父亲站在一排紧闭的门外，每一扇门都代表一个拒绝接纳他的成年子女。",
+          "logic_explanation_zh": "开门见山描述图画最核心的视觉信息——老父亲被拒门外，为下文点明寓意提供画面依据。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:cartoon_description_opening"
+          ],
+          "replaceable_parts": [
+            "an elderly father",
+            "a row of closed doors",
+            "grown-up children"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "补充图画细节",
+          "function_type": "claim",
+          "english": "What makes the scene more striking is that none of these doors is open to him, leaving the old man alone and helpless.",
+          "meaning_zh": "更令人触目惊心的是，这些门没有一扇向他敞开，使这位老人孤独无助。",
+          "logic_explanation_zh": "在核心场景基础上补充'无人开门'这一细节，强化画面的情感冲击，为揭示寓意蓄势。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "none of these doors is open to him",
+            "alone and helpless"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "点明图画寓意",
+          "function_type": "claim",
+          "english": "Obviously, the picture is intended to reveal a worrying phenomenon that some grown-up children shirk the duty of supporting their parents once they have their own families.",
+          "meaning_zh": "显然，这幅图意在揭示一个令人担忧的现象：一些子女一旦成家，便推卸起赡养父母的责任。",
+          "logic_explanation_zh": "由画面描述自然过渡到寓意，把'闭门'这一形象转化为'推卸赡养责任'的社会问题，完成从描述到点题的转换。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:cartoon_meaning_reveal"
+          ],
+          "replaceable_parts": [
+            "shirk the duty of supporting their parents",
+            "have their own families"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "呼应传统美德",
+          "function_type": "claim",
+          "english": "Such behavior runs counter to the traditional virtue of filial piety, which teaches us to respect and care for the elderly.",
+          "meaning_zh": "这种行为与敬老孝亲的传统美德背道而驰，而这一美德教导我们要尊敬和关爱老人。",
+          "logic_explanation_zh": "用传统美德对现象作出价值判断，点出'敬老孝亲'这一主旨，为第二段的分析论证确立立场。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:traditional_virtue_contrast"
+          ],
+          "replaceable_parts": [
+            "the traditional virtue of filial piety",
+            "respect and care for the elderly"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "引出原因分析",
+          "function_type": "claim",
+          "english": "Several factors may account for this disturbing phenomenon.",
+          "meaning_zh": "若干因素可以解释这一令人不安的现象。",
+          "logic_explanation_zh": "作为本段首句，总起引出对推卸赡养责任原因的分析，衔接第一段描述的现象。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "Several factors",
+            "this disturbing phenomenon"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "原因一：个人利益考量",
+          "function_type": "cause",
+          "english": "To begin with, some adult children place their own comfort and financial interests above the well-being of their aging parents.",
+          "meaning_zh": "首先，一些成年子女把自身的舒适与经济利益置于年迈父母的福祉之上。",
+          "logic_explanation_zh": "具体展开第一个原因，从个人利益角度解释子女为何不愿承担赡养责任。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "some adult children",
+            "their own comfort and financial interests"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "原因二：家庭矛盾",
+          "function_type": "cause",
+          "english": "In addition, long-standing family conflicts often make it easier for them to shut the door on their parents.",
+          "meaning_zh": "此外，长期的家庭矛盾往往使他们更容易将父母拒之门外。",
+          "logic_explanation_zh": "补充第二个原因，从家庭矛盾角度深化原因分析，呼应图画中拒之门外的动作。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "long-standing family conflicts",
+            "shut the door on their parents"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "原因三：责任意识淡薄",
+          "function_type": "cause",
+          "english": "More fundamentally, a weak sense of responsibility leads them to regard caring for the elderly as an unwelcome burden.",
+          "meaning_zh": "更根本的是，淡薄的责任意识使他们把照顾老人视为不受欢迎的负担。",
+          "logic_explanation_zh": "点出最根本的原因，将原因分析推向深层，为下文指出危害作铺垫。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a weak sense of responsibility",
+            "an unwelcome burden"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "指出危害：伤害老人情感",
+          "function_type": "result",
+          "english": "Such behavior inevitably hurts the elderly both emotionally and materially.",
+          "meaning_zh": "这种行为不可避免地会在情感上和物质上伤害老人。",
+          "logic_explanation_zh": "由原因转向危害，说明推卸责任对老人造成的直接伤害，完成从N1到N2的过渡。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "emotionally and materially"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "道德法律依据",
+          "function_type": "claim",
+          "english": "It also violates the traditional virtue of filial piety and the legal obligation to support one's parents.",
+          "meaning_zh": "它也违背了孝道这一传统美德以及赡养父母的法律义务。",
+          "logic_explanation_zh": "从道德和法律两个层面指出该行为的错误，增强论证的说服力。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "the traditional virtue of filial piety",
+            "the legal obligation"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "阐明敬老价值",
+          "function_type": "claim",
+          "english": "By contrast, honoring and supporting parents is a virtue that deserves to be cherished.",
+          "meaning_zh": "相反，敬养父母是一种值得珍视的美德。",
+          "logic_explanation_zh": "通过对比转入正面价值阐述，呼应主旨中的敬老孝亲。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "honoring and supporting parents",
+            "a virtue that deserves to be cherished"
+          ]
+        },
+        {
+          "sentence_id": "S08",
+          "function_label_zh": "价值延伸：家庭与社会",
+          "function_type": "claim",
+          "english": "It not only strengthens family harmony but also lays a solid foundation for social stability.",
+          "meaning_zh": "它不仅增进家庭和睦，也为社会稳定奠定坚实基础。",
+          "logic_explanation_zh": "将敬老孝亲的价值从家庭延伸到社会，提升论证高度，为第三段总结作铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "family harmony",
+            "social stability"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "重申立场",
+          "function_type": "claim",
+          "english": "In light of the above analysis, it is imperative that grown children should never shirk the responsibility of supporting their aging parents.",
+          "meaning_zh": "基于以上分析，成年子女绝不应推卸赡养年迈父母的责任。",
+          "logic_explanation_zh": "作为第三段首句，用In light of the above analysis承接前两段的分析，并直接重申核心立场，完成N1节点。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "it is imperative that",
+            "never shirk the responsibility of supporting"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "提出个人层面建议",
+          "function_type": "recommendation",
+          "english": "On a personal level, young adults should raise their awareness of filial piety and make supporting their parents a natural part of family life.",
+          "meaning_zh": "在个人层面上，年轻人应提高孝道意识，把赡养父母视为家庭生活的自然组成部分。",
+          "logic_explanation_zh": "从个人自觉角度提出具体可行的建议，落实N2节点中raise awareness与promote filial piety的要求。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "raise their awareness of filial piety",
+            "a natural part of family life"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "提出社会层面建议",
+          "function_type": "recommendation",
+          "english": "At the same time, communities and the media should promote filial piety through social advocacy, so that caring for the elderly becomes a widely respected virtue.",
+          "meaning_zh": "同时，社区和媒体应通过社会倡导弘扬孝道，使关爱老人成为广受尊重的美德。",
+          "logic_explanation_zh": "从社会倡导角度补充建议，与S02形成个人与社会的并列，共同支撑N2节点。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "communities and the media",
+            "social advocacy",
+            "a widely respected virtue"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "提出法律保障建议",
+          "function_type": "recommendation",
+          "english": "In addition, legal protection should be strengthened so that those who abandon their parents are held accountable.",
+          "meaning_zh": "此外，应加强法律保障，使遗弃父母者被追究责任。",
+          "logic_explanation_zh": "从法律保障角度提出第三项建议，使N2节点的建议体系更完整、更具可行性。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "legal protection should be strengthened",
+            "held accountable"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "回扣图画升华主旨",
+          "function_type": "conclusion",
+          "english": "Only in this way can we truly honor the traditional virtue of respecting and caring for the elderly, just as the drawing reminds us.",
+          "meaning_zh": "唯有如此，我们才能真正弘扬敬老孝亲的传统美德，正如这幅图画所提醒我们的那样。",
+          "logic_explanation_zh": "用Only in this way倒装句收束全文，回扣图画形成首尾呼应，同时升华敬老孝亲的主旨，完成N2节点的呼吁功能。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "honor the traditional virtue of respecting and caring for the elderly",
+            "just as the drawing reminds us"
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:33:08",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "high",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

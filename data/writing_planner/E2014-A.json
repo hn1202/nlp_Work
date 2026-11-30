@@ -1,0 +1,608 @@
+{
+  "question_id": "E2014-A",
+  "year": 2014,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "建议信",
+    "recipient_zh": "大学校长",
+    "purpose_zh": "就如何改善学生体质向校长提出建议。",
+    "tone_zh": "正式、礼貌、尊重（致校长，宜用正式称谓与得体语气）",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "Write a letter of about 100 words to the president of your university",
+        "requirement_level": "required",
+        "content_goal_zh": "以书信形式写给大学校长，篇幅约100词。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "suggesting how to improve students’ physical condition",
+        "requirement_level": "required",
+        "content_goal_zh": "围绕改善学生体质提出具体建议（建议内容为信件核心）。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "You should include the details you think necessary",
+        "requirement_level": "required",
+        "content_goal_zh": "自行补充必要的细节，使建议具体、可操作。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "You should write neatly on the ANSWER SHEET",
+        "requirement_level": "required",
+        "content_goal_zh": "在答题卡上书写工整。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "Do not sign your own name at the end of the letter. Use “Li Ming” instead",
+        "requirement_level": "required",
+        "content_goal_zh": "结尾不得署真实姓名，须以“Li Ming”署名。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "Do not write the address",
+        "requirement_level": "required",
+        "content_goal_zh": "不写地址。"
+      }
+    ],
+    "format_risks": [
+      "缺少称呼（如 Dear President, / Dear Mr. President,），或称呼过于随意。",
+      "结尾缺少署名或署名错误：不得署本人真实姓名，须用“Li Ming”。",
+      "误写地址（Directions 明确要求不写地址）。",
+      "篇幅明显偏离约100词（过短或过长）。"
+    ],
+    "omission_risks": [
+      "只泛泛而谈“要锻炼”，未提出具体可操作的建议（未落实 suggesting how to improve）。",
+      "遗漏“改善学生体质”这一核心话题，写成其他校园事务建议。",
+      "未补充必要细节（如建议的理由、实施方式），内容空泛。",
+      "遗漏礼貌的开头说明写信目的与结尾期待回复/感谢等交际环节。"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "问题-原因-建议三段式",
+        "purpose_zh": "先点明学生体质下降的问题，再简要分析原因，最后提出针对性建议，逻辑清晰，便于校长快速理解。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "开门见山说明写信目的：建议改善学生体质。",
+            "detail_zh": "首句表明身份（学生）和写信意图，如“I am writing to suggest ways to improve students’ physical condition.”",
+            "keywords_en": [
+              "suggest",
+              "physical condition"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "指出当前学生体质存在的问题（如缺乏锻炼、久坐）。",
+            "detail_zh": "用1-2句描述现状，如“Many students lack regular exercise and sit for long hours.”",
+            "keywords_en": [
+              "lack exercise",
+              "sedentary"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "提出具体建议一：增加体育课程或课外活动。",
+            "detail_zh": "建议每周增加一节体育课或组织晨跑，并说明预期效果。",
+            "keywords_en": [
+              "PE class",
+              "morning run"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "提出具体建议二：改善体育设施或举办健身活动。",
+            "detail_zh": "如延长体育馆开放时间、举办趣味运动会，并补充细节（时间、频率）。",
+            "keywords_en": [
+              "gym",
+              "sports meeting"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "结尾表达希望建议被考虑，并署名Li Ming。",
+            "detail_zh": "礼貌收尾，如“I hope you will consider these suggestions.”，署名Li Ming。",
+            "keywords_en": [
+              "consider",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "注意控制篇幅，避免原因分析过长导致建议不突出；署名必须用Li Ming，不写地址。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "建议清单式（分点列举）",
+        "purpose_zh": "以分点列举的方式直接呈现多条具体建议，突出可操作性，方便校长逐条阅读和采纳。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "简短开场，说明写信目的。",
+            "detail_zh": "如“I am writing to offer some suggestions on improving students’ physical condition.”",
+            "keywords_en": [
+              "offer suggestions",
+              "physical condition"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "建议一：增设体育选修课或健身课程。",
+            "detail_zh": "具体说明课程类型（如瑜伽、篮球）和频率（每周一次）。",
+            "keywords_en": [
+              "optional PE course",
+              "fitness class"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "建议二：延长体育场馆开放时间。",
+            "detail_zh": "补充细节：晚上开放至10点，周末也开放。",
+            "keywords_en": [
+              "extend opening hours",
+              "sports facilities"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "建议三：组织定期体育竞赛或健康讲座。",
+            "detail_zh": "如每学期举办一次运动会，每月一次健康讲座。",
+            "keywords_en": [
+              "sports competition",
+              "health lecture"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "结尾希望采纳，署名Li Ming。",
+            "detail_zh": "如“I would appreciate it if you could consider these suggestions.”，署名Li Ming。",
+            "keywords_en": [
+              "appreciate",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "分点列举时注意不要写成生硬列表，需用过渡词衔接；每条建议需有细节支撑，避免空洞。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "背景-建议-预期效果式",
+        "purpose_zh": "先交代提出建议的背景（如学校重视体育），再提出核心建议并说明预期效果，体现建议的合理性和可行性。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "开场感谢校长对体育的重视，引出建议。",
+            "detail_zh": "如“I am writing to express my appreciation for your efforts in promoting sports and to suggest further improvements.”",
+            "keywords_en": [
+              "appreciation",
+              "suggest"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出核心建议：建立日常锻炼制度（如晨跑打卡）。",
+            "detail_zh": "说明具体做法：每天早晨组织20分钟晨跑，计入体育成绩。",
+            "keywords_en": [
+              "morning run",
+              "daily exercise"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "补充建议：改善食堂营养搭配，配合体育锻炼。",
+            "detail_zh": "如增加蔬菜水果供应，提供健康套餐。",
+            "keywords_en": [
+              "canteen",
+              "nutritious meals"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "说明预期效果：增强体质、提高学习效率。",
+            "detail_zh": "如“These measures would help students build up their bodies and improve academic performance.”",
+            "keywords_en": [
+              "build up bodies",
+              "academic performance"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "结尾期待回复，署名Li Ming。",
+            "detail_zh": "如“I look forward to your reply.”，署名Li Ming。",
+            "keywords_en": [
+              "look forward",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "背景铺垫不宜过长，建议和预期效果要具体；避免遗漏署名要求。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "称呼与写信目的",
+        "core_idea_zh": "以书信格式称呼校长，并说明写信目的是就改善学生体质提出建议。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "使用正式称呼语（如 Dear President）",
+            "detail_zh": "书信开头需有恰当称呼，体现对校长的尊重。",
+            "keywords_en": [
+              "Dear President"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "表明写信目的：建议如何改善学生体质",
+            "detail_zh": "用一句话点明主题，衔接称呼与正文建议。",
+            "keywords_en": [
+              "suggest",
+              "improve students' physical condition"
+            ],
+            "task_refs": [
+              "T1",
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "称呼语后使用逗号或冒号，格式规范。",
+          "目的句简洁明了，避免冗长背景。"
+        ],
+        "required_coverage": [
+          "T1",
+          "T2"
+        ],
+        "relation_zh": "作为信件开头，引出后续具体建议段落。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "提出具体建议并补充细节",
+        "core_idea_zh": "围绕改善学生体质提出若干具体、可操作的建议，并补充必要细节。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "建议增加体育课程或课外锻炼时间",
+            "detail_zh": "可具体说明如每周增加一节体育课或组织晨跑。",
+            "keywords_en": [
+              "increase",
+              "PE classes",
+              "morning exercise"
+            ],
+            "task_refs": [
+              "T2",
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "建议改善体育设施或组织体育竞赛",
+            "detail_zh": "如更新健身器材、举办院系间球赛等。",
+            "keywords_en": [
+              "improve facilities",
+              "sports competitions"
+            ],
+            "task_refs": [
+              "T2",
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "建议开展健康饮食或体质监测活动",
+            "detail_zh": "如提供营养讲座、定期体测等。",
+            "keywords_en": [
+              "healthy diet",
+              "physical fitness tests"
+            ],
+            "task_refs": [
+              "T2",
+              "T3"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "建议需具体可行，避免空泛议论。",
+          "细节补充应自然融入建议中，不单独成段。",
+          "控制篇幅，约100词总量下本段占主体。"
+        ],
+        "required_coverage": [
+          "T2",
+          "T3"
+        ],
+        "relation_zh": "承接第一段目的，具体展开建议内容，是信件核心。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "结尾与署名",
+        "core_idea_zh": "表达感谢与期待，并以“Li Ming”署名，不写地址。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表达感谢并期待回复",
+            "detail_zh": "用礼貌用语结束信件，如感谢校长考虑建议。",
+            "keywords_en": [
+              "thank you",
+              "look forward to"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "以“Li Ming”署名，不写地址",
+            "detail_zh": "结尾署名固定为Li Ming，不出现真实姓名和地址。",
+            "keywords_en": [
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T5",
+              "T6"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "结尾礼貌用语简洁，不展开新内容。",
+          "署名格式规范，不添加地址信息。"
+        ],
+        "required_coverage": [
+          "T1",
+          "T5",
+          "T6"
+        ],
+        "relation_zh": "收束全文，完成书信交际礼仪。"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "正式称呼",
+          "function_type": "claim",
+          "english": "Dear President,",
+          "meaning_zh": "尊敬的校长：",
+          "logic_explanation_zh": "作为书信开头，使用正式称呼语体现对校长的尊重，符合书信格式要求。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library_letter_salutation_01"
+          ],
+          "replaceable_parts": []
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "表明写信目的",
+          "function_type": "claim",
+          "english": "I am writing to suggest some ways to improve students' physical condition.",
+          "meaning_zh": "我写信是想就如何改善学生体质提出一些建议。",
+          "logic_explanation_zh": "紧接称呼后点明写信目的，直接引出主题，为下文具体建议做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library_letter_purpose_02"
+          ],
+          "replaceable_parts": [
+            "suggest some ways",
+            "improve students' physical condition"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "引出建议",
+          "function_type": "claim",
+          "english": "To help students build up their health, I would like to offer several practical suggestions.",
+          "meaning_zh": "为了帮助学生增强体质，我想提出几条切实可行的建议。",
+          "logic_explanation_zh": "作为本段总起句，自然承接第一段写信目的，引出下文具体建议，使段落结构清晰。",
+          "maps_to_node_ids": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "build up their health",
+            "several practical suggestions"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "建议一：增加锻炼时间",
+          "function_type": "claim",
+          "english": "First, it would be advisable to increase PE classes, for example by adding one more session each week or organizing morning exercise.",
+          "meaning_zh": "首先，建议增加体育课程，例如每周增设一节课或组织晨跑。",
+          "logic_explanation_zh": "具体落实N1节点，提出增加体育课程和晨跑的可操作建议，并用for example自然补充细节。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "increase PE classes",
+            "adding one more session each week",
+            "organizing morning exercise"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "建议二：改善设施与竞赛",
+          "function_type": "claim",
+          "english": "Second, the university could improve sports facilities and hold inter-department competitions to make exercise more attractive.",
+          "meaning_zh": "其次，学校可以改善体育设施并举办院系间比赛，使锻炼更具吸引力。",
+          "logic_explanation_zh": "落实N2节点，从设施和竞赛两个角度提出建议，并用目的状语说明其作用，衔接自然。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "improve sports facilities",
+            "hold inter-department competitions",
+            "make exercise more attractive"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "建议三：健康饮食与体测",
+          "function_type": "claim",
+          "english": "Third, it is also helpful to provide nutrition lectures and regular physical fitness tests so that students can monitor their condition.",
+          "meaning_zh": "第三，提供营养讲座和定期体质测试也很有帮助，这样学生可以监测自身状况。",
+          "logic_explanation_zh": "落实N3节点，提出健康饮食和体质监测的具体措施，并用so that说明预期效果，增强建议的说服力。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "provide nutrition lectures",
+            "regular physical fitness tests",
+            "monitor their condition"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "总结建议",
+          "function_type": "conclusion",
+          "english": "I believe these measures would greatly benefit students' physical condition.",
+          "meaning_zh": "我相信这些措施将大大有益于学生的体质。",
+          "logic_explanation_zh": "作为本段收束句，概括上述建议的预期效果，呼应段落核心目标，使建议部分完整收尾。",
+          "maps_to_node_ids": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "these measures",
+            "greatly benefit students' physical condition"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表达感谢",
+          "function_type": "claim",
+          "english": "I would like to express my sincere gratitude for your time and consideration of my suggestions.",
+          "meaning_zh": "我想对您抽出时间考虑我的建议表示诚挚的感谢。",
+          "logic_explanation_zh": "在提出建议后先致谢，体现书信礼貌，回应N1中“感谢校长考虑建议”的要求。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:letter_closing_thanks"
+          ],
+          "replaceable_parts": [
+            "my suggestions",
+            "your time and consideration"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "表达期待回复",
+          "function_type": "claim",
+          "english": "I am looking forward to your reply and hope these proposals will be taken into account.",
+          "meaning_zh": "期待您的回复，并希望这些建议能被纳入考虑。",
+          "logic_explanation_zh": "进一步表达期待，收束全文并强化N1中“期待回复”的交际功能。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:look_forward_to_reply"
+          ],
+          "replaceable_parts": [
+            "these proposals"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "署名",
+          "function_type": "claim",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "您真诚的，李明",
+          "logic_explanation_zh": "按题目要求以“Li Ming”署名，不写地址，完成N2的署名规范。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:letter_signature"
+          ],
+          "replaceable_parts": []
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:49:35",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

@@ -1,0 +1,630 @@
+{
+  "question_id": "E2016-B",
+  "year": 2016,
+  "section": "B",
+  "task_type": "Postgrad1B_Cartoon",
+  "f1_analysis": {
+    "task_type": "Postgrad1B_Cartoon",
+    "type_zh": "图画作文",
+    "visual_info_zh": "两幅对比图：左图中父亲坐在椅子上玩手机，同时命令孩子去学习；右图中父亲与孩子并排坐在一起读书，以身作则。",
+    "core_message_zh": "父母教育孩子应以身作则，言传身教比口头命令更有效。",
+    "message_reason_zh": "两幅图形成鲜明对比：左图父亲自身沉迷手机却要求孩子学习，言行不一；右图父亲陪伴孩子读书，用行动示范。对比直接指向“身教重于言传”的教育理念。",
+    "alternative_angles_zh": [
+      "家庭教育中父母与孩子应共同成长、相互影响，而非单向要求。",
+      "在数字时代，父母应合理使用手机，为孩子营造良好的学习环境。"
+    ],
+    "requirements_zh": [
+      "简要描述图画内容。",
+      "阐释图画的深层含义。",
+      "给出自己的评论。"
+    ],
+    "deviation_traps": [
+      {
+        "direction": "泛泛讨论“手机对青少年的危害”或“沉迷手机的社会现象”。",
+        "reason": "图画核心是父母教育方式与榜样作用，而非手机本身；偏离了父子互动与言传身教的对比。"
+      },
+      {
+        "direction": "只强调“孩子应努力学习”或“尊重父母命令”。",
+        "reason": "图画讽刺的是父亲言行不一，重点在父母的行为示范，而非孩子的学习态度。"
+      },
+      {
+        "direction": "讨论“家庭教育的重要性”但不涉及榜样/身教。",
+        "reason": "未抓住两幅图对比的关键——父母自身行为对孩子的影响，立意过于宽泛。"
+      }
+    ],
+    "confidence": "high",
+    "uncertainty_note_zh": ""
+  },
+  "mode_a": {
+    "directions": [
+      {
+        "direction_id": "D1",
+        "title": "行为示范的心理学机制",
+        "core_idea_zh": "孩子通过观察和模仿父母的行为来学习，而非听从口头指令。",
+        "relevance_reason_zh": "直接解释为何身教重于言传，紧扣主旨。",
+        "logic_relation": "causal",
+        "paragraph_function": "explain",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "儿童学习主要依靠观察模仿。",
+            "detail_zh": "班杜拉社会学习理论指出，孩子会复制榜样的行为。",
+            "keywords_en": [
+              "observational learning",
+              "role model",
+              "imitation"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "父母是孩子的第一任老师，其行为成为孩子的模板。",
+            "detail_zh": "父母日常行为被孩子内化为习惯。",
+            "keywords_en": [
+              "parents as first teachers",
+              "behavior template"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "口头命令与行为示范矛盾时，孩子更倾向于模仿行为。",
+            "detail_zh": "孩子对言行不一的敏感度高于成人。",
+            "keywords_en": [
+              "inconsistency",
+              "hypocrisy",
+              "modeling"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免过度学术化，用简单语言解释理论。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "家庭阅读氛围的塑造",
+        "core_idea_zh": "父母陪伴阅读营造家庭学习氛围，比单纯要求孩子学习更有效。",
+        "relevance_reason_zh": "从环境营造角度支持言传身教，体现主旨的实践层面。",
+        "logic_relation": "parallel",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "家庭氛围对学习习惯有潜移默化影响。",
+            "detail_zh": "安静、专注的环境促使孩子自然进入学习状态。",
+            "keywords_en": [
+              "family atmosphere",
+              "learning environment"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "父母陪伴阅读提供情感支持和行为示范。",
+            "detail_zh": "共同阅读增强亲子互动，孩子模仿父母专注行为。",
+            "keywords_en": [
+              "reading together",
+              "parental involvement",
+              "emotional support"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "命令式教育易引发逆反，氛围熏陶更持久。",
+            "detail_zh": "强制要求可能短期有效但损害内在动机。",
+            "keywords_en": [
+              "commanding approach",
+              "intrinsic motivation",
+              "resistance"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免将氛围绝对化，需承认口头引导也有作用。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "父母自我提升的连锁效应",
+        "core_idea_zh": "父母自身追求进步（如学习新知识）会激励孩子效仿，形成良性循环。",
+        "relevance_reason_zh": "从父母自我成长角度拓展言传身教的内涵，体现主旨的深层价值。",
+        "logic_relation": "progressive",
+        "paragraph_function": "impact",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "父母持续学习为孩子树立积极榜样。",
+            "detail_zh": "父母阅读、学习技能时，孩子看到努力的价值。",
+            "keywords_en": [
+              "lifelong learning",
+              "positive example",
+              "self-improvement"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "孩子模仿父母的学习态度，形成自主学习的习惯。",
+            "detail_zh": "孩子将学习视为家庭常态而非被迫任务。",
+            "keywords_en": [
+              "learning attitude",
+              "autonomous learning",
+              "habit formation"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "亲子共同成长促进家庭和谐与教育效果。",
+            "detail_zh": "相互激励减少冲突，增强教育一致性。",
+            "keywords_en": [
+              "mutual growth",
+              "family harmony",
+              "educational consistency"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免偏离主题，需始终围绕父母行为对孩子的影响。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "言行一致的教育诚信",
+        "core_idea_zh": "父母要求孩子做到的，自己应先做到，否则教育失去诚信和效力。",
+        "relevance_reason_zh": "从诚信角度强调身教的重要性，直接呼应主旨中的对比。",
+        "logic_relation": "contrast",
+        "paragraph_function": "suggestion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "言行不一会损害父母权威。",
+            "detail_zh": "孩子质疑父母指令的合理性，降低服从意愿。",
+            "keywords_en": [
+              "inconsistency",
+              "parental authority",
+              "credibility"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "以身作则建立信任和尊重。",
+            "detail_zh": "孩子看到父母践行规则，更愿意接受引导。",
+            "keywords_en": [
+              "trust",
+              "respect",
+              "leading by example"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "教育诚信要求父母先修正自身行为。",
+            "detail_zh": "父母应反思并调整行为，再要求孩子。",
+            "keywords_en": [
+              "educational integrity",
+              "self-reflection",
+              "behavior adjustment"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免说教语气，需结合图画对比自然引出。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "描述图画并点明主旨",
+        "core_idea_zh": "通过对比两幅图中父亲的不同行为，引出父母应以身作则、言传身教的主旨。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "简要描述第一幅图：父亲躺在沙发上玩手机，却命令孩子去学习。",
+            "detail_zh": "用现在时描述画面，突出父亲行为与命令的矛盾，如：In the first picture, a father is lounging on the sofa, glued to his smartphone, while ordering his child to hit the books.",
+            "keywords_en": [
+              "father",
+              "smartphone",
+              "order",
+              "study",
+              "contradiction"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "简要描述第二幅图：父亲与孩子一起读书，共同学习。",
+            "detail_zh": "对比第一幅图，强调父亲陪伴和示范行为，如：In the second picture, the father is reading alongside his child, setting a positive example.",
+            "keywords_en": [
+              "father",
+              "read",
+              "alongside",
+              "example",
+              "positive"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "点明图画寓意：父母教育孩子应以身作则，言传身教比口头命令更有效。",
+            "detail_zh": "用一句话概括主旨，如：The pictures convey a clear message: parents should lead by example rather than merely issue verbal commands.",
+            "keywords_en": [
+              "lead by example",
+              "verbal commands",
+              "parents",
+              "education"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "描述图画时使用现在进行时，简洁生动，避免冗长。",
+          "对比两幅图时使用while或in contrast等连接词，突出反差。",
+          "主旨句要明确，直接点出“以身作则”和“言传身教”的核心。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "第一段为描述段，为第二段的分析论证提供事实依据和论点基础。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证主旨",
+        "core_idea_zh": "分析为什么父母以身作则比口头命令更有效，从孩子模仿天性、父母榜样作用和教育本质三个角度论证。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "孩子天生善于模仿，父母的行为是孩子最直接的学习榜样。",
+            "detail_zh": "解释孩子通过观察学习，如：Children are naturally imitative and tend to copy their parents' behavior, so actions speak louder than words.",
+            "keywords_en": [
+              "imitate",
+              "role model",
+              "actions speak louder than words"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "口头命令若与父母自身行为不一致，会削弱教育效果，甚至引起孩子反感。",
+            "detail_zh": "对比言传与身教的效果，如：Verbal instructions without consistent behavior may confuse children and undermine parental authority.",
+            "keywords_en": [
+              "inconsistency",
+              "undermine",
+              "authority",
+              "confusion"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "教育的本质是引导和示范，父母与孩子共同学习能营造良好家庭氛围，促进孩子成长。",
+            "detail_zh": "强调共同活动的重要性，如：Education is essentially about guidance and demonstration; learning together fosters a positive atmosphere and mutual growth.",
+            "keywords_en": [
+              "guidance",
+              "demonstration",
+              "atmosphere",
+              "mutual growth"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "论证时使用因果、对比等逻辑连接词，如because, therefore, in contrast。",
+          "避免空泛说教，每个论点需有简要解释或例证。",
+          "控制篇幅，三个节点均衡展开，确保在160-200词内完成全文。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "第二段承接第一段的主旨，进行原因和意义分析，为第三段的总结建议做铺垫。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结并给出建议",
+        "core_idea_zh": "重申以身作则的重要性，呼吁父母注重言传身教，并提出具体建议。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "总结全文，强调父母以身作则对孩子成长的深远影响。",
+            "detail_zh": "用一句话概括，如：In conclusion, parents' exemplary behavior exerts a profound influence on children's development.",
+            "keywords_en": [
+              "in conclusion",
+              "exemplary behavior",
+              "profound influence"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出建议：父母应意识到自身行为的示范作用，多与孩子共同活动，少空谈要求。",
+            "detail_zh": "给出具体可行的建议，如：Parents should be aware of their role as models and engage in joint activities with children rather than merely giving orders.",
+            "keywords_en": [
+              "be aware",
+              "joint activities",
+              "rather than",
+              "orders"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "展望未来，呼吁父母用行动引导孩子，培养孩子良好习惯。",
+            "detail_zh": "以积极语气结尾，如：Only by setting a good example can parents truly guide their children toward a bright future.",
+            "keywords_en": [
+              "set a good example",
+              "guide",
+              "bright future"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "总结句要简洁有力，避免重复前文。",
+          "建议要具体，不要泛泛而谈，如“多陪伴”“少命令”。",
+          "结尾可适当升华，但不要过度拔高，保持与主题一致。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "第三段总结全文，呼应第一段主旨，并给出建议，使文章结构完整。"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "描述第一幅图",
+          "function_type": "claim",
+          "english": "In the first picture, a father is lounging on the sofa, glued to his smartphone, while ordering his child to hit the books.",
+          "meaning_zh": "在第一幅图中，一位父亲懒散地躺在沙发上，目不转睛地盯着手机，却命令孩子去学习。",
+          "logic_explanation_zh": "本句简要描述第一幅图的场景，突出父亲行为与命令的矛盾，为后续对比和点明主旨提供事实依据。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "lounging on the sofa",
+            "glued to his smartphone",
+            "ordering his child to hit the books"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "描述第二幅图",
+          "function_type": "claim",
+          "english": "In the second picture, the father is reading alongside his child, setting a positive example.",
+          "meaning_zh": "在第二幅图中，父亲与孩子一起读书，树立了积极的榜样。",
+          "logic_explanation_zh": "本句描述第二幅图的场景，与第一幅图形成鲜明对比，强调父亲陪伴和示范行为。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "reading alongside his child",
+            "setting a positive example"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "点明图画寓意",
+          "function_type": "claim",
+          "english": "The pictures convey a clear message: parents should lead by example rather than merely issue verbal commands.",
+          "meaning_zh": "这些图画传达了一个明确的信息：父母应以身作则，而不仅仅是口头命令。",
+          "logic_explanation_zh": "本句概括两幅图的对比，点明主旨，即父母教育孩子应以身作则、言传身教比口头命令更有效。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "lead by example",
+            "issue verbal commands"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "提出第一个原因：孩子模仿天性",
+          "function_type": "claim",
+          "english": "To begin with, children are naturally imitative and tend to copy their parents' behavior, which makes parents their most direct role models.",
+          "meaning_zh": "首先，孩子天生善于模仿，倾向于复制父母的行为，这使父母成为他们最直接的榜样。",
+          "logic_explanation_zh": "本段第一个论证角度，直接提出孩子模仿天性这一原因，为后续解释行为示范为何有效奠定基础。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "N1_detail"
+          ],
+          "replaceable_parts": [
+            "naturally imitative",
+            "copy their parents' behavior",
+            "most direct role models"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "解释模仿机制并点明身教优于言传",
+          "function_type": "explanation",
+          "english": "In other words, they learn how to act by observing what their parents actually do rather than by listening to what they say, so actions speak louder than words.",
+          "meaning_zh": "换言之，他们通过观察父母的实际行为而非听父母说什么来学习如何行事，因此行动胜于言辞。",
+          "logic_explanation_zh": "对S01进行解释，说明模仿的具体机制，并自然引出“身教重于言传”的核心判断。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [
+            "N1_detail"
+          ],
+          "replaceable_parts": [
+            "observing what their parents actually do",
+            "actions speak louder than words"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "提出第二个原因：言行不一致的负面后果",
+          "function_type": "claim",
+          "english": "In contrast, verbal instructions that are not backed by consistent behavior may confuse children and even undermine parental authority.",
+          "meaning_zh": "相反，缺乏一致行为支撑的口头指令可能会让孩子困惑，甚至削弱父母的权威。",
+          "logic_explanation_zh": "从反面展开第二个论证角度，与S01-S02形成对比，说明仅靠口头命令的弊端。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "N2_detail"
+          ],
+          "replaceable_parts": [
+            "not backed by consistent behavior",
+            "confuse children",
+            "undermine parental authority"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "解释不一致为何削弱教育效果",
+          "function_type": "explanation",
+          "english": "This is because such inconsistency sends mixed signals, leaving children unsure about which standard they should follow.",
+          "meaning_zh": "这是因为这种不一致会传递混乱的信号，使孩子不确定该遵循哪种标准。",
+          "logic_explanation_zh": "对S03进行因果解释，说明言行不一致为何会削弱教育效果，使论证更充分。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "cause",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "sends mixed signals",
+            "unsure about which standard they should follow"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "提出第三个原因：教育本质是引导与示范",
+          "function_type": "claim",
+          "english": "More importantly, education is essentially about guidance and demonstration rather than mere instruction.",
+          "meaning_zh": "更重要的是，教育的本质在于引导和示范，而非单纯的说教。",
+          "logic_explanation_zh": "从教育本质的高度提出第三个论证角度，将讨论从具体行为提升到教育理念层面。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "N3_detail"
+          ],
+          "replaceable_parts": [
+            "guidance and demonstration",
+            "mere instruction"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "说明共同学习带来的积极结果",
+          "function_type": "result",
+          "english": "Therefore, when parents learn and practice together with their children, they create a positive family atmosphere that promotes mutual growth.",
+          "meaning_zh": "因此，当父母与孩子共同学习和实践时，他们能营造积极的家庭氛围，促进共同成长。",
+          "logic_explanation_zh": "基于S05得出结果，说明示范式教育在家庭中的具体体现和积极影响，收束本段论证。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "N3_detail"
+          ],
+          "replaceable_parts": [
+            "learn and practice together",
+            "positive family atmosphere",
+            "mutual growth"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "总结全文",
+          "function_type": "claim",
+          "english": "In conclusion, parents' exemplary behavior exerts a profound influence on children's development.",
+          "meaning_zh": "总之，父母的榜样行为对孩子的成长有着深远的影响。",
+          "logic_explanation_zh": "该句位于第三段开头，用一句话概括全文主旨，呼应第一段，起到总结作用。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "真题范文常用总结句"
+          ],
+          "replaceable_parts": [
+            "exemplary behavior",
+            "profound influence",
+            "children's development"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "提出建议",
+          "function_type": "recommendation",
+          "english": "Parents should be aware of their role as models and engage in joint activities with children rather than merely giving orders.",
+          "meaning_zh": "父母应意识到自己作为榜样的角色，多与孩子共同活动，而不是仅仅发号施令。",
+          "logic_explanation_zh": "该句紧接总结句，提出具体建议，强调父母应注重身教而非言传，推动段落向行动层面发展。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "真题建议句常用结构"
+          ],
+          "replaceable_parts": [
+            "be aware of",
+            "joint activities",
+            "merely giving orders"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "展望未来",
+          "function_type": "conclusion",
+          "english": "Only by setting a good example can parents truly guide their children toward a bright future.",
+          "meaning_zh": "只有以身作则，父母才能真正引导孩子走向光明的未来。",
+          "logic_explanation_zh": "该句位于段尾，以积极语气升华主题，呼吁父母用行动引导孩子，使文章结构完整。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_matched",
+          "source_refs": [
+            "真题结尾常用倒装句"
+          ],
+          "replaceable_parts": [
+            "setting a good example",
+            "guide",
+            "bright future"
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:54:37",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "high",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

@@ -1,0 +1,550 @@
+{
+  "question_id": "E2008-A",
+  "year": 2008,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "道歉信",
+    "recipient_zh": "Bob（在加拿大的房东）",
+    "purpose_zh": "为回国后发现误将Bob的音乐CD带走而道歉，并提出归还或补偿的解决方案。",
+    "tone_zh": "正式而诚恳、礼貌友好",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "You have just come back from Canada and found a music CD in your luggage that you forgot to return to Bob, your landlord",
+        "requirement_level": "required",
+        "content_goal_zh": "说明写信背景：已从加拿大回国，发现行李中有忘记归还给房东Bob的音乐CD。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "make an apology",
+        "requirement_level": "required",
+        "content_goal_zh": "就误带走CD、未及时归还向Bob表达歉意。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "suggest a solution",
+        "requirement_level": "required",
+        "content_goal_zh": "提出解决CD归还问题的具体方案（如邮寄归还、赔偿等）。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "Do not sign your own name at the end of the letter. Use “Li Ming” instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "书信结尾署名使用“Li Ming”，不得使用本人真实姓名。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "Do not write the address.",
+        "requirement_level": "required",
+        "content_goal_zh": "书信中不写地址。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "You should write about 100 words on ANSWER SHEET 2.",
+        "requirement_level": "required",
+        "content_goal_zh": "在答题卡2上写作，词数约100词。"
+      }
+    ],
+    "format_risks": [
+      "缺少书信称呼（如Dear Bob,）或结束语（如Yours sincerely,）。",
+      "结尾署名未使用“Li Ming”而使用真实姓名或其他名字。",
+      "在书信中写入地址（Directions明确要求不写地址）。",
+      "未在ANSWER SHEET 2上作答或词数明显偏离约100词。"
+    ],
+    "omission_risks": [
+      "遗漏说明背景：已回国并发现行李中有忘记归还的CD。",
+      "遗漏向Bob道歉。",
+      "遗漏提出具体解决方案（如邮寄归还、赔偿等）。",
+      "未明确CD是Bob的或未提及Bob是加拿大房东的身份。"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "直接道歉+邮寄归还方案",
+        "purpose_zh": "开门见山说明背景并道歉，随后提出邮寄归还的具体方案，体现诚意与效率。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "说明已回国并发现误带CD",
+            "detail_zh": "I have just returned from Canada and found your music CD in my luggage.",
+            "keywords_en": [
+              "returned from Canada",
+              "found",
+              "music CD",
+              "luggage"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "为忘记归还道歉",
+            "detail_zh": "I am terribly sorry that I forgot to return it to you before leaving.",
+            "keywords_en": [
+              "terribly sorry",
+              "forgot to return"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "提出邮寄归还并询问地址",
+            "detail_zh": "I will mail it back to you immediately. Could you please send me your current address?",
+            "keywords_en": [
+              "mail it back",
+              "immediately",
+              "send me your address"
+            ]
+          }
+        ],
+        "risk_note_zh": "需确保邮寄方案具体可行，避免只道歉不解决。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "道歉+赔偿或购买新CD方案",
+        "purpose_zh": "在道歉基础上，提供赔偿或购买新CD的替代方案，显示灵活性与责任感。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "说明背景并道歉",
+            "detail_zh": "I have just come back from Canada and found your music CD in my luggage. I am so sorry for forgetting to return it.",
+            "keywords_en": [
+              "come back from Canada",
+              "found",
+              "music CD",
+              "so sorry"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出赔偿或购买新CD",
+            "detail_zh": "I would like to either compensate you for the CD or buy you a new copy. Please let me know which you prefer.",
+            "keywords_en": [
+              "compensate",
+              "buy a new copy",
+              "which you prefer"
+            ]
+          }
+        ],
+        "risk_note_zh": "赔偿方案需明确，避免模糊表述；注意词数控制。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "道歉+询问归还方式并承诺尽快处理",
+        "purpose_zh": "以询问对方偏好的归还方式体现尊重，同时承诺尽快处理，增强互动性。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "说明背景并道歉",
+            "detail_zh": "I have just returned from Canada and was surprised to find your music CD in my luggage. Please accept my sincere apology for not returning it earlier.",
+            "keywords_en": [
+              "returned from Canada",
+              "surprised to find",
+              "sincere apology"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "询问归还方式并承诺尽快处理",
+            "detail_zh": "Would you like me to mail it back or send it through a friend? I will act on your suggestion as soon as possible.",
+            "keywords_en": [
+              "mail it back",
+              "through a friend",
+              "as soon as possible"
+            ]
+          }
+        ],
+        "risk_note_zh": "需确保询问方式具体，避免过于笼统；注意礼貌语气。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "说明写信背景并表达歉意",
+        "core_idea_zh": "告知Bob已回国并发现误带其CD，就此表达歉意",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "说明已从加拿大回国",
+            "detail_zh": "简要交代回国事实，作为写信背景",
+            "keywords_en": [
+              "just returned",
+              "from Canada"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "发现行李中有忘记归还的音乐CD",
+            "detail_zh": "指出在行李中发现CD，说明是忘记归还给Bob的",
+            "keywords_en": [
+              "found",
+              "music CD",
+              "in my luggage",
+              "forgot to return"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "就误带走CD表达歉意",
+            "detail_zh": "直接道歉，说明并非故意，表达歉意",
+            "keywords_en": [
+              "apologize",
+              "sorry",
+              "mistake"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "开头可用Dear Bob, 直接进入主题",
+          "道歉语气应诚恳但简洁"
+        ],
+        "required_coverage": [
+          "T1",
+          "T2"
+        ],
+        "relation_zh": "为第二段提出解决方案做铺垫"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "提出解决CD归还问题的具体方案",
+        "core_idea_zh": "建议将CD邮寄归还给Bob，并询问地址或提出补偿",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "提出邮寄归还CD的方案",
+            "detail_zh": "说明愿意通过邮寄方式将CD寄回",
+            "keywords_en": [
+              "mail",
+              "send back",
+              "post"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "请求Bob提供邮寄地址或确认地址",
+            "detail_zh": "询问Bob的地址以便寄回，或确认已知地址",
+            "keywords_en": [
+              "address",
+              "could you please"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "提出若CD有损坏可赔偿",
+            "detail_zh": "补充说明若CD丢失或损坏愿意赔偿",
+            "keywords_en": [
+              "compensate",
+              "replace",
+              "if damaged"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "方案应具体可行，体现诚意",
+          "可适当使用礼貌请求句式"
+        ],
+        "required_coverage": [
+          "T3"
+        ],
+        "relation_zh": "承接第一段道歉，给出实际解决办法"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "结尾再次致歉并署名",
+        "core_idea_zh": "再次表达歉意，期待回复，并以Li Ming署名",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "再次致歉并表达感谢",
+            "detail_zh": "简短重申歉意，感谢Bob的理解",
+            "keywords_en": [
+              "again",
+              "apologize",
+              "thank you"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "期待回复",
+            "detail_zh": "表达希望尽快收到回复以便处理",
+            "keywords_en": [
+              "look forward to",
+              "reply"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "以Li Ming署名",
+            "detail_zh": "结尾署名Li Ming，不写地址",
+            "keywords_en": [
+              "Yours sincerely",
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T4",
+              "T5"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "结尾礼貌用语简洁",
+          "确保署名正确，不出现地址"
+        ],
+        "required_coverage": [
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "relation_zh": "总结全文，完成书信格式要求"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "说明回国事实",
+          "function_type": "claim",
+          "english": "I have just returned from Canada and am writing to tell you about something I discovered upon unpacking.",
+          "meaning_zh": "我刚从加拿大回来，写信是想告诉你我整理行李时发现的一件事。",
+          "logic_explanation_zh": "开篇交代已回国这一背景事实，为下文发现CD做铺垫，同时自然引出写信目的。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "just returned from Canada",
+            "upon unpacking"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "指出误带CD",
+          "function_type": "claim",
+          "english": "While sorting out my luggage, I found a music CD that I had forgotten to return to you before leaving.",
+          "meaning_zh": "整理行李时，我发现了一张临走前忘记还给你的音乐CD。",
+          "logic_explanation_zh": "承接上句的回国背景，具体说明在行李中发现CD并点明是忘记归还给Bob的，落实任务要点T1。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a music CD",
+            "forgotten to return to you"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "表达歉意",
+          "function_type": "claim",
+          "english": "I am truly sorry for this careless mistake and feel quite embarrassed about it.",
+          "meaning_zh": "我为这个粗心的错误深感抱歉，也为此感到很不好意思。",
+          "logic_explanation_zh": "在说明事实后直接道歉，表明并非故意，语气诚恳简洁，完成道歉任务要点T2，并为第二段提出解决方案做铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "careless mistake",
+            "quite embarrassed"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "提出方案",
+          "function_type": "claim",
+          "english": "To make up for this, I would like to mail the CD back to you at the earliest opportunity.",
+          "meaning_zh": "为弥补此事，我想尽早把CD邮寄归还给您。",
+          "logic_explanation_zh": "承接第一段道歉，直接提出邮寄归还的具体方案，落实N1节点。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:apology_solution_mail"
+          ],
+          "replaceable_parts": [
+            "mail the CD back",
+            "at the earliest opportunity"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "礼貌请求地址",
+          "function_type": "request",
+          "english": "Could you please let me know your current address so that I can send it without delay?",
+          "meaning_zh": "能否请您告知目前的地址，以便我尽快寄出？",
+          "logic_explanation_zh": "在提出邮寄方案后，向Bob索取地址，使方案可执行，落实N2节点。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:request_address"
+          ],
+          "replaceable_parts": [
+            "your current address",
+            "without delay"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "补充赔偿承诺",
+          "function_type": "claim",
+          "english": "If the CD should be damaged or lost on the way, I am willing to compensate you for it.",
+          "meaning_zh": "如果CD在途中损坏或丢失，我愿意赔偿您。",
+          "logic_explanation_zh": "补充说明意外情况下的赔偿意愿，体现诚意，落实N3节点。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:compensate_if_damaged"
+          ],
+          "replaceable_parts": [
+            "damaged or lost",
+            "compensate you for it"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "再次致歉并致谢",
+          "function_type": "claim",
+          "english": "Once again, I sincerely apologize for the inconvenience my oversight has caused you, and I truly appreciate your understanding.",
+          "meaning_zh": "再次为我疏忽给您带来的不便真诚道歉，也非常感谢您的理解。",
+          "logic_explanation_zh": "本段开头先重申歉意并表达感谢，呼应前文的道歉内容，完成N1节点，使结尾礼貌得体。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "apology_letter_closing"
+          ],
+          "replaceable_parts": [
+            "my oversight",
+            "your understanding"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "期待回复",
+          "function_type": "claim",
+          "english": "I look forward to your reply so that we can settle this matter as soon as possible.",
+          "meaning_zh": "期待您的回复，以便我们尽快解决此事。",
+          "logic_explanation_zh": "在致歉致谢之后表达期待回复，推动问题解决，完成N2节点，符合书信结尾的交际需求。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "look_forward_to_reply"
+          ],
+          "replaceable_parts": [
+            "settle this matter"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "署名",
+          "function_type": "claim",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "您真诚的，李明。",
+          "logic_explanation_zh": "使用正式书信结尾敬语并以Li Ming署名，完成N3节点及格式要求，不写地址。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "letter_signature"
+          ],
+          "replaceable_parts": []
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:37:49",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

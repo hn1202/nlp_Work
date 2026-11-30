@@ -1,0 +1,597 @@
+{
+  "question_id": "E2015-A",
+  "year": 2015,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "推荐信",
+    "recipient_zh": "俱乐部成员",
+    "purpose_zh": "作为读书会主持人，向俱乐部成员推荐一本书并说明推荐理由。",
+    "tone_zh": "友好、热情、非正式偏中性（俱乐部内部邮件）",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "You are going to host a club reading session.",
+        "requirement_level": "required",
+        "content_goal_zh": "表明自己将主持俱乐部读书会（交代写信背景/身份）。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "Write an email ... recommending a book to the club members.",
+        "requirement_level": "required",
+        "content_goal_zh": "向俱乐部成员明确推荐一本书（写出书名）。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "You should state reasons for your recommendation.",
+        "requirement_level": "required",
+        "content_goal_zh": "说明推荐该书的理由。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "Write an email of about 100 words",
+        "requirement_level": "required",
+        "content_goal_zh": "以邮件形式写作，篇幅约100词。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "Do not sign your own name at the end of the letter, use “Li Ming” instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "结尾署名使用“Li Ming”，不得使用本人真实姓名。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "Do not write the address.",
+        "requirement_level": "required",
+        "content_goal_zh": "不写地址。"
+      }
+    ],
+    "format_risks": [
+      "缺少邮件称呼（如 Dear club members,）",
+      "结尾未按要求署名“Li Ming”，或误用真实姓名",
+      "误写地址（Directions 明确要求不写地址）",
+      "篇幅明显偏离约100词（过短或过长）"
+    ],
+    "omission_risks": [
+      "未明确写出推荐的书名",
+      "只推荐书但未说明推荐理由（Directions 明确要求 state reasons）",
+      "未交代写信背景/身份（将主持俱乐部读书会）",
+      "未明确写作对象为俱乐部成员（称呼或行文对象不清）"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "背景先行式：主持身份→推荐书目→理由分层→期待参与",
+        "purpose_zh": "先交代主持读书会的背景与身份，再自然引出推荐书目，随后分点说明理由，最后表达对读书会讨论的期待，符合邮件交际的礼貌与连贯性。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明自己将主持本次俱乐部读书会，并说明写信目的（推荐一本书）。",
+            "detail_zh": "可用“I am writing to recommend...”句式，将主持身份与推荐目的合并为开头段，简洁交代背景。",
+            "keywords_en": [
+              "host",
+              "reading session",
+              "recommend"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "明确写出推荐的书名及作者。",
+            "detail_zh": "书名需具体，可用斜体或引号标注；可加一句该书的基本定位（如经典、畅销、易读）。",
+            "keywords_en": [
+              "recommend",
+              "book title",
+              "author"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "说明推荐理由：内容价值、可读性、与读书会主题的契合度等。",
+            "detail_zh": "建议给出2条理由，用“First... Second...”或“For one thing... For another...”连接；理由需具体，避免空泛。",
+            "keywords_en": [
+              "reason",
+              "informative",
+              "accessible",
+              "theme"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "表达对成员阅读和读书会讨论的期待，并礼貌收尾。",
+            "detail_zh": "可用“I look forward to...”句式，呼应主持身份，增强邮件完整性。",
+            "keywords_en": [
+              "look forward to",
+              "discussion"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "结尾署名“Li Ming”，不写地址。",
+            "detail_zh": "使用“Yours sincerely, Li Ming”或“Best regards, Li Ming”，确保不出现真实姓名和地址。",
+            "keywords_en": [
+              "Li Ming",
+              "Yours sincerely"
+            ]
+          }
+        ],
+        "risk_note_zh": "若理由过于笼统或书名缺失，会直接失分；注意控制字数在100词左右，避免开头段过长挤压理由部分。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "推荐理由前置式：书目→理由→主持背景→邀请讨论",
+        "purpose_zh": "开门见山先给出推荐书目和核心理由，再补充主持身份与读书会安排，突出推荐信息的优先级，适合强调“推荐”这一核心交际目的。",
+        "task_refs": [
+          "T2",
+          "T3",
+          "T1",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "直接点明推荐的书名，并概述推荐的核心原因。",
+            "detail_zh": "首句可用“I would like to recommend... to you for our reading session.”，将书名与推荐意图一并呈现。",
+            "keywords_en": [
+              "recommend",
+              "book title"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "分条展开推荐理由（如思想深度、语言风格、讨论空间大）。",
+            "detail_zh": "用“The reasons are as follows.”引出，每条理由用一句话说明，确保与读书会讨论相关。",
+            "keywords_en": [
+              "reason",
+              "discussion",
+              "insightful"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "交代自己将主持本次读书会，并简要说明读书会安排。",
+            "detail_zh": "可用“As the host of this session, I...”将身份与后续安排衔接，避免与前文重复。",
+            "keywords_en": [
+              "host",
+              "session",
+              "arrangement"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "邀请成员提前阅读并参与讨论，礼貌收尾。",
+            "detail_zh": "可用“I hope you will enjoy it and share your ideas at the session.”，体现主持人的组织角色。",
+            "keywords_en": [
+              "share ideas",
+              "session"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "署名“Li Ming”，不写地址。",
+            "detail_zh": "结尾用“Best regards, Li Ming”，确保格式正确。",
+            "keywords_en": [
+              "Li Ming",
+              "Best regards"
+            ]
+          }
+        ],
+        "risk_note_zh": "理由前置可能导致主持背景交代不足，需在N3中明确“host”身份；若理由与读书会关联弱，会显得推荐缺乏针对性。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "问题—解决式：读书会选书需求→推荐书目→理由→主持安排",
+        "purpose_zh": "从读书会选书的需求或困惑切入，将推荐书目作为解决方案提出，再说明理由并交代主持身份，使邮件具有对话感和说服力。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "提及俱乐部读书会即将举行，大家可能正在考虑读什么书，引出推荐需求。",
+            "detail_zh": "可用“With our reading session approaching, I am writing to recommend a book that I believe suits our discussion.”自然过渡。",
+            "keywords_en": [
+              "reading session",
+              "approaching",
+              "recommend"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "给出具体书名和作者，作为对上述需求的回应。",
+            "detail_zh": "书名需清晰，可加一句“which I have recently read”增强真实感。",
+            "keywords_en": [
+              "book title",
+              "author",
+              "recently read"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "说明推荐理由：为何这本书适合本次读书会（主题相关、引发讨论、篇幅适中）。",
+            "detail_zh": "理由要与“读书会”场景挂钩，如“It raises questions worth discussing together.”，避免纯书评式理由。",
+            "keywords_en": [
+              "suitable",
+              "discussion",
+              "theme",
+              "length"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "表明自己将主持本次读书会，并欢迎成员提出想法。",
+            "detail_zh": "可用“As the host, I would be glad to hear your thoughts.”，将主持身份与互动邀请结合。",
+            "keywords_en": [
+              "host",
+              "thoughts",
+              "welcome"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "署名“Li Ming”，不写地址。",
+            "detail_zh": "结尾用“Yours, Li Ming”或“Best wishes, Li Ming”，保持简洁。",
+            "keywords_en": [
+              "Li Ming",
+              "Yours"
+            ]
+          }
+        ],
+        "risk_note_zh": "问题—解决式开头若铺垫过长，容易超出100词限制；需确保书名和理由仍占据主体，避免背景描述喧宾夺主。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "邮件开头：表明身份与写信目的，并明确推荐书目",
+        "core_idea_zh": "作为即将主持俱乐部读书会的主持人，向成员说明写信目的并直接推荐一本书",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明自己将主持俱乐部读书会",
+            "detail_zh": "用一句话交代写信背景和身份，例如：I am writing to inform you that I will host the upcoming club reading session.",
+            "keywords_en": [
+              "host",
+              "club reading session",
+              "upcoming"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "明确推荐一本书并写出书名",
+            "detail_zh": "直接点明推荐的书名，可用I would like to recommend...或My recommendation is...",
+            "keywords_en": [
+              "recommend",
+              "book title"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "邮件开头可用Dear club members, 或Dear fellow members,",
+          "书名需具体，建议选择常见英文书名或加书名号/斜体",
+          "本段不宜过长，两句话完成背景和推荐即可"
+        ],
+        "required_coverage": [
+          "T1",
+          "T2"
+        ],
+        "relation_zh": "本段是邮件开头，为第二段说明推荐理由做铺垫；与第二段构成“提出推荐—解释理由”的逻辑关系"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "邮件主体：说明推荐该书的理由",
+        "core_idea_zh": "向俱乐部成员解释为什么推荐这本书，给出两到三条有说服力的理由",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "理由一：内容引人入胜/主题相关",
+            "detail_zh": "说明该书内容精彩或与读书会主题契合，例如：The book is both engaging and thought-provoking.",
+            "keywords_en": [
+              "engaging",
+              "thought-provoking",
+              "theme"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "理由二：语言/篇幅适合俱乐部阅读",
+            "detail_zh": "说明该书语言难度适中或篇幅适合集体讨论，例如：Its language is accessible and the length is suitable for a group discussion.",
+            "keywords_en": [
+              "accessible",
+              "suitable",
+              "group discussion"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "理由三（建议补充）：能引发深入讨论/有教育意义",
+            "detail_zh": "可补充该书能激发讨论或带来启发，例如：It will surely spark lively discussions among us.",
+            "keywords_en": [
+              "spark discussions",
+              "inspiring"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "理由需具体，避免空泛；可结合读书会场景说明为何适合集体阅读",
+          "建议给出2-3条理由，用First, Second, Moreover等连接词使逻辑清晰",
+          "控制篇幅，每条理由一句话即可，避免长篇议论"
+        ],
+        "required_coverage": [
+          "T3"
+        ],
+        "relation_zh": "本段承接第一段的推荐，具体展开推荐理由；与第三段构成“说明理由—期待回应”的递进关系"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "邮件结尾：表达期待与署名",
+        "core_idea_zh": "希望成员喜欢推荐并期待在读书会上交流，同时按要求署名Li Ming",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表达期待成员阅读并参与讨论",
+            "detail_zh": "用一句话收尾，例如：I hope you will enjoy the book and look forward to our discussion.",
+            "keywords_en": [
+              "look forward to",
+              "discussion"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "署名Li Ming",
+            "detail_zh": "结尾使用Yours sincerely, Li Ming或Best regards, Li Ming",
+            "keywords_en": [
+              "Yours sincerely",
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T5"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "结尾语气友好，符合俱乐部内部邮件的交际氛围",
+          "署名必须使用Li Ming，不得使用真实姓名",
+          "不写地址，符合Directions要求"
+        ],
+        "required_coverage": [
+          "T5",
+          "T6"
+        ],
+        "relation_zh": "本段是邮件收尾，呼应第一段的读书会背景，完成整个推荐邮件的交际任务"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表明身份与写信目的",
+          "function_type": "claim",
+          "english": "I am writing to inform you that I will host the upcoming club reading session.",
+          "meaning_zh": "我写信是想通知大家，我将主持即将到来的俱乐部读书会。",
+          "logic_explanation_zh": "开篇直接交代写信背景和身份，让读者明确邮件目的，为后续推荐书目做铺垫。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library_letter_opening_host"
+          ],
+          "replaceable_parts": [
+            "host",
+            "upcoming club reading session"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "明确推荐书目",
+          "function_type": "claim",
+          "english": "I would like to recommend the book The Old Man and the Sea for our next discussion.",
+          "meaning_zh": "我想推荐《老人与海》这本书作为我们下次讨论的读物。",
+          "logic_explanation_zh": "在表明身份后直接点明推荐的书名，完成邮件核心任务，并为第二段说明理由做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library_recommend_book"
+          ],
+          "replaceable_parts": [
+            "The Old Man and the Sea",
+            "next discussion"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "引出推荐理由",
+          "function_type": "claim",
+          "english": "I have several reasons for recommending this book to our club.",
+          "meaning_zh": "我有几个理由向我们的俱乐部推荐这本书。",
+          "logic_explanation_zh": "作为本段总起句，自然承接第一段的推荐，引出下文具体理由，使段落结构清晰。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "several reasons",
+            "this book",
+            "our club"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "理由一：内容引人入胜且发人深省",
+          "function_type": "claim",
+          "english": "First, the book is both engaging and thought-provoking, and its theme closely relates to what we have been discussing in our sessions.",
+          "meaning_zh": "首先，这本书既引人入胜又发人深省，其主题与我们读书会一直在讨论的内容密切相关。",
+          "logic_explanation_zh": "具体展开理由一，说明该书内容精彩且与读书会主题契合，增强推荐的说服力。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "N1_detail"
+          ],
+          "replaceable_parts": [
+            "engaging and thought-provoking",
+            "its theme",
+            "what we have been discussing"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "理由二：语言通俗、篇幅适合集体讨论",
+          "function_type": "claim",
+          "english": "Second, its language is accessible and the length is suitable for a group discussion, so every member can follow it easily.",
+          "meaning_zh": "其次，它的语言通俗易懂，篇幅也适合小组讨论，因此每位成员都能轻松跟上。",
+          "logic_explanation_zh": "展开理由二，从语言难度和篇幅角度说明该书适合俱乐部集体阅读，回应读书会场景需求。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "N2_detail"
+          ],
+          "replaceable_parts": [
+            "accessible",
+            "the length",
+            "a group discussion",
+            "follow it easily"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "理由三：能激发深入讨论",
+          "function_type": "claim",
+          "english": "Moreover, I believe it will surely spark lively discussions among us and leave everyone with something to think about.",
+          "meaning_zh": "此外，我相信它一定会激发我们之间热烈的讨论，并让每个人都有所思考。",
+          "logic_explanation_zh": "补充理由三，强调该书的讨论价值和启发性，进一步强化推荐理由，为第三段期待回应做铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "N3_detail"
+          ],
+          "replaceable_parts": [
+            "spark lively discussions",
+            "leave everyone with something to think about"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表达期待与邀请讨论",
+          "function_type": "claim",
+          "english": "I hope you will enjoy reading the book, and I look forward to hearing your thoughts at our next session.",
+          "meaning_zh": "希望你们会喜欢读这本书，也期待在下次活动中听到你们的想法。",
+          "logic_explanation_zh": "作为邮件结尾的第一句，用友好语气收束全文，既呼应推荐目的，又自然引出读书会讨论，完成N1的交际功能。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:email_closing_expectation"
+          ],
+          "replaceable_parts": [
+            "enjoy reading the book",
+            "hearing your thoughts",
+            "at our next session"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "规范署名",
+          "function_type": "claim",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "诚挚地，李明",
+          "logic_explanation_zh": "按题目要求使用固定署名格式，不得使用真实姓名，完成N2的格式任务，使邮件结构完整。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:letter_signoff_li_ming"
+          ],
+          "replaceable_parts": []
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:51:34",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

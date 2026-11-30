@@ -1,0 +1,655 @@
+{
+  "question_id": "E2021-A",
+  "year": 2021,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "建议信",
+    "recipient_zh": "一位外国朋友（刚大学毕业、打算在中国找工作）",
+    "purpose_zh": "祝贺外国朋友大学毕业，并就在中国求职提出具体建议。",
+    "tone_zh": "友好、真诚、非正式偏中性（朋友关系，但建议内容需清晰得体）",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "A foreign friend of yours has recently graduated from college",
+        "requirement_level": "required",
+        "content_goal_zh": "在邮件中提及/祝贺朋友最近大学毕业。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "intends to find a job in China",
+        "requirement_level": "required",
+        "content_goal_zh": "回应朋友打算在中国找工作这一背景。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "Write him/her an email to make some suggestions",
+        "requirement_level": "required",
+        "content_goal_zh": "以电子邮件形式给出若干条关于在中国求职的建议。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "You should write about 100 words on ANSWER SHEET 2",
+        "requirement_level": "required",
+        "content_goal_zh": "控制篇幅约100词，并写在答题卡2上。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "Do not sign your own name at the end. Use “Li Ming” instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "结尾不得署自己的真实姓名，统一署名为“Li Ming”。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "You do not need to write the address.",
+        "requirement_level": "required",
+        "content_goal_zh": "无需写地址。"
+      }
+    ],
+    "format_risks": [
+      "缺少邮件称呼（如 Dear friend, / Dear [Name],）。",
+      "结尾未按要求署名“Li Ming”，或误署自己的真实姓名。",
+      "误写地址（Directions明确不需要写地址）。",
+      "未采用电子邮件的基本格式（称呼—正文—署名），写成普通短文。"
+    ],
+    "omission_risks": [
+      "遗漏对朋友大学毕业的祝贺/提及。",
+      "遗漏“在中国找工作”这一背景，建议脱离中国语境。",
+      "只给笼统建议，未给出若干条具体建议（some suggestions）。",
+      "遗漏署名“Li Ming”。"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "祝贺-背景-建议-祝愿型",
+        "purpose_zh": "先祝贺毕业，再回应求职背景，然后给出建议，最后表达祝愿。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "祝贺朋友大学毕业",
+            "detail_zh": "开头直接表达祝贺，如Congratulations on your graduation!",
+            "keywords_en": [
+              "congratulations",
+              "graduation"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "回应朋友打算在中国找工作",
+            "detail_zh": "表示理解或支持，如I'm glad to hear you plan to find a job in China.",
+            "keywords_en": [
+              "glad to hear",
+              "plan to",
+              "find a job in China"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "给出具体建议",
+            "detail_zh": "提出2-3条建议，如学习中文、利用招聘网站、准备简历、了解文化等。",
+            "keywords_en": [
+              "suggest",
+              "learn Chinese",
+              "job websites",
+              "prepare resume",
+              "understand culture"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "表达祝愿",
+            "detail_zh": "结尾祝愿求职顺利，如Good luck with your job hunting!",
+            "keywords_en": [
+              "good luck",
+              "job hunting"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "署名Li Ming",
+            "detail_zh": "结尾使用Yours, Li Ming，不写地址。",
+            "keywords_en": [
+              "Yours",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "注意控制字数，避免建议过多导致超词；确保署名正确。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "背景-建议-鼓励型",
+        "purpose_zh": "先回应求职背景，再集中给出建议，最后鼓励朋友。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "提及毕业并回应求职背景",
+            "detail_zh": "将祝贺与求职背景结合，如I heard you've graduated and want to work in China. That's great!",
+            "keywords_en": [
+              "graduated",
+              "work in China",
+              "great"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "给出建议",
+            "detail_zh": "列出建议，如参加招聘会、利用人脉、学习中文等。",
+            "keywords_en": [
+              "suggest",
+              "job fairs",
+              "network",
+              "learn Chinese"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "鼓励朋友",
+            "detail_zh": "表达信心和支持，如I'm sure you'll find a good job.",
+            "keywords_en": [
+              "sure",
+              "find a good job"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "署名Li Ming",
+            "detail_zh": "结尾使用Best wishes, Li Ming，不写地址。",
+            "keywords_en": [
+              "Best wishes",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "确保建议具体，避免空泛；注意字数控制。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "建议-理由-总结型",
+        "purpose_zh": "先给出建议，再简要说明理由，最后总结并祝贺。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "提及毕业和求职背景",
+            "detail_zh": "简短提及，如Congratulations on your graduation! I heard you want to work in China.",
+            "keywords_en": [
+              "congratulations",
+              "graduation",
+              "work in China"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "给出建议并说明理由",
+            "detail_zh": "每条建议后加简短理由，如Learn Chinese because it helps communication.",
+            "keywords_en": [
+              "suggest",
+              "because",
+              "helps"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "总结并祝愿",
+            "detail_zh": "总结建议，表达祝愿，如In short, be prepared and confident. Good luck!",
+            "keywords_en": [
+              "in short",
+              "be prepared",
+              "confident",
+              "good luck"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "署名Li Ming",
+            "detail_zh": "结尾使用Yours sincerely, Li Ming，不写地址。",
+            "keywords_en": [
+              "Yours sincerely",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "理由部分可能增加字数，需精简语言；确保建议清晰。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "开篇问候并点明写信目的：祝贺毕业、回应求职意向、引出建议",
+        "core_idea_zh": "祝贺朋友大学毕业，回应其打算在中国找工作的背景，并表明写信目的是给出求职建议",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "友好问候并祝贺对方最近大学毕业",
+            "detail_zh": "用Congratulations on your recent graduation from college等表达祝贺，语气亲切自然",
+            "keywords_en": [
+              "Congratulations",
+              "graduation",
+              "college"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "回应对方打算在中国找工作的计划",
+            "detail_zh": "用I am glad to hear that you intend to find a job in China等表达已知悉并支持其求职意向",
+            "keywords_en": [
+              "intend to",
+              "find a job",
+              "in China"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "表明写信目的：就求职提出若干建议",
+            "detail_zh": "用I am writing to offer you some suggestions on job hunting in China等句引出下文建议",
+            "keywords_en": [
+              "writing to",
+              "suggestions",
+              "job hunting"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "首段应简洁，避免冗长背景铺垫",
+          "祝贺与回应求职意向可合并为一句，控制篇幅"
+        ],
+        "required_coverage": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "relation_zh": "作为邮件开头，完成问候、祝贺和点题，为第二段具体建议做铺垫"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "主体段：提出若干条关于在中国求职的具体建议",
+        "core_idea_zh": "围绕在中国求职给出两到三条具体、可操作的建议，体现建议的针对性和实用性",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "建议提前了解中国就业市场和相关行业需求",
+            "detail_zh": "可提及研究目标行业、关注招聘平台或了解当地就业形势",
+            "keywords_en": [
+              "job market",
+              "industry",
+              "research"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "建议提升中文沟通能力并准备中文简历",
+            "detail_zh": "可提及学习中文、准备中英文简历、突出跨文化优势",
+            "keywords_en": [
+              "Chinese",
+              "resume",
+              "communication skills"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "建议利用校友网络、招聘网站或社交平台拓展求职渠道",
+            "detail_zh": "可提及利用校友资源、招聘网站、社交平台或参加招聘会",
+            "keywords_en": [
+              "network",
+              "job websites",
+              "alumni"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "建议数量以两到三条为宜，避免过多导致篇幅超限",
+          "每条建议用一句话表达，保持简洁",
+          "建议内容应具体可操作，避免空泛议论"
+        ],
+        "required_coverage": [
+          "T3"
+        ],
+        "relation_zh": "承接第一段点明的写信目的，具体展开建议内容，是邮件的核心部分"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "结尾段：表达祝愿并署名",
+        "core_idea_zh": "表达对朋友求职顺利的祝愿，并以Li Ming署名结束邮件",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表达祝愿，希望建议对对方有帮助并祝求职顺利",
+            "detail_zh": "用I hope these suggestions are helpful和I wish you success in your job hunting等表达",
+            "keywords_en": [
+              "hope",
+              "helpful",
+              "wish you success"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "以Li Ming署名结尾",
+            "detail_zh": "使用Yours sincerely, Li Ming等标准邮件结尾格式，不署真实姓名",
+            "keywords_en": [
+              "Yours sincerely",
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T5"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "结尾祝愿应简洁，一两句即可",
+          "署名必须使用Li Ming，不得使用真实姓名",
+          "无需写地址"
+        ],
+        "required_coverage": [
+          "T5",
+          "T6"
+        ],
+        "relation_zh": "收束全文，呼应第一段的祝贺与建议目的，完成邮件交际任务"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "友好问候与祝贺",
+          "function_type": "claim",
+          "english": "Congratulations on your recent graduation from college!",
+          "meaning_zh": "祝贺你最近大学毕业！",
+          "logic_explanation_zh": "作为邮件开头，先以祝贺营造亲切友好的语气，完成对朋友毕业这一喜事的回应，为后续谈求职话题做情感铺垫。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "congratulations_on_your_recent_graduation"
+          ],
+          "replaceable_parts": [
+            "recent graduation from college"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "回应求职意向",
+          "function_type": "claim",
+          "english": "I am glad to hear that you intend to find a job in China.",
+          "meaning_zh": "得知你打算在中国找工作，我很高兴。",
+          "logic_explanation_zh": "承接祝贺，表明已知悉并支持对方的求职计划，自然地把话题从毕业引向在中国求职这一核心背景。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "i_am_glad_to_hear_that_you_intend_to"
+          ],
+          "replaceable_parts": [
+            "find a job in China"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "点明写信目的",
+          "function_type": "claim",
+          "english": "I am writing to offer you some suggestions on job hunting in China.",
+          "meaning_zh": "我写信是想就你在中国的求职给你一些建议。",
+          "logic_explanation_zh": "在问候与回应背景之后明确点题，说明本邮件的目的在于提出求职建议，为第二段的具体建议内容做铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "i_am_writing_to_offer_you_some_suggestions_on"
+          ],
+          "replaceable_parts": [
+            "job hunting in China"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "引出建议",
+          "function_type": "claim",
+          "english": "To begin with, I would suggest that you research China's job market and the specific industry you are targeting before you start applying.",
+          "meaning_zh": "首先，我建议你在开始申请之前先了解中国的就业市场以及你目标的具体行业。",
+          "logic_explanation_zh": "作为主体段首句，自然引出第一条建议，对应逻辑节点N1，为后续具体建议奠定基础。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "China's job market",
+            "the specific industry you are targeting"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "补充说明",
+          "function_type": "explanation",
+          "english": "Websites such as Zhaopin and 51job can give you a clear picture of what employers expect.",
+          "meaning_zh": "智联招聘和前程无忧等网站可以让你清楚了解雇主的期望。",
+          "logic_explanation_zh": "对S01进行具体说明，指出了解市场的途径，增强建议的可操作性，仍服务于N1。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "Zhaopin and 51job"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "提出第二条建议",
+          "function_type": "claim",
+          "english": "In addition, it would be wise to improve your Chinese communication skills and prepare a Chinese version of your resume.",
+          "meaning_zh": "此外，提升中文沟通能力并准备一份中文简历是明智之举。",
+          "logic_explanation_zh": "用In addition承接上文，提出第二条建议，对应逻辑节点N2，使建议内容更全面。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "improve your Chinese communication skills",
+            "prepare a Chinese version of your resume"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "说明理由",
+          "function_type": "cause",
+          "english": "This will not only help you communicate with local colleagues but also highlight your cross-cultural advantages.",
+          "meaning_zh": "这不仅有助于你与当地同事沟通，还能突出你的跨文化优势。",
+          "logic_explanation_zh": "解释S03建议的原因和好处，增强说服力，进一步支撑N2。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "cause",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "communicate with local colleagues",
+            "highlight your cross-cultural advantages"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "提出第三条建议",
+          "function_type": "claim",
+          "english": "Finally, I recommend making full use of alumni networks, job websites and social platforms to expand your channels.",
+          "meaning_zh": "最后，我建议充分利用校友网络、招聘网站和社交平台来拓展求职渠道。",
+          "logic_explanation_zh": "用Finally引出第三条建议，对应逻辑节点N3，完成主体段建议内容的收束。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "alumni networks, job websites and social platforms"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "总结建议",
+          "function_type": "conclusion",
+          "english": "I am confident that with these preparations you will find a suitable position in China.",
+          "meaning_zh": "我相信，有了这些准备，你会在中国找到合适的工作。",
+          "logic_explanation_zh": "对三条建议进行总结并表达信心，收束主体段，呼应段落核心目的。",
+          "maps_to_node_ids": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "find a suitable position in China"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表达祝愿",
+          "function_type": "claim",
+          "english": "I hope these suggestions will be of some help to you.",
+          "meaning_zh": "希望这些建议对你有所帮助。",
+          "logic_explanation_zh": "承接前文建议，用一句礼貌的祝愿收束建议部分，体现写信人的善意与关切。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:letter_closing_hope_helpful"
+          ],
+          "replaceable_parts": [
+            "these suggestions",
+            "of some help"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "祝愿求职顺利",
+          "function_type": "claim",
+          "english": "I wish you every success in your job hunting in China.",
+          "meaning_zh": "祝你在中国的求职一切顺利。",
+          "logic_explanation_zh": "在祝愿建议有帮助之后，进一步点明核心祝愿——求职成功，呼应全文主旨。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:wish_success_job_hunting"
+          ],
+          "replaceable_parts": [
+            "in China"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "标准邮件署名",
+          "function_type": "claim",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "你真诚的，李明。",
+          "logic_explanation_zh": "使用标准邮件结尾格式并以Li Ming署名，完成邮件的交际任务与格式要求。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:closing_yours_sincerely"
+          ],
+          "replaceable_parts": []
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 19:01:09",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

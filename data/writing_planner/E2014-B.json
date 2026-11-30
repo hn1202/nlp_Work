@@ -1,0 +1,653 @@
+{
+  "question_id": "E2014-B",
+  "year": 2014,
+  "section": "B",
+  "task_type": "Postgrad1B_Cartoon",
+  "f1_analysis": {
+    "task_type": "Postgrad1B_Cartoon",
+    "type_zh": "图画作文",
+    "visual_info_zh": "画面标题为“相携”，呈现两个时间场景的对比：三十年前，母亲牵着年幼女儿的手；如今，女儿搀扶着年迈母亲的手臂。",
+    "core_message_zh": "孝道与反哺：子女应在父母年迈时给予关爱与照料，回报养育之恩。",
+    "message_reason_zh": "画面通过“三十年前母亲牵女儿”与“如今女儿搀母亲”的时间对比，直观呈现了亲子角色互换与照料责任的代际传递，直接指向孝道与反哺主题。",
+    "alternative_angles_zh": [
+      "亲情陪伴与家庭责任：强调陪伴与照料是家庭成员间的情感纽带与共同责任。",
+      "老龄化社会中的代际关怀：将个体家庭场景延伸至社会层面，呼吁关注老年人照料问题。"
+    ],
+    "requirements_zh": [
+      "简要描述图画内容。",
+      "阐释图画的寓意。",
+      "给出自己的评论。"
+    ],
+    "deviation_traps": [
+      {
+        "direction": "泛泛谈论“母爱伟大”或“父母养育之恩”，只强调父母对子女的付出。",
+        "reason": "画面重点在于子女对年迈母亲的搀扶与反哺，而非单向的父母之爱，偏离了角色互换与孝道核心。"
+      },
+      {
+        "direction": "脱离画面谈“时间流逝”“珍惜青春”或“人生阶段变化”。",
+        "reason": "时间对比只是表现手法，主旨落在孝道与反哺，泛化时间主题会丢失图画的具体寓意。"
+      },
+      {
+        "direction": "仅描述“尊老爱幼”社会公德，不涉及家庭亲子关系与反哺。",
+        "reason": "画面明确呈现母女关系与角色互换，泛化为一般社会公德会弱化孝道与家庭反哺的针对性。"
+      }
+    ],
+    "confidence": "high",
+    "uncertainty_note_zh": ""
+  },
+  "mode_a": {
+    "directions": [
+      {
+        "direction_id": "D1",
+        "title": "从“牵手”到“搀扶”：照料角色的自然轮转",
+        "core_idea_zh": "亲子之间的照料关系会随时间发生角色互换，这种轮转不是负担，而是家庭责任的正常交接。",
+        "relevance_reason_zh": "图画以三十年前后的对照呈现母女位置互换，直接对应“反哺”的时间维度。",
+        "logic_relation": "progressive",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "幼年时父母是照料的给予者，子女处于被保护的位置",
+            "detail_zh": "可描述图中三十年前母亲牵女儿手的画面，说明照料的方向",
+            "keywords_en": [
+              "caregiver",
+              "dependent",
+              "early years"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "父母年迈后体力与独立性下降，照料方向自然逆转",
+            "detail_zh": "对应图中如今女儿搀扶母亲的画面，点明角色互换",
+            "keywords_en": [
+              "role reversal",
+              "aging",
+              "support"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "角色轮转是家庭延续的常态，而非额外负担",
+            "detail_zh": "把反哺理解为家庭责任的接力，而非单向牺牲",
+            "keywords_en": [
+              "family duty",
+              "continuity",
+              "reciprocity"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免写成“时间流逝”的泛泛感慨，必须落到照料责任的交接上。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "感恩的具象化：反哺是爱的回馈而非债务清偿",
+        "core_idea_zh": "子女照料年迈父母，本质是对早年养育之爱的回应，而非机械地“还债”。",
+        "relevance_reason_zh": "图画中两代人的肢体接触传递温情，主旨中的“回报养育之恩”需要被解释为情感回馈。",
+        "logic_relation": "causal",
+        "paragraph_function": "explain",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "父母早年的照料出于无私的爱，而非投资",
+            "detail_zh": "强调养育行为的情感属性，为后文定性反哺做铺垫",
+            "keywords_en": [
+              "unselfish love",
+              "upbringing",
+              "devotion"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "子女成年后的照料是对这份爱的自然回应",
+            "detail_zh": "说明反哺的动因是感恩而非义务压迫",
+            "keywords_en": [
+              "gratitude",
+              "response",
+              "affection"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "把反哺理解为爱而非债务，才能持久且真诚",
+            "detail_zh": "对比“还债式赡养”与“情感式照料”的差别",
+            "keywords_en": [
+              "genuine care",
+              "not a debt",
+              "lasting"
+            ]
+          }
+        ],
+        "risk_note_zh": "不要滑向“父母养儿防老”的功利解读，否则与图画温情基调不符。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "反哺的社会意义：家庭孝道是社会养老的情感基础",
+        "core_idea_zh": "家庭中的孝道实践不仅关乎个体家庭，也为社会应对老龄化提供情感与道德支撑。",
+        "relevance_reason_zh": "主旨聚焦子女对父母的照料，将其置于老龄化背景下可拓展论证层面而不偏离图画。",
+        "logic_relation": "parallel",
+        "paragraph_function": "impact",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "人口老龄化使更多家庭面临照料老人的现实问题",
+            "detail_zh": "点出社会背景，但不宜展开过多数据",
+            "keywords_en": [
+              "aging population",
+              "elderly care"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "子女的关爱是制度性养老难以替代的情感支持",
+            "detail_zh": "说明家庭照料在情感层面的独特价值",
+            "keywords_en": [
+              "emotional support",
+              "family care",
+              "irreplaceable"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "孝道的社会化延伸有助于形成尊老敬老的风气",
+            "detail_zh": "由家庭推及社会，收束到正面影响",
+            "keywords_en": [
+              "social norm",
+              "respect for the elderly"
+            ]
+          }
+        ],
+        "risk_note_zh": "社会层面只能作为延伸，若通篇谈养老政策则偏离图画主旨。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "对照中的警示：忙碌生活不应挤占陪伴父母的时间",
+        "core_idea_zh": "图画中角色互换提醒人们，子女常因工作与生活忽视对年迈父母的陪伴，反哺需要主动付出时间。",
+        "relevance_reason_zh": "图画以“如今”场景暗示时间流逝，反哺的现实障碍值得点出，与主旨形成对照。",
+        "logic_relation": "contrast",
+        "paragraph_function": "suggestion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "现代生活节奏加快，子女与父母相处时间被压缩",
+            "detail_zh": "指出反哺面临的现实阻力",
+            "keywords_en": [
+              "busy life",
+              "less time",
+              "distance"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "父母年迈后对陪伴的需求往往高于物质供给",
+            "detail_zh": "对应图中搀扶动作所体现的身体与情感陪伴",
+            "keywords_en": [
+              "companionship",
+              "physical care",
+              "emotional needs"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "反哺应落实为具体行动，如定期探望与实际照料",
+            "detail_zh": "给出可操作的行动方向，避免空喊口号",
+            "keywords_en": [
+              "take action",
+              "regular visits",
+              "practical care"
+            ]
+          }
+        ],
+        "risk_note_zh": "建议部分不宜写成唯一结论，且避免变成对年轻人的道德指责。"
+      },
+      {
+        "direction_id": "D5",
+        "title": "身教与传承：反哺行为对下一代的示范作用",
+        "core_idea_zh": "子女如何对待年迈父母，会被下一代观察和模仿，孝道由此在家庭中代际传递。",
+        "relevance_reason_zh": "图画呈现两代人互动，反哺的示范效应与“相携”主题形成递进关系。",
+        "logic_relation": "progressive",
+        "paragraph_function": "impact",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "子女照料父母的行为是孩子最直接的学习样本",
+            "detail_zh": "说明家庭中的行为示范机制",
+            "keywords_en": [
+              "role model",
+              "observation",
+              "imitation"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "孩子看到父母搀扶祖辈，会内化尊老的态度",
+            "detail_zh": "把图中“搀扶”动作延伸为教育意义",
+            "keywords_en": [
+              "internalize",
+              "respect",
+              "attitude"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "孝道因此形成代际循环，家庭关系更稳固",
+            "detail_zh": "收束到传承与家庭凝聚力的正面结果",
+            "keywords_en": [
+              "pass down",
+              "generation",
+              "family bond"
+            ]
+          }
+        ],
+        "risk_note_zh": "需紧扣“反哺”本身，不能把重点转移到“如何教育孩子”上。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "描述图画并点明主旨",
+        "core_idea_zh": "简要描述图画内容：三十年前母亲牵着女儿的手，如今女儿搀扶着年迈的母亲，揭示孝道与反哺的主题。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "描述图画中的两个场景：过去母亲牵女儿，现在女儿搀母亲。",
+            "detail_zh": "用简洁的语言对比两个场景，突出时间流逝与角色转换。",
+            "keywords_en": [
+              "decades ago",
+              "mother held daughter's hand",
+              "now",
+              "daughter supports mother",
+              "role reversal"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "点明图画寓意：子女应回报父母养育之恩，践行孝道。",
+            "detail_zh": "用一句话概括图画象征意义，引出下文分析。",
+            "keywords_en": [
+              "filial piety",
+              "repay parents' love",
+              "care for elderly parents",
+              "gratitude"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "描述图画时使用一般现在时和一般过去时对比。",
+          "避免过度细节，抓住关键动作和情感。",
+          "主旨句要明确，为下文分析做铺垫。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "第一段描述图画并点明主旨，为第二段的分析论证提供基础。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证孝道与反哺的重要性",
+        "core_idea_zh": "从道德伦理和现实需求两个角度论证子女应赡养父母，并指出这是社会责任。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "从道德层面论证：孝道是中华民族传统美德，子女应感恩父母。",
+            "detail_zh": "引用传统观念或普遍价值观，说明孝道的重要性。",
+            "keywords_en": [
+              "traditional virtue",
+              "moral obligation",
+              "gratitude",
+              "Confucian values"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "从现实层面论证：父母年迈需要照料，子女有责任提供支持。",
+            "detail_zh": "结合社会老龄化背景，说明家庭养老的重要性。",
+            "keywords_en": [
+              "aging population",
+              "physical and emotional support",
+              "responsibility",
+              "family care"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "总结论点：孝道不仅是个人品德，也是社会和谐的基础。",
+            "detail_zh": "强调孝道的社会意义，为第三段建议做铺垫。",
+            "keywords_en": [
+              "social harmony",
+              "personal integrity",
+              "foundation"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "论证要具体，避免空泛说教。",
+          "可使用因果、举例等论证方法。",
+          "注意段落内逻辑衔接，使用过渡词。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "第二段承接第一段的主旨，深入分析孝道的重要性，为第三段的建议提供理论依据。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结并给出建议",
+        "core_idea_zh": "重申孝道的重要性，呼吁子女以实际行动关爱父母，并提出具体建议。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "总结全文：孝道是责任也是情感回报。",
+            "detail_zh": "用一句话概括前文，强化主题。",
+            "keywords_en": [
+              "in conclusion",
+              "duty",
+              "emotional reward"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出建议：子女应常关心父母，社会应弘扬孝道。",
+            "detail_zh": "从个人和社会两个层面提出具体做法。",
+            "keywords_en": [
+              "spend time with parents",
+              "promote filial piety",
+              "social campaigns"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "建议要具体可行，避免泛泛而谈。",
+          "结尾要有力，呼应开头。",
+          "控制字数，确保整体篇幅符合要求。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "第三段总结全文并给出建议，与第一段呼应，形成完整闭环。"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "图画引入",
+          "function_type": "claim",
+          "english": "As is vividly depicted in the drawing, a mother is holding her little daughter's hand decades ago, while now the grown-up daughter is supporting her aged mother.",
+          "meaning_zh": "正如图画中生动描绘的那样，几十年前一位母亲牵着小女儿的手，而如今长大成人的女儿正搀扶着年迈的母亲。",
+          "logic_explanation_zh": "开篇直接引入图画内容，用对比结构呈现两个场景，为后续点明主旨做铺垫。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "图画描述功能句库"
+          ],
+          "replaceable_parts": [
+            "a mother is holding her little daughter's hand",
+            "the grown-up daughter is supporting her aged mother"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "对比强调角色转换",
+          "function_type": "claim",
+          "english": "This striking contrast highlights a role reversal brought about by the passage of time.",
+          "meaning_zh": "这一鲜明的对比突出了时间流逝所带来的角色转换。",
+          "logic_explanation_zh": "对S01的两个场景进行概括提炼，点出角色转换这一关键信息，使图画描述从细节上升到意义层面。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a role reversal",
+            "the passage of time"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "点明主旨",
+          "function_type": "claim",
+          "english": "The intended message of the picture is that children should repay their parents' love by caring for them in their old age.",
+          "meaning_zh": "这幅图画的寓意是，子女应当在父母年迈时给予关爱以回报他们的养育之恩。",
+          "logic_explanation_zh": "由图画描述自然过渡到寓意揭示，明确孝道与反哺的主题，为第二段的分析论证提供基础。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "主旨句功能句库"
+          ],
+          "replaceable_parts": [
+            "repay their parents' love",
+            "caring for them in their old age"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "升华主题",
+          "function_type": "claim",
+          "english": "In other words, filial piety, a traditional virtue of gratitude, deserves to be cherished and practiced by every one of us.",
+          "meaning_zh": "换言之，孝道作为一种感恩的传统美德，值得我们每个人珍视和践行。",
+          "logic_explanation_zh": "在点明主旨后进一步升华，将图画寓意上升到传统美德层面，强化主旨句的感染力并引出下文的论证。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "filial piety",
+            "a traditional virtue of gratitude"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "提出道德论点",
+          "function_type": "claim",
+          "english": "From a moral perspective, filial piety is a traditional virtue of the Chinese nation, and children should be grateful to their parents for their upbringing.",
+          "meaning_zh": "从道德层面看，孝道是中华民族的传统美德，子女应当感恩父母的养育之恩。",
+          "logic_explanation_zh": "本句直接点明道德层面的核心论点，为后续论证提供基础。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "From a moral perspective",
+            "filial piety",
+            "traditional virtue",
+            "grateful"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "解释道德义务",
+          "function_type": "explanation",
+          "english": "This moral obligation is deeply rooted in Confucian values, which emphasize respect and care for the elderly.",
+          "meaning_zh": "这种道德义务深深植根于儒家价值观，强调对老年人的尊重和关爱。",
+          "logic_explanation_zh": "进一步解释孝道作为道德义务的文化根源，增强说服力。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "moral obligation",
+            "Confucian values",
+            "respect and care"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "提出现实论点",
+          "function_type": "claim",
+          "english": "From a practical standpoint, with the aging population increasing, elderly parents often require physical and emotional support from their children.",
+          "meaning_zh": "从现实角度看，随着人口老龄化加剧，年迈的父母往往需要子女提供身体和情感上的支持。",
+          "logic_explanation_zh": "转向现实层面，指出老龄化背景下的实际需求，为论证子女责任做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "From a practical standpoint",
+            "aging population",
+            "physical and emotional support"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "强调责任",
+          "function_type": "claim",
+          "english": "Therefore, it is the responsibility of children to provide family care for their aging parents.",
+          "meaning_zh": "因此，子女有责任为年迈的父母提供家庭照料。",
+          "logic_explanation_zh": "基于现实需求得出子女应承担家庭照料责任的结论。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "responsibility",
+            "family care"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "总结论点",
+          "function_type": "conclusion",
+          "english": "In conclusion, filial piety is not only a personal virtue but also a foundation for social harmony.",
+          "meaning_zh": "总之，孝道不仅是个人美德，也是社会和谐的基础。",
+          "logic_explanation_zh": "总结本段论点，强调孝道的个人与社会意义，为第三段建议做铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "personal virtue",
+            "foundation",
+            "social harmony"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "总结全文",
+          "function_type": "claim",
+          "english": "In conclusion, filial piety is not merely a legal duty but a heartfelt emotional reward for both parents and children.",
+          "meaning_zh": "总之，孝道不仅是法律义务，更是父母与子女双方发自内心的情感回报。",
+          "logic_explanation_zh": "用一句话概括前文论述，将孝道定位为责任与情感回报的统一，强化全文主题，为下文建议做铺垫。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "legal duty",
+            "heartfelt emotional reward"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "个人层面建议",
+          "function_type": "recommendation",
+          "english": "Therefore, grown-up children should set aside regular time to visit or call their aging parents, offering both practical help and emotional comfort.",
+          "meaning_zh": "因此，成年子女应定期抽出时间探望或致电年迈的父母，既提供实际帮助，也给予情感慰藉。",
+          "logic_explanation_zh": "承接上句的总结，从子女个人层面提出具体可行的做法，使建议落到实处。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "set aside regular time",
+            "visit or call",
+            "practical help and emotional comfort"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "社会层面建议",
+          "function_type": "recommendation",
+          "english": "Meanwhile, society at large should launch campaigns and community programs that promote filial piety and honor those who care for the elderly.",
+          "meaning_zh": "与此同时，全社会应开展弘扬孝道的宣传活动和社区项目，表彰关爱老人的人士。",
+          "logic_explanation_zh": "从个人层面扩展到社会层面，补充第二个建议维度，使论证更全面，呼应写作要求中的社会倡导。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "launch campaigns",
+            "community programs",
+            "promote filial piety"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "结尾呼吁",
+          "function_type": "conclusion",
+          "english": "Only by translating gratitude into everyday actions can we ensure that every elderly parent lives out their later years in dignity and warmth.",
+          "meaning_zh": "只有将感恩转化为日常行动，我们才能确保每位年迈的父母都能有尊严、有温暖地安度晚年。",
+          "logic_explanation_zh": "以强调句收束全文，将建议升华为行动呼吁，呼应首段主题，形成完整闭环，增强结尾力度。",
+          "maps_to_node_ids": [
+            "N1",
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "translating gratitude into everyday actions",
+            "dignity and warmth"
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:50:37",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "high",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

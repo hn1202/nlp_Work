@@ -1,0 +1,674 @@
+{
+  "question_id": "E2006-B",
+  "year": 2006,
+  "section": "B",
+  "task_type": "Postgrad1B_Cartoon",
+  "f1_analysis": {
+    "task_type": "Postgrad1B_Cartoon",
+    "type_zh": "图画作文",
+    "visual_info_zh": "两幅照片：一幅中人物脸上写着“Beckham”；另一幅中人物花300元做了“小贝头”发型。",
+    "core_message_zh": "盲目追星/偶像崇拜现象值得反思，青年应理性崇拜偶像、树立正确榜样观。",
+    "message_reason_zh": "脸上写名字与花高价模仿发型都是外在、表面的模仿行为，指向对偶像的盲目崇拜而非理性学习。",
+    "alternative_angles_zh": [
+      "适度偶像崇拜有积极意义，关键在于把握尺度、学习偶像精神品质而非外表模仿。",
+      "消费主义与商业炒作助推青年追星行为，需警惕商家利用偶像崇拜牟利。"
+    ],
+    "requirements_zh": [
+      "简要描述照片内容。",
+      "阐释照片反映的社会现象。",
+      "给出自己的观点。"
+    ],
+    "deviation_traps": [
+      {
+        "direction": "泛泛谈论名人/明星的社会作用或娱乐产业。",
+        "reason": "偏离照片聚焦的“青年盲目模仿偶像外表”这一具体现象，未扣住崇拜行为本身。"
+      },
+      {
+        "direction": "单纯批评个人审美或发型选择。",
+        "reason": "把社会现象降格为个人品味问题，未上升到偶像崇拜与榜样观的社会层面。"
+      }
+    ],
+    "confidence": "high",
+    "uncertainty_note_zh": ""
+  },
+  "mode_a": {
+    "directions": [
+      {
+        "direction_id": "D1",
+        "title": "从众心理与身份焦虑",
+        "core_idea_zh": "盲目追星源于青少年在群体压力下寻求身份认同的从众心理，而非真正的个人喜好。",
+        "relevance_reason_zh": "解释了盲目追星现象的心理根源，紧扣主旨中'盲目'一词，说明其非理性本质。",
+        "logic_relation": "causal",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "青少年渴望归属感，容易模仿同伴的偶像崇拜行为。",
+            "detail_zh": "可结合照片中两人相似的行为（写名字、做发型）说明模仿的普遍性。",
+            "keywords_en": [
+              "peer pressure",
+              "sense of belonging",
+              "imitation"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "这种模仿导致他们用偶像的符号（如名字、发型）来标榜自我，掩盖身份焦虑。",
+            "detail_zh": "分析'脸上写名字'和'花300元做发型'作为外在符号的象征意义。",
+            "keywords_en": [
+              "identity anxiety",
+              "external symbols",
+              "self-expression"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "因此，盲目追星实质是青少年在群体中寻找自我定位的扭曲表现。",
+            "detail_zh": "总结从众心理如何导致非理性消费和行为。",
+            "keywords_en": [
+              "conformity",
+              "irrational behavior",
+              "self-positioning"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免将原因完全归咎于青少年个人，应强调社会环境影响；不宜过度展开心理学理论。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "消费主义对偶像崇拜的裹挟",
+        "core_idea_zh": "商业力量利用偶像崇拜制造消费需求，使追星行为异化为物质消费竞赛。",
+        "relevance_reason_zh": "揭示了盲目追星现象背后的经济驱动力，呼应照片中'花300元做小贝头'的消费行为。",
+        "logic_relation": "causal",
+        "paragraph_function": "explain",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "商家通过广告和媒体将偶像与特定商品（如发型、服饰）绑定，刺激粉丝消费。",
+            "detail_zh": "以'小贝头'为例，说明发型如何成为可售卖的商品。",
+            "keywords_en": [
+              "commercialization",
+              "advertising",
+              "commodification"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "粉丝为表达忠诚而进行消费，消费水平成为衡量崇拜程度的标准。",
+            "detail_zh": "分析300元消费背后的心理：花钱越多越显虔诚。",
+            "keywords_en": [
+              "consumerism",
+              "loyalty",
+              "material expression"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "这种消费主义逻辑使追星偏离精神层面，沦为物质攀比。",
+            "detail_zh": "指出盲目追星与理性崇拜的区别在于是否被商业操控。",
+            "keywords_en": [
+              "material comparison",
+              "spiritual deviation",
+              "manipulation"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免全盘否定消费行为，应强调'过度'和'盲目'；不宜将商业批判扩大为对市场经济的否定。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "榜样教育的缺失与重构",
+        "core_idea_zh": "盲目追星折射出青少年榜样教育的不足，社会应引导青年树立多元、理性的榜样观。",
+        "relevance_reason_zh": "从教育角度提出解决方案，直接回应主旨中'树立正确榜样观'的呼吁。",
+        "logic_relation": "progressive",
+        "paragraph_function": "suggestion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "当前青少年榜样选择单一，过度聚焦娱乐明星，忽视其他领域的杰出人物。",
+            "detail_zh": "对比照片中的娱乐偶像崇拜与科学家、公益人物等榜样。",
+            "keywords_en": [
+              "role models",
+              "diversity",
+              "entertainment stars"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "学校和家庭应加强媒介素养教育，帮助青少年批判性看待偶像。",
+            "detail_zh": "提出具体措施：讨论偶像的正面品质而非外表。",
+            "keywords_en": [
+              "media literacy",
+              "critical thinking",
+              "guidance"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "社会应宣传多元榜样，让青年理解崇拜的本质是学习精神而非模仿形式。",
+            "detail_zh": "强调理性崇拜的内涵：汲取偶像的奋斗精神。",
+            "keywords_en": [
+              "rational admiration",
+              "spirit",
+              "holistic development"
+            ]
+          }
+        ],
+        "risk_note_zh": "建议需具体可行，避免空泛说教；不能将榜样教育视为唯一解决方案。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "媒体渲染与偶像神化",
+        "core_idea_zh": "媒体对偶像的过度渲染和神化报道，加剧了青少年的盲目崇拜行为。",
+        "relevance_reason_zh": "从信息传播角度分析盲目追星的成因，补充了现象的外部推动力。",
+        "logic_relation": "causal",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "媒体为吸引眼球，大量报道明星的私生活和外在形象，塑造完美偶像形象。",
+            "detail_zh": "以贝克汉姆的媒体形象为例，说明其发型如何被广泛传播。",
+            "keywords_en": [
+              "media hype",
+              "perfect image",
+              "sensation"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "青少年缺乏辨别力，容易将媒体塑造的形象等同于真实，产生过度认同。",
+            "detail_zh": "分析照片中青少年模仿行为的媒体诱因。",
+            "keywords_en": [
+              "over-identification",
+              "lack of discernment",
+              "media influence"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "媒体应承担社会责任，减少对偶像的过度包装，提供多元信息。",
+            "detail_zh": "提出媒体改进方向，但避免将责任完全推给媒体。",
+            "keywords_en": [
+              "social responsibility",
+              "balanced coverage",
+              "media ethics"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免将媒体视为唯一原因，需结合青少年自身因素；不宜过度批判媒体而忽视其正面作用。"
+      },
+      {
+        "direction_id": "D5",
+        "title": "理性崇拜与自我实现",
+        "core_idea_zh": "真正的偶像崇拜应转化为自我成长的动力，而非外在形式的模仿。",
+        "relevance_reason_zh": "从正面阐述理性崇拜的内涵，直接呼应主旨中'理性崇拜偶像'的倡导。",
+        "logic_relation": "contrast",
+        "paragraph_function": "conclusion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "盲目追星注重外在模仿（如发型、名字），而理性崇拜注重内在品质的学习。",
+            "detail_zh": "对比照片中的表面模仿与学习偶像拼搏精神的行为。",
+            "keywords_en": [
+              "superficial imitation",
+              "inner qualities",
+              "inspiration"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "理性崇拜能激发青年自我提升，将偶像作为人生目标的参照。",
+            "detail_zh": "举例说明如何将崇拜转化为学习动力。",
+            "keywords_en": [
+              "self-improvement",
+              "motivation",
+              "goal setting"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "因此，青年应学会辩证看待偶像，取其精华，实现自我价值。",
+            "detail_zh": "总结理性崇拜的积极意义，提出行动建议。",
+            "keywords_en": [
+              "critical thinking",
+              "self-realization",
+              "positive role models"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免将理性崇拜理想化，需承认偶像的局限性；不宜否定所有外在模仿，应强调适度。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "描述图画并点明现象",
+        "core_idea_zh": "简要描述两幅照片中年轻人模仿贝克汉姆的外在行为，引出盲目偶像崇拜现象",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "描述第一幅照片：年轻人在脸上写贝克汉姆的名字",
+            "detail_zh": "用一句话概括照片内容，突出行为的夸张性",
+            "keywords_en": [
+              "write Beckham's name on the face",
+              "exaggerated behavior",
+              "young fan"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "描述第二幅照片：花300元做“小贝头”",
+            "detail_zh": "点出花费金钱模仿发型，暗示盲目性",
+            "keywords_en": [
+              "spend 300 yuan",
+              "copy Beckham's hairstyle",
+              "blind imitation"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "归纳两幅照片共同反映的社会现象",
+            "detail_zh": "从具体行为上升到“盲目追星/偶像崇拜”现象",
+            "keywords_en": [
+              "blind idol worship",
+              "social phenomenon",
+              "reflect"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "描述要简洁，不要逐字翻译图片文字",
+          "用两句话分别描述两幅图，第三句点出现象",
+          "避免在第一段展开分析或评论"
+        ],
+        "required_coverage": [],
+        "relation_zh": "为第二段分析现象的原因和影响提供具体事例基础"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析现象的原因与影响",
+        "core_idea_zh": "分析盲目追星的原因（媒体渲染、青年心理需求）及其负面影响（浪费金钱、忽视内在品质）",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "分析原因一：媒体和商业炒作放大明星效应",
+            "detail_zh": "指出媒体过度宣传和商业利益驱动导致年轻人跟风",
+            "keywords_en": [
+              "media hype",
+              "commercial promotion",
+              "celebrity effect"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "分析原因二：青年人心理上寻求认同和归属感",
+            "detail_zh": "说明年轻人通过模仿偶像获得群体认同",
+            "keywords_en": [
+              "seek identity",
+              "sense of belonging",
+              "peer pressure"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "指出负面影响：浪费金钱和精力，忽视内在品质",
+            "detail_zh": "强调盲目模仿外在形式而忽略偶像的努力和品格",
+            "keywords_en": [
+              "waste money and energy",
+              "ignore inner qualities",
+              "superficial imitation"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "原因分析要具体，避免空泛说“社会影响”",
+          "影响要扣住“盲目”二字，区分理性崇拜与盲目追星",
+          "控制篇幅，两到三个逻辑节点即可"
+        ],
+        "required_coverage": [],
+        "relation_zh": "承接第一段的现象描述，为第三段提出观点做论证铺垫"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "表明观点并提出建议",
+        "core_idea_zh": "青年应理性崇拜偶像，学习其内在品质而非模仿外表，树立正确榜样观",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明观点：偶像崇拜本身无可厚非，但盲目追星不可取",
+            "detail_zh": "辩证看待偶像崇拜，强调“理性”二字",
+            "keywords_en": [
+              "idol worship is not wrong",
+              "rational attitude",
+              "blind pursuit is harmful"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出建议：学习偶像的努力、坚持等内在品质",
+            "detail_zh": "从外在模仿转向内在学习，呼应第二段的负面影响",
+            "keywords_en": [
+              "learn from inner qualities",
+              "hard work and perseverance",
+              "role models"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "总结升华：树立正确榜样观，做有独立思考能力的青年",
+            "detail_zh": "用一句话收束全文，呼应主旨",
+            "keywords_en": [
+              "correct view of role models",
+              "independent thinking",
+              "youth"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "观点要明确，避免模棱两可",
+          "建议要具体可操作，不要只喊口号",
+          "结尾句简洁有力，回扣主旨"
+        ],
+        "required_coverage": [],
+        "relation_zh": "总结全文，回应第一段现象和第二段分析，完成“描述—分析—观点”的论证闭环"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "描述第一幅照片",
+          "function_type": "claim",
+          "english": "In the first photo, a young fan is seen with Beckham's name written boldly across his face.",
+          "meaning_zh": "在第一幅照片中，可以看到一位年轻粉丝把贝克汉姆的名字醒目地写在自己脸上。",
+          "logic_explanation_zh": "开篇直接呈现第一幅照片的核心内容，用一句话概括年轻人模仿偶像的夸张行为，为引出盲目崇拜现象提供具体事例。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a young fan",
+            "Beckham's name",
+            "boldly"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "描述第二幅照片",
+          "function_type": "claim",
+          "english": "The second photo shows another youngster spending 300 yuan to copy Beckham's hairstyle.",
+          "meaning_zh": "第二幅照片显示另一名年轻人花300元模仿贝克汉姆的发型。",
+          "logic_explanation_zh": "承接第一幅照片，补充第二个具体事例，通过“花费金钱模仿发型”这一细节暗示行为的盲目性。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "another youngster",
+            "300 yuan",
+            "copy Beckham's hairstyle"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "归纳社会现象",
+          "function_type": "conclusion",
+          "english": "These exaggerated behaviors clearly reflect a social phenomenon of blind idol worship among young people.",
+          "meaning_zh": "这些夸张行为清楚地反映了年轻人中盲目偶像崇拜的社会现象。",
+          "logic_explanation_zh": "从两幅照片的具体行为上升到普遍社会现象，完成第一段“描述图画并点明现象”的功能，为第二段的原因分析奠定基础。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "exaggerated behaviors",
+            "blind idol worship",
+            "young people"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "引出原因分析",
+          "function_type": "claim",
+          "english": "Several factors may account for this blind worship of celebrities among young people.",
+          "meaning_zh": "若干因素可以解释年轻人中这种对明星的盲目崇拜。",
+          "logic_explanation_zh": "作为第二段首句，总起原因分析，自然承接第一段的现象描述，并引出N1、N2两个原因节点。",
+          "maps_to_node_ids": [
+            "N1",
+            "N2"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "原因总起句模板"
+          ],
+          "replaceable_parts": [
+            "blind worship of celebrities",
+            "young people"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "原因一：媒体炒作",
+          "function_type": "cause",
+          "english": "For one thing, the media and businesses constantly exaggerate the celebrity effect for commercial gain, which encourages fans to follow the crowd.",
+          "meaning_zh": "一方面，媒体和企业为商业利益不断放大明星效应，这促使粉丝跟风。",
+          "logic_explanation_zh": "具体展开N1，说明媒体过度宣传与商业利益驱动如何导致年轻人跟风，是首句总起后的第一个原因。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "媒体炒作原因句"
+          ],
+          "replaceable_parts": [
+            "the media and businesses",
+            "for commercial gain",
+            "follow the crowd"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "原因二：心理需求",
+          "function_type": "cause",
+          "english": "For another, many teenagers seek identity and a sense of belonging by imitating their idols, especially under peer pressure.",
+          "meaning_zh": "另一方面，许多青少年通过模仿偶像来寻求认同感和归属感，尤其是在同辈压力之下。",
+          "logic_explanation_zh": "展开N2，从青年心理需求角度补充第二个原因，与S02形成并列的原因分析结构。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "心理需求原因句"
+          ],
+          "replaceable_parts": [
+            "seek identity",
+            "a sense of belonging",
+            "peer pressure"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "负面影响：浪费与表面模仿",
+          "function_type": "result",
+          "english": "Such blind admiration not only wastes money and energy but also leads to superficial imitation, as fans copy their idols' appearance while ignoring their inner qualities.",
+          "meaning_zh": "这种盲目崇拜不仅浪费金钱和精力，还导致表面模仿，因为粉丝模仿偶像的外表却忽视其内在品质。",
+          "logic_explanation_zh": "由原因转向影响，扣住“盲目”二字，具体说明浪费金钱精力和忽视内在品质两大负面后果，对应N3。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "负面影响句模板"
+          ],
+          "replaceable_parts": [
+            "wastes money and energy",
+            "superficial imitation",
+            "inner qualities"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "小结影响",
+          "function_type": "conclusion",
+          "english": "As a result, this blind worship does more harm than good to the healthy growth of young people.",
+          "meaning_zh": "因此，这种盲目崇拜对年轻人的健康成长弊大于利。",
+          "logic_explanation_zh": "收束本段影响分析，强化N3的负面判断，为第三段提出理性崇拜的观点做铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "does more harm than good",
+            "healthy growth"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表明观点：辩证看待偶像崇拜",
+          "function_type": "claim",
+          "english": "In my view, idol worship is by no means wrong in itself, yet a blind pursuit of celebrities is harmful and should be avoided.",
+          "meaning_zh": "在我看来，偶像崇拜本身并无过错，但盲目追星有害，应当避免。",
+          "logic_explanation_zh": "本段首句直接亮明观点，用“by no means wrong...yet...”的辩证结构回应第一段现象，为下文提出理性建议奠定立场。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "In my view",
+            "idol worship",
+            "a blind pursuit of celebrities"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "解释理性态度的必要性",
+          "function_type": "explanation",
+          "english": "What really matters is that young people should hold a rational attitude toward their idols rather than follow them without thinking.",
+          "meaning_zh": "真正重要的是，青年应对偶像持理性态度，而不是不加思考地追随。",
+          "logic_explanation_zh": "紧承首句，用“What really matters is that...”点明“理性”这一核心，解释为何盲目追星不可取，推进N1的辩证立场。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "young people",
+            "a rational attitude",
+            "without thinking"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "提出建议：学习内在品质",
+          "function_type": "recommendation",
+          "english": "Instead of imitating their appearance, we should learn from the hard work and perseverance that have made them successful.",
+          "meaning_zh": "我们不应模仿他们的外表，而应学习使他们成功的那种努力与坚持。",
+          "logic_explanation_zh": "由“外在模仿”转向“内在学习”，用Instead of...we should...的对比结构提出具体建议，呼应第二段指出的负面影响。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "imitating their appearance",
+            "hard work and perseverance"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "补充建议：以品质为榜样",
+          "function_type": "recommendation",
+          "english": "Only in this way can idols serve as genuine role models who inspire us to improve ourselves.",
+          "meaning_zh": "只有这样，偶像才能成为激励我们提升自我的真正榜样。",
+          "logic_explanation_zh": "用Only in this way倒装句进一步说明学习内在品质的意义，把建议落到“榜样”层面，衔接N2与N3。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "genuine role models",
+            "inspire us to improve ourselves"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "总结升华：树立正确榜样观",
+          "function_type": "conclusion",
+          "english": "Therefore, it is high time that young people developed a correct view of role models and learned to think independently.",
+          "meaning_zh": "因此，青年是时候树立正确的榜样观并学会独立思考了。",
+          "logic_explanation_zh": "用Therefore收束全文，以it is high time that...的呼吁句式回扣主旨，完成“描述—分析—观点”的论证闭环。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "young people",
+            "a correct view of role models",
+            "think independently"
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:35:04",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "high",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

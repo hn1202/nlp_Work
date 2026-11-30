@@ -1,0 +1,557 @@
+{
+  "question_id": "E2026-A",
+  "year": 2026,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "回复信（信息说明与答复）",
+    "recipient_zh": "朋友 Paul",
+    "purpose_zh": "回复 Paul 的邮件，补充说明所分享手写家书的背景信息，并回应他希望参观公开展览的诉求。",
+    "tone_zh": "友好、亲切、非正式（朋友间邮件）",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "Write an email to your friend Paul.",
+        "requirement_level": "required",
+        "content_goal_zh": "以邮件形式写给朋友 Paul，使用恰当称呼并保持朋友间友好语气。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "Write a reply",
+        "requirement_level": "required",
+        "content_goal_zh": "明确这是一封回信，回应 Paul 来信中的关切。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "provide more information about the letters",
+        "requirement_level": "required",
+        "content_goal_zh": "就此前分享的手写家书补充更多背景信息（如来源、年代、写作情境、文化意义等）。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "He would like to know more about their background",
+        "requirement_level": "required",
+        "content_goal_zh": "直接回应 Paul 对家书背景的好奇，说明这些信件的来历与背景。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "asks whether there is a public exhibition",
+        "requirement_level": "required",
+        "content_goal_zh": "回答是否存在公开展览（明确告知有/无或相关展览信息）。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "respond to his wish to visit",
+        "requirement_level": "required",
+        "content_goal_zh": "回应 Paul 想参观的愿望，给出参观建议或安排（如时间、地点、陪同等）。"
+      }
+    ],
+    "format_risks": [
+      "缺少邮件称呼（如 Dear Paul,）或称呼过于正式。",
+      "结尾未使用规定署名 Li Ming，或误写真实姓名。",
+      "误写地址（Directions 明确要求不写地址）。",
+      "写成通知/告示格式而非邮件格式。"
+    ],
+    "omission_risks": [
+      "只说明家书背景，未回答是否有公开展览。",
+      "未回应 Paul 想参观的愿望或未给出参观安排建议。",
+      "未体现这是对 Paul 来信的回复（缺少回应性表述）。",
+      "遗漏对家书背景的具体补充信息，仅泛泛而谈。"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "背景先行—展览确认—参观安排",
+        "purpose_zh": "先集中补充家书背景，再明确展览信息，最后回应参观愿望并给出具体安排。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼 Paul 并感谢来信，表达高兴他喜欢那些家书。",
+            "detail_zh": "用 Dear Paul, 开头；一句感谢并点明回信目的。",
+            "keywords_en": [
+              "Dear Paul",
+              "thank you for your letter",
+              "glad you liked"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "说明家书背景：来源（祖辈）、年代（如20世纪中期）、写作情境（家人分离时互通近况）和文化意义（记录家庭变迁与情感）。",
+            "detail_zh": "用2-3句集中交代来历、年代、情境与意义，直接回应 Paul 对背景的好奇。",
+            "keywords_en": [
+              "handwritten by my grandparents",
+              "in the 1950s",
+              "kept the family connected",
+              "record family history"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "明确告知有公开展览：市博物馆正在展出同类家书，并简要说明展览内容。",
+            "detail_zh": "用 There is a public exhibition... 句式明确回答有无，并补充展览主题或亮点。",
+            "keywords_en": [
+              "public exhibition",
+              "city museum",
+              "on display",
+              "family letters"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "回应参观愿望：建议周末同去，说明可陪同并约定时间。",
+            "detail_zh": "用 I'd be happy to go with you... 给出时间建议和陪同安排。",
+            "keywords_en": [
+              "visit together",
+              "this weekend",
+              "show you around",
+              "let me know"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "友好收尾，期待回复，署名 Li Ming。",
+            "detail_zh": "一句期待见面或回复，落款 Li Ming。",
+            "keywords_en": [
+              "Looking forward to",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "背景信息若写得过细可能挤占展览与参观安排的字数；需控制每部分在1-2句内。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "回信致谢—展览信息前置—背景补充—参观邀约",
+        "purpose_zh": "先回应来信并直接回答展览问题，再补充背景，最后落实参观安排，突出回信效率。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T5",
+          "T3",
+          "T4",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼 Paul，感谢来信并点明回信。",
+            "detail_zh": "Dear Paul, 开头；Thank you for your email. 明确回信。",
+            "keywords_en": [
+              "Dear Paul",
+              "thank you for your email"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "直接回答展览问题：有公开展览，说明地点与时间。",
+            "detail_zh": "用 Yes, there is... 明确回应，给出展览名称、地点或时间。",
+            "keywords_en": [
+              "Yes, there is",
+              "exhibition",
+              "city museum",
+              "until next month"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "补充家书背景：说明这些信是祖辈所写、记录家庭日常与时代变迁。",
+            "detail_zh": "用2句交代来源与内容意义，回应 Paul 对背景的好奇。",
+            "keywords_en": [
+              "written by my grandparents",
+              "everyday life",
+              "family history",
+              "personal stories"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "回应参观愿望：表示愿意陪同，建议具体时间并请 Paul 确认。",
+            "detail_zh": "用 I'd love to take you there... 给出时间选项并请对方回复。",
+            "keywords_en": [
+              "go with you",
+              "Saturday morning",
+              "does that work",
+              "let me know"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "友好收尾，署名 Li Ming。",
+            "detail_zh": "一句期待回复，落款 Li Ming。",
+            "keywords_en": [
+              "Looking forward to",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "展览信息前置后，背景补充容易显得零散；需用过渡句衔接，避免遗漏 T4 对背景好奇的直接回应。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "情感共鸣—背景故事—展览与参观一体化回应",
+        "purpose_zh": "以朋友间情感共鸣切入，讲述家书背后的故事，再将展览信息与参观安排合并回应。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼 Paul，表达收到来信的开心，并共鸣他对家书的感动。",
+            "detail_zh": "Dear Paul, 开头；I'm so glad our family letters moved you. 建立友好语气。",
+            "keywords_en": [
+              "Dear Paul",
+              "so glad",
+              "moved you"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "讲述家书背景故事：祖辈在分离期间坚持写信，信件记录家庭重要时刻与情感。",
+            "detail_zh": "用2-3句讲一个小故事，交代来源、年代与意义，直接回应背景好奇。",
+            "keywords_en": [
+              "my grandparents",
+              "during the war",
+              "wrote to each other",
+              "recorded family moments"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "告知公开展览：这些家书正在市博物馆展出，并说明展览可看到更多同类信件。",
+            "detail_zh": "用 They are now on display... 明确回答有展览，并补充展览内容。",
+            "keywords_en": [
+              "on display",
+              "city museum",
+              "more letters",
+              "public exhibition"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "回应参观愿望：提议一起去，说明可陪同并请 Paul 定时间。",
+            "detail_zh": "用 I'd be happy to go with you... 给出安排并请对方确认。",
+            "keywords_en": [
+              "go together",
+              "show you around",
+              "tell me when",
+              "weekend"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "温暖收尾，期待见面，署名 Li Ming。",
+            "detail_zh": "一句期待见面，落款 Li Ming。",
+            "keywords_en": [
+              "Looking forward to seeing you",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "故事化叙述可能占用过多字数，导致展览与参观安排仓促；需确保 T5 和 T6 各有明确句子，不被故事淹没。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "开头问候并点明回信目的，回应Paul对家书背景的好奇",
+        "core_idea_zh": "以朋友间友好语气回复Paul来信，感谢他对家书的兴趣，并简要说明家书的来源与背景",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "使用恰当称呼（如Dear Paul）并表达收到来信的愉快",
+            "detail_zh": "开头用Dear Paul，接着表达很高兴收到他的来信，感谢他对家书的兴趣，体现朋友间友好语气",
+            "keywords_en": [
+              "Dear Paul",
+              "glad to hear from you",
+              "thank you for your interest"
+            ],
+            "task_refs": [
+              "T1",
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "补充家书的背景信息：来源、年代、写作情境等",
+            "detail_zh": "说明这些手写家书是祖辈在不同时期写给家人的，记录了当时的生活点滴与情感，具有家庭记忆和文化意义",
+            "keywords_en": [
+              "handwritten family letters",
+              "passed down from my grandparents",
+              "written in the 1970s",
+              "record daily life and emotions",
+              "family memory"
+            ],
+            "task_refs": [
+              "T3",
+              "T4"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "称呼后可用逗号，语气亲切自然",
+          "背景信息点到为止，不必展开长篇议论"
+        ],
+        "required_coverage": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "relation_zh": "作为邮件开头，建立友好基调并完成背景信息补充，为第二段回答展览问题做铺垫"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "回答公开展览问题并回应Paul的参观愿望，给出具体建议",
+        "core_idea_zh": "明确告知存在公开展览，并提供展览信息及参观安排，回应Paul想参观的愿望",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "回答是否存在公开展览",
+            "detail_zh": "明确告知有一个公开展览，例如在市博物馆举办的家书主题展，并简要说明展览内容",
+            "keywords_en": [
+              "public exhibition",
+              "held at the city museum",
+              "display these letters"
+            ],
+            "task_refs": [
+              "T5"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "回应参观愿望并给出建议",
+            "detail_zh": "表示欢迎Paul来参观，建议周末一起去，或告知展览时间地点，主动提出陪同",
+            "keywords_en": [
+              "welcome to visit",
+              "go together this weekend",
+              "I can show you around"
+            ],
+            "task_refs": [
+              "T6"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "展览信息可虚构但需合理，如市博物馆、周末开放等",
+          "结尾可用期待回复的友好语句，但无需签名地址"
+        ],
+        "required_coverage": [
+          "T5",
+          "T6"
+        ],
+        "relation_zh": "承接第一段背景介绍，自然过渡到展览信息，完成所有任务点并友好收尾"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "称呼与问候",
+          "function_type": "claim",
+          "english": "Dear Paul,",
+          "meaning_zh": "亲爱的保罗：",
+          "logic_explanation_zh": "使用恰当称呼建立朋友间友好语气，符合邮件开头规范。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "letter_opening_greeting"
+          ],
+          "replaceable_parts": []
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "表达收到来信的愉快",
+          "function_type": "claim",
+          "english": "I was glad to hear from you and thank you for your interest in the handwritten family letters I shared with you.",
+          "meaning_zh": "很高兴收到你的来信，也感谢你对我分享的手写家书感兴趣。",
+          "logic_explanation_zh": "回应Paul来信并感谢他对家书的兴趣，体现友好语气，同时自然引出下文背景介绍。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "letter_opening_glad_hear"
+          ],
+          "replaceable_parts": [
+            "handwritten family letters"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "补充家书来源与年代",
+          "function_type": "explanation",
+          "english": "These letters were passed down from my grandparents and were written in the 1970s.",
+          "meaning_zh": "这些家书是我祖辈传下来的，写于20世纪70年代。",
+          "logic_explanation_zh": "具体说明家书的来源和年代，回应Paul对背景的好奇，完成背景信息补充。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [
+            "family_letters_background"
+          ],
+          "replaceable_parts": [
+            "my grandparents",
+            "the 1970s"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "说明家书内容与意义",
+          "function_type": "explanation",
+          "english": "They record daily life and emotions of that time and carry great value as family memory.",
+          "meaning_zh": "它们记录了当时的生活点滴与情感，承载着家庭记忆的重要价值。",
+          "logic_explanation_zh": "进一步说明家书的内容和意义，使背景信息完整，为第二段回答展览问题做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "family_letters_content"
+          ],
+          "replaceable_parts": [
+            "daily life and emotions",
+            "family memory"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "回答展览存在性",
+          "function_type": "claim",
+          "english": "To answer your question, there is indeed a public exhibition of these family letters.",
+          "meaning_zh": "回答你的问题，这些家书确实有一个公开展览。",
+          "logic_explanation_zh": "直接回应Paul关于是否存在公开展览的疑问，完成N1的核心信息点，使回复切题明确。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a public exhibition of these family letters"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "补充展览地点与内容",
+          "function_type": "explanation",
+          "english": "It is being held at the city museum, where dozens of handwritten letters from the past century are on display.",
+          "meaning_zh": "展览正在市博物馆举办，那里展出了过去一百年间的数十封手写家书。",
+          "logic_explanation_zh": "对S01的展览信息作具体说明，交代地点和展览内容，使N1的信息完整可信。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "at the city museum",
+            "dozens of handwritten letters from the past century"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "回应参观愿望",
+          "function_type": "claim",
+          "english": "I am glad to hear that you would like to visit, and you are more than welcome to come.",
+          "meaning_zh": "很高兴得知你想来参观，非常欢迎你来。",
+          "logic_explanation_zh": "从展览信息自然过渡到回应Paul的参观愿望，完成N2的情感回应部分，语气友好。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "you are more than welcome to come"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "提出陪同建议",
+          "function_type": "suggestion",
+          "english": "If it suits you, we could go together this weekend, and I can show you around the exhibition.",
+          "meaning_zh": "如果方便的话，我们这个周末可以一起去，我可以带你参观展览。",
+          "logic_explanation_zh": "给出具体参观安排并主动提出陪同，落实N2的建议内容，使回复具有可操作性。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "this weekend",
+            "show you around the exhibition"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "友好收尾期待回复",
+          "function_type": "conclusion",
+          "english": "Just let me know which day works best for you, and I will make the arrangements.",
+          "meaning_zh": "告诉我哪天对你最合适，我来做安排。",
+          "logic_explanation_zh": "以期待回复的友好语句收束全段，呼应N2的参观安排，使邮件结尾自然得体。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "which day works best for you",
+            "make the arrangements"
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 19:11:04",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

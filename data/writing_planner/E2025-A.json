@@ -1,0 +1,598 @@
+{
+  "question_id": "E2025-A",
+  "year": 2025,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "回复信（答复询问并回应帮助意愿）",
+    "recipient_zh": "朋友 Paul",
+    "purpose_zh": "回复 Paul 的邮件，说明校园青年工匠创新手工艺展示将展出什么内容，并回应他愿意帮忙准备的提议。",
+    "tone_zh": "朋友间友好、自然、非正式但礼貌",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "Write an email to your friend Paul.",
+        "requirement_level": "required",
+        "content_goal_zh": "以邮件形式写给朋友 Paul，使用恰当称呼并保持朋友间语气。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "He asks what will be displayed",
+        "requirement_level": "required",
+        "content_goal_zh": "回答 Paul 的问题，说明青年工匠将在校园展示哪些创新手工艺内容。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "respond to his offer of help",
+        "requirement_level": "required",
+        "content_goal_zh": "回应 Paul 愿意帮助准备工作的提议，明确接受、婉拒或说明可帮忙的事项。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "Write a reply",
+        "requirement_level": "required",
+        "content_goal_zh": "整体写成对 Paul 来信的回复，体现回信交际功能。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "invite young craftsmen to your campus to display their innovative handicrafts",
+        "requirement_level": "recommended",
+        "content_goal_zh": "可简要交代活动背景：邀请青年工匠来校园展示创新手工艺品。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "offers to help with the preparations",
+        "requirement_level": "recommended",
+        "content_goal_zh": "可具体说明准备工作需要哪些帮助，使回应更充实。"
+      }
+    ],
+    "format_risks": [
+      "未使用邮件称呼（如 Dear Paul,）",
+      "未使用结尾署名 Li Ming",
+      "误签自己的真实姓名",
+      "写成地址或包含地址信息（Directions 明确要求不写地址）"
+    ],
+    "omission_risks": [
+      "遗漏回答‘将展示什么’这一核心问题",
+      "遗漏回应 Paul 的帮助提议",
+      "只介绍活动而未体现回信性质",
+      "未体现朋友间非正式语气"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "先答展示内容，再接受帮助并具体分工",
+        "purpose_zh": "直接回答Paul最关心的问题，再热情接受帮助并给出具体准备事项，体现朋友间的高效与真诚。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼Paul并感谢来信，简要交代活动背景：邀请青年工匠来校园展示创新手工艺品。",
+            "detail_zh": "用'Dear Paul'开头，一句'Thanks for your email'回应来信，再用一句说明活动即将举办。",
+            "keywords_en": [
+              "Dear Paul",
+              "Thanks for your email",
+              "young craftsmen",
+              "campus",
+              "innovative handicrafts"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "具体说明将展示的手工艺内容：如环保材料饰品、智能木工小物件、传统刺绣新设计等。",
+            "detail_zh": "列举2-3类创新手工艺品，突出'innovative'，让Paul对展示内容有画面感。",
+            "keywords_en": [
+              "eco-friendly jewelry",
+              "smart wooden gadgets",
+              "modern embroidery",
+              "handmade"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "明确接受Paul的帮助提议，并具体说明需要他帮忙的准备事项，如布置展台或引导参观。",
+            "detail_zh": "用'I'd love your help'接受，再给出1-2项具体任务，使回应充实且可操作。",
+            "keywords_en": [
+              "accept your offer",
+              "help with",
+              "set up booths",
+              "guide visitors"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "结尾表达期待与感谢，署名Li Ming。",
+            "detail_zh": "用'Looking forward to seeing you'收尾，保持朋友语气，按要求署名。",
+            "keywords_en": [
+              "Looking forward to",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "注意不要只罗列展品而忽略对帮助提议的具体回应；接受帮助后需给出可操作事项，避免空泛。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "先回应帮助提议，再介绍展示内容并致谢",
+        "purpose_zh": "先热情回应Paul的帮忙意愿，拉近朋友关系，再回答展示内容问题，体现礼貌与互动感。",
+        "task_refs": [
+          "T1",
+          "T3",
+          "T6",
+          "T2",
+          "T5",
+          "T4"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼Paul，感谢来信并直接回应他的帮助提议，表示非常欢迎。",
+            "detail_zh": "用'Dear Paul'开头，'I'm so glad you offered to help'直接回应T3，语气亲切。",
+            "keywords_en": [
+              "Dear Paul",
+              "glad",
+              "offer to help"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "具体说明Paul可以帮忙的准备事项，如提前布置展区、活动当天引导工匠入场。",
+            "detail_zh": "给出1-2项具体任务，体现对T6的展开，使帮助提议落地。",
+            "keywords_en": [
+              "set up the exhibition area",
+              "guide the craftsmen",
+              "on the day"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "回答Paul关于展示内容的问题：介绍青年工匠将带来的创新手工艺品类别。",
+            "detail_zh": "列举2-3类展品，如再生材料包、智能陶艺、创意竹编等，呼应T2和T5。",
+            "keywords_en": [
+              "recycled-material bags",
+              "smart pottery",
+              "creative bamboo weaving"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "结尾再次感谢Paul的帮助意愿，表达期待，署名Li Ming。",
+            "detail_zh": "用'Thanks again for your kindness'收尾，保持朋友语气并署名。",
+            "keywords_en": [
+              "Thanks again",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "先回应帮助再介绍展品时，注意过渡自然，避免两个任务点之间缺乏衔接；具体帮忙事项不宜过多，以免超出100词。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "以活动筹备进展为线索，穿插回答与回应",
+        "purpose_zh": "以'活动正在筹备'为叙事线索，在说明筹备进展中自然回答展示内容并回应帮助提议，使回信连贯流畅。",
+        "task_refs": [
+          "T1",
+          "T4",
+          "T5",
+          "T2",
+          "T3",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼Paul，感谢来信，说明活动正在紧张筹备中，交代邀请青年工匠来校园展示创新手工艺品的背景。",
+            "detail_zh": "用'Dear Paul'开头，'We're busy preparing'引出背景，自然带出T5。",
+            "keywords_en": [
+              "Dear Paul",
+              "busy preparing",
+              "young craftsmen",
+              "campus"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "在介绍筹备进展时说明将展示的内容：青年工匠的创新手工艺品类别。",
+            "detail_zh": "用'As for what will be displayed'过渡，列举2-3类展品，回答T2。",
+            "keywords_en": [
+              "As for what will be displayed",
+              "innovative handicrafts",
+              "handmade"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "顺势回应Paul的帮助提议，说明筹备中正好需要他帮忙的具体事项。",
+            "detail_zh": "用'Your offer comes at the perfect time'衔接，给出1-2项具体任务，回应T3和T6。",
+            "keywords_en": [
+              "Your offer comes at the perfect time",
+              "help with",
+              "prepare"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "结尾表达感谢与期待，署名Li Ming。",
+            "detail_zh": "用'Can't wait to see you'收尾，保持朋友语气并署名。",
+            "keywords_en": [
+              "Can't wait",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "以筹备进展为线索时，注意不要过度展开背景而挤占回答展示内容和回应帮助的篇幅；两个必写任务点仍需清晰突出。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "开头问候并点明回信目的，简要交代活动背景，回答展示内容",
+        "core_idea_zh": "以朋友间语气回复Paul，感谢来信，简要说明邀请青年工匠来校园展示创新手工艺品的活动背景，并具体回答将展示哪些创新手工艺内容",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "使用恰当称呼并保持朋友间语气开头",
+            "detail_zh": "如“Dear Paul,”或“Hi Paul,”，语气亲切自然，体现朋友关系",
+            "keywords_en": [
+              "Dear Paul",
+              "Hi Paul"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "感谢来信并表明这是回信",
+            "detail_zh": "如“Thanks for your email.”或“Great to hear from you.”，体现回信交际功能",
+            "keywords_en": [
+              "Thanks for your email",
+              "Great to hear from you"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "简要交代活动背景：邀请青年工匠来校园展示创新手工艺品",
+            "detail_zh": "如“As you know, we have invited young craftsmen to our campus to display their innovative handicrafts.”，自然过渡到展示内容",
+            "keywords_en": [
+              "invite young craftsmen",
+              "campus",
+              "display innovative handicrafts"
+            ],
+            "task_refs": [
+              "T5"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "具体回答Paul关于将展示什么内容的问题",
+            "detail_zh": "列举创新手工艺类别，如手工陶瓷、编织品、木雕、环保材料手工艺品等，可说明其创新之处",
+            "keywords_en": [
+              "handmade ceramics",
+              "woven items",
+              "wood carvings",
+              "eco-friendly crafts",
+              "innovative designs"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "称呼后可用逗号，首句表达感谢或高兴收到来信",
+          "展示内容要具体，避免笼统说“many things”，可列举2-3类创新手工艺品",
+          "语气保持朋友间非正式，但需清晰回答Paul的问题"
+        ],
+        "required_coverage": [
+          "T1",
+          "T4",
+          "T2"
+        ],
+        "relation_zh": "作为回信开头段，完成称呼、回信功能、背景交代和回答展示内容，为第二段回应帮助提议做铺垫"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "回应Paul愿意帮忙准备的提议，明确接受或婉拒并说明具体帮忙事项，最后表达感谢和",
+        "core_idea_zh": "回应Paul愿意帮助准备工作的提议，明确接受并具体说明需要他帮忙的事项，最后表达感谢并期待活动成功",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "回应Paul愿意帮忙的提议",
+            "detail_zh": "明确接受帮助，如“I really appreciate your offer to help.”或“That's very kind of you.”",
+            "keywords_en": [
+              "appreciate your offer",
+              "kind of you",
+              "help with preparations"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "具体说明需要帮助的准备事项",
+            "detail_zh": "如帮助布置展台、引导参观者、协助宣传等，使回应更充实具体",
+            "keywords_en": [
+              "set up exhibition stands",
+              "guide visitors",
+              "help with promotion"
+            ],
+            "task_refs": [
+              "T6"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "表达感谢并期待活动成功或期待Paul的回复",
+            "detail_zh": "如“Thanks again for your kindness. Looking forward to seeing you at the event.”，自然收尾",
+            "keywords_en": [
+              "Thanks again",
+              "Looking forward to",
+              "see you at the event"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "回应帮助提议要明确，不要含糊其辞",
+          "具体帮忙事项应与准备工作相关，如布置、引导、宣传等",
+          "结尾感谢和期待要简洁，符合朋友间邮件风格",
+          "署名使用Li Ming，不写地址"
+        ],
+        "required_coverage": [
+          "T3",
+          "T6",
+          "T4"
+        ],
+        "relation_zh": "承接第一段，完成对Paul帮助提议的回应，并自然收尾，实现完整回信交际功能"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "称呼",
+          "function_type": "claim",
+          "english": "Dear Paul,",
+          "meaning_zh": "亲爱的保罗：",
+          "logic_explanation_zh": "以朋友间亲切自然的称呼开头，建立回信的交际语境，符合邮件文体要求。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:letter_salutation_friend"
+          ],
+          "replaceable_parts": [
+            "Paul"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "感谢来信",
+          "function_type": "claim",
+          "english": "Thanks for your email, and it's great to hear from you.",
+          "meaning_zh": "感谢你的来信，很高兴收到你的消息。",
+          "logic_explanation_zh": "表明这是回信并感谢对方来信，完成回信的交际功能，同时保持朋友间友好语气。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:reply_thanks_email"
+          ],
+          "replaceable_parts": [
+            "your email"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "交代活动背景",
+          "function_type": "claim",
+          "english": "As you know, we have invited some young craftsmen to our campus to display their innovative handicrafts.",
+          "meaning_zh": "如你所知，我们已邀请了一些青年工匠来校园展示他们的创新手工艺品。",
+          "logic_explanation_zh": "简要交代活动背景，自然过渡到Paul所关心的展示内容问题，为下一句具体回答做铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:activity_background_craftsmen"
+          ],
+          "replaceable_parts": [
+            "some young craftsmen",
+            "our campus",
+            "innovative handicrafts"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "回答展示内容",
+          "function_type": "claim",
+          "english": "The exhibition will feature handmade ceramics, woven items and wood carvings, along with eco-friendly crafts made from recycled materials.",
+          "meaning_zh": "展览将展出手工陶瓷、编织品和木雕，以及用回收材料制作的环保手工艺品。",
+          "logic_explanation_zh": "具体列举将展示的创新手工艺类别，直接回答Paul关于展示内容的问题，满足题目信息覆盖要求。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:craft_categories_list"
+          ],
+          "replaceable_parts": [
+            "handmade ceramics",
+            "woven items",
+            "wood carvings",
+            "eco-friendly crafts"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "补充创新点",
+          "function_type": "claim",
+          "english": "What makes them special is that each piece combines traditional skills with fresh, modern designs.",
+          "meaning_zh": "它们的特别之处在于每件作品都将传统技艺与新颖的现代设计相结合。",
+          "logic_explanation_zh": "补充说明这些手工艺品的创新之处，使回答更完整，呼应题目中“innovative”这一关键词。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "traditional skills",
+            "fresh, modern designs"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "回应帮助提议",
+          "function_type": "claim",
+          "english": "I really appreciate your offer to help with the preparations.",
+          "meaning_zh": "我非常感谢你愿意帮忙做准备工作。",
+          "logic_explanation_zh": "开篇直接回应Paul愿意帮忙的提议，明确表达感谢，完成N1节点。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "appreciate your offer",
+            "help with preparations"
+          ],
+          "replaceable_parts": [
+            "I really appreciate",
+            "your offer to help"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "明确接受帮助",
+          "function_type": "claim",
+          "english": "That's very kind of you, and I'd be glad to take you up on it.",
+          "meaning_zh": "你真是太好了，我很乐意接受你的帮助。",
+          "logic_explanation_zh": "在感谢基础上明确接受帮助，避免含糊其辞，强化N1节点。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "That's very kind of you"
+          ],
+          "replaceable_parts": [
+            "take you up on it"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "具体帮忙事项一",
+          "function_type": "claim",
+          "english": "Specifically, I'd be grateful if you could help set up the exhibition stands on the morning of the event.",
+          "meaning_zh": "具体来说，如果你能在活动当天上午帮忙布置展台，我将非常感激。",
+          "logic_explanation_zh": "将帮助提议落到具体事项上，说明需要Paul帮忙布置展台，完成N2节点。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [
+            "set up exhibition stands"
+          ],
+          "replaceable_parts": [
+            "on the morning of the event"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "具体帮忙事项二",
+          "function_type": "claim",
+          "english": "It would also be a great help if you could guide visitors around and help with promotion beforehand.",
+          "meaning_zh": "如果你能引导参观者并在事先协助宣传，那也会是很大的帮助。",
+          "logic_explanation_zh": "补充另一项具体帮忙事项，使回应更充实，继续支撑N2节点。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "guide visitors",
+            "help with promotion"
+          ],
+          "replaceable_parts": [
+            "around",
+            "beforehand"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "感谢并期待活动成功",
+          "function_type": "claim",
+          "english": "Thanks again for your kindness, and I'm looking forward to seeing you at the event.",
+          "meaning_zh": "再次感谢你的好意，期待在活动中见到你。",
+          "logic_explanation_zh": "以感谢和期待收尾，自然结束回信，完成N3节点。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "Thanks again",
+            "Looking forward to",
+            "see you at the event"
+          ],
+          "replaceable_parts": [
+            "at the event"
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 19:09:06",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

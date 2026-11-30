@@ -1,0 +1,628 @@
+{
+  "question_id": "E2017-A",
+  "year": 2017,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "推荐信",
+    "recipient_zh": "James Cook（新到任的澳大利亚教授）",
+    "purpose_zh": "向新到任的澳大利亚教授James Cook推荐本市旅游景点并说明推荐理由。",
+    "tone_zh": "正式、礼貌、友好（师生/同事间正式邮件）",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "You are to write an email to James Cook, a newly-arrived Australian professor",
+        "requirement_level": "required",
+        "content_goal_zh": "写一封电子邮件，收件人为新到任的澳大利亚教授James Cook（正确称呼并建立交际对象）。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "recommending some tourist attractions in your city",
+        "requirement_level": "required",
+        "content_goal_zh": "推荐本市的若干旅游景点（明确给出具体景点推荐）。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "Please give reasons for your recommendation.",
+        "requirement_level": "required",
+        "content_goal_zh": "针对所推荐的景点说明推荐理由。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "Do not sign your own name at the end of the email. Use “Li Ming” instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "邮件结尾不得署真实姓名，须以“Li Ming”署名。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "Do not write the address.",
+        "requirement_level": "required",
+        "content_goal_zh": "不写地址（避免在邮件中书写地址信息）。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "You should write neatly on the ANSWER SHEET.",
+        "requirement_level": "required",
+        "content_goal_zh": "在答题卡上书写工整。"
+      }
+    ],
+    "format_risks": [
+      "缺少邮件称呼（如Dear Professor James Cook / Dear Professor Cook），或称呼过于口语化。",
+      "结尾署名未使用“Li Ming”，或误署真实姓名/额外头衔。",
+      "在邮件中书写地址（违反Do not write the address）。",
+      "未采用电子邮件格式（如写成普通短文、缺少问候或结尾）。"
+    ],
+    "omission_risks": [
+      "只罗列景点名称而未给出推荐理由（遗漏T3）。",
+      "未明确推荐“本市”的具体旅游景点，内容空泛（遗漏T2）。",
+      "未针对James Cook这一收件人进行称呼与交际定位（遗漏T1）。",
+      "忽略“新到任”背景，推荐内容与初到者需求脱节（T7虽为recommended，但缺失会削弱任务完成度）。"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "经典三段式：问候+推荐+理由",
+        "purpose_zh": "向新到任的澳大利亚教授James Cook推荐本市旅游景点并说明推荐理由。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼与问候：Dear Professor Cook, 欢迎来到本市，表达问候。",
+            "detail_zh": "使用正确称呼（Professor Cook），简要欢迎并说明写信目的（推荐景点）。",
+            "keywords_en": [
+              "Dear Professor Cook",
+              "welcome",
+              "write to recommend"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "推荐景点：列举2-3个具体景点名称。",
+            "detail_zh": "明确给出景点名称，如市博物馆、中央公园、老城区等，避免模糊描述。",
+            "keywords_en": [
+              "recommend",
+              "tourist attractions",
+              "City Museum",
+              "Central Park"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "推荐理由：针对每个景点说明理由（如历史文化、自然风光、休闲体验）。",
+            "detail_zh": "理由需具体，与景点特点对应，可提及适合新到任教授了解城市。",
+            "keywords_en": [
+              "reason",
+              "history",
+              "culture",
+              "scenery",
+              "relaxation"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "结尾与署名：表达愿意陪同或提供更多信息，署名Li Ming。",
+            "detail_zh": "礼貌结束，不写地址，不使用真实姓名，仅署Li Ming。",
+            "keywords_en": [
+              "look forward to",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "注意不要遗漏理由与景点的一一对应；避免使用过于口语化的表达；确保署名正确且无地址。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "理由先行式：先总述理由再列举景点",
+        "purpose_zh": "向新到任的澳大利亚教授James Cook推荐本市旅游景点并说明推荐理由。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼与问候：Dear Professor Cook, 欢迎并说明写信目的。",
+            "detail_zh": "正确称呼，简要欢迎，点明推荐意图。",
+            "keywords_en": [
+              "Dear Professor Cook",
+              "welcome",
+              "recommend"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "总述推荐理由：本市景点兼具历史、自然与休闲特色。",
+            "detail_zh": "概括性说明推荐理由的类别，为后续具体景点铺垫。",
+            "keywords_en": [
+              "reason",
+              "history",
+              "nature",
+              "leisure"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "列举景点并对应理由：如市博物馆（历史）、中央公园（自然）、老城区（文化）。",
+            "detail_zh": "每个景点后紧跟其理由，形成理由-景点对应关系。",
+            "keywords_en": [
+              "City Museum",
+              "Central Park",
+              "Old Town",
+              "history",
+              "scenery",
+              "culture"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "结尾与署名：表示欢迎询问，署名Li Ming。",
+            "detail_zh": "礼貌结束，不写地址，署Li Ming。",
+            "keywords_en": [
+              "welcome to ask",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "先总述理由可能导致理由与景点对应不够紧密，需在列举时明确关联；避免理由空泛。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "分点列举式：清晰罗列景点与理由",
+        "purpose_zh": "向新到任的澳大利亚教授James Cook推荐本市旅游景点并说明推荐理由。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "称呼与问候：Dear Professor Cook, 欢迎并说明写信目的。",
+            "detail_zh": "正确称呼，简要欢迎，点明推荐意图。",
+            "keywords_en": [
+              "Dear Professor Cook",
+              "welcome",
+              "recommend"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "分点推荐：第一，市博物馆——了解本地历史；第二，中央公园——自然风光优美；第三，老城区——体验传统文化。",
+            "detail_zh": "使用First, Second, Third等连接词，每个点包含景点名称和理由。",
+            "keywords_en": [
+              "First",
+              "City Museum",
+              "history",
+              "Second",
+              "Central Park",
+              "scenery"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "补充说明：这些景点交通便利，适合周末游览。",
+            "detail_zh": "可选的附加理由，增强推荐说服力。",
+            "keywords_en": [
+              "convenient",
+              "weekend"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "结尾与署名：希望推荐有帮助，署名Li Ming。",
+            "detail_zh": "礼貌结束，不写地址，署Li Ming。",
+            "keywords_en": [
+              "hope",
+              "helpful",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "分点列举可能显得机械，需注意语言连贯性；避免理由过于简略。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "称呼与写信目的",
+        "core_idea_zh": "礼貌称呼James Cook教授，表明写信目的：欢迎其到来并推荐本市旅游景点。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "使用恰当称呼：Dear Professor James Cook,",
+            "detail_zh": "注意教授头衔和姓氏，体现正式礼貌的邮件开头。",
+            "keywords_en": [
+              "Dear Professor James Cook"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "表示欢迎并说明写信目的：欢迎来到本市，写信是为了推荐一些旅游景点。",
+            "detail_zh": "可写I am writing to recommend some tourist attractions in our city. 自然过渡到推荐。",
+            "keywords_en": [
+              "welcome",
+              "writing to recommend",
+              "tourist attractions"
+            ],
+            "task_refs": [
+              "T1",
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "称呼使用Professor而非Mr，体现对学术身份的尊重。",
+          "开头简洁，不必长篇自我介绍。"
+        ],
+        "required_coverage": [
+          "T1",
+          "T2"
+        ],
+        "relation_zh": "本段建立交际对象并点明推荐主题，为第二段具体推荐做铺垫。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "具体推荐景点并说明理由",
+        "core_idea_zh": "推荐两到三个本市代表性旅游景点，并分别给出推荐理由。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "推荐第一个景点（如历史博物馆）并说明理由（了解本地文化历史）。",
+            "detail_zh": "可写First, I recommend the City Museum, where you can learn about the local history and culture.",
+            "keywords_en": [
+              "recommend",
+              "City Museum",
+              "history and culture"
+            ],
+            "task_refs": [
+              "T2",
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "推荐第二个景点（如中央公园）并说明理由（放松身心、体验自然）。",
+            "detail_zh": "可写Second, the Central Park is a great place to relax and enjoy nature.",
+            "keywords_en": [
+              "Central Park",
+              "relax",
+              "nature"
+            ],
+            "task_refs": [
+              "T2",
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "推荐第三个景点（如老街区）并说明理由（品尝当地美食、感受城市生活）。",
+            "detail_zh": "可写Finally, the Old Town is worth visiting for its local food and lively atmosphere.",
+            "keywords_en": [
+              "Old Town",
+              "local food",
+              "atmosphere"
+            ],
+            "task_refs": [
+              "T2",
+              "T3"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "景点数量建议2-3个，避免过多导致篇幅过长。",
+          "每个景点后紧跟理由，可用First, Second, Finally等连接词使结构清晰。",
+          "理由要具体，与景点特点相关。"
+        ],
+        "required_coverage": [
+          "T2",
+          "T3"
+        ],
+        "relation_zh": "本段是邮件核心，承接第一段的推荐目的，具体展开景点和理由。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "结尾客套与署名",
+        "core_idea_zh": "表达希望推荐有帮助，欢迎对方联系，并以Li Ming署名。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表达希望推荐有用并愿意提供更多帮助。",
+            "detail_zh": "可写I hope these recommendations are helpful. Please let me know if you need more information.",
+            "keywords_en": [
+              "hope",
+              "helpful",
+              "let me know"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "以Li Ming署名，不写真实姓名和地址。",
+            "detail_zh": "结尾写Yours sincerely, Li Ming，不添加地址信息。",
+            "keywords_en": [
+              "Yours sincerely",
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T4",
+              "T5"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "结尾客套简洁，不必重复推荐内容。",
+          "署名严格使用Li Ming，不写地址。"
+        ],
+        "required_coverage": [
+          "T4",
+          "T5"
+        ],
+        "relation_zh": "本段收束全文，完成邮件礼貌结尾和署名要求。"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "邮件称呼",
+          "function_type": "claim",
+          "english": "Dear Professor James Cook,",
+          "meaning_zh": "尊敬的James Cook教授：",
+          "logic_explanation_zh": "使用教授头衔加全名，正式而礼貌地确立收信人身份，符合学术邮件规范，为下文展开推荐奠定得体的交际基调。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "letter_salutation_formal"
+          ],
+          "replaceable_parts": []
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "表示欢迎",
+          "function_type": "claim",
+          "english": "I am writing to extend a warm welcome to you on your arrival in our city.",
+          "meaning_zh": "我写信是为了对您抵达本市表示热烈欢迎。",
+          "logic_explanation_zh": "先以欢迎语拉近与收信人的距离，体现东道主的热情，同时自然引出写信这一行为，为下一句点明推荐目的做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "welcome_expression"
+          ],
+          "replaceable_parts": [
+            "our city"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "点明写信目的",
+          "function_type": "claim",
+          "english": "I would like to recommend a few tourist attractions in our city that are well worth visiting.",
+          "meaning_zh": "我想向您推荐本市几处非常值得一游的旅游景点。",
+          "logic_explanation_zh": "直接点明邮件核心目的——推荐旅游景点，与欢迎语形成递进，完成第一段交代写作意图的任务，并为第二段具体推荐做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "purpose_recommend"
+          ],
+          "replaceable_parts": [
+            "a few tourist attractions",
+            "our city"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "推荐第一个景点",
+          "function_type": "claim",
+          "english": "First, I would like to recommend the City Museum, which is an ideal place for you to learn about the local history and culture.",
+          "meaning_zh": "首先，我想推荐市博物馆，这里是您了解本地历史与文化的理想场所。",
+          "logic_explanation_zh": "承接第一段的推荐目的，直接给出第一个具体景点，并用定语从句点明推荐理由，开启本段的分点推荐结构。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:recommend_attraction"
+          ],
+          "replaceable_parts": [
+            "the City Museum",
+            "learn about the local history and culture"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "补充说明博物馆价值",
+          "function_type": "explanation",
+          "english": "The exhibitions there are well organized, so you can get a clear picture of how the city has developed over the years.",
+          "meaning_zh": "那里的展览布置得井井有条，因此您可以清楚地了解这座城市多年来的发展历程。",
+          "logic_explanation_zh": "对S01的推荐理由作进一步解释，说明博物馆为何有助于了解本地历史，增强推荐的说服力。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "The exhibitions there",
+            "how the city has developed over the years"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "推荐第二个景点",
+          "function_type": "claim",
+          "english": "Second, the Central Park is a great place for you to relax and enjoy nature after a busy week.",
+          "meaning_zh": "其次，中央公园是您在忙碌一周后放松身心、享受自然的绝佳去处。",
+          "logic_explanation_zh": "用Second引出第二个景点，与S01形成并列递进，并直接给出放松身心、亲近自然的推荐理由。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:recommend_attraction"
+          ],
+          "replaceable_parts": [
+            "the Central Park",
+            "relax and enjoy nature"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "说明公园环境优势",
+          "function_type": "explanation",
+          "english": "With its green lawns and quiet walking paths, it offers a pleasant escape from the noise of the city.",
+          "meaning_zh": "公园有翠绿的草坪和幽静的步道，能让您愉快地远离城市喧嚣。",
+          "logic_explanation_zh": "具体描述公园环境，支撑S03中“放松身心、享受自然”的理由，使推荐更具体可感。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "green lawns and quiet walking paths",
+            "a pleasant escape from the noise of the city"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "推荐第三个景点",
+          "function_type": "claim",
+          "english": "Finally, the Old Town is well worth a visit, as it allows you to taste local food and experience the lively atmosphere of the city.",
+          "meaning_zh": "最后，老街区非常值得一游，因为您可以在那里品尝当地美食，感受城市的热闹氛围。",
+          "logic_explanation_zh": "用Finally引出第三个景点，完成三点推荐的收束，并用as从句给出品尝美食与感受城市生活的理由。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:recommend_attraction"
+          ],
+          "replaceable_parts": [
+            "the Old Town",
+            "taste local food and experience the lively atmosphere of the city"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "总结推荐",
+          "function_type": "conclusion",
+          "english": "I am confident that these places will give you a wonderful first impression of our city.",
+          "meaning_zh": "我相信这些地方会给您留下对我们城市的美好第一印象。",
+          "logic_explanation_zh": "对三个景点推荐作总结，呼应本段核心目的，并为下一段的祝愿或结尾作铺垫。",
+          "maps_to_node_ids": [
+            "N1",
+            "N2",
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a wonderful first impression of our city"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表达希望与提供帮助",
+          "function_type": "claim",
+          "english": "I hope these recommendations will be helpful, and please let me know if you need any further information.",
+          "meaning_zh": "希望这些推荐对您有帮助，如需更多信息请告知我。",
+          "logic_explanation_zh": "收束前文推荐内容，表达善意并主动提供后续帮助，完成N1节点。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library:letter_closing_help"
+          ],
+          "replaceable_parts": [
+            "these recommendations",
+            "any further information"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "礼貌署名",
+          "function_type": "claim",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "您诚挚的，李明。",
+          "logic_explanation_zh": "按题目要求以Li Ming署名，不写地址和真实姓名，完成N2节点。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library:letter_signoff"
+          ],
+          "replaceable_parts": []
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:55:33",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

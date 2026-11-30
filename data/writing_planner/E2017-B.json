@@ -1,0 +1,686 @@
+{
+  "question_id": "E2017-B",
+  "year": 2017,
+  "section": "B",
+  "task_type": "Postgrad1B_Cartoon",
+  "f1_analysis": {
+    "task_type": "Postgrad1B_Cartoon",
+    "type_zh": "图画作文",
+    "visual_info_zh": "两幅对比图：一幅是人物面对满架藏书，另一幅是人物列出计划读完20本书；画面强调“拥有书”与“读书/吸收”的对照。",
+    "core_message_zh": "拥有书籍不等于吸收知识，真正的学习在于阅读与内化。",
+    "message_reason_zh": "画面将“藏书满架”与“计划读完20本书”并置，形成拥有与阅读的对比；这种对比直接指向知识获取不能停留在占有层面。",
+    "alternative_angles_zh": [
+      "行动胜于空想：计划列得再多，不如真正翻开一本书。",
+      "阅读需要目标与执行：制定读书计划本身有价值，但关键在于落实。"
+    ],
+    "requirements_zh": [
+      "简要描述图画内容。",
+      "阐释图画含义。",
+      "给出自己的评论。"
+    ],
+    "deviation_traps": [
+      {
+        "direction": "泛泛谈论读书的重要性或知识改变命运",
+        "reason": "未抓住“拥有不等于吸收”的对比核心，偏离图画特定寓意。"
+      },
+      {
+        "direction": "只批评“计划读完20本书”是形式主义",
+        "reason": "片面否定计划，忽略图画主要对比的是藏书与读书、拥有与吸收。"
+      },
+      {
+        "direction": "将主题引向道德品质（如勤奋、自律）",
+        "reason": "图画作文应围绕画面行为对比推导寓意，套用品质逻辑会泛化且偏离知识吸收主题。"
+      }
+    ],
+    "confidence": "high",
+    "uncertainty_note_zh": ""
+  },
+  "mode_a": {
+    "directions": [
+      {
+        "direction_id": "D1",
+        "title": "从“占有”到“内化”：学习观的偏差",
+        "core_idea_zh": "把藏书当作学习成果，是用“拥有”替代“吸收”，反映的是学习观从过程滑向占有。",
+        "relevance_reason_zh": "直接对应主旨中“拥有不等于吸收”，解释为何满架书与读完计划之间出现落差。",
+        "logic_relation": "causal",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "藏书给人已学习的错觉",
+            "detail_zh": "买书、摆书带来即时满足，替代了实际阅读的延迟回报",
+            "keywords_en": [
+              "sense of achievement",
+              "instant satisfaction",
+              "book collecting"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "错觉导致行动停滞",
+            "detail_zh": "心理上已“完成”，于是缺少翻开书的动力",
+            "keywords_en": [
+              "false sense",
+              "delay reading",
+              "lack motivation"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "学习本质是内化而非占有",
+            "detail_zh": "知识只有被阅读、思考、运用才成为自己的能力",
+            "keywords_en": [
+              "internalize",
+              "digest",
+              "turn into ability"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免写成单纯批评“买书不读”的道德指责，须落到学习观层面。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "计划与执行的断裂：目标为何落空",
+        "core_idea_zh": "“计划读完20本”停留在目标层面，缺少可执行的阅读安排，目标便沦为口号。",
+        "relevance_reason_zh": "从主旨的另一面切入：吸收知识需要落实为持续阅读行为，而非仅设定数量目标。",
+        "logic_relation": "parallel",
+        "paragraph_function": "explain",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "数量目标易给人虚假进度感",
+            "detail_zh": "以本数计量阅读，忽视理解深度",
+            "keywords_en": [
+              "quantity target",
+              "superficial progress",
+              "reading list"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "缺少时间与方法的支撑",
+            "detail_zh": "没有固定阅读时段、笔记与复盘，计划难以持续",
+            "keywords_en": [
+              "daily schedule",
+              "note-taking",
+              "review"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "执行才是知识吸收的通道",
+            "detail_zh": "只有实际读完并消化，目标才有意义",
+            "keywords_en": [
+              "carry out",
+              "sustained reading",
+              "real learning"
+            ]
+          }
+        ],
+        "risk_note_zh": "不要滑向“如何制定读书计划”的操作指南，仍须回扣拥有与吸收之别。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "快节奏下的“知识焦虑”",
+        "core_idea_zh": "藏书与读书计划背后是知识焦虑：人们急于占有知识符号，却不愿投入慢读的时间。",
+        "relevance_reason_zh": "揭示主旨的社会心理根源，说明为何“拥有”被误当“吸收”。",
+        "logic_relation": "causal",
+        "paragraph_function": "impact",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "信息过载加剧焦虑",
+            "detail_zh": "碎片信息与畅销书单不断刺激“必须多读”的紧迫感",
+            "keywords_en": [
+              "information overload",
+              "anxiety",
+              "best-seller list"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "焦虑转化为符号性消费",
+            "detail_zh": "买书、列书单成为缓解焦虑的方式，而非真正阅读",
+            "keywords_en": [
+              "symbolic consumption",
+              "relieve anxiety",
+              "book buying"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "慢读与思考被挤压",
+            "detail_zh": "深度阅读需要安静时间，恰是焦虑状态下最缺的",
+            "keywords_en": [
+              "deep reading",
+              "slow down",
+              "reflection"
+            ]
+          }
+        ],
+        "risk_note_zh": "社会心理分析不宜过长，须在结尾回到“阅读与内化”的主旨。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "知行合一：让书从架上走到心里",
+        "core_idea_zh": "真正的学习要求“知”与“行”统一：读进去、想明白、用出来，书才真正属于自己。",
+        "relevance_reason_zh": "从解决路径回应主旨，强调吸收知识的具体表现而非空谈读书重要。",
+        "logic_relation": "progressive",
+        "paragraph_function": "suggestion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "少而精优于多而浅",
+            "detail_zh": "与其列20本，不如精读几本并做笔记",
+            "keywords_en": [
+              "read closely",
+              "few but thorough",
+              "take notes"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "以输出检验输入",
+            "detail_zh": "复述、写作、讨论能检验是否真正理解",
+            "keywords_en": [
+              "output",
+              "retell",
+              "discussion"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "让知识进入实践",
+            "detail_zh": "把书中方法用于生活与学习，完成内化闭环",
+            "keywords_en": [
+              "put into practice",
+              "internalization",
+              "real ability"
+            ]
+          }
+        ],
+        "risk_note_zh": "建议须具体但不宜写成清单式操作，避免变成“读书方法说明文”。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "描述图画并点明主旨",
+        "core_idea_zh": "通过对比藏书满架与计划读书的画面，引出“拥有书籍不等于吸收知识”的主旨",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "描述图画一：人物坐拥满架书籍，却未真正阅读",
+            "detail_zh": "用简洁语言勾勒画面：书架塞满书、人物姿态悠闲或自满，暗示“拥有”而非“阅读”",
+            "keywords_en": [
+              "bookshelf",
+              "possess",
+              "pile of books",
+              "never open"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "描述图画二：人物列出“读完20本书”的计划，却停留在计划层面",
+            "detail_zh": "呈现另一画面：清单、目标数字、未翻开的书，强调“计划”与“行动”的落差",
+            "keywords_en": [
+              "reading list",
+              "plan",
+              "twenty books",
+              "unread"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "点明两图共同主旨：藏书与读书是两回事",
+            "detail_zh": "用一句话过渡到寓意：拥有书籍不等于吸收知识，真正的学习在于阅读与内化",
+            "keywords_en": [
+              "owning books",
+              "absorbing knowledge",
+              "real learning",
+              "internalize"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "描述图画要简洁，控制在2-3句，避免逐字翻译",
+          "对比两图时用while/however等连接词突出反差",
+          "主旨句放在段末，为下文分析做铺垫"
+        ],
+        "required_coverage": [],
+        "relation_zh": "为第二段的分析论证提供现象基础，由描述过渡到阐释"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证主旨的深层原因与意义",
+        "core_idea_zh": "从“占有”与“内化”的差异出发，论证真正的学习需要主动阅读与思考",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "指出“拥有”的错觉：书籍作为装饰品或心理安慰",
+            "detail_zh": "分析人们为何满足于藏书：购买带来占有感，计划带来虚假的进步感，却回避了真正的阅读劳动",
+            "keywords_en": [
+              "sense of possession",
+              "false progress",
+              "decoration",
+              "self-comfort"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "对比“内化”的过程：阅读、思考、转化为自身知识",
+            "detail_zh": "说明知识吸收需要时间与专注，是主动建构而非被动占有",
+            "keywords_en": [
+              "active reading",
+              "digest",
+              "reflection",
+              "transform into knowledge"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "揭示后果：只藏不读导致知识焦虑与资源浪费",
+            "detail_zh": "点明这种行为的危害：书架越满越焦虑，计划越多越拖延，最终一无所获",
+            "keywords_en": [
+              "knowledge anxiety",
+              "procrastination",
+              "waste",
+              "superficial"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "分析要具体，避免空泛说教，可结合“占有感”“虚假进步”等心理机制",
+          "用对比论证增强说服力：owning vs. reading",
+          "控制篇幅，2-3个逻辑节点即可，不堆砌论点"
+        ],
+        "required_coverage": [],
+        "relation_zh": "承接第一段的现象，深入阐释其背后的心理与行为逻辑，为第三段评论做铺垫"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结并给出建议",
+        "core_idea_zh": "呼吁从“藏书”转向“读书”，以行动和内化实现真正的学习",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "重申主旨：书籍的价值在于被阅读，而非被拥有",
+            "detail_zh": "用一句话回扣主题，强调“读”比“藏”更重要",
+            "keywords_en": [
+              "value lies in reading",
+              "not in owning"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出具体建议：制定可执行的阅读计划，注重思考与输出",
+            "detail_zh": "建议从少量精读开始，做笔记、写感想，把书中的知识转化为自己的能力",
+            "keywords_en": [
+              "feasible plan",
+              "close reading",
+              "take notes",
+              "put into practice"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "升华展望：让阅读成为习惯，让知识真正内化",
+            "detail_zh": "以积极语气收尾，强调持续行动与内化才能带来成长",
+            "keywords_en": [
+              "habit of reading",
+              "internalize",
+              "personal growth"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "建议要具体可操作，避免“我们应该多读书”式的空话",
+          "结尾可适度升华，但不要过度拔高，保持与主旨一致",
+          "注意与第二段的分析形成呼应，不重复"
+        ],
+        "required_coverage": [],
+        "relation_zh": "在前两段描述与分析的基础上，给出结论性评论与行动建议，完成“描述—阐释—评论”的闭环"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "描述图画一",
+          "function_type": "claim",
+          "english": "In the first picture, a man is sitting comfortably in front of a bookshelf packed with books, yet not a single one is open in his hands.",
+          "meaning_zh": "在第一幅图中，一个男人惬意地坐在塞满书的书架前，手里却没有翻开任何一本书。",
+          "logic_explanation_zh": "开篇直接勾勒图画一的核心画面，用“书架塞满”与“手中无书”的反差暗示“拥有而非阅读”，为引出主旨提供现象基础。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a man",
+            "a bookshelf packed with books",
+            "not a single one is open"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "补充图画一细节",
+          "function_type": "explanation",
+          "english": "With his arms folded and a satisfied smile on his face, he seems to take pride in possessing these books rather than reading them.",
+          "meaning_zh": "他双臂交叉、面带满足的微笑，似乎以拥有这些书为荣，而非以阅读它们为荣。",
+          "logic_explanation_zh": "进一步刻画人物姿态与神情，强化“自满于拥有”的暗示，使图画一的描述更完整、更有指向性。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "With his arms folded",
+            "a satisfied smile",
+            "take pride in possessing"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "描述图画二",
+          "function_type": "claim",
+          "english": "In the second picture, another person is staring at a reading list that says \"twenty books this year\", while the books beside him remain untouched.",
+          "meaning_zh": "在第二幅图中，另一个人正盯着写有“今年读二十本书”的书单，而他旁边的书却原封未动。",
+          "logic_explanation_zh": "呈现图画二的核心信息：清单、目标数字与未翻开的书，突出“计划”与“行动”之间的落差。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a reading list",
+            "twenty books this year",
+            "remain untouched"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "点明两图反差",
+          "function_type": "contrast",
+          "english": "These two scenes, though different in form, point to the same gap between owning books and actually reading them.",
+          "meaning_zh": "这两个场景形式不同，却指向同一个落差：拥有书籍与真正阅读之间的差距。",
+          "logic_explanation_zh": "用对比连接词将两幅图并置，提炼出共同的反差，为段末主旨句做铺垫。",
+          "maps_to_node_ids": [
+            "N1",
+            "N2"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "owning books",
+            "actually reading them"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "点明主旨",
+          "function_type": "conclusion",
+          "english": "What the pictures intend to convey is that owning books is by no means equal to absorbing knowledge, and real learning lies in reading and internalizing what we read.",
+          "meaning_zh": "这两幅图意在传达的是：拥有书籍绝不等于吸收知识，真正的学习在于阅读并将所读内容内化。",
+          "logic_explanation_zh": "段末收束，由画面描述过渡到寓意阐释，点明“藏书与读书是两回事”的主旨，为第二段分析论证做铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "owning books",
+            "absorbing knowledge",
+            "reading and internalizing"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "引出核心问题",
+          "function_type": "claim",
+          "english": "Behind this thought-provoking scene lies a subtle psychological trap: people tend to mistake the possession of books for the acquisition of knowledge.",
+          "meaning_zh": "这一发人深省的情景背后隐藏着一个微妙的心理陷阱：人们往往把拥有书籍误认为获取知识。",
+          "logic_explanation_zh": "承接第一段的现象描述，直接点明本段要分析的核心问题，即“占有”与“获取”的混淆，为后续展开心理机制做铺垫。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "mistake the possession of books for the acquisition of knowledge"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "分析占有错觉的心理机制",
+          "function_type": "explanation",
+          "english": "Buying a stack of books can instantly create a comforting sense of possession, while making a reading plan often yields a false sense of progress without any real effort.",
+          "meaning_zh": "买一摞书能立刻带来一种令人安心的占有感，而制定阅读计划则常常在不付出真正努力的情况下制造出虚假的进步感。",
+          "logic_explanation_zh": "具体解释N1中“占有错觉”的形成机制：购买带来占有感，计划带来虚假进步感，从而说明人们为何满足于藏书而回避阅读。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a stack of books",
+            "a reading plan"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "点明书籍沦为装饰",
+          "function_type": "explanation",
+          "english": "In this way, books are reduced to decorations on the shelf or sources of self-comfort, rather than tools for learning.",
+          "meaning_zh": "如此一来，书籍便沦为书架上的装饰品或自我安慰的来源，而非学习的工具。",
+          "logic_explanation_zh": "进一步深化N1，指出占有错觉的极端表现——书籍失去学习功能，沦为装饰与心理安慰，强化问题的严重性。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "decorations on the shelf",
+            "sources of self-comfort"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "转向对比：内化的本质",
+          "function_type": "claim",
+          "english": "By contrast, genuine learning is an active process of reading, reflecting and transforming information into personal knowledge.",
+          "meaning_zh": "相比之下，真正的学习是一个阅读、思考并将信息转化为个人知识的主动过程。",
+          "logic_explanation_zh": "从N1的“占有”转向N2的“内化”，通过对比引出真正学习的本质，使论证从问题分析过渡到正面阐释。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "contrast",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "reading, reflecting and transforming information into personal knowledge"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "阐释内化需要投入",
+          "function_type": "explanation",
+          "english": "It requires sustained time and focused attention, because knowledge can only be digested through deliberate engagement rather than passive ownership.",
+          "meaning_zh": "它需要持续的时间与专注的注意力，因为知识只有通过主动投入才能被消化，而非被动占有。",
+          "logic_explanation_zh": "解释N2中“内化”为何是主动建构：强调时间、专注与主动投入的必要性，与N1的被动占有形成鲜明对照。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "sustained time and focused attention",
+            "deliberate engagement"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "揭示后果：知识焦虑",
+          "function_type": "result",
+          "english": "Consequently, those who collect but never read are likely to suffer from growing knowledge anxiety: the fuller the shelf, the more restless the mind.",
+          "meaning_zh": "因此，只藏书而不阅读的人很可能陷入日益加剧的知识焦虑：书架越满，内心越不安。",
+          "logic_explanation_zh": "由N1、N2的对比自然推出N3的后果，指出只藏不读导致知识焦虑，并用“书架越满越焦虑”的对比强化说服力。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "collect but never read",
+            "the fuller the shelf, the more restless the mind"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "补充后果：拖延与浪费",
+          "function_type": "result",
+          "english": "Meanwhile, the more plans they make, the more they procrastinate, until both time and books are wasted and nothing substantial is gained.",
+          "meaning_zh": "与此同时，计划制定得越多，拖延就越严重，最终时间和书籍都被浪费，一无所获。",
+          "logic_explanation_zh": "补充N3的另一后果——拖延与资源浪费，与S06共同完成对危害的揭示，为第三段评论做铺垫。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "procrastinate",
+            "time and books are wasted"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "重申主旨",
+          "function_type": "claim",
+          "english": "Ultimately, the value of books lies not in how many we own, but in how many we actually read and absorb.",
+          "meaning_zh": "归根结底，书籍的价值不在于我们拥有多少，而在于我们真正阅读并吸收了多少。",
+          "logic_explanation_zh": "用一句话回扣全文主旨，把讨论从“藏书”拉回“读书”，为后文建议奠定基调。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "the value of books",
+            "how many we own",
+            "how many we actually read and absorb"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "提出具体建议一",
+          "function_type": "recommendation",
+          "english": "Therefore, it is advisable to draw up a feasible reading plan, starting with a few books that we read closely rather than skimming through dozens.",
+          "meaning_zh": "因此，明智的做法是制定一份切实可行的阅读计划，从精读几本书开始，而不是走马观花地翻几十本。",
+          "logic_explanation_zh": "承接主旨，给出第一个可操作的建议——制定计划并精读少量书籍，避免空泛口号。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a feasible reading plan",
+            "a few books",
+            "skimming through dozens"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "提出具体建议二",
+          "function_type": "recommendation",
+          "english": "While reading, we should take notes and write down our reflections, so that the ideas on the pages can be turned into our own ability.",
+          "meaning_zh": "阅读时应做笔记、写下感想，这样书页上的思想才能转化为我们自己的能力。",
+          "logic_explanation_zh": "在“精读”基础上进一步细化建议，强调思考与输出，使建议更具操作性。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "take notes",
+            "write down our reflections",
+            "turned into our own ability"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "升华展望",
+          "function_type": "conclusion",
+          "english": "Only when reading becomes a daily habit can knowledge be truly internalized and bring us lasting personal growth.",
+          "meaning_zh": "只有当阅读成为日常习惯，知识才能真正内化，并带给我们持久的个人成长。",
+          "logic_explanation_zh": "以积极语气收尾，把建议上升到“习惯”与“内化”的层面，完成总结与升华。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a daily habit",
+            "truly internalized",
+            "lasting personal growth"
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:56:36",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "high",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

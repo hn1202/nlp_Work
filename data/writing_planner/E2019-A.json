@@ -1,0 +1,634 @@
+{
+  "question_id": "E2019-A",
+  "year": 2019,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "回复信（答复咨询信）",
+    "recipient_zh": "一名国际学生志愿者",
+    "purpose_zh": "回复国际学生志愿者对“援助农村小学”项目的咨询，说明项目具体细节。",
+    "tone_zh": "正式、礼貌、友好、信息性强",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "Write an email to answer the inquiry from an international student volunteer",
+        "requirement_level": "required",
+        "content_goal_zh": "以电子邮件形式回复一名国际学生志愿者的咨询。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "specifying the details of the project",
+        "requirement_level": "required",
+        "content_goal_zh": "具体说明“援助农村小学”项目的细节（如项目内容、活动安排、参与方式等）。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "Suppose you are working for the “Aiding Rural Primary School” project of your university",
+        "requirement_level": "required",
+        "content_goal_zh": "表明自己所在项目身份，围绕“援助农村小学”项目进行答复。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "Do not use your own name in the email. Use “Li Ming” instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "邮件署名使用“Li Ming”，不得使用真实姓名。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "You should write about 100 words on the ANSWER SHEET.",
+        "requirement_level": "required",
+        "content_goal_zh": "词数约100词，写在答题卡上。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "中文主题摘要：回复信：就“援助农村小学”项目答复咨询，介绍项目内容并提供建议",
+        "requirement_level": "recommended",
+        "content_goal_zh": "在介绍项目内容的基础上，可适当向志愿者提供参与建议。"
+      }
+    ],
+    "format_risks": [
+      "缺少电子邮件称呼（如 Dear [International Student Volunteer],）",
+      "缺少结尾礼貌用语（如 Yours sincerely, / Best regards,）",
+      "署名未使用“Li Ming”或使用了真实姓名",
+      "未体现电子邮件的基本格式（称呼、正文、落款）"
+    ],
+    "omission_risks": [
+      "未明确回复对方的咨询（未体现“answer the inquiry”）",
+      "未具体说明项目细节（仅笼统提及项目）",
+      "未表明自己参与“Aiding Rural Primary School”项目的身份",
+      "遗漏署名“Li Ming”"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "先总述项目再分点说明细节",
+        "purpose_zh": "回复咨询，先概括项目性质，再分项说明具体细节，便于对方快速了解。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "感谢对方咨询并表明自己所在项目身份",
+            "detail_zh": "开头感谢国际学生志愿者的来信，说明自己是“援助农村小学”项目的工作人员。",
+            "keywords_en": [
+              "thank you for your inquiry",
+              "Aiding Rural Primary School project"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "总述项目目的与主要内容",
+            "detail_zh": "简要说明项目旨在支援农村小学教育，包括支教、物资捐赠等。",
+            "keywords_en": [
+              "aims to support rural primary schools",
+              "teaching assistance",
+              "donation"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "分点说明活动安排与参与方式",
+            "detail_zh": "具体列出活动时间、频率、志愿者职责及报名方式。",
+            "keywords_en": [
+              "schedule",
+              "volunteer responsibilities",
+              "registration"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "提供参与建议并表达欢迎",
+            "detail_zh": "建议对方提前准备教学材料，欢迎加入并期待回复。",
+            "keywords_en": [
+              "recommend preparing materials",
+              "look forward to your reply"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "署名Li Ming",
+            "detail_zh": "邮件结尾使用“Li Ming”署名。",
+            "keywords_en": [
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "分点说明时需控制词数，避免细节过多导致超词；注意分点不宜过细，保持约100词。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "按咨询问题逐条答复",
+        "purpose_zh": "针对国际学生志愿者的咨询内容，逐条回复项目细节，体现针对性和礼貌。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明身份并感谢咨询",
+            "detail_zh": "开头说明自己是项目工作人员，感谢对方对项目的兴趣。",
+            "keywords_en": [
+              "I am working for",
+              "thank you for your interest"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "逐条回答咨询问题（项目内容、时间、参与方式）",
+            "detail_zh": "假设对方咨询了项目内容、活动时间和参与方式，分别用一句话回答。",
+            "keywords_en": [
+              "as for",
+              "regarding",
+              "project content",
+              "schedule",
+              "how to participate"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "补充建议并表达欢迎",
+            "detail_zh": "建议对方联系项目办公室获取更多信息，欢迎加入。",
+            "keywords_en": [
+              "suggest contacting",
+              "welcome to join"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "署名Li Ming",
+            "detail_zh": "邮件结尾使用“Li Ming”署名。",
+            "keywords_en": [
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "需假设对方咨询的具体问题，若假设过多可能偏离真题要求；逐条回答需简洁，避免词数超标。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "项目细节+建议融合式",
+        "purpose_zh": "在说明项目细节的同时融入参与建议，使回复更具帮助性和互动性。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明身份并感谢咨询",
+            "detail_zh": "开头说明自己是项目工作人员，感谢对方来信咨询。",
+            "keywords_en": [
+              "I am working for",
+              "thank you for your email"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "介绍项目核心细节并穿插建议",
+            "detail_zh": "说明项目内容（如每周支教、物资募集），同时建议对方根据兴趣选择参与方式。",
+            "keywords_en": [
+              "weekly teaching",
+              "donation drive",
+              "you may choose"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "说明活动安排并建议提前准备",
+            "detail_zh": "提及活动时间安排，建议对方提前了解农村小学情况、准备教学计划。",
+            "keywords_en": [
+              "schedule",
+              "recommend preparing a teaching plan"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "表达欢迎并署名Li Ming",
+            "detail_zh": "欢迎对方加入，期待回复，署名“Li Ming”。",
+            "keywords_en": [
+              "welcome to join",
+              "look forward to your reply",
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "细节与建议融合时需注意逻辑清晰，避免内容混杂；词数控制需精炼。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "邮件开头：表明身份、点明回复目的、感谢咨询",
+        "core_idea_zh": "以项目工作人员身份回复国际学生志愿者的咨询，并表达感谢。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表明自己所在项目身份",
+            "detail_zh": "说明自己是大学“援助农村小学”项目的工作人员，建立回复的权威性和相关性。",
+            "keywords_en": [
+              "Aiding Rural Primary School project",
+              "university",
+              "working for"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "点明回复目的",
+            "detail_zh": "明确此邮件是为了答复对方关于项目的咨询。",
+            "keywords_en": [
+              "answer your inquiry",
+              "regarding",
+              "project details"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "感谢对方的咨询与志愿兴趣",
+            "detail_zh": "对国际学生志愿者关注项目表示感谢，体现礼貌和交际友好。",
+            "keywords_en": [
+              "thank you",
+              "interest",
+              "volunteer"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "称呼可使用“Dear [Name],”，但题目未给姓名，可用“Dear friend,”或“Dear volunteer,”；署名必须用“Li Ming”。",
+          "开头简洁，避免冗长自我介绍。"
+        ],
+        "required_coverage": [
+          "T1",
+          "T3"
+        ],
+        "relation_zh": "作为邮件开头，引出下文对项目细节的具体说明。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "邮件主体：具体说明项目细节，可补充参与建议",
+        "core_idea_zh": "向国际学生志愿者具体说明“援助农村小学”项目的内容、活动安排和参与方式，并提供适当建议。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "项目内容",
+            "detail_zh": "说明项目主要做什么，如支教、课外活动、物资援助等。",
+            "keywords_en": [
+              "teaching",
+              "extracurricular activities",
+              "rural primary school"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "活动安排",
+            "detail_zh": "说明项目的时间安排或活动频率，如周末支教、暑期项目等。",
+            "keywords_en": [
+              "schedule",
+              "weekend",
+              "summer program"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "参与方式",
+            "detail_zh": "说明志愿者如何报名或加入，如联系项目负责人、填写报名表等。",
+            "keywords_en": [
+              "sign up",
+              "contact",
+              "registration"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "参与建议（建议补充）",
+            "detail_zh": "可建议志愿者提前了解当地情况、准备教学材料等。",
+            "keywords_en": [
+              "suggest",
+              "prepare",
+              "teaching materials"
+            ],
+            "task_refs": [
+              "T6"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "细节说明要具体但简洁，控制在约60-70词。",
+          "建议部分为推荐任务点，可根据词数灵活加入。",
+          "避免长篇议论，保持信息性。"
+        ],
+        "required_coverage": [
+          "T2"
+        ],
+        "relation_zh": "承接第一段，具体展开项目细节，是邮件的核心信息段。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "邮件结尾：表达欢迎、提供联系方式、署名",
+        "core_idea_zh": "表达对志愿者加入的欢迎，提供进一步咨询的方式，并以“Li Ming”署名。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表达欢迎与期待",
+            "detail_zh": "欢迎对方加入项目，期待回复。",
+            "keywords_en": [
+              "welcome",
+              "look forward to",
+              "join us"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提供联系方式（建议补充）",
+            "detail_zh": "告知对方如有疑问可进一步联系。",
+            "keywords_en": [
+              "contact me",
+              "if you have any questions"
+            ],
+            "task_refs": [
+              "T6"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "署名“Li Ming”",
+            "detail_zh": "邮件结尾使用“Li Ming”署名，不得使用真实姓名。",
+            "keywords_en": [
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "结尾礼貌简洁，避免重复前文内容。",
+          "署名必须为“Li Ming”，可加“Yours sincerely,”等结束语。"
+        ],
+        "required_coverage": [
+          "T4"
+        ],
+        "relation_zh": "总结邮件，强化交际友好，完成署名要求。"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表明身份",
+          "function_type": "claim",
+          "english": "I am a staff member working for the Aiding Rural Primary School project of our university.",
+          "meaning_zh": "我是我们大学“援助农村小学”项目的一名工作人员。",
+          "logic_explanation_zh": "开篇直接表明自己与项目的关系，建立回复的权威性和相关性，让收件人明确邮件来源。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "a staff member",
+            "working for",
+            "our university"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "点明回复目的",
+          "function_type": "claim",
+          "english": "I am writing to answer your inquiry regarding the details of the project.",
+          "meaning_zh": "我写此邮件是为了答复你关于项目细节的咨询。",
+          "logic_explanation_zh": "明确邮件目的，直接回应对方的咨询，使邮件主题清晰。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "answer your inquiry",
+            "regarding the details of the project"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "感谢咨询与志愿兴趣",
+          "function_type": "claim",
+          "english": "Thank you for your interest in volunteering for our project.",
+          "meaning_zh": "感谢你对参与我们项目志愿工作的兴趣。",
+          "logic_explanation_zh": "表达礼貌和友好，肯定对方的志愿热情，为后续具体说明营造积极氛围。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "your interest",
+            "volunteering for our project"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "说明项目内容",
+          "function_type": "claim",
+          "english": "Our project mainly involves teaching at a rural primary school, organizing extracurricular activities, and providing material assistance.",
+          "meaning_zh": "我们的项目主要涉及在农村小学支教、组织课外活动以及提供物资援助。",
+          "logic_explanation_zh": "直接回应咨询，概括项目核心内容，为后续细节铺垫。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "teaching at a rural primary school",
+            "organizing extracurricular activities",
+            "providing material assistance"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "说明活动安排",
+          "function_type": "claim",
+          "english": "Volunteers typically work on weekends during the semester, and we also run a summer program in July.",
+          "meaning_zh": "志愿者通常在学期内的周末工作，我们还在七月开展暑期项目。",
+          "logic_explanation_zh": "具体说明时间安排，让志愿者了解活动频率和时段。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "on weekends during the semester",
+            "a summer program in July"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "说明参与方式",
+          "function_type": "claim",
+          "english": "To sign up, please contact the project coordinator and fill out the registration form.",
+          "meaning_zh": "报名请联项目负责人并填写报名表。",
+          "logic_explanation_zh": "明确告知报名步骤，指导志愿者如何加入。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "contact the project coordinator",
+            "fill out the registration form"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "提供参与建议",
+          "function_type": "suggestion",
+          "english": "I suggest you learn about the local conditions in advance and prepare some teaching materials.",
+          "meaning_zh": "我建议你提前了解当地情况并准备一些教学材料。",
+          "logic_explanation_zh": "补充建议，帮助志愿者更好地参与项目，体现关怀。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "learn about the local conditions",
+            "prepare some teaching materials"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表达欢迎与期待",
+          "function_type": "claim",
+          "english": "We would be delighted to welcome you to our team, and we look forward to hearing from you soon.",
+          "meaning_zh": "我们将非常高兴欢迎你加入我们的团队，并期待尽快收到你的回复。",
+          "logic_explanation_zh": "本句直接落实N1，先表达对志愿者加入的欢迎，再以期待回复收束，营造友好、开放的交际语气，为结尾段定调。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library: welcome_join_team"
+          ],
+          "replaceable_parts": [
+            "delighted",
+            "hearing from you soon"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "提供联系方式",
+          "function_type": "offer",
+          "english": "Should you have any further questions, please feel free to contact me at volunteer@university.edu.cn.",
+          "meaning_zh": "如果你还有任何疑问，请随时通过volunteer@university.edu.cn与我联系。",
+          "logic_explanation_zh": "本句落实N2，在表达欢迎之后补充进一步咨询的渠道，使邮件信息完整、便于对方行动，体现服务意识。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library: contact_me_if_questions"
+          ],
+          "replaceable_parts": [
+            "volunteer@university.edu.cn"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "署名Li Ming",
+          "function_type": "closing",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "谨启，李明",
+          "logic_explanation_zh": "本句落实N3，以规范结束语和指定署名“Li Ming”收尾，满足题目署名要求，完成邮件格式。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library: yours_sincerely_signature"
+          ],
+          "replaceable_parts": []
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:58:32",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

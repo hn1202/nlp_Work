@@ -1,0 +1,617 @@
+{
+  "question_id": "E2023-A",
+  "year": 2023,
+  "section": "A",
+  "task_type": "Postgrad1A_Notice",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Notice",
+    "type_zh": "通知",
+    "letter_type_zh": "通知",
+    "recipient_zh": "全体在校学生（校园内潜在应聘者）",
+    "purpose_zh": "为史密斯教授关于校园体育活动的研究项目招募一名学生助理，并说明岗位职责与任职要求。",
+    "tone_zh": "正式、简洁、信息明确（通知体，面向全体学生）",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "Write a notice",
+        "requirement_level": "required",
+        "content_goal_zh": "以通知（notice）文体写作，具备标题、正文、落款等通知基本要素。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "to recruit a student for Prof. Smith's research project on campus sports activities",
+        "requirement_level": "required",
+        "content_goal_zh": "说明招募事由：为史密斯教授主持的校园体育活动研究项目招募一名学生。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "Specify the duties",
+        "requirement_level": "required",
+        "content_goal_zh": "明确列出该岗位的具体职责（如协助数据收集、活动组织、资料整理等）。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "Specify the ... requirements of the job",
+        "requirement_level": "required",
+        "content_goal_zh": "明确列出应聘者需满足的条件/要求（如时间投入、能力、兴趣等）。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "Do not use your own name in the notice; use \"Li Ming\" instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "通知中不得使用考生本人真实姓名，署名统一使用“Li Ming”。"
+      },
+      {
+        "task_id": "T6",
+        "source_text": "Write your answer in about 100 words",
+        "requirement_level": "required",
+        "content_goal_zh": "全文约100词，语言简练、信息完整。"
+      }
+    ],
+    "format_risks": [
+      "通知应有明确标题（如 Notice / Recruitment Notice），缺失标题会失分。",
+      "落款处须使用“Li Ming”，不得出现考生真实姓名或杜撰他人姓名。",
+      "通知通常无需书信式称呼（Dear ...），误用书信格式（称呼+结尾敬语）不符合通知文体。",
+      "日期/落款位置应规范，避免与正文混杂。"
+    ],
+    "omission_risks": [
+      "遗漏“史密斯教授研究项目”这一招募背景，使通知缺乏具体事由。",
+      "只写职责或只写要求，未同时覆盖 duties 与 requirements 两项必写内容。",
+      "遗漏署名“Li Ming”或误用真实姓名。",
+      "字数明显偏离约100词（过短信息不全，过长冗余）。"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "标题+招募事由+职责+要求+联系方式+落款",
+        "purpose_zh": "以标准通知格式清晰传达招募信息，便于学生快速获取关键内容并联系申请。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "通知标题：Student Assistant Wanted for Research Project",
+            "detail_zh": "居中或左对齐写标题，点明招募学生助理。",
+            "keywords_en": [
+              "Student Assistant Wanted",
+              "Research Project"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "招募事由：史密斯教授主持校园体育活动研究项目，现招募一名学生助理。",
+            "detail_zh": "用一句话说明项目背景和招募目的，避免冗长。",
+            "keywords_en": [
+              "Prof. Smith",
+              "research project",
+              "campus sports activities",
+              "recruit one student"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "岗位职责：协助收集校园体育活动数据、整理研究资料、协助组织相关活动。",
+            "detail_zh": "分点或并列短语列出2-3项具体职责，动词开头。",
+            "keywords_en": [
+              "assist in data collection",
+              "organize materials",
+              "help organize activities"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "任职要求：对校园体育活动有兴趣，具备良好沟通能力，每周能投入一定时间。",
+            "detail_zh": "列出2-3项核心要求，突出兴趣、能力和时间保证。",
+            "keywords_en": [
+              "interest in sports",
+              "good communication skills",
+              "available time"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "申请方式与截止时间：有意者请于某日前联系Li Ming。",
+            "detail_zh": "给出简洁的联系方式或截止日期，保持通知完整性。",
+            "keywords_en": [
+              "contact Li Ming",
+              "before [date]"
+            ]
+          },
+          {
+            "node_id": "N6",
+            "content_zh": "落款：Li Ming",
+            "detail_zh": "右下角署名Li Ming，不得使用真实姓名。",
+            "keywords_en": [
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "需控制字数约100词，避免职责和要求过于详细导致超词；标题和落款格式要符合通知文体。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "标题+项目简介+职责与要求合并+申请说明+落款",
+        "purpose_zh": "将职责与要求合并为“What you will do / What we expect”两栏式内容，提高信息对比度，便于申请者自我评估。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "通知标题：Recruitment Notice",
+            "detail_zh": "使用简洁标题，直接表明通知性质。",
+            "keywords_en": [
+              "Recruitment Notice"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "项目简介：史密斯教授校园体育活动研究项目招募一名学生。",
+            "detail_zh": "一句话交代项目名称、主持人和招募人数。",
+            "keywords_en": [
+              "Prof. Smith",
+              "campus sports activities",
+              "recruit one student"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "职责与要求合并呈现：What you will do: ...; What we expect: ...",
+            "detail_zh": "用两个小标题分别列出职责和要求，各2-3项，语言精炼。",
+            "keywords_en": [
+              "What you will do",
+              "What we expect",
+              "collect data",
+              "organize activities",
+              "interest",
+              "communication skills"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "申请说明：请于截止日期前联系Li Ming。",
+            "detail_zh": "简短说明申请方式和截止时间。",
+            "keywords_en": [
+              "contact Li Ming",
+              "before [date]"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "落款：Li Ming",
+            "detail_zh": "右下角署名Li Ming。",
+            "keywords_en": [
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "合并职责与要求时需确保T3和T4各自内容清晰可辨，避免混淆；字数控制需更严格。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "标题+招募背景+职责+要求+申请方式+落款（段落式）",
+        "purpose_zh": "以段落式正文组织信息，行文连贯，适合正式通知文体，突出项目背景与岗位匹配。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "通知标题：Notice of Student Assistant Recruitment",
+            "detail_zh": "标题点明通知和招募学生助理。",
+            "keywords_en": [
+              "Notice",
+              "Student Assistant Recruitment"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "招募背景：史密斯教授正在开展校园体育活动研究，现需一名学生助理。",
+            "detail_zh": "用完整句子介绍项目背景和招募需求。",
+            "keywords_en": [
+              "Prof. Smith",
+              "research project",
+              "campus sports activities",
+              "needs one student assistant"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "职责描述：协助数据收集、资料整理和活动组织。",
+            "detail_zh": "用一段话或并列句说明具体职责。",
+            "keywords_en": [
+              "assist in data collection",
+              "organize materials",
+              "help with activity organization"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "要求描述：对体育活动有兴趣，具备沟通能力，有时间投入。",
+            "detail_zh": "用一段话说明申请者需满足的条件。",
+            "keywords_en": [
+              "interest in sports activities",
+              "communication skills",
+              "time commitment"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "申请方式：有意者请于某日前联系Li Ming。",
+            "detail_zh": "给出联系人和截止日期。",
+            "keywords_en": [
+              "contact Li Ming",
+              "before [date]"
+            ]
+          },
+          {
+            "node_id": "N6",
+            "content_zh": "落款：Li Ming",
+            "detail_zh": "右下角署名Li Ming。",
+            "keywords_en": [
+              "Li Ming"
+            ]
+          }
+        ],
+        "risk_note_zh": "段落式正文需注意句子间衔接，避免冗长；约100词内需精简表达，防止超词。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "通知标题与招募事由说明",
+        "core_idea_zh": "以通知文体开篇，点明为史密斯教授校园体育活动研究项目招募一名学生助理。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "通知标题：Student Assistant Wanted for Research Project",
+            "detail_zh": "使用简洁醒目的标题，体现通知文体特征。",
+            "keywords_en": [
+              "Student Assistant Wanted",
+              "Research Project"
+            ],
+            "task_refs": [
+              "T1",
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "招募事由：史密斯教授主持的校园体育活动研究项目现招募一名学生助理。",
+            "detail_zh": "说明项目名称、主持人及招募需求，建立交际背景。",
+            "keywords_en": [
+              "Prof. Smith",
+              "research project",
+              "campus sports activities",
+              "recruit",
+              "student assistant"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "标题应居中或左对齐，符合通知格式。",
+          "首句直接点明招募事由，避免冗长铺垫。"
+        ],
+        "required_coverage": [
+          "T1",
+          "T2"
+        ],
+        "relation_zh": "本段为通知的开头，交代背景与目的，为后续职责与要求做铺垫。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "岗位职责与任职要求说明",
+        "core_idea_zh": "明确列出学生助理的具体职责和应聘者需满足的条件。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "具体职责：协助数据收集、活动组织、资料整理等。",
+            "detail_zh": "列举2-3项典型职责，体现岗位内容。",
+            "keywords_en": [
+              "duties",
+              "assist in data collection",
+              "organize activities",
+              "sort materials"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "任职要求：时间投入、能力、兴趣等。",
+            "detail_zh": "列出2-3项关键要求，如每周工作时间、沟通能力、对体育活动的兴趣。",
+            "keywords_en": [
+              "requirements",
+              "time commitment",
+              "communication skills",
+              "interest in sports"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "职责与要求可分点列出，清晰易读。",
+          "语言简练，避免展开议论。"
+        ],
+        "required_coverage": [
+          "T3",
+          "T4"
+        ],
+        "relation_zh": "本段承接第一段的招募事由，具体说明岗位内容与条件，是通知的核心信息段。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "申请方式与落款",
+        "core_idea_zh": "告知申请联系方式和截止时间，并以“Li Ming”署名。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "申请方式：联系Li Ming，注明截止日期。",
+            "detail_zh": "提供联系途径（如邮箱）和截止时间，便于申请者行动。",
+            "keywords_en": [
+              "contact Li Ming",
+              "email",
+              "deadline",
+              "apply"
+            ],
+            "task_refs": [
+              "T5"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "落款：Li Ming",
+            "detail_zh": "使用指定署名，符合通知格式。",
+            "keywords_en": [
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T1",
+              "T5"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "联系方式可虚拟，但需合理。",
+          "署名严格使用“Li Ming”，不得出现真实姓名。"
+        ],
+        "required_coverage": [
+          "T1",
+          "T5"
+        ],
+        "relation_zh": "本段为通知的结尾，提供行动信息并完成署名，使通知结构完整。"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "通知标题",
+          "function_type": "claim",
+          "english": "Student Assistant Wanted for Research Project",
+          "meaning_zh": "研究项目招募学生助理",
+          "logic_explanation_zh": "以简洁醒目的标题开篇，直接体现通知文体特征，让读者一眼抓住招募核心信息。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "notice_title_template"
+          ],
+          "replaceable_parts": [
+            "Student Assistant",
+            "Research Project"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "招募事由说明",
+          "function_type": "claim",
+          "english": "Prof. Smith is now recruiting a student assistant for his research project on campus sports activities.",
+          "meaning_zh": "史密斯教授现为其校园体育活动研究项目招募一名学生助理。",
+          "logic_explanation_zh": "紧接标题说明项目主持人、项目主题及招募需求，建立交际背景，为后文职责与要求做铺垫。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "recruitment_notice_opening"
+          ],
+          "replaceable_parts": [
+            "Prof. Smith",
+            "campus sports activities",
+            "a student assistant"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "职责总起句",
+          "function_type": "claim",
+          "english": "The successful applicant will be expected to assist in data collection, organize campus sports activities, and sort relevant materials.",
+          "meaning_zh": "成功的申请者将需要协助数据收集、组织校园体育活动并整理相关资料。",
+          "logic_explanation_zh": "本句直接引出岗位职责，对应逻辑节点N1，为后续具体职责的展开提供总起。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "assist in data collection",
+            "organize campus sports activities",
+            "sort relevant materials"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "职责细化句",
+          "function_type": "explanation",
+          "english": "Specifically, the assistant will help distribute questionnaires, coordinate event logistics, and maintain project files.",
+          "meaning_zh": "具体而言，助理将协助发放问卷、协调活动后勤并维护项目档案。",
+          "logic_explanation_zh": "本句对S01中的职责进行具体说明，进一步落实N1中的职责细节，使岗位内容更清晰。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "distribute questionnaires",
+            "coordinate event logistics",
+            "maintain project files"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "要求总起句",
+          "function_type": "claim",
+          "english": "Applicants are required to commit at least five hours per week and possess good communication skills.",
+          "meaning_zh": "申请者需每周至少投入五小时，并具备良好的沟通能力。",
+          "logic_explanation_zh": "本句转向任职要求，对应逻辑节点N2，明确时间投入和沟通能力两项关键条件。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "at least five hours per week",
+            "good communication skills"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "要求补充句",
+          "function_type": "explanation",
+          "english": "A genuine interest in sports activities and a strong sense of responsibility are also essential.",
+          "meaning_zh": "对体育活动的真正兴趣和强烈的责任感也是必不可少的。",
+          "logic_explanation_zh": "本句补充N2中的其他关键要求，强调兴趣和责任感，使任职条件更完整。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "genuine interest in sports activities",
+            "strong sense of responsibility"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "申请方式说明",
+          "function_type": "claim",
+          "english": "Those who are interested in this position are kindly requested to contact Li Ming at liming@university.edu.cn for further information.",
+          "meaning_zh": "有意向申请该岗位的同学，请通过liming@university.edu.cn联系李明以获取更多信息。",
+          "logic_explanation_zh": "本句对应N1，明确告知申请者联系途径（邮箱）和联系人，为有意向者提供具体行动指引，是通知结尾的行动信息核心。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "notice_contact_pattern"
+          ],
+          "replaceable_parts": [
+            "liming@university.edu.cn",
+            "Li Ming"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "截止时间说明",
+          "function_type": "claim",
+          "english": "Please send your application before June 30th, 2025, as no applications will be accepted after the deadline.",
+          "meaning_zh": "请于2025年6月30日前提交申请，截止日期后将不再受理。",
+          "logic_explanation_zh": "本句对应N1，补充截止日期这一关键行动信息，使申请者明确时间要求，避免错过申请窗口，与上一句共同构成完整的申请方式说明。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "notice_deadline_pattern"
+          ],
+          "replaceable_parts": [
+            "June 30th, 2025"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "署名落款",
+          "function_type": "claim",
+          "english": "Li Ming",
+          "meaning_zh": "李明",
+          "logic_explanation_zh": "本句对应N2，以指定署名“Li Ming”完成通知落款，符合通知格式要求，使全文结构完整。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "notice_signature"
+          ],
+          "replaceable_parts": []
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 19:05:07",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

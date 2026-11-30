@@ -1,0 +1,441 @@
+{
+  "question_id": "E2020-A",
+  "year": 2020,
+  "section": "A",
+  "task_type": "Postgrad1A_Notice",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Notice",
+    "type_zh": "通知",
+    "letter_type_zh": "通知",
+    "recipient_zh": "国际学生",
+    "purpose_zh": "告知国际学生即将举行的歌唱比赛并动员其参加。",
+    "tone_zh": "正式、清晰、友好",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "The Student Union of your university has assigned you to inform the international students about an upcoming singing con",
+        "requirement_level": "required",
+        "content_goal_zh": "以学生会名义通知国际学生即将举办的歌唱比赛。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "Write a notice in about 100 words.",
+        "requirement_level": "required",
+        "content_goal_zh": "以通知（notice）格式写作，篇幅约100词。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "Do not use your own name in the notice.",
+        "requirement_level": "required",
+        "content_goal_zh": "通知中不得使用自己的真实姓名，署名应为学生会或Li Ming等指定代称。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "inform the international students about an upcoming singing contest",
+        "requirement_level": "recommended",
+        "content_goal_zh": "建议补充比赛时间、地点、报名方式等关键信息，使通知完整可操作。"
+      }
+    ],
+    "format_risks": [
+      "通知需有标题（如Notice），不可写成书信格式。",
+      "落款应为学生会（Student Union）或Li Ming，不得使用考生真实姓名。",
+      "日期可写可不写，但若写需符合通知格式。"
+    ],
+    "omission_risks": [
+      "遗漏通知对象（国际学生）。",
+      "遗漏活动性质（歌唱比赛）。",
+      "遗漏比赛时间、地点、报名方式等关键信息（虽非Directions明文要求，但影响通知完整性）。",
+      "遗漏署名或署名错误。"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "标准通知式：标题+正文+署名",
+        "purpose_zh": "以正式通知格式清晰告知国际学生歌唱比赛信息并鼓励报名。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "标题：歌唱比赛通知",
+            "detail_zh": "居中写NOTICE或Notice of Singing Contest，点明通知主题。",
+            "keywords_en": [
+              "NOTICE",
+              "Singing Contest"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "开篇说明通知目的：学生会通知国际学生即将举办歌唱比赛。",
+            "detail_zh": "以The Student Union of... is pleased to inform...句式开头，明确告知对象和事件。",
+            "keywords_en": [
+              "Student Union",
+              "inform",
+              "international students",
+              "upcoming"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "补充比赛关键信息：时间、地点、报名方式。",
+            "detail_zh": "建议写清具体时间（如next Friday, 7 p.m.）、地点（如Student Center Hall）、报名方式（如sign up at the Student Union office before Wednesday）。",
+            "keywords_en": [
+              "time",
+              "place",
+              "sign up",
+              "deadline"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "动员参加：欢迎国际学生踊跃报名，展示才艺。",
+            "detail_zh": "用We welcome all international students to...或Don't miss the chance to...等鼓励性语句。",
+            "keywords_en": [
+              "welcome",
+              "participate",
+              "show your talent"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "署名：学生会（不得使用个人真实姓名）。",
+            "detail_zh": "右下角写The Student Union，或按题目要求使用指定代称如Li Ming（若题目允许），但不得用自己真实姓名。",
+            "keywords_en": [
+              "The Student Union"
+            ]
+          }
+        ],
+        "risk_note_zh": "需确保署名不是个人真实姓名；时间地点等细节若过于模糊可能影响信息完整性。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "分段式：背景+详情+呼吁",
+        "purpose_zh": "通过分段组织使通知层次分明，便于国际学生快速获取关键信息并产生参与意愿。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "标题：歌唱比赛通知",
+            "detail_zh": "居中写NOTICE，可加副标题Singing Contest。",
+            "keywords_en": [
+              "NOTICE",
+              "Singing Contest"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "第一段：说明学生会组织比赛并通知国际学生。",
+            "detail_zh": "以The Student Union is organizing...开头，点明事件和通知对象。",
+            "keywords_en": [
+              "organizing",
+              "international students",
+              "upcoming"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "第二段：列出比赛具体信息（时间、地点、报名方式、截止日期）。",
+            "detail_zh": "用分号或短句并列信息，如Time: ...; Place: ...; Registration: ...。",
+            "keywords_en": [
+              "Time",
+              "Place",
+              "Registration",
+              "deadline"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "第三段：呼吁国际学生积极参加，强调机会难得。",
+            "detail_zh": "用All international students are welcome to...或Come and show your voice!等语句。",
+            "keywords_en": [
+              "welcome",
+              "join us",
+              "show your voice"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "署名：学生会。",
+            "detail_zh": "右下角写The Student Union，不使用个人真实姓名。",
+            "keywords_en": [
+              "The Student Union"
+            ]
+          }
+        ],
+        "risk_note_zh": "分段可能占用较多词数，需控制每段长度以确保总词数约100词；信息并列时注意语法正确。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "要点式：标题+分条信息+署名",
+        "purpose_zh": "以简洁分条形式突出比赛关键信息，方便国际学生快速浏览并报名。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "标题：歌唱比赛通知",
+            "detail_zh": "居中写NOTICE。",
+            "keywords_en": [
+              "NOTICE"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "开篇一句话说明学生会通知国际学生歌唱比赛即将举行。",
+            "detail_zh": "The Student Union is pleased to inform international students of an upcoming singing contest.",
+            "keywords_en": [
+              "Student Union",
+              "inform",
+              "international students",
+              "upcoming singing contest"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "分条列出比赛详情：时间、地点、报名方式、截止日期。",
+            "detail_zh": "用短横线或数字分条，每条信息简洁明了，如：Time: next Friday, 7 p.m.; Place: Student Center Hall; Sign up: at the Student Union office before Wednesday.",
+            "keywords_en": [
+              "Time",
+              "Place",
+              "Sign up",
+              "before"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "结尾一句动员参加。",
+            "detail_zh": "All international students are welcome to participate and show your talent!",
+            "keywords_en": [
+              "welcome",
+              "participate",
+              "show your talent"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "content_zh": "署名：学生会。",
+            "detail_zh": "右下角写The Student Union，不使用个人真实姓名。",
+            "keywords_en": [
+              "The Student Union"
+            ]
+          }
+        ],
+        "risk_note_zh": "分条式可能显得不够正式，需确保语言得体；分条信息需完整，避免遗漏关键细节。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "以学生会名义发布通知，告知国际学生歌唱比赛即将举行，并动员报名参加。",
+        "core_idea_zh": "告知国际学生即将举办的歌唱比赛并动员其参加。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "通知标题与发布主体",
+            "detail_zh": "使用Notice作为标题，正文开头表明The Student Union of our university发布通知。",
+            "keywords_en": [
+              "Notice",
+              "Student Union"
+            ],
+            "task_refs": [
+              "T1",
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "告知比赛即将举行并动员参加",
+            "detail_zh": "说明an upcoming singing contest will be held，并欢迎国际学生积极参加。",
+            "keywords_en": [
+              "upcoming singing contest",
+              "international students",
+              "participate"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "补充比赛关键信息",
+            "detail_zh": "建议补充比赛时间、地点、报名方式等，使通知完整可操作。",
+            "keywords_en": [
+              "time",
+              "place",
+              "registration"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "署名与日期",
+            "detail_zh": "以The Student Union署名，不使用个人真实姓名，可注明日期。",
+            "keywords_en": [
+              "The Student Union",
+              "date"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "采用通知格式，标题Notice居中。",
+          "语言简洁正式，篇幅约100词。",
+          "不得出现个人真实姓名，署名统一用The Student Union。"
+        ],
+        "required_coverage": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "relation_zh": "全文仅此一段，独立完成通知的全部交际任务。"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "通知标题",
+          "function_type": "claim",
+          "english": "Notice",
+          "meaning_zh": "通知",
+          "logic_explanation_zh": "作为通知的标题，置于正文上方居中，明确文体类型，符合通知格式要求。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": []
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "发布主体与告知事项",
+          "function_type": "claim",
+          "english": "The Student Union of our university is pleased to inform international students that an upcoming singing contest will be held.",
+          "meaning_zh": "我校学生会特此告知国际学生，一场即将举行的歌唱比赛将举办。",
+          "logic_explanation_zh": "以学生会名义发布通知，点明告知对象（国际学生）和核心事件（歌唱比赛即将举行），完成N1和N2的告知功能。",
+          "maps_to_node_ids": [
+            "N1",
+            "N2"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "The Student Union of our university",
+            "international students",
+            "an upcoming singing contest"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "动员参加",
+          "function_type": "claim",
+          "english": "All international students are warmly welcome to participate.",
+          "meaning_zh": "热烈欢迎所有国际学生参加。",
+          "logic_explanation_zh": "直接向国际学生发出邀请，动员其报名参加，强化N2的动员功能。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "All international students",
+            "participate"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "补充比赛关键信息",
+          "function_type": "claim",
+          "english": "The contest will take place in the university auditorium at 7:00 p.m. on June 15th, and those who wish to sign up should contact the Student Union office before June 10th.",
+          "meaning_zh": "比赛将于6月15日晚7点在学校礼堂举行，有意报名者请于6月10日前联系学生会办公室。",
+          "logic_explanation_zh": "补充比赛时间、地点和报名方式等关键信息，使通知完整可操作，落实N3。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "in the university auditorium",
+            "at 7:00 p.m. on June 15th",
+            "contact the Student Union office before June 10th"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "署名与日期",
+          "function_type": "claim",
+          "english": "The Student Union",
+          "meaning_zh": "学生会",
+          "logic_explanation_zh": "以学生会名义署名，不使用个人真实姓名，符合通知格式和题目要求，完成N4。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": []
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "日期",
+          "function_type": "claim",
+          "english": "June 1st, 2025",
+          "meaning_zh": "2025年6月1日",
+          "logic_explanation_zh": "注明通知发布日期，增强通知的正式性和时效性，完成N4的日期要求。",
+          "maps_to_node_ids": [
+            "N4"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "June 1st, 2025"
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:59:09",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

@@ -1,0 +1,587 @@
+{
+  "question_id": "E2016-A",
+  "year": 2016,
+  "section": "A",
+  "task_type": "Postgrad1A_Letter",
+  "f1_analysis": {
+    "task_type": "Postgrad1A_Letter",
+    "type_zh": "书信",
+    "letter_type_zh": "回复信（咨询答复信）",
+    "recipient_zh": "一位外国留学生",
+    "purpose_zh": "以大学图书馆员身份回复外国留学生的邮件，告知其图书馆注册（办理借书证）的流程。",
+    "tone_zh": "正式、礼貌、友好、清晰",
+    "task_points": [
+      {
+        "task_id": "T1",
+        "source_text": "You just received an email from a foreign student asking how to register for the library. Write a reply to him/her",
+        "requirement_level": "required",
+        "content_goal_zh": "表明这是对对方咨询邮件的回复，点明写信目的（答复图书馆注册问题）。"
+      },
+      {
+        "task_id": "T2",
+        "source_text": "introduce the registration procedure",
+        "requirement_level": "required",
+        "content_goal_zh": "介绍图书馆注册/办理借书证的具体流程（步骤、所需材料、地点等）。"
+      },
+      {
+        "task_id": "T3",
+        "source_text": "Suppose you are a librarian in a university",
+        "requirement_level": "required",
+        "content_goal_zh": "以大学图书馆员身份行文，体现身份定位。"
+      },
+      {
+        "task_id": "T4",
+        "source_text": "Do not use your own name. Use “Li Ming” instead.",
+        "requirement_level": "required",
+        "content_goal_zh": "落款署名使用“Li Ming”，不得使用真实姓名。"
+      },
+      {
+        "task_id": "T5",
+        "source_text": "Write a reply to him/her",
+        "requirement_level": "recommended",
+        "content_goal_zh": "结尾表达欢迎或提供进一步帮助的礼貌性收束。"
+      }
+    ],
+    "format_risks": [
+      "缺少称呼（如 Dear Sir/Madam 或 Dear Student）",
+      "缺少结束语和落款",
+      "落款未使用“Li Ming”或使用了真实姓名",
+      "未体现邮件回复格式（如缺少主题行可接受，但称呼落款不可缺）"
+    ],
+    "omission_risks": [
+      "未点明写信目的（回复咨询）",
+      "未介绍注册流程或流程说明不完整",
+      "未体现图书馆员身份",
+      "遗漏署名“Li Ming”"
+    ]
+  },
+  "mode_a": {
+    "organizations": [
+      {
+        "direction_id": "D1",
+        "title": "标准三步式：致谢点题—分步流程—欢迎收束",
+        "purpose_zh": "以图书馆员身份礼貌回复咨询，清晰列出注册步骤，并表达欢迎与进一步帮助意愿。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T5"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "感谢来信并点明写信目的：答复图书馆注册咨询。",
+            "detail_zh": "首句感谢对方邮件，明确表示将介绍注册流程；可简要表明图书馆员身份。",
+            "keywords_en": [
+              "thank you for your email",
+              "I am writing to explain",
+              "registration procedure"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "分步介绍注册流程：所需材料、办理地点、具体步骤。",
+            "detail_zh": "用First/Then/Finally等衔接词列出：携带学生证和护照到服务台、填写登记表、领取借书证；可提及办理时间。",
+            "keywords_en": [
+              "First",
+              "bring your student card and passport",
+              "service desk",
+              "fill in a form",
+              "library card"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "礼貌收束：欢迎使用图书馆，表示可提供进一步帮助。",
+            "detail_zh": "结尾表达欢迎并邀请对方随时咨询，体现服务意识。",
+            "keywords_en": [
+              "welcome to the library",
+              "feel free to contact me",
+              "further assistance"
+            ]
+          }
+        ],
+        "risk_note_zh": "步骤描述需具体但简洁，避免遗漏关键材料或地点；注意控制字数在100词左右。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "问题导向式：先回应咨询—再按“材料/地点/步骤”分层说明—最后提醒与欢迎",
+        "purpose_zh": "针对留学生可能不熟悉校园的情况，以分层方式清晰说明注册所需材料、办理地点和操作步骤，并给出温馨提示。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T5"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "回应邮件并表明身份，点明将分层说明注册信息。",
+            "detail_zh": "感谢来信，说明作为图书馆员将就材料、地点和步骤进行说明。",
+            "keywords_en": [
+              "reply to your email",
+              "as a librarian",
+              "registration information"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "分层说明：所需材料、办理地点、具体步骤。",
+            "detail_zh": "先列材料（学生证、护照、照片），再指地点（图书馆一楼服务台），最后说步骤（填表、审核、领证）。",
+            "keywords_en": [
+              "required documents",
+              "student card",
+              "passport",
+              "ground floor service desk",
+              "fill out an application form"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "温馨提示与欢迎收束。",
+            "detail_zh": "提醒办理时间或注意事项，表达欢迎并邀请进一步咨询。",
+            "keywords_en": [
+              "please note",
+              "office hours",
+              "welcome",
+              "contact me"
+            ]
+          }
+        ],
+        "risk_note_zh": "分层说明时需避免信息碎片化，确保步骤连贯；注意不要写成清单式而缺少句子衔接。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "流程叙述式：以时间顺序串联注册全过程—结尾致谢欢迎",
+        "purpose_zh": "以叙述方式按时间顺序完整介绍从到馆到领证的注册过程，使留学生对流程有整体预期。",
+        "task_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T5"
+        ],
+        "content_plan": [
+          {
+            "node_id": "N1",
+            "content_zh": "感谢来信并点明将按时间顺序介绍注册过程。",
+            "detail_zh": "首句感谢咨询，表明将描述从到馆到领证的完整流程。",
+            "keywords_en": [
+              "thank you for your inquiry",
+              "describe the process",
+              "step by step"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "按时间顺序叙述注册全过程。",
+            "detail_zh": "用时间衔接词串联：到馆后前往服务台→出示学生证和护照→填写登记表→工作人员审核→领取借书证。",
+            "keywords_en": [
+              "upon arrival",
+              "go to the service desk",
+              "show your student card and passport",
+              "complete the form",
+              "receive your library card"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "致谢收束并表达欢迎与帮助意愿。",
+            "detail_zh": "结尾感谢对方耐心，欢迎使用图书馆，表示可随时提供帮助。",
+            "keywords_en": [
+              "thank you for your patience",
+              "welcome",
+              "I am happy to help"
+            ]
+          }
+        ],
+        "risk_note_zh": "时间顺序叙述需避免冗长，每个步骤用一句话概括；注意不要遗漏关键材料。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "开篇回应与身份表明",
+        "core_idea_zh": "确认收到对方咨询邮件，表明图书馆员身份，点明写信目的为介绍注册流程。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "感谢并确认收到对方关于图书馆注册的咨询邮件",
+            "detail_zh": "使用礼貌用语开头，如'I am writing in response to your email inquiring about...'，直接回应T1。",
+            "keywords_en": [
+              "thank you for your email",
+              "inquiring about",
+              "library registration"
+            ],
+            "task_refs": [
+              "T1"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "表明自己作为大学图书馆员的身份",
+            "detail_zh": "可写'I am a librarian at the university library'或'As a librarian here'，体现T3身份定位。",
+            "keywords_en": [
+              "librarian",
+              "university library"
+            ],
+            "task_refs": [
+              "T3"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "点明写信目的：介绍注册流程",
+            "detail_zh": "用'I am glad to provide you with the registration procedure'等句式过渡到下文。",
+            "keywords_en": [
+              "provide you with",
+              "registration procedure"
+            ],
+            "task_refs": [
+              "T1",
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "开头段应简洁，避免冗长寒暄。",
+          "身份表明可与写信目的合并为一句，节省字数。"
+        ],
+        "required_coverage": [
+          "T1",
+          "T3"
+        ],
+        "relation_zh": "为第二段详细介绍流程做铺垫，建立回复框架。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "主体介绍注册流程",
+        "core_idea_zh": "分步骤清晰介绍图书馆注册（办理借书证）的具体流程，包括所需材料、地点和步骤。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "说明注册地点或线上入口",
+            "detail_zh": "可写'Please go to the circulation desk on the first floor'或'You can register online via the library website'，给出具体地点或方式。",
+            "keywords_en": [
+              "circulation desk",
+              "first floor",
+              "library website"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "列出所需材料（如学生证、护照、照片等）",
+            "detail_zh": "建议补充常见材料：'You need to bring your student ID card and a passport-sized photo'，使流程完整。",
+            "keywords_en": [
+              "student ID card",
+              "passport-sized photo",
+              "required documents"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "描述具体步骤（填写表格、领取借书证等）",
+            "detail_zh": "用'First... Then... Finally...'等连接词，如'Fill in an application form and submit it to the librarian. You will receive your library card immediately.'",
+            "keywords_en": [
+              "fill in an application form",
+              "submit",
+              "receive your library card"
+            ],
+            "task_refs": [
+              "T2"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "流程介绍应条理清晰，可使用序数词或连接词。",
+          "材料与步骤为建议补充内容，使介绍更具体，但需控制字数。"
+        ],
+        "required_coverage": [
+          "T2"
+        ],
+        "relation_zh": "承接第一段写信目的，具体展开注册流程，是全文核心。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "礼貌收束与署名",
+        "core_idea_zh": "表达欢迎并提供进一步帮助，以'Li Ming'署名结束邮件。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "表示欢迎或提供进一步帮助",
+            "detail_zh": "写'If you have any further questions, please feel free to contact me'或'We look forward to welcoming you to the library'，体现礼貌收束（T5建议补充）。",
+            "keywords_en": [
+              "feel free to contact me",
+              "further questions",
+              "look forward to"
+            ],
+            "task_refs": [
+              "T5"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "使用'Li Ming'署名",
+            "detail_zh": "结尾写'Yours sincerely, Li Ming'，严格遵守T4要求。",
+            "keywords_en": [
+              "Yours sincerely",
+              "Li Ming"
+            ],
+            "task_refs": [
+              "T4"
+            ]
+          }
+        ],
+        "writing_notes": [
+          "收束句应简洁，避免重复。",
+          "署名必须使用'Li Ming'，不得使用真实姓名。"
+        ],
+        "required_coverage": [
+          "T4",
+          "T5"
+        ],
+        "relation_zh": "总结全文，礼貌结束邮件，完成交际任务。"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "感谢并确认收到咨询邮件",
+          "function_type": "claim",
+          "english": "Thank you for your email inquiring about library registration.",
+          "meaning_zh": "感谢您关于图书馆注册咨询的邮件。",
+          "logic_explanation_zh": "开篇礼貌回应对方邮件，直接确认收到关于图书馆注册的咨询，建立回复框架。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "library_registration_inquiry"
+          ],
+          "replaceable_parts": [
+            "library registration"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "表明图书馆员身份",
+          "function_type": "claim",
+          "english": "As a librarian at the university library, I am glad to provide you with the registration procedure.",
+          "meaning_zh": "作为大学图书馆的图书馆员，我很高兴为您提供注册流程。",
+          "logic_explanation_zh": "表明自己作为大学图书馆员的身份，同时点明写信目的为介绍注册流程，实现身份定位与目的过渡。",
+          "maps_to_node_ids": [
+            "N2",
+            "N3"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "librarian_identity",
+            "provide_procedure"
+          ],
+          "replaceable_parts": [
+            "the university library",
+            "the registration procedure"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "说明注册地点",
+          "function_type": "claim",
+          "english": "To begin with, please go to the circulation desk on the first floor of the main library, where you can register in person.",
+          "meaning_zh": "首先，请前往主图书馆一楼的流通台，在那里你可以现场注册。",
+          "logic_explanation_zh": "本句对应N1，直接告知注册的具体地点，为后续材料与步骤做铺垫，是流程介绍的第一步。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "circulation desk",
+            "first floor"
+          ],
+          "replaceable_parts": [
+            "the circulation desk on the first floor of the main library",
+            "in person"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "补充线上入口",
+          "function_type": "addition",
+          "english": "Alternatively, you may register online through the library website if you prefer.",
+          "meaning_zh": "或者，如果你愿意，也可以通过图书馆网站在线注册。",
+          "logic_explanation_zh": "本句对应N1，补充线上注册方式，使地点/入口信息更完整，给读者提供选择。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "library website"
+          ],
+          "replaceable_parts": [
+            "through the library website",
+            "if you prefer"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "列出所需材料",
+          "function_type": "claim",
+          "english": "As for the required documents, you need to bring your student ID card and a passport-sized photo.",
+          "meaning_zh": "至于所需材料，你需要携带学生证和一张护照尺寸的照片。",
+          "logic_explanation_zh": "本句对应N2，明确列出注册所需材料，使流程信息具体可操作。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "student ID card",
+            "passport-sized photo",
+            "required documents"
+          ],
+          "replaceable_parts": [
+            "your student ID card and a passport-sized photo"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "描述第一步操作",
+          "function_type": "claim",
+          "english": "First, fill in an application form and submit it to the librarian at the desk.",
+          "meaning_zh": "首先，填写一张申请表并交给柜台的工作人员。",
+          "logic_explanation_zh": "本句对应N3，用序数词First开启具体步骤描述，说明第一步操作。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_matched",
+          "source_refs": [
+            "fill in an application form",
+            "submit"
+          ],
+          "replaceable_parts": [
+            "an application form",
+            "the librarian at the desk"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "描述后续步骤与结果",
+          "function_type": "result",
+          "english": "Then, the librarian will check your information, and you will receive your library card immediately.",
+          "meaning_zh": "然后，工作人员会核对你的信息，你将立即领取到借书证。",
+          "logic_explanation_zh": "本句对应N3，用Then承接第一步，说明后续核对与领卡结果，完成步骤闭环。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "receive your library card"
+          ],
+          "replaceable_parts": [
+            "check your information",
+            "immediately"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "表达欢迎",
+          "function_type": "claim",
+          "english": "We look forward to welcoming you to the library soon.",
+          "meaning_zh": "我们期待不久后欢迎您来到图书馆。",
+          "logic_explanation_zh": "以欢迎语收束全文，呼应注册流程介绍，营造友好礼貌的结尾氛围。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "T5"
+          ],
+          "replaceable_parts": [
+            "welcoming you to the library"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "提供进一步帮助",
+          "function_type": "claim",
+          "english": "If you have any further questions, please feel free to contact me.",
+          "meaning_zh": "如果您还有任何其他问题，请随时与我联系。",
+          "logic_explanation_zh": "在欢迎语之后补充提供后续帮助的承诺，体现服务意识，完成礼貌收束。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "T5"
+          ],
+          "replaceable_parts": [
+            "any further questions"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "署名结束",
+          "function_type": "conclusion",
+          "english": "Yours sincerely, Li Ming",
+          "meaning_zh": "您诚挚的，李明。",
+          "logic_explanation_zh": "使用规定署名'Li Ming'结束邮件，严格遵守题目要求，完成交际任务。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [
+            "T4"
+          ],
+          "replaceable_parts": []
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 18:53:39",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "medium",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}

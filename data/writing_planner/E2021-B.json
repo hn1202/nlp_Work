@@ -1,0 +1,677 @@
+{
+  "question_id": "E2021-B",
+  "year": 2021,
+  "section": "B",
+  "task_type": "Postgrad1B_Cartoon",
+  "f1_analysis": {
+    "task_type": "Postgrad1B_Cartoon",
+    "type_zh": "图画作文",
+    "visual_info_zh": "画面中孩子与拉二胡的长辈相对而坐，孩子专注倾听，长辈边演奏边讲述戏曲与历史故事，呈现家庭内部的文化交流场景。",
+    "core_message_zh": "传统文化（戏曲、历史故事）通过代际交流得以传承，家庭是文化赓续的重要场域。",
+    "message_reason_zh": "长辈演奏二胡并讲述戏曲历史故事，孩子倾听互动，画面直接呈现文化内容由老向少的传递过程；家庭场景强化了代际传承的意味。",
+    "alternative_angles_zh": [
+      "传统文化在当代仍具生命力，需以生动方式（如音乐、故事）吸引年轻一代。",
+      "代际沟通与文化认同：共同的文化活动能拉近祖孙情感并增强文化自信。"
+    ],
+    "requirements_zh": [
+      "简要描述图画内容。",
+      "阐释图画的寓意（文化传承/代际传递）。",
+      "给出自己的评论。"
+    ],
+    "deviation_traps": [
+      {
+        "direction": "单纯讨论“音乐教育的重要性”或“二胡演奏技巧”。",
+        "reason": "画面重点不在音乐技能本身，而在长辈向孩子传递戏曲与历史故事所承载的文化内容。"
+      },
+      {
+        "direction": "泛泛谈论“尊老爱幼”或“家庭和睦”。",
+        "reason": "代际互动只是载体，核心是传统文化（戏曲、历史故事）的传承，偏离文化主题即偏题。"
+      },
+      {
+        "direction": "只描述画面细节而不提炼传承寓意。",
+        "reason": "题目要求 explain the intended meaning，仅描述画面未完成阐释任务。"
+      }
+    ],
+    "confidence": "high",
+    "uncertainty_note_zh": ""
+  },
+  "mode_a": {
+    "directions": [
+      {
+        "direction_id": "D1",
+        "title": "家庭是文化传承的第一课堂",
+        "core_idea_zh": "家庭日常互动是传统文化最自然、最有效的传承渠道，长辈的言传身教让文化在亲情中延续。",
+        "relevance_reason_zh": "直接回应主旨中“家庭是文化赓续的重要场域”，强调家庭作为传承载体的基础性作用。",
+        "logic_relation": "causal",
+        "paragraph_function": "analyze",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "家庭是孩子最早接触传统文化的场所，长辈的讲述和示范具有亲和力。",
+            "detail_zh": "孩子在与长辈的日常交流中，通过听戏曲、讲故事，潜移默化地接受文化熏陶。",
+            "keywords_en": [
+              "family",
+              "first classroom",
+              "early exposure",
+              "elders"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "代际互动中的情感纽带增强了文化认同，使传承更牢固。",
+            "detail_zh": "亲情让文化传递带有温度，孩子更愿意接受和模仿长辈的行为。",
+            "keywords_en": [
+              "emotional bond",
+              "cultural identity",
+              "intergenerational"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "家庭传承的连续性保证了文化的代代相传。",
+            "detail_zh": "从长辈到孩子，文化在家庭中不断延续，形成稳定的传承链。",
+            "keywords_en": [
+              "continuity",
+              "pass down",
+              "generation"
+            ]
+          }
+        ],
+        "risk_note_zh": "需避免过度强调家庭而忽视学校和社会的作用，但作为方向之一可聚焦家庭。"
+      },
+      {
+        "direction_id": "D2",
+        "title": "代际交流是文化创新的催化剂",
+        "core_idea_zh": "代际交流不仅传承文化，还能激发创新，让传统文化在对话中焕发新活力。",
+        "relevance_reason_zh": "主旨强调代际交流，此方向从创新角度补充，说明传承不是简单复制，而是动态发展。",
+        "logic_relation": "progressive",
+        "paragraph_function": "explain",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "代际交流中，年轻人带来新视角，长辈提供传统底蕴。",
+            "detail_zh": "孩子可能用现代方式理解戏曲，长辈则传授经典，两者碰撞产生新火花。",
+            "keywords_en": [
+              "new perspectives",
+              "traditional heritage",
+              "dialogue"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "这种碰撞促使传统文化以更贴近时代的方式呈现。",
+            "detail_zh": "例如将戏曲元素融入现代音乐，或改编历史故事为动画。",
+            "keywords_en": [
+              "innovation",
+              "modern adaptation",
+              "revitalize"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "创新反过来吸引更多年轻人关注传统文化，形成良性循环。",
+            "detail_zh": "创新形式降低接受门槛，让文化传承更可持续。",
+            "keywords_en": [
+              "attract",
+              "sustainable",
+              "virtuous cycle"
+            ]
+          }
+        ],
+        "risk_note_zh": "需明确创新是传承的延伸，而非替代传统，避免偏题到“创新”而忽略“传承”。"
+      },
+      {
+        "direction_id": "D3",
+        "title": "传统文化传承面临代际断裂的挑战",
+        "core_idea_zh": "现代社会中代际交流减少，传统文化传承面临断裂风险，需重视家庭交流。",
+        "relevance_reason_zh": "从反面论证主旨，强调代际交流的必要性，与主旨形成对比。",
+        "logic_relation": "contrast",
+        "paragraph_function": "impact",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "快节奏生活和数字娱乐导致代际交流时间减少。",
+            "detail_zh": "孩子沉迷电子产品，长辈忙于工作，家庭对话减少。",
+            "keywords_en": [
+              "fast-paced",
+              "digital entertainment",
+              "reduced communication"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "代际交流缺失使传统文化失去自然传递的渠道。",
+            "detail_zh": "孩子对戏曲、历史故事陌生，文化认同感减弱。",
+            "keywords_en": [
+              "loss of channel",
+              "cultural alienation",
+              "weak identity"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "因此，重建代际交流是避免文化断裂的关键。",
+            "detail_zh": "家庭应创造更多对话机会，如一起看戏、讲故事。",
+            "keywords_en": [
+              "rebuild",
+              "key",
+              "avoid fracture"
+            ]
+          }
+        ],
+        "risk_note_zh": "需控制负面论述比例，最终落脚到积极建议，避免过于悲观。"
+      },
+      {
+        "direction_id": "D4",
+        "title": "传统文化传承需要家庭、学校与社会协同",
+        "core_idea_zh": "家庭是传承的重要场域，但需与学校、社会形成合力，才能更有效。",
+        "relevance_reason_zh": "在主旨基础上拓展，指出家庭场域需外部支持，使论证更全面。",
+        "logic_relation": "parallel",
+        "paragraph_function": "suggestion",
+        "logic_chain": [
+          {
+            "node_id": "N1",
+            "content_zh": "家庭提供情感基础和早期熏陶。",
+            "detail_zh": "长辈的言传身教奠定孩子对传统文化的亲近感。",
+            "keywords_en": [
+              "family",
+              "emotional foundation",
+              "early influence"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "学校系统传授文化知识，扩大认知。",
+            "detail_zh": "课程和活动让孩子更全面理解戏曲和历史。",
+            "keywords_en": [
+              "school",
+              "systematic knowledge",
+              "curriculum"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "社会通过媒体、社区活动营造文化氛围。",
+            "detail_zh": "公共文化设施和节庆活动提供实践机会。",
+            "keywords_en": [
+              "society",
+              "cultural atmosphere",
+              "community"
+            ]
+          },
+          {
+            "node_id": "N4",
+            "content_zh": "三方协同形成传承网络，提升传承效果。",
+            "detail_zh": "家庭、学校、社会各司其职又相互补充。",
+            "keywords_en": [
+              "collaboration",
+              "network",
+              "synergy"
+            ]
+          }
+        ],
+        "risk_note_zh": "避免平均用力，需突出家庭的基础作用，否则可能偏离主旨。"
+      }
+    ]
+  },
+  "mode_b": {
+    "paragraphs": [
+      {
+        "paragraph_id": "P1",
+        "paragraph_name_zh": "第一段",
+        "paragraph_function": "描述图画信息并引出主旨",
+        "core_idea_zh": "简要描述图画中孩子与拉二胡的长辈交流戏曲、历史故事的场景，点明传统文化代际传承的主题。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "描述图画主体：一位长辈拉二胡，孩子在一旁专注聆听并提问。",
+            "detail_zh": "用现在时描述画面，突出人物动作和互动，如长辈演奏二胡、孩子好奇询问。",
+            "keywords_en": [
+              "elderly man",
+              "play erhu",
+              "child",
+              "listen attentively",
+              "ask questions"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "点明交流内容：谈论戏曲和历史故事。",
+            "detail_zh": "说明孩子与长辈的对话涉及传统戏曲和历史故事，体现文化元素的传递。",
+            "keywords_en": [
+              "traditional opera",
+              "historical stories",
+              "conversation",
+              "exchange"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "引出图画寓意：传统文化通过代际交流得以传承。",
+            "detail_zh": "用一句话概括图画象征意义，为下文分析做铺垫。",
+            "keywords_en": [
+              "cultural heritage",
+              "intergenerational transmission",
+              "family"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "描述图画要简洁，避免过多细节，重点突出互动和文化元素。",
+          "使用现在时态描述画面，引出主旨时可用“The picture conveys that...”等句式。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "第一段描述图画并点明主旨，为第二段的分析论证提供具体情境和论点基础。"
+      },
+      {
+        "paragraph_id": "P2",
+        "paragraph_name_zh": "第二段",
+        "paragraph_function": "分析论证传统文化代际传承的意义和家庭的作用",
+        "core_idea_zh": "阐述家庭作为文化传承重要场域的价值，分析代际交流对传统文化赓续的积极作用。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "家庭是文化传承的第一课堂，长辈的言传身教至关重要。",
+            "detail_zh": "说明家庭环境潜移默化地影响年轻一代对传统文化的认知和兴趣。",
+            "keywords_en": [
+              "family",
+              "first classroom",
+              "cultural transmission",
+              "role model"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "代际交流促进文化认同和情感联结。",
+            "detail_zh": "分析孩子通过与长辈互动，不仅学习文化知识，还增强对民族文化的认同感和归属感。",
+            "keywords_en": [
+              "intergenerational communication",
+              "cultural identity",
+              "emotional bond",
+              "sense of belonging"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "传统文化在家庭互动中得以活态传承。",
+            "detail_zh": "强调文化不是静态的遗产，而是在日常交流中被激活和延续。",
+            "keywords_en": [
+              "living heritage",
+              "dynamic transmission",
+              "daily interaction",
+              "revitalize"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "分析要具体，避免空泛，可结合图画中的戏曲、历史故事等元素。",
+          "使用因果、举例等论证方法，如“For instance, ...”。",
+          "注意段落内逻辑衔接，使用过渡词如“Moreover, ...”。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "第二段承接第一段的主旨，深入分析家庭在文化传承中的作用，为第三段的总结建议提供论证支撑。"
+      },
+      {
+        "paragraph_id": "P3",
+        "paragraph_name_zh": "第三段",
+        "paragraph_function": "总结观点并提出建议",
+        "core_idea_zh": "重申传统文化代际传承的重要性，呼吁家庭和社会共同促进文化赓续。",
+        "logic_nodes": [
+          {
+            "node_id": "N1",
+            "content_zh": "总结家庭在文化传承中的关键作用。",
+            "detail_zh": "用一句话概括第二段的分析，强调家庭是文化传承的基石。",
+            "keywords_en": [
+              "family",
+              "cornerstone",
+              "cultural inheritance"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N2",
+            "content_zh": "提出建议：鼓励代际交流，重视家庭文化教育。",
+            "detail_zh": "建议年轻一代多与长辈交流，家长有意识地传递文化知识。",
+            "keywords_en": [
+              "encourage",
+              "intergenerational dialogue",
+              "cultural education",
+              "family"
+            ],
+            "task_refs": []
+          },
+          {
+            "node_id": "N3",
+            "content_zh": "展望未来：传统文化在代际传承中焕发生机。",
+            "detail_zh": "以积极语气结尾，强调文化传承的深远意义。",
+            "keywords_en": [
+              "revitalize",
+              "cultural heritage",
+              "future generations"
+            ],
+            "task_refs": []
+          }
+        ],
+        "writing_notes": [
+          "总结要简洁有力，避免重复前文。",
+          "建议要具体可行，符合考研作文篇幅。",
+          "结尾句可升华主题，如“Only by ... can we ...”。"
+        ],
+        "required_coverage": [],
+        "relation_zh": "第三段总结全文，呼应第一段的主旨，并基于第二段的分析提出建议，形成完整的论述闭环。"
+      }
+    ]
+  },
+  "mode_c": {
+    "P1": {
+      "paragraph_id": "P1",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "描述图画主体动作",
+          "function_type": "claim",
+          "english": "In the picture, an elderly man is playing the erhu while a child sits beside him, listening attentively.",
+          "meaning_zh": "图画中，一位老人正在拉二胡，一个孩子坐在他旁边专注地聆听。",
+          "logic_explanation_zh": "先用现在时勾勒画面核心人物与动作，为读者建立直观场景，是整段描述图画的起点。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "an elderly man",
+            "playing the erhu",
+            "a child",
+            "listening attentively"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "补充孩子的互动行为",
+          "function_type": "claim",
+          "english": "Now and then, the child asks questions, and the old man answers with a warm smile.",
+          "meaning_zh": "孩子不时提出问题，老人则面带温暖的笑容作答。",
+          "logic_explanation_zh": "在S01静态画面基础上补充互动细节，突出代际交流的双向性，为引出交流内容做铺垫。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "asks questions",
+            "answers with a warm smile"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "点明交流内容",
+          "function_type": "claim",
+          "english": "Their conversation touches on traditional opera and historical stories.",
+          "meaning_zh": "他们的交谈涉及传统戏曲和历史故事。",
+          "logic_explanation_zh": "承接上句的问答互动，具体说明交流的文化内容，使画面中的文化元素清晰呈现。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "traditional opera",
+            "historical stories"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "引出图画寓意",
+          "function_type": "claim",
+          "english": "The picture conveys that traditional culture is passed down through intergenerational communication within the family.",
+          "meaning_zh": "这幅图画传达出：传统文化通过家庭内部的代际交流得以传承。",
+          "logic_explanation_zh": "由具体画面上升到象征意义，用一句话概括主旨，为第二段的分析论证提供论点基础。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "traditional culture",
+            "intergenerational communication",
+            "within the family"
+          ]
+        }
+      ]
+    },
+    "P2": {
+      "paragraph_id": "P2",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "提出分论点",
+          "function_type": "claim",
+          "english": "The family serves as the first classroom for cultural transmission, where elders' words and deeds play a vital role.",
+          "meaning_zh": "家庭是文化传承的第一课堂，长辈的言传身教至关重要。",
+          "logic_explanation_zh": "本句直接提出段落第一个逻辑节点，明确家庭在文化传承中的基础性地位，为后续分析奠定论点基础。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "none",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "family as first classroom",
+            "cultural transmission"
+          ],
+          "replaceable_parts": [
+            "The family",
+            "first classroom",
+            "cultural transmission",
+            "elders' words and deeds"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "解释说明",
+          "function_type": "explanation",
+          "english": "Specifically, the family environment subtly shapes young people's understanding of and interest in traditional culture.",
+          "meaning_zh": "具体而言，家庭环境潜移默化地影响年轻一代对传统文化的认知和兴趣。",
+          "logic_explanation_zh": "本句对S01进行具体解释，说明家庭环境如何潜移默化地影响年轻一代，使论点更加清晰。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "family environment",
+            "subtly shapes",
+            "understanding of and interest in"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "举例论证",
+          "function_type": "example",
+          "english": "For instance, when grandparents share opera stories or historical tales with children, they pass on not only knowledge but also a sense of cultural roots.",
+          "meaning_zh": "例如，当祖辈与孩子分享戏曲故事或历史传说时，他们传递的不仅是知识，还有文化根源感。",
+          "logic_explanation_zh": "本句通过具体例子（戏曲、历史故事）支撑S02的解释，使论证更具体、有说服力。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "example",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "grandparents",
+            "opera stories or historical tales",
+            "cultural roots"
+          ]
+        },
+        {
+          "sentence_id": "S04",
+          "function_label_zh": "提出分论点",
+          "function_type": "claim",
+          "english": "Moreover, intergenerational communication promotes cultural identity and emotional bonds.",
+          "meaning_zh": "此外，代际交流促进文化认同和情感联结。",
+          "logic_explanation_zh": "本句提出段落第二个逻辑节点，从情感和认同角度深化家庭文化传承的意义，与前文形成递进。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "addition",
+          "source_type": "library_matched",
+          "source_refs": [
+            "intergenerational communication",
+            "cultural identity",
+            "emotional bonds"
+          ],
+          "replaceable_parts": [
+            "intergenerational communication",
+            "cultural identity",
+            "emotional bonds"
+          ]
+        },
+        {
+          "sentence_id": "S05",
+          "function_label_zh": "因果分析",
+          "function_type": "cause",
+          "english": "Through interaction with elders, children not only acquire cultural knowledge but also strengthen their sense of belonging to the national culture.",
+          "meaning_zh": "通过与长辈互动，孩子不仅学习文化知识，还增强对民族文化的归属感。",
+          "logic_explanation_zh": "本句具体分析代际交流如何促进文化认同和情感联结，解释S04的因果关系，使论证更深入。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "cause",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "interaction with elders",
+            "acquire cultural knowledge",
+            "sense of belonging"
+          ]
+        },
+        {
+          "sentence_id": "S06",
+          "function_label_zh": "提出分论点",
+          "function_type": "claim",
+          "english": "In this way, traditional culture is transmitted as a living heritage through daily family interactions.",
+          "meaning_zh": "这样，传统文化通过日常家庭互动得以活态传承。",
+          "logic_explanation_zh": "本句提出段落第三个逻辑节点，强调文化在家庭互动中被激活和延续，总结前两个节点的论证。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [
+            "living heritage",
+            "daily interaction"
+          ],
+          "replaceable_parts": [
+            "living heritage",
+            "daily family interactions"
+          ]
+        },
+        {
+          "sentence_id": "S07",
+          "function_label_zh": "解释说明",
+          "function_type": "explanation",
+          "english": "Rather than being a static legacy, culture is revitalized and carried forward in everyday communication.",
+          "meaning_zh": "文化不是静态的遗产，而是在日常交流中被激活和延续。",
+          "logic_explanation_zh": "本句进一步解释S06，强调文化的动态传承特性，深化对活态传承的理解。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "explanation",
+          "source_type": "ai_generated",
+          "source_refs": [],
+          "replaceable_parts": [
+            "static legacy",
+            "revitalized",
+            "carried forward",
+            "everyday communication"
+          ]
+        }
+      ]
+    },
+    "P3": {
+      "paragraph_id": "P3",
+      "sentences": [
+        {
+          "sentence_id": "S01",
+          "function_label_zh": "总结家庭作用",
+          "function_type": "claim",
+          "english": "In light of the above analysis, the family undeniably serves as the cornerstone of cultural inheritance.",
+          "meaning_zh": "综上所述，家庭无可否认地是文化传承的基石。",
+          "logic_explanation_zh": "用一句话概括第二段的分析，点明家庭在文化传承中的关键地位，完成从分析到总结的过渡。",
+          "maps_to_node_ids": [
+            "N1"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "the family",
+            "cultural inheritance"
+          ]
+        },
+        {
+          "sentence_id": "S02",
+          "function_label_zh": "提出代际交流建议",
+          "function_type": "recommendation",
+          "english": "It is therefore advisable that young people communicate more with their elders, while parents should consciously pass on cultural knowledge at home.",
+          "meaning_zh": "因此，建议年轻人多与长辈交流，同时家长应有意识地在家庭中传递文化知识。",
+          "logic_explanation_zh": "基于上一句的总结提出具体可行的建议，分别针对年轻一代和家长，落实代际交流与家庭文化教育。",
+          "maps_to_node_ids": [
+            "N2"
+          ],
+          "relation_to_previous": "result",
+          "source_type": "library_adapted",
+          "source_refs": [],
+          "replaceable_parts": [
+            "young people",
+            "parents",
+            "cultural knowledge"
+          ]
+        },
+        {
+          "sentence_id": "S03",
+          "function_label_zh": "展望文化传承前景",
+          "function_type": "conclusion",
+          "english": "Only by encouraging such intergenerational dialogue can we revitalize traditional culture and pass it on to future generations.",
+          "meaning_zh": "只有鼓励这种代际交流，我们才能让传统文化焕发生机并传承给后代。",
+          "logic_explanation_zh": "以积极语气收束全文，用 Only by...can we... 结构升华主题，强调文化传承的深远意义。",
+          "maps_to_node_ids": [
+            "N3"
+          ],
+          "relation_to_previous": "conclusion",
+          "source_type": "library_matched",
+          "source_refs": [],
+          "replaceable_parts": [
+            "intergenerational dialogue",
+            "traditional culture",
+            "future generations"
+          ]
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30 19:02:11",
+  "model": "deepseek-chat",
+  "prompt_version": "1.0.0",
+  "schema_version": "1.0",
+  "validation_status": "passed",
+  "review_status": "pending",
+  "confidence": "high",
+  "source_refs": [],
+  "engines": {
+    "topic": "llm",
+    "directions": "llm",
+    "framework": "llm",
+    "sentences": "llm"
+  }
+}
