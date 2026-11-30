@@ -214,7 +214,7 @@ def main():
         failures.append("弱项归纳：接口调用异常 %s" % e)
 
     # ---- 写报告 ----
-    md = ["# 测试文件批改核验报告（v2.13.0 / %s）" % time.strftime("%Y-%m-%d %H:%M"),
+    md = ["# 测试文件批改核验报告（v2.14.0 / %s）" % time.strftime("%Y-%m-%d %H:%M"),
           "",
           "来源：`test_file/` %d 篇模板文（%s），逐篇走「作文批改 → 范文对比 → 弱项归纳」三模块链路。" % (
               len(files), "、".join(f.stem for f in files)),

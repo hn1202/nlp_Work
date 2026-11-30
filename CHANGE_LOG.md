@@ -2,6 +2,24 @@
 
 本文件记录项目每次「需求改动 + prompt 变更」的版本历史，遵循 §8 变更协议：递增版本、记录 expected_regressions、跑回归，失败回滚。
 
+## v2.14.0 — 2026-11-30 · 真题构思本地化 + 作文写作闭环（第二阶段）
+
+**改动范围（写作构思本地化 + 完整作文练习闭环，不改 F3 批改评分/评审提示词）**：
+
+- **构思本地化**：新增 `scripts/precompute_writing_planner.py` 批量预生成 44 道真题 F1/A/B/C 构思到 `data/writing_planner/`（断点续跑、单题重生成、结构校验、任务报告）；`GET /api/planner/precomputed` 与前端审题/方向/框架/逐句**本地优先读取**，缺失才回退实时生成。
+- **作文写作工作台**：新增 `#page-writing`（左编辑区 + 右题目/构思参考，可折叠，词数统计、自动保存防抖、手动保存、保存并退出、提交批改回填）。
+- **作文草稿持久化**：新增 `essay_drafts` 表（幂等迁移，`latest_submission_id`/`latest_reviewed_content_hash` 支持批改关联）；`GET/POST /api/essay-drafts` + `/api/essay-drafts/delete`，普通保存更新同一条记录。
+- **我的作文管理**：新增 `#page-myessays`（列表/搜索/状态/节次筛选/继续编辑/删除，状态三色：草稿-琥珀/待批改-蓝/已批改-绿）。
+- **批改闭环**：写作工作台「提交批改」携带 `draft_id`，完整批改成功后自动回写 `submission_id` + 状态「已完成批改」；正文修改后自动恢复「待批改」。
+- 版本 app 2.13.0 → 2.14.0。
+
+**expected_regressions**：
+1. 作文批改/范文对比/弱项归纳三核心功能不变（test_file 三模块 5 篇）。
+2. 各页面 ID 引用完整（ui_contract_check 6/6）。
+3. self_test 78/78 + regression 8/8 无退化。
+
+**验证**：`regression.py` 8/8；`ui_contract_check.py` 6/6；`tests/test_ui_contract.py` 5/5；`self_test.py --no-llm` 78/78 + 27/27；`test_with_test_file.py` 三模块 5 篇全通过；批改关联闭环 smoke 通过（submission_id 正确回写）。
+
 ## v2.13.0 — 2026-11-30 · 写作构思工作台（Writing Planner）
 
 **改动范围（新增写作构思工作台，不影响 F3 批改/范文对比/弱项归纳/评审提示词）**：
