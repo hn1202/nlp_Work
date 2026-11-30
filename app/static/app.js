@@ -143,7 +143,7 @@ function navigate(page) {
   $('page-title').textContent = t[0];
   $('page-sub').textContent = t[1];
   window.scrollTo({top: 0, behavior: 'smooth'});
-  if (page === 'guide') renderGuideHub();
+  if (page === 'guide') { renderGuideHub(); renderGuideProblems(); }
   if (page.startsWith('guide-')) renderGuide(page.slice(6));
   if (page === 'overview') loadDashboard();
   if (page === 'questions') { loadQuestions(); loadTrends(); }
@@ -174,129 +174,188 @@ const GCOLORS = [
 ];
 const GUIDES = {
   overview: {
-    icon: '◈', title: '总览', tagline: '看清项目全貌与数据规模',
-    lead: '总览页展示题库、范文、主题与本地记录的实时数量，并提供所有功能的分步指引入口。',
+    icon: '◈', title: '学习路线', tagline: '理解题目 → 积累构思 → 动手写作 → 对照提升',
+    value: '一条从审题到升档的完整训练闭环。',
+    problem: '不知道从哪开始、如何把零散练习串成系统提分路径。',
+    when: '首次使用想建立学习路线；或练习一段时间后想明确下一步。',
+    sections: ['路线', '闭环', '各模块关系'],
     steps: [
-      {t: '看统计卡片', d: '确认真题 44 题、范文 88 篇、主题 100 个等资产已加载；数字来自本地数据库。'},
-      {t: '点功能导航', d: '下方八个卡片分别对应一个独立指引页，点开后按步骤操作即可。'},
-      {t: '检查模型状态', d: '右上角显示「模型已就绪」或「本地规则」。未配置时仍可使用全部功能，只是分析较简单。'},
-      {t: '注意数据边界', d: '所有提交原文只写入本机 SQLite；范文来源页未标官方档次，只能作对照参考。'},
+      {t: '理解题目', d: '在「真题题库」选题并审题：看图/图表/应用文 Directions，锁定核心主旨与必写要点。'},
+      {t: '积累与构思', d: '在「写作构思」完成审题定位、内容构思与提纲整理；在「模版库」积累句型与高级表达。'},
+      {t: '动手写作', d: '在「写作工作台」写正文、自动保存草稿；或直接到「作文批改」提交。'},
+      {t: '对照与提升', d: '批改后用「范文对比」对照范文亮点，用「弱项归纳」定位高频错误并复练。'},
     ],
-    tips: ['第一次使用按顺序读：真题题库 → 作文批改 → 范文对比 → 模版库。', '顶栏标题下方的副标题会随页面变化，可随时确认所在模块。'],
-    cta: {label: '进入真题题库', page: 'questions'},
+    result: '每个环节都留下本地记录，下一次从「我的作文」或「继续写作」无缝接着练。',
+    pitfalls: ['不要跳过审题直接写作', '不要只看分数，要读证据句和升档路径', '范文是学习参考，不可整段照抄'],
+    task: '打开「真题题库」选一道题，完成一次审题定位，作为第一篇作文的起点。',
+    cta: {label: '从真题开始', page: 'questions'},
   },
   questions: {
-    icon: '▤', title: '真题题库', tagline: '选题、审题、看范文与命题规律',
-    lead: '题库覆盖 2005—2026 年英语一大/小作文共 44 题，每题 2 篇有来源链接的公开范文；命题规律整合在本页第二个标签。',
+    icon: '▤', title: '真题库与审题', tagline: '选题、审题、看范文与命题规律',
+    value: '从 44 道真题出发，把「这道题到底要我写什么」弄清楚。',
+    problem: '看不懂题目主旨，或不知道 Directions 有哪些必须写的点。',
+    when: '拿到一道真题但不知如何下笔；想了解历年命题规律。',
+    sections: ['筛选与详情', '审题要点', '命题规律', '范文'],
     steps: [
-      {t: '筛选并选题', d: '用节次、年份、关键词筛选；点左侧题目，右侧显示核心信息、必写要点、偏题陷阱与 Directions 原文。'},
-      {t: '查看公开范文', d: '在「公开范文」列表中点「查看并对比」，弹出窗口显示全文、来源链接与「来源未标档次」说明。'},
-      {t: '在弹窗里对比自己的作文', d: '切到「与我的作文对比」：选择该题的一次批改记录（显示为「19大作文 · 时间」），先看评分档次原文与证据句，再并排查看——你的问题按类型分色（语法红/词汇橙/句法紫/衔接蓝/内容青/建议黄），范文预评测亮点框选标绿。'},
-      {t: '把题目带去批改', d: '点「用这道题批改我的作文」自动跳转到作文批改页并填入 Directions 与题型。'},
-      {t: '看命题规律', d: '切到「命题规律」标签，查看 2005—2026 主题聚类、逐年主题表与既往对话中的趋势记录。'},
+      {t: '筛选选题', d: '按年份、节次（A 小作文 / B 大作文）、关键词筛选；点题目查看详情。'},
+      {t: '读审题结论', d: '右侧显示核心主旨、必写要点、偏题陷阱与 Directions 原文。'},
+      {t: '看命题规律', d: '切到「命题规律」标签，看主题聚类与逐年主题。'},
+      {t: '查参考范文', d: '点「查看并对比」读公开范文全文（只读对照，来源未标官方档次）。'},
+      {t: '进入后续', d: '点「写作构思」进入构思工作台，或「用这道题批改我的作文」直接写作。'},
     ],
-    tips: ['未批改过该题时，对比弹窗会提示先去提交作文。', '范文全文只在弹窗中只读展示，不作为可背诵答案。'],
+    result: '明确「看到了什么」和「这说明什么」，不再把画面表层描述当主旨。',
+    pitfalls: ['图画题只描述不阐释', '图表题套用人物行为-道德品质逻辑', '小作文漏掉 Directions 明确要求的任务点'],
+    task: '选一道大作文，写出你理解的核心主旨，再对照系统的审题结论核对。',
     cta: {label: '开始选题', page: 'questions'},
   },
   correction: {
     icon: '✎', title: '作文批改', tagline: '三阶段严格串行，分数可回溯',
-    lead: '提交题目与作文后，依次执行 STAGE A 合规校验、STAGE B 多维批改、STAGE C 档次判定；A 不合规立即停止。批改口径统一由 prompts/review.txt 规定，以最高档评分为唯一标尺。',
+    value: '把一篇作文拆成合规 → 逐句批改 → 档次判定三步，分数能回到原文证据。',
+    problem: '不知道作文为什么得分不高，或想获得可执行的修改建议。',
+    when: '写完一篇作文想系统评估；或想对比自己与目标档次的差距。',
+    sections: ['提交', 'A 合规', 'B 逐句', 'C 档次'],
     steps: [
-      {t: '选择或粘贴题目', d: '可先在真题题库选题自动填入，也可直接粘贴 Directions 原文并选择题型；选定真题后记录会自动命名为「19大作文」这类可读名称。'},
-      {t: '粘贴作文并补充信息', d: '填写作文全文；草稿会自动保存，提交后原文写入本地数据库留痕。'},
-      {t: '运行批改', d: '点「开始三阶段批改」。配置模型时三阶段分别调用，需等待；未配置时使用本地规则引擎。'},
-      {t: '读结果顺序', d: '先看 A 的词数/相关性/照搬片段，再看 B 按段落分组的错误与建议与本篇亮点，最后看 C 的 rubric 原文、证据句、档次与升档路径。'},
-      {t: '看分色标注', d: '原文按问题类型分色：语法红、词汇橙、句法紫、衔接蓝、内容青、优化建议黄、本篇亮点绿；有错必改，可平替的给建议，不为凑数挑错。'},
-      {t: '进入对比', d: '点结果末尾的「在弹窗中对比范文」或「去和范文对比」，把问题句与范文亮点并排核对。'},
+      {t: '选择或粘贴题目', d: '选真题自动填入，或直接粘贴 Directions 并选择题型。'},
+      {t: '输入作文', d: '粘贴/上传 .txt/.docx，或从写作工作台带入；草稿自动保存。'},
+      {t: '运行批改', d: '点「开始三阶段批改」，A→B→C 严格串行，A 不合规立即停止。'},
+      {t: '读 B 逐句标注', d: '原文分色：语法红/词汇橙/句法紫/衔接蓝/内容青/建议黄/亮点绿。'},
+      {t: '读 C 档次', d: '先看 rubric 原文与证据句，再看档次、评分区间与升档路径。'},
     ],
-    tips: ['C 阶段只能引用 B 阶段的错误 ID，校验器会拦截越权新错误。', '作文原文与批改结果都保存在本地，可在弱项归纳与错题本中复用。', '批改记录按「批改对象 + 时间」命名，例如「19大作文 · 2026-11-26 13:45」，可直接在对比页锁定同一篇。'],
+    result: '知道哪些是硬伤（必须改）、哪些是建议（可平替），以及下一步改哪里。',
+    pitfalls: ['A 阶段词数不足或照搬题干会被拦截', 'C 只引用 B 的错误 ID，不新增错误', '配置模型时等待较长，未配置走本地规则'],
+    task: '提交一篇作文，走完 A/B/C，记下 C 给出的升档路径第一条。',
     cta: {label: '提交一篇作文', page: 'correction'},
   },
   compare: {
-    icon: '◫', title: '范文对比', tagline: '独立对比页，也集成在真题弹窗中',
-    lead: '对比页按「评分依据 → 我的作文 → 公开范文」顺序展示：先引用档次原文与证据句，再左右并排标注。范文亮点来自提前做好的本地预评测结果。',
+    icon: '◫', title: '范文对比', tagline: '把问题句与范文亮点并排看',
+    value: '先看评分依据，再左右对照「我的问题」与「范文亮点」，学到可迁移的写法。',
+    problem: '知道有差距，但说不清范文好在哪、该怎么学。',
+    when: '批改后想对照范文；或想知道高分表达长什么样。',
+    sections: ['选择', '整篇/段落', '标注', '迁移'],
     steps: [
-      {t: '选择记录与范文', d: '左侧选一次批改记录（显示为「19大作文 · 时间」），右侧自动列出该题关联的公开范文；点「生成对比」。'},
-      {t: '核对评分依据', d: '先读 rubric 原文与证据句，确认分数能回溯到原文与评分标准。'},
-      {t: '看标注', d: '左栏按问题类型分色（语法红/词汇橙/句法紫/衔接蓝/内容青/建议黄），并列出我方作文的亮点；右栏：范文的预评测亮点框选标绿，并附结构点评与可迁移写法。'},
-      {t: '回到题目', d: '也可在真题题库的题目详情弹窗里完成同样对比，无需离开题目页。'},
+      {t: '选择记录与范文', d: '选一次批改记录，系统列出同题范文，点「生成对比」。'},
+      {t: '核对评分依据', d: '先读 rubric 原文与证据句，确认分数可回溯。'},
+      {t: '看整篇/段落', d: '整篇对比或按空行分段的段落对照，左右并排标注。'},
+      {t: '读差异与迁移', d: '看范文结构点评与「可迁移表达」，把写法复制到自己的作文里。'},
     ],
-    tips: ['没有批改记录时先去作文批改页提交一篇。', '标注是按项目规则与模型反馈生成的阅读辅助，不等于官方阅卷意见。'],
+    result: '每处问题都能对照范文的对应做法，形成「问题 → 范文做法 → 我的改写」闭环。',
+    pitfalls: ['范文是学习参考，不是可整段照抄的模板', '没有批改记录时先提交一篇', '标注不等于官方阅卷意见'],
+    task: '选一篇已批改作文，找出范文里一条你能用上的表达并改写到自己的句子。',
     cta: {label: '打开对比页', page: 'compare'},
   },
   weakness: {
-    icon: 'weakness', title: '弱项归纳', tagline: '从历史批改中找高频问题',
-    lead: '弱项归纳读取所有已保存的 STAGE_B 错误，统计错误类型频次，并给出中文归纳与下周计划。',
+    icon: 'weakness', title: '弱项归纳', tagline: '从历史批改定位高频问题',
+    value: '把历次批改的错误聚合成频次，告诉你最该改什么、怎么练。',
+    problem: '作文反复出现相同错误，或不知道长期该重点补哪块。',
+    when: '批改过 1—2 篇以上，想看长期错误分布。',
+    sections: ['频次', '错题本', 'AI 归纳', '复练'],
     steps: [
-      {t: '先积累记录', d: '至少批改 1—2 篇作文后，本页才有频次数据。'},
-      {t: '读频次条形图', d: '左侧按出现次数排序，点击条目标题可定位错误类型名称。'},
-      {t: '读归纳建议', d: '右侧显示高频弱项与下周计划；配置模型时为实时归纳，否则为本地规则摘要。'},
-      {t: '看错题本', d: '本页下方「错题本定位」列出你被批改暴露的每条错误句、所在完整句与推荐改法。'},
+      {t: '读频次条形图', d: '按错误类型出现次数排序，点击定位错误名称。'},
+      {t: '看错题本定位', d: '每条错误句 + 所在完整句 + 推荐改法，按类型分组。'},
+      {t: '读 AI 归纳', d: '配置模型时给中文归纳与下周计划；否则本地规则摘要。'},
+      {t: '做微练习', d: '从真实错误生成改错/连接词微练习，闭环掌握。'},
     ],
-    tips: ['频次来自真实批改记录，清空数据后需重新积累。', '模型归纳只基于错误统计，不重新评价作文质量。'],
+    result: '清楚自己的 Top 2 高频弱项，以及每个弱项对应的动手改写任务。',
+    pitfalls: ['模型不可用时自动回退本地规则摘要', '频次来自真实批改，清空数据后需重新积累', '归纳只基于错误统计，不重新评价作文质量'],
+    task: '查看你的频次排行，挑最高频的错误类型做一次对应的微练习。',
     cta: {label: '查看弱项', page: 'weakness'},
   },
-  practice: {
-    icon: '◇', title: '写作练习', tagline: '模版库出题 · 句子补全 / 段落骨架 / 高级表达 / 主题词 / 真题关键描述',
-    lead: '以模版库内容为出题库的单句写作练习：从模板句库/句型库/构建块/高级表达/主题词库/真题关键描述中按题型、分类、难度抽题，写出一句并得到点评（不打分、不生成整段）。',
-    steps: [
-      {t: '选择题型', d: '左侧选择题型：句子补全 / 段落骨架 / 高级表达 / 主题词填空 / 真题关键描述，可再按分类、节次、难度筛选。'},
-      {t: '抽题作答', d: '点「换一题」抽题，把 ___ 槽位补全或按提示写出一句英文后提交。'},
-      {t: '看点评与历史', d: '提交后查看问题、参考改法与本题参考表达；历次记录自动保存在下方。'},
-    ],
-    tips: ['模版库出题只评单句、不打分、不生成整段。', '所有练习输入都会写入本地 content_store 留痕。'],
-    cta: {label: '去练习', page: 'practice'},
-  },
   knowledge: {
-    icon: '❖', title: '模版库', tagline: '常见高级表达 · 模版构建 · 模板逻辑',
-    lead: '三个子功能：① 常见高级表达按标签查看并可用模型新增标签；② 模版构建把大小作文按「开头/主体/结尾」点选拼装成骨架；③ 模板逻辑收录「作文/」素材归纳出的写作骨架与主题词库。',
+    icon: '❖', title: '模版库', tagline: '高级表达 · 模版构建 · 模板逻辑',
+    value: '把「能用、可改、不背范文」的写作骨架和表达积累成自己的武器库。',
+    problem: '知道主旨但不知道主体段写什么、怎么组织结构、怎么用高级表达。',
+    when: '需要段落框架、想积累地道表达、想系统掌握图画/图表/小作文套路。',
+    sections: ['高级表达', '模版构建', '模板逻辑'],
     steps: [
-      {t: '常见高级表达', d: '每个标签一张卡片，点开弹窗查看 8 条 T4 级表达与搭配说明；可「背诵卡」隐藏英文回忆，也可输入新标签让模型整理并新建。'},
-      {t: '模版构建', d: '选择小作文或大作文，逐块点选开头/主体/结尾的句型骨架，把 ___ 槽位填成你的话题内容，拼成一篇完整骨架并可复制。'},
-      {t: '模板逻辑', d: '大作文：图画四类画面、图表两类趋势、满分/简化/速通三档骨架与槽位说明；小作文：三分归元法与审题六问；主题词库：七类核心价值观的英文名词短语。'},
+      {t: '常见高级表达', d: '按大小作文标签查看 8 条 T4 表达，可「背诵卡」隐藏英文回忆，或用模型新增标签。'},
+      {t: '模版构建：选择题型', d: '选小作文/大作文 + 具体题型（书信/通知/图画/图表）。'},
+      {t: '选段落与骨架', d: '按开头/主体/结尾选句型骨架，点候选填入。'},
+      {t: '填槽位与表达', d: '把 ___ 槽位换成话题内容，选对应高级表达，实时预览。'},
+      {t: '检查与保存', d: '体检空段/未填槽位/缺衔接，保存成个人模板。'},
+      {t: '读模板逻辑', d: '图画四类画面、图表趋势、小作文三分归元法、主题词库。'},
     ],
-    tips: ['新增标签来自模型整理，来源标注为 llm_generated，使用前请核对搭配。', '模版构建产出的是可改写骨架，不是整段背诵答案。', '模板逻辑只保留可迁移的写作逻辑与句式骨架，不复制整段范文。'],
+    result: '产出一套可改写、可复用的个人骨架，而不是死记硬背的范文。',
+    pitfalls: ['骨架产出可改写句式，不是整段背诵答案', '新增表达来源 llm_generated，用前核对搭配', '不机械套模板，要按题目语境改写'],
+    task: '用模版构建拼一个图画作文骨架，把三个 ___ 槽位填成你的话题。',
     cta: {label: '打开模版库', page: 'knowledge'},
   },
-  settings: {
-    icon: '⚙', title: '设置', tagline: '可选接入你自己的模型 API',
-    lead: '填写 OpenAI 兼容的 Base URL、Key 与模型名，即可启用实时批改、归纳、标签生成与翻译自测；留空则使用本地规则引擎。',
+  practice: {
+    icon: '◇', title: '写作练习', tagline: '模版库出题 · 单句主动输出',
+    value: '用模板句/高级表达/真题关键描述做单句练习，练表达而非练分数。',
+    problem: '想针对性练习某类表达，但不需要完整作文和档次评分。',
+    when: '想碎片时间练句子、补弱项表达、或为写作热身。',
+    sections: ['题型', '作答', '点评', '历史'],
     steps: [
-      {t: '填入预设或自定义', d: '用 DeepSeek 预设自动填 Base 与 Model；其他服务按兼容格式填写。'},
-      {t: '填写并保存 Key', d: 'Key 输入框留空表示不修改已保存的密钥；保存后右上角显示「模型已就绪」。'},
-      {t: '确认脱敏', d: '前端只显示密钥尾号；写入 content_store 的留痕会把 api_key 替换为 ***redacted***。'},
-      {t: '离线可用', d: '不配置 API 也能使用题库、规则批改、练习与错题本；只是分析较简单。'},
+      {t: '选择题型', d: '句子补全/段落骨架/高级表达/主题词填空/真题关键描述，按分类节次难度筛选。'},
+      {t: '抽题作答', d: '点「换一题」，补全 ___ 槽位或按提示写一句英文。'},
+      {t: '看点评', d: '查看问题、参考改法与本题参考表达。'},
+      {t: '回看历史', d: '历次练习自动保存，可回看自己的输入。'},
     ],
-    tips: ['密钥只保存在本机 SQLite，项目不会上传数据。', '模型返回若违反项目不变量，系统会自动回退本地规则引擎。'],
+    result: '每类表达都有即时反馈，但练习不打分、不生成整段。',
+    pitfalls: ['练习≠批改：不进行考研档次评分', '只评单句、不生成整段', '输入仍会写入本地留痕'],
+    task: '选「真题关键描述」题型，写一句并提交，看点评后改写一遍。',
+    cta: {label: '去练习', page: 'practice'},
+  },
+  settings: {
+    icon: '⚙', title: '设置与数据管理', tagline: '模型接入 · 主题 · 备份',
+    value: '把模型、外观和本地数据管理清楚。',
+    problem: '想接入自己的模型，或想备份/恢复本地学习数据。',
+    when: '首次配置 API；或想切换四季/深色/字号、导出存档。',
+    sections: ['API 配置', '外观', '数据备份'],
+    steps: [
+      {t: '配置模型 API', d: '填 Base URL、Key、模型名（DeepSeek 有预设）；留空走本地规则引擎。'},
+      {t: '切换外观', d: '四季主题自动按日历季节，可手动固定；支持深浅色与字号。'},
+      {t: '导出/导入存档', d: '把作文、练习、标签、设置导出为 JSON，换设备后导入继续。'},
+    ],
+    result: '模型就绪时右上角显示「模型已就绪」；密钥只存本机并脱敏显示。',
+    pitfalls: ['Key 只存本机 SQLite，留痕写 ***redacted***', '导出档中的 Key 会被脱敏，需重新填', '不配置模型也能离线使用题库/规则批改/练习'],
+    task: '检查右上角引擎徽章，若未配置就填入自己的 API（或确认离线可用）。',
     cta: {label: '前往设置', page: 'settings'},
   },
 };
 const GUIDE_KEYS = Object.keys(GUIDES);
 
+const PROBLEMS = [
+  {q: '看不懂题目主旨', go: 'guide-questions', d: '先做审题定位，区分「看到了什么」和「这说明什么」'},
+  {q: '知道主旨但不知道主体段写什么', go: 'guide-knowledge', d: '用模板逻辑的七方案、六大方面展开主体段'},
+  {q: '不知道如何组织作文结构', go: 'guide-knowledge', d: '用模版构建按开头/主体/结尾拼装骨架'},
+  {q: '不知道如何使用高级表达', go: 'guide-knowledge', d: '常见高级表达标签 + 搭配说明 + 背诵卡'},
+  {q: '不知道作文为什么得分不高', go: 'guide-correction', d: '三阶段批改给出可回溯的证据与升档路径'},
+  {q: '作文反复出现相同错误', go: 'guide-weakness', d: '弱项归纳聚合高频错误 + 针对性微练习'},
+  {q: '想针对性练习某类表达', go: 'guide-practice', d: '模版库出题的单句练习，不打分只练表达'},
+];
+
 function renderGuideHub() {
   $('guide-hub').innerHTML = GUIDE_KEYS.map((k, i) => {
     const g = GUIDES[k], c = GCOLORS[i % GCOLORS.length];
-    return `<div class="guide-hub-card" data-guide="${k}"><div class="g-icon" style="background:${c[1]};color:${c[0]}">${g.icon}</div>
-      <h3>${esc(g.title)}</h3><p>${esc(g.tagline)}</p></div>`;
+    return `<button class="guide-hub-card" data-guide="${k}"><span class="g-icon" style="background:${c[1]};color:${c[0]}">${g.icon}</span>
+      <span class="guide-hub-num">${String(i + 1).padStart(2, '0')}</span>
+      <h3>${esc(g.title)}</h3><p>${esc(g.tagline)}</p></button>`;
   }).join('');
   document.querySelectorAll('#guide-hub .guide-hub-card').forEach(el => el.onclick = () => navigate('guide-' + el.dataset.guide));
+}
+function renderGuideProblems() {
+  const el = $('guide-problems'); if (!el) return;
+  el.innerHTML = PROBLEMS.map(p => `<button class="problem-chip" data-go="${p.go}"><b>${esc(p.q)}</b><span>${esc(p.d)}</span></button>`).join('');
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => navigate(b.dataset.go));
 }
 function renderGuide(key) {
   const g = GUIDES[key];
   if (!g) return;
   const sec = $('page-guide-' + key);
   const i = GUIDE_KEYS.indexOf(key), c = GCOLORS[i % GCOLORS.length];
-  sec.querySelector('[data-guide-hero]').innerHTML = `<span class="hero-kicker">FUNCTION GUIDE ${String(i + 1).padStart(2, '0')} / 08</span>
-    <h2>${g.icon} ${esc(g.title)}</h2><p>${esc(g.lead)}</p>`;
+  sec.querySelector('[data-guide-hero]').innerHTML = `<span class="hero-kicker">LEARNING GUIDE ${String(i + 1).padStart(2, '0')} / 08</span>
+    <h2>${g.icon} ${esc(g.title)}</h2><p>${esc(g.value)}</p>`;
   sec.querySelector('[data-guide-hero]').style.background = `linear-gradient(120deg, ${c[0]}, ${c[0]}cc 65%, ${c[0]}99)`;
+  const nav = GUIDE_KEYS.map((k, n) => `<button class="guide-nav-item${n === i ? ' active' : ''}" data-go="guide-${k}"><span class="g-icon" style="background:${GCOLORS[n % GCOLORS.length][1]};color:${GCOLORS[n % GCOLORS.length][0]}">${GUIDES[k].icon}</span>${esc(GUIDES[k].title)}</button>`).join('');
+  sec.querySelector('[data-guide-nav]').innerHTML = nav;
   sec.querySelector('[data-guide-content]').innerHTML = `
-    <div class="guide-steps">${g.steps.map((s, n) => `<div class="guide-step"><div class="num">${n + 1}</div>
-      <div><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></div></div>`).join('')}</div>
-    <div class="guide-side">
-      <div class="guide-tip"><h4>边界与提醒</h4><ul>${g.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
-      <div class="guide-cta"><p>按上面的步骤操作即可。需要现在就试一下吗？</p>
-        <button class="btn soft" data-go="${g.cta.page}">${esc(g.cta.label)} →</button></div>
-    </div>`;
+    <div class="guide-block"><h4>解决什么问题</h4><p>${esc(g.problem)}</p></div>
+    <div class="guide-block"><h4>适合什么时候用</h4><p>${esc(g.when)}</p></div>
+    <div class="guide-block"><h4>操作步骤</h4><div class="guide-steps">${g.steps.map((s, n) => `<div class="guide-step"><div class="num">${n + 1}</div><div><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></div></div>`).join('')}</div></div>
+    <div class="guide-block"><h4>关键结果如何理解</h4><p>${esc(g.result)}</p></div>
+    <div class="guide-block"><h4>常见错误与注意</h4><ul>${g.pitfalls.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+    <div class="guide-block guide-task"><h4>现在就练一下</h4><p>${esc(g.task)}</p><button class="btn primary" data-go="${g.cta.page}">${esc(g.cta.label)} →</button></div>`;
   const prev = GUIDE_KEYS[i - 1], next = GUIDE_KEYS[i + 1];
   sec.querySelector('[data-guide-foot]').innerHTML = `
     ${prev ? `<button class="btn ghost" data-go="guide-${prev}">← 上一功能：${esc(GUIDES[prev].title)}</button>` : ''}
