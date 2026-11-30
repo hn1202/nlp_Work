@@ -29,7 +29,7 @@ import planner  # noqa: E402
 
 PORT = 8765
 HOST = "127.0.0.1"
-APP_VERSION = "2.19.0"
+APP_VERSION = "2.20.0"
 KNOWLEDGE_PATH = ROOT.parent / "data" / "expression_notes.json"
 SENTENCE_BANK_PATH = ROOT.parent / "data" / "sentence_bank.json"
 TEMPLATES_PATH = ROOT.parent / "data" / "templates.json"
