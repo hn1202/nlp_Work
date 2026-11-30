@@ -127,6 +127,7 @@ const TITLES = {
   planner: ['写作构思', '从真题出发 · 审题定位 → 内容构思 → 提纲整理'],
   writing: ['作文写作', '从真题构思到完整写作'],
   myessays: ['我的作文', '统一管理草稿 / 待批改 / 已完成批改'],
+  myoutlines: ['我的提纲', '独立保存的写作提纲库 · 年份 + 类型 + 名称'],
 };
 Object.keys(TITLES).filter(k => k !== 'guide').forEach(k => { TITLES['guide-' + k] = ['使用指引 · ' + TITLES[k][0], '分步操作说明与注意边界']; });
 
@@ -157,6 +158,7 @@ function navigate(page) {
   if (page === 'planner') renderPlanner();
   if (page === 'writing') renderWriting();
   if (page === 'myessays') renderMyEssays();
+  if (page === 'myoutlines') renderMyOutlines();
 }
 
 document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.page)));
@@ -588,7 +590,9 @@ function plannerSaveState(s) { try { localStorage.setItem(PLANNER_STATE_KEY, JSO
 
 function openPlanner(questionId) {
   const st = plannerState();
-  plannerSaveState(Object.assign({}, st, { questionId, step: st.step || 1 }));
+  // 换题时重置到第一步；同一道题再次进入才恢复离开前的步骤
+  const sameQ = st.questionId === questionId;
+  plannerSaveState(Object.assign({}, st, { questionId, step: sameQ ? (st.step || 1) : 1 }));
   navigate('planner');
 }
 
@@ -820,6 +824,7 @@ async function renderOutline(q, qid) {
       <div id="outline-paras"></div>
       <div class="toolbar" style="margin-top:14px">
         <button class="btn ghost" id="outline-save">保存构思</button>
+        <button class="btn ghost" id="outline-save-lib">保存提纲</button>
         <button class="btn ghost" id="outline-check">体检</button>
         <button class="btn ghost" id="outline-copy">复制提纲</button>
         <button class="btn ghost small" id="outline-back">← 返回构思</button>
@@ -837,6 +842,7 @@ async function renderOutline(q, qid) {
     </div>`;
   }).join('');
   $('outline-save').onclick = () => saveOutline(q, qid);
+  $('outline-save-lib').onclick = () => saveOutlineToLibrary();
   $('outline-check').onclick = () => runOutlineCheck(q, qid);
   $('outline-copy').onclick = () => copyOutline();
   $('outline-back').onclick = () => plannerSelectStep(2);
@@ -892,6 +898,60 @@ function copyOutline() {
   else { $('outline-status').textContent = '复制失败'; }
 }
 
+async function renderMyOutlines() {
+  const kw = $('mo-search').value.trim(), year = $('mo-year').value, etype = $('mo-type').value;
+  let p = '/api/outlines?';
+  if (kw) p += 'q=' + encodeURIComponent(kw) + '&';
+  if (year) p += 'year=' + year + '&';
+  if (etype) p += 'essay_type=' + etype;
+  const d = await api(p);
+  const rows = d.outlines || [];
+  $('mo-list').innerHTML = rows.length ? rows.map(o => `<div class="list-item" data-mo="${o.id}">
+    <div class="title">${esc(o.name || '未命名提纲')} <span class="tag">${o.year || '—'}</span> <span class="tag">${o.essay_type === 'A' ? '小作文' : '大作文'}</span></div>
+    <div class="meta">${esc((o.updated_at || '').slice(0, 16))}</div>
+    <div class="toolbar" style="margin:6px 0 0"><button class="btn small primary" data-mo-open="${o.id}">查看</button><button class="btn small ghost" data-mo-copy="${o.id}">复制</button><button class="btn small ghost" data-mo-del="${o.id}">删除</button></div></div>`).join('')
+    : '<div class="empty-state"><div class="e-icon">📋</div><p style="margin:0 0 6px;font-weight:650">还没有保存过提纲</p><p class="muted small" style="margin:0">在写作构思第三步整理并保存第一份提纲。</p></div>';
+  document.querySelectorAll('[data-mo-open]').forEach(b => b.onclick = () => openOutlineModal(b.dataset.moOpen));
+  document.querySelectorAll('[data-mo-copy]').forEach(b => b.onclick = () => copyOutlineById(b.dataset.moCopy));
+  document.querySelectorAll('[data-mo-del]').forEach(b => b.onclick = () => deleteOutlineById(b.dataset.moDel));
+}
+async function openOutlineModal(id) {
+  const d = await api('/api/outlines/' + id); const o = d.outline; if (!o) return;
+  openModal('提纲 · ' + esc(o.name || ''), `<div class="tagrow" style="margin-bottom:10px"><span class="tag">${o.year || '—'}</span><span class="tag">${o.essay_type === 'A' ? '小作文' : '大作文'}</span></div><div class="prompt-box">${esc(o.outline_content || '')}</div>`);
+}
+async function copyOutlineById(id) {
+  const d = await api('/api/outlines/' + id); const o = d.outline;
+  if (o && navigator.clipboard) navigator.clipboard.writeText(o.outline_content || '').then(() => toast('提纲已复制'));
+}
+async function deleteOutlineById(id) {
+  if (!confirm('确认删除这份提纲？此操作不可恢复。')) return;
+  await post('/api/outlines/delete', { id }); renderMyOutlines();
+}
+function saveOutlineToLibrary() {
+  const outline = collectOutline();
+  const text = '【核心主旨】' + (outline.topic_core || '') + '\n' + outline.paragraphs.map(p =>
+    '【' + (p.paragraph_name_zh || '') + '】' + (p.core_idea_zh || '') + '\n' +
+    (p.logic_nodes || []).map((n, i) => (i + 1) + '. ' + (n.content_zh || '')).join('\n')).join('\n');
+  openModal('保存提纲到我的提纲库', `
+    <label class="label">年份 <select id="ol-year">${[...Array(22)].map((_, i) => `<option value="${2005 + i}">${2005 + i}</option>`).join('')}</select></label>
+    <label class="label">作文类型 <select id="ol-type"><option value="B">大作文</option><option value="A">小作文</option></select></label>
+    <label class="label">提纲名称 <input id="ol-name" placeholder="例如：2021 图画作文·坚持"></label>
+    <p class="muted small" id="ol-status"></p>
+    <button class="btn primary" id="ol-confirm">确认保存</button>`);
+  $('ol-confirm').onclick = async () => {
+    const year = parseInt($('ol-year').value), etype = $('ol-type').value, name = $('ol-name').value.trim();
+    if (!name) { $('ol-status').textContent = '请输入提纲名称'; return; }
+    try {
+      await post('/api/outlines', { year, essay_type: etype, name, outline_content: text, source_question_id: plannerState().questionId || null });
+      $('ol-status').textContent = '已保存'; closeModal(); toast('提纲已保存到「我的提纲」');
+    } catch (e) { $('ol-status').textContent = '保存失败：' + e.message; }
+  };
+}
+$('mo-back').onclick = () => navigate(writingReturnTo || 'questions');
+$('mo-search').addEventListener('input', renderMyOutlines);
+$('mo-year').addEventListener('change', renderMyOutlines);
+$('mo-type').addEventListener('change', renderMyOutlines);
+
 function plannerSelectStep(step) {
   const st = plannerState();
   plannerSaveState(Object.assign({}, st, { step }));
@@ -907,6 +967,7 @@ function plannerBack() {
 document.querySelectorAll('#planner-steps .step-item').forEach(b => b.addEventListener('click', () => plannerSelectStep(Number(b.dataset.plannerStep))));
 $('planner-back').onclick = plannerBack;
 $('planner-myessays').onclick = () => navigate('myessays');
+$('planner-myoutlines').onclick = () => navigate('myoutlines');
 $('planner-write').onclick = () => openWriting();
 
 // ---------- 作文写作工作台 + 我的作文（阶段2）----------
@@ -927,7 +988,8 @@ async function renderWriting() {
       $('writing-question').innerHTML = `<div class="tagrow"><span class="tag">${d.question.year}</span><span class="tag">${d.question.section === 'A' ? 'A 小作文' : 'B 大作文'}</span><span class="tag">${esc(d.question.id)}</span></div><h3>${esc(d.question.topic_zh || '')}</h3>`;
       const pc = await api('/api/planner/precomputed?question_id=' + encodeURIComponent(qid));
       const topic = pc.available ? (pc.data.f1_analysis || {}) : (plannerTopic || {});
-      $('writing-ref-body').innerHTML = `<div class="section-title">Directions</div><div class="prompt-box">${esc(d.question.prompt_text || '')}</div>${topic.core_message_zh ? `<div class="section-title">核心主旨</div><div class="prose"><p>${esc(topic.core_message_zh)}</p></div>` : ''}${(topic.task_points || []).length ? `<div class="section-title">任务点</div><ul>${topic.task_points.map(p => `<li>${esc(p.content_goal_zh)}</li>`).join('')}</ul>` : ''}${pc.available ? '<div class="notice">已加载本地预生成审题</div>' : '<div class="notice">无本地数据，将按需实时生成</div>'}`;
+      $('writing-ref-body').innerHTML = `<div class="section-title">Directions</div><div class="prompt-box">${esc(d.question.prompt_text || '')}</div>${topic.core_message_zh ? `<div class="section-title">核心主旨</div><div class="prose"><p>${esc(topic.core_message_zh)}</p></div>` : ''}${(topic.task_points || []).length ? `<div class="section-title">任务点</div><ul>${topic.task_points.map(p => `<li>${esc(p.content_goal_zh)}</li>`).join('')}</ul>` : ''}`;
+      await renderRefCenter(qid);
     } catch (e) { $('writing-question').innerHTML = '<div class="notice">载入题目失败：' + esc(e.message) + '</div>'; }
   } else {
     $('writing-question').innerHTML = '<p class="muted small">自由练习作文（未关联真题）</p>';
@@ -949,6 +1011,43 @@ async function renderWriting() {
     } catch (e) {}
   }
   updateWritingCount();
+}
+
+async function renderRefCenter(qid) {
+  const body = $('writing-ref-body'); if (!body) return;
+  const section = writingQuestion ? writingQuestion.section : 'B';
+  const years = [...Array(22)].map((_, i) => 2005 + i);
+  body.insertAdjacentHTML('beforeend', `
+    <div class="section-title">历年真题参考</div>
+    <div class="toolbar" style="margin-bottom:6px">
+      <select id="ref-year">${years.map(y => `<option value="${y}"${y === 2021 ? ' selected' : ''}>${y}</option>`).join('')}</select>
+      <select id="ref-section"><option value="B"${section === 'B' ? ' selected' : ''}>大作文</option><option value="A"${section === 'A' ? ' selected' : ''}>小作文</option></select>
+      <select id="ref-kind"><option value="topic">审题定位</option><option value="conceive">内容构思</option></select>
+    </div>
+    <div id="ref-archive-result"><p class="muted small">选择年份与类型查看参考</p></div>
+    <div class="section-title">我的提纲</div>
+    <div id="ref-outlines"><p class="muted small">加载中…</p></div>`);
+  const loadArchive = async () => {
+    const y = $('ref-year').value, s = $('ref-section').value, k = $('ref-kind').value;
+    const d = await api('/api/questions?year=' + y + '&section=' + s);
+    const q = (d.questions || [])[0];
+    if (!q) { $('ref-archive-result').innerHTML = '<div class="empty-state"><div class="e-icon">📭</div>该年份无对应真题</div>'; return; }
+    const pc = await api('/api/planner/precomputed?question_id=' + q.id);
+    if (!pc.available) { $('ref-archive-result').innerHTML = '<div class="empty-state"><div class="e-icon">📭</div>暂无本地预生成数据</div>'; return; }
+    if (k === 'topic') {
+      const t = pc.data.f1_analysis || {};
+      $('ref-archive-result').innerHTML = `<div class="tagrow" style="margin-bottom:6px"><span class="tag">${q.year}</span><span class="tag">${q.section === 'A' ? '小作文' : '大作文'}</span></div>${t.core_message_zh ? `<div class="prose"><p><b>${esc(t.core_message_zh)}</b></p><p class="muted small">${esc(t.message_reason_zh || '')}</p></div>` : ''}${(t.deviation_traps || []).length ? `<ul>${t.deviation_traps.map(x => `<li class="muted small">${esc(x.direction)}</li>`).join('')}</ul>` : ''}`;
+    } else {
+      const fw = pc.data.mode_b || {}; const paras = fw.paragraphs || [];
+      $('ref-archive-result').innerHTML = paras.map(p => `<div class="prose"><p><b>${esc(p.paragraph_name_zh || '')}</b> · ${esc(p.paragraph_function || '')}</p><p class="muted small">${esc(p.core_idea_zh || '')}</p></div>`).join('') || '<p class="muted small">无内容构思数据</p>';
+    }
+  };
+  $('ref-year').onchange = loadArchive; $('ref-section').onchange = loadArchive; $('ref-kind').onchange = loadArchive;
+  loadArchive();
+  const ol = await api('/api/outlines');
+  const rows = (ol.outlines || []).slice(0, 8);
+  $('ref-outlines').innerHTML = rows.length ? rows.map(o => `<div class="list-item" data-refol="${o.id}" style="cursor:pointer"><div class="title">${esc(o.name)}</div><div class="meta">${o.year || '—'} · ${o.essay_type === 'A' ? '小作文' : '大作文'}</div></div>`).join('') : '<div class="empty-state"><div class="e-icon">📋</div>还没有提纲，可在写作构思第三步保存</div>';
+  document.querySelectorAll('[data-refol]').forEach(b => b.onclick = () => openOutlineModal(b.dataset.refol));
 }
 
 function updateWritingCount() {

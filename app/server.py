@@ -912,6 +912,24 @@ class Handler(BaseHTTPRequestHandler):
                 if not row:
                     return self.send_json({"error": "not_found"}, 404)
                 return self.send_json({"draft": dict(row)})
+            m = re.match(r"^/api/outlines$", path)
+            if m:
+                year, etype, qkw = qs.get("year", [None])[0], qs.get("essay_type", [None])[0], qs.get("q", [""])[0]
+                sql, args = "SELECT * FROM essay_outlines WHERE 1=1", []
+                if year:
+                    sql += " AND year=?"; args.append(int(year))
+                if etype:
+                    sql += " AND essay_type=?"; args.append(etype)
+                if qkw:
+                    sql += " AND name LIKE ?"; args.append("%" + qkw + "%")
+                sql += " ORDER BY updated_at DESC"
+                return self.send_json({"outlines": db.rows_to_list(conn.execute(sql, args))})
+            m = re.match(r"^/api/outlines/(\d+)$", path)
+            if m:
+                row = conn.execute("SELECT * FROM essay_outlines WHERE id=?", (m.group(1),)).fetchone()
+                if not row:
+                    return self.send_json({"error": "not_found"}, 404)
+                return self.send_json({"outline": dict(row)})
             if path == "/api/submissions":
                 rows = db.rows_to_list(conn.execute(
                     "SELECT id,created_at,question_id,section,task_type,word_count,status,title FROM submissions ORDER BY id DESC LIMIT 50"))
@@ -1370,6 +1388,45 @@ class Handler(BaseHTTPRequestHandler):
                 conn.execute("DELETE FROM essay_drafts WHERE id=?", (did,))
                 conn.commit()
                 return self.send_json({"deleted": True, "id": did})
+
+            if path == "/api/outlines":
+                oid = payload.get("id")
+                name = (payload.get("name") or "").strip()[:200]
+                content = payload.get("outline_content") or ""
+                etype = payload.get("essay_type") or ""
+                year = payload.get("year")
+                if etype not in ("A", "B"):
+                    return self.send_json({"error": "invalid_essay_type"}, 400)
+                if not name:
+                    return self.send_json({"error": "name_required"}, 400)
+                if not (content or "").strip():
+                    return self.send_json({"error": "content_required"}, 400)
+                if year is not None:
+                    try:
+                        year = int(year)
+                    except (TypeError, ValueError):
+                        return self.send_json({"error": "invalid_year"}, 400)
+                    if year < 2005 or year > 2026:
+                        return self.send_json({"error": "invalid_year"}, 400)
+                now = db.now()
+                if oid:
+                    row = conn.execute("SELECT id FROM essay_outlines WHERE id=?", (oid,)).fetchone()
+                    if not row:
+                        return self.send_json({"error": "not_found"}, 404)
+                    conn.execute("UPDATE essay_outlines SET name=?, essay_type=?, year=?, outline_content=?, source_question_id=?, updated_at=? WHERE id=?",
+                                 (name, etype, year, content, payload.get("source_question_id"), now, oid))
+                    conn.commit()
+                    return self.send_json({"outline_id": oid, "saved": True})
+                cur = conn.execute("INSERT INTO essay_outlines(year,essay_type,name,outline_content,source_question_id,created_at,updated_at) VALUES (?,?,?,?,?,?,?)",
+                                   (year, etype, name, content, payload.get("source_question_id"), now, now))
+                conn.commit()
+                return self.send_json({"outline_id": cur.lastrowid, "saved": True})
+
+            if path == "/api/outlines/delete":
+                oid = payload.get("id")
+                conn.execute("DELETE FROM essay_outlines WHERE id=?", (oid,))
+                conn.commit()
+                return self.send_json({"deleted": True, "id": oid})
 
             if path == "/api/expression/check":
                 feedback = llm.llm_expression_check(db.get_settings(conn), payload.get("text", ""))

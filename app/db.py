@@ -170,6 +170,17 @@ def init_db():
             latest_reviewed_content_hash TEXT
         );
         CREATE INDEX IF NOT EXISTS idx_essay_drafts_question ON essay_drafts(question_id);
+        CREATE TABLE IF NOT EXISTS essay_outlines (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            year INTEGER,
+            essay_type TEXT NOT NULL,
+            name TEXT NOT NULL,
+            outline_content TEXT NOT NULL DEFAULT '',
+            source_question_id TEXT,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_outlines_year_type ON essay_outlines(year, essay_type);
         CREATE TABLE IF NOT EXISTS planner_drafts (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             question_id TEXT NOT NULL,

@@ -114,7 +114,9 @@ def static_checks():
                "modal-go-correct", "modal-sub-select", "q-to-correct", "q-to-planner", "planner-reanalyze", "planner-to-conceive",
                "planner-conceive-body", "drawer-retry", "outline-topic", "outline-paras", "outline-save",
                "outline-check", "outline-copy", "outline-back", "outline-status", "outline-check-result",
-               "outline-write", "outline-myessays",
+               "outline-write", "outline-myessays", "outline-save-lib",
+               "ol-year", "ol-type", "ol-name", "ol-status", "ol-confirm",
+               "ref-year", "ref-section", "ref-kind", "ref-archive-result", "ref-outlines",
                "to-compare", "expr-recite-toggle", "sp-more", "sp-reset-empty", "quiz-reset-empty"}
     missing = sorted(refs - ids - dynamic)
     check("前端 ID 引用完整", not missing, missing)

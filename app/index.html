@@ -224,6 +224,20 @@
       </div>
     </section>
 
+    <section class="page hidden" id="page-myoutlines">
+      <div class="planner-top">
+        <div class="planner-topbar"><button class="btn ghost" id="mo-back">← 返回</button><div class="planner-question"><h3>我的提纲</h3><p class="muted small">独立保存的写作提纲库 · 年份 + 作文类型 + 名称</p></div></div>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <input id="mo-search" type="search" placeholder="搜索提纲名称" style="max-width:220px">
+          <select id="mo-year"><option value="">全部年份</option></select>
+          <select id="mo-type"><option value="">全部类型</option><option value="A">小作文</option><option value="B">大作文</option></select>
+        </div>
+        <div class="list" id="mo-list"><p class="muted">加载中…</p></div>
+      </div>
+    </section>
+
     <section class="page hidden" id="page-myessays">
       <div class="card">
         <div class="card-head"><h3>我的作文</h3><span class="muted small">草稿 / 待批改 / 已完成批改</span></div>
@@ -244,6 +258,7 @@
             <p class="muted small">尚未载入题目</p>
           </div>
           <button class="btn ghost" id="planner-myessays" style="margin-left:auto">我的作文</button>
+          <button class="btn ghost" id="planner-myoutlines">我的提纲</button>
           <button class="btn primary" id="planner-write">进入写作</button>
         </div>
         <div class="planner-steps">
