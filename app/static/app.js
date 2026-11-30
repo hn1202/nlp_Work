@@ -163,7 +163,7 @@ function navigate(page) {
 
 document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.page)));
 $('hero-questions').onclick = () => navigate('questions');
-$('hero-myessays').onclick = () => navigate('myessays');
+$('hero-myessays').onclick = () => navTo('myessays', 'overview');
 $('modal-close').onclick = closeModal;
 $('modal-mask').onclick = closeModal;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
@@ -968,7 +968,7 @@ function saveOutlineToLibrary() {
     } catch (e) { $('ol-status').textContent = '保存失败：' + e.message; }
   };
 }
-$('mo-back').onclick = () => navigate(writingReturnTo || 'questions');
+$('mo-back').onclick = () => navBack('questions');
 $('mo-search').addEventListener('input', renderMyOutlines);
 $('mo-year').addEventListener('change', renderMyOutlines);
 $('mo-type').addEventListener('change', renderMyOutlines);
@@ -987,8 +987,8 @@ function plannerBack() {
 
 document.querySelectorAll('#planner-steps .step-item').forEach(b => b.addEventListener('click', () => plannerSelectStep(Number(b.dataset.plannerStep))));
 $('planner-back').onclick = plannerBack;
-$('planner-myessays').onclick = () => navigate('myessays');
-$('planner-myoutlines').onclick = () => navigate('myoutlines');
+$('planner-myessays').onclick = () => navTo('myessays', 'planner');
+$('planner-myoutlines').onclick = () => navTo('myoutlines', 'planner');
 $('planner-write').onclick = () => openWriting();
 
 // ---------- 作文写作工作台 + 我的作文（阶段2）----------
@@ -997,6 +997,11 @@ let writingReturnTo = 'questions';
 let writingStatus = 'writing';
 let writingTimer = null;
 let writingQuestion = null;
+
+// 导航来源栈：从哪里进入就能返回哪里（支持多层连续返回）
+const navStack = [];
+function navTo(page, from) { if (from && navStack[navStack.length - 1] !== from) navStack.push(from); navigate(page); }
+function navBack(fb) { navigate(navStack.pop() || fb || 'questions'); }
 
 async function renderWriting() {
   const st = writingContext();
@@ -1135,7 +1140,7 @@ async function submitWriting() {
   $('c-status').textContent = '已从写作工作台带入，请点「开始三阶段批改」';
 }
 
-function openWriting() { writingReturnTo = 'planner'; writingStatus = 'writing'; navigate('writing'); }
+function openWriting() { writingStatus = 'writing'; navTo('writing', 'planner'); }
 
 async function renderMyEssays() {
   const kw = $('me-search').value.trim();
@@ -1157,10 +1162,9 @@ async function openEssayDraft(id) {
   const dr = d.draft;
   if (!dr) return;
   writingDraftId = dr.id;
-  writingReturnTo = 'myessays';
   writingStatus = (dr.status === 'pending') ? 'pending' : 'writing';
   if (dr.question_id) plannerSaveState(Object.assign({}, plannerState(), { questionId: dr.question_id }));
-  navigate('writing');
+  navTo('writing', 'myessays');
 }
 
 async function deleteEssayDraft(id) {
@@ -1169,9 +1173,9 @@ async function deleteEssayDraft(id) {
   renderMyEssays();
 }
 
-$('writing-back').onclick = async () => { await saveWriting(writingStatus); navigate(writingReturnTo || 'questions'); };
+$('writing-back').onclick = async () => { await saveWriting(writingStatus); navBack('questions'); };
 $('writing-save').onclick = () => saveWriting(writingStatus);
-$('writing-save-exit').onclick = async () => { await saveWriting(writingStatus); navigate('myessays'); };
+$('writing-save-exit').onclick = async () => { await saveWriting(writingStatus); navTo('myessays', 'writing'); };
 $('writing-submit').onclick = submitWriting;
 $('writing-content').addEventListener('input', () => { updateWritingCount(); clearTimeout(writingTimer); writingTimer = setTimeout(() => saveWriting(writingStatus), 1500); });
 document.querySelectorAll('#writing-status-select .seg-btn').forEach(b => b.onclick = () => {
@@ -1183,6 +1187,7 @@ $('writing-ref-toggle').onclick = () => { $('writing-ref-body').classList.toggle
 $('me-search').addEventListener('input', renderMyEssays);
 $('me-status').addEventListener('change', renderMyEssays);
 $('me-section').addEventListener('change', renderMyEssays);
+$('me-back').onclick = () => navBack('questions');
 
 async function loadTrends() {
   const d = await api('/api/trends');
