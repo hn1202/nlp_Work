@@ -160,8 +160,8 @@ function navigate(page) {
 }
 
 document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.page)));
-$('hero-guide').onclick = () => navigate('guide');
 $('hero-questions').onclick = () => navigate('questions');
+$('hero-myessays').onclick = () => navigate('myessays');
 $('modal-close').onclick = closeModal;
 $('modal-mask').onclick = closeModal;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
@@ -306,22 +306,7 @@ function renderGuide(key) {
 }
 
 // ---------- 总览 ----------
-async function loadMeta() {
-  const d = await api('/api/meta');
-  $('stats').innerHTML = [
-    ['真题', d.questions, '2005—2026 每年 A/B 各一题'],
-    ['公开范文', d.essays, '每题 2 篇 · 附来源链接'],
-    ['练习主题', d.topics, 'A/B 节各 50 个'],
-    ['模板句', d.templates, '含对话导入句式'],
-    ['表达标签', d.expression_tags, '每标签 3—6 条 T4 级'],
-    ['已批改作文', d.submissions, '错题本与弱项来源'],
-  ].map(([k, v, s]) => `<div class="stat"><b>${v}</b><span>${k} · ${esc(s)}</span></div>`).join('');
-  $('guide-cards').innerHTML = GUIDE_KEYS.map((k, i) => {
-    const g = GUIDES[k], c = GCOLORS[i % GCOLORS.length];
-    return `<button class="guide-mini" data-guide="${k}"><span class="g-icon" style="background:${c[1]};color:${c[0]}">${g.icon}</span><b>${esc(g.title)}</b></button>`;
-  }).join('');
-  document.querySelectorAll('#guide-cards .guide-mini').forEach(el => el.onclick = () => navigate('guide-' + el.dataset.guide));
-}
+async function loadMeta() { /* 首页统计已并入 loadDashboard */ }
 async function loadEngineBadge() {
   try {
     const d = await api('/api/settings');
@@ -329,107 +314,88 @@ async function loadEngineBadge() {
   } catch (e) { $('engine-badge').textContent = ''; }
 }
 async function loadDashboard() {
-  const d = await api('/api/dashboard');
+  const d = await api('/api/dashboard').catch(() => null);
   ThemeManager.renderWeather();
   ThemeManager.renderConsole();
-  // 学习仪表盘（正文）
-  const topErrs = (d.top_errors || []).map(e => `${esc(etypeZh(e.error_type))} ×${e.count}`).join(' · ') || '暂无';
-  const recentSubs = (d.recent_submissions || []).map(s => `<div class="list-item" style="cursor:pointer" data-nav="correction">
-      <div class="title">${esc(s.label || ('#' + s.id))}</div>
-      <div class="meta">${esc((s.created_at || '').slice(0, 16))} · ${s.word_count} 词 · ${s.status === 'completed' ? '已批改' : '待处理'}</div></div>`).join('')
-    || '<div class="empty-state"><div class="e-icon">✍️</div>还没有提交过作文，去「作文批改」写下第一篇。</div>';
-  const KIND_ZH = {drill: '微练习', self_test: '真题关键描述', sentence_completion: '句子补全', paragraph_skeleton: '段落骨架', expression_practice: '高级表达', theme_word_fill: '主题词填空'};
-  const recentAct = (d.recent_activity || []).map(a => `<div class="list-item" style="cursor:pointer" data-nav="weakness">
-      <div class="title">${esc(KIND_ZH[a.kind] || (a.kind || '练习'))}</div>
-      <div class="meta">${esc((a.created_at || '').slice(0, 16))}</div></div>`).join('');
-  $('dashboard-body').innerHTML = `
-    <div class="stats" style="margin:0;grid-template-columns:repeat(4,1fr)">
-      <div class="stat"><b>${d.trained}</b><span>训练篇数</span></div>
-      <div class="stat" style="display:flex;align-items:center;gap:10px">${donut([{value: d.completion_rate, color: 'var(--primary)'}, {value: Math.max(0, 100 - d.completion_rate), color: 'var(--line)'}], {size: 42, stroke: 6})}<div><b style="font-size:var(--fs-sub)">${d.completion_rate}%</b><span>完成率（${d.completed}/${d.trained}）</span></div></div>
-      <div class="stat"><b>${d.drill_pending}</b><span>待复习练习</span></div>
-      <div class="stat"><b>${d.drill_mastered}</b><span>已掌握练习</span></div>
-    </div>
-    <div class="section-title">最近作文</div><div>${recentSubs}</div>
-    ${recentAct ? `<div class="section-title">最近练习</div><div>${recentAct}</div>` : ''}
-    <div class="section-title">常见错误</div><p class="muted small">${topErrs}</p>`;
-  document.querySelectorAll('#dashboard-body [data-nav]').forEach(el => el.onclick = () => navigate(el.dataset.nav));
-
-  // 今日训练目标 + 推荐训练 + 当前弱项
-  renderGoalCard(d);
+  if (!d) return;
   const weak = await api('/api/weakness').catch(() => null);
-  const heroWeak = (weak && weak.summary && weak.summary.top_weaknesses && weak.summary.top_weaknesses[0]);
-  if (heroWeak) {
-    const ht = $('hero-title');
-    if (ht) ht.textContent = `今天，攻克「${etypeZh(heroWeak.error_type)}」`;
-  }
-  renderInsight(d, weak);
-  renderRecommend(d, weak);
-  renderConsoleWeak(weak);
-}
-function renderGoalCard(d) {
-  const el = $('goal-card'); if (!el) return;
-  const cDone = todayCount('corrections'), dDone = todayCount('drills');
-  const steps = [
-    {n: 1, b: '批改一篇作文', s: cDone > 0 ? `今日已完成 ${cDone} 篇` : '约 15 分钟 · 走三阶段批改', done: cDone > 0, go: 'correction'},
-    {n: 2, b: '做一次微练习', s: (d.drill_pending > 0) ? `还有 ${d.drill_pending} 题待复习` : '从真实错误复练', done: dDone > 0, go: 'weakness'},
-    {n: 3, b: '复习当前弱项', s: '对照高频错误自检一遍', done: false, go: 'weakness'},
-  ];
-  const doneCount = [cDone > 0, dDone > 0, false].filter(Boolean).length;
-  el.innerHTML = `<div class="goal-card">
-    <div class="console-head"><div><h3>今日训练目标</h3><p>${todayStamp()} · 每天 1 篇批改 + 1 次微练习，稳步升档</p></div>
-    <span class="badge" style="background:rgba(255,255,255,.22);color:#fff">${doneCount} / 3 步</span></div>
-    <div class="goal-track">${steps.map(s => `<div class="goal-step ${s.done ? 'done' : ''}" data-go="${s.go}" style="cursor:pointer">
-      <div class="g-dot">${s.done ? '✓' : s.n}</div><div><b>${esc(s.b)}</b><span>${esc(s.s)}</span></div></div>`).join('')}</div>
-  </div>`;
-  el.querySelectorAll('[data-go]').forEach(x => x.onclick = () => navigate(x.dataset.go));
-}
-function renderRecommend(d, weak) {
-  const el = $('console-recommend'); if (!el) return;
-  const recs = [];
-  if ((d.recent_submissions || []).length < 1) recs.push({t: '提交第一篇作文', s: '还没有批改记录，从一篇作文建立基线', go: 'correction', icon: 'edit', c: ['var(--primary)', 'var(--primary-soft)']});
-  if (d.drill_pending > 0) recs.push({t: '清空待复习练习', s: `有 ${d.drill_pending} 道微练习等待复习`, go: 'weakness', icon: 'weakness', c: ['var(--warn)', 'var(--warn-bg)']});
-  if (d.completion_rate < 100) recs.push({t: '继续完成批改', s: `当前完成率 ${d.completion_rate}%`, go: 'correction', icon: 'compare', c: ['var(--info)', 'var(--info-bg)']});
-  const top = (weak && weak.frequency_ranking && weak.frequency_ranking[0]);
-  if (top) recs.push({t: '攻克高频弱项', s: `「${esc(etypeZh(top.error_type))}」出现 ${top.count} 次`, go: 'weakness', icon: 'weakness', c: ['var(--bad)', 'var(--bad-bg)']});
-  recs.push({t: '练一个模板骨架', s: '把常用句型拼成可复用骨架', go: 'knowledge', icon: 'knowledge', c: ['var(--good)', 'var(--good-bg)']});
-  el.innerHTML = recs.slice(0, 4).map(r => `<div class="list-item" data-go="${r.go}">
-      <div class="title"><span class="g-icon" style="display:inline-grid;width:24px;height:24px;border-radius:8px;place-items:center;font-size:13px;background:${r.c[1]};color:${r.c[0]};margin-right:8px">${icon(r.icon, 16)}</span>${esc(r.t)}</div>
-      <div class="meta">${esc(r.s)}</div></div>`).join('') || '<p class="muted">暂无推荐。</p>';
-  el.querySelectorAll('[data-go]').forEach(x => x.onclick = () => navigate(x.dataset.go));
-}
-function renderConsoleWeak(weak) {
-  const el = $('console-weak'); if (!el) return;
-  if (!weak || !(weak.frequency_ranking || []).length) { el.innerHTML = '<div class="empty-state"><div class="e-icon">🌱</div>还没有批改记录，弱项会在批改后自动归纳。</div>'; return; }
-  const items = weak.frequency_ranking.slice(0, 5).map(r => ({label: etypeZh(r.error_type), value: r.count}));
-  el.innerHTML = hBars(items, {width: 300, labelW: 96, rowH: 30});
-  if (weak.summary && weak.summary.summary_zh) el.innerHTML += `<p class="muted small" style="margin-top:10px">${esc(weak.summary.summary_zh.slice(0, 80))}…</p>`;
+  renderTodayAction(d);
+  renderEssayStats(d);
+  renderContinueWriting(d);
+  renderHomeWeak(d, weak);
+  renderHomePath();
+  const ca = $('continue-all'); if (ca) ca.onclick = () => { $('me-status').value = 'writing'; navigate('myessays'); };
+  const wg = $('home-weak-go'); if (wg) wg.onclick = () => navigate('weakness');
 }
 
-function renderInsight(d, weak) {
-  const el = $('console-insight'); if (!el) return;
-  const top = (d.top_errors && d.top_errors[0]) || null;
-  const weakTop = (weak && weak.summary && weak.summary.top_weaknesses && weak.summary.top_weaknesses[0]) || null;
-  const plan = (weak && weak.summary && weak.summary.next_week_plan_zh && weak.summary.next_week_plan_zh[0]) || null;
-  const pendingSkills = (weak && weak.skill_states || []).filter(s => s.status !== 'mastered' && s.status !== 'paused');
-  if (!top && !weakTop) {
-    el.innerHTML = '<div class="empty-state"><div class="e-icon">🌱</div>还没有批改记录，完成第一篇作文后这里会给出你的专属洞察。</div>';
+function renderTodayAction(d) {
+  const el = $('today-action'); if (!el) return;
+  const writing = d.recent_writing || [];
+  const pending = d.essay_pending || 0;
+  if (writing.length) {
+    const top = writing[0];
+    el.innerHTML = `<div class="card-head"><h3>今日行动</h3><span class="muted small">基于你的真实进度</span></div>
+      <div class="action-strip">
+        <div class="action-strip-item"><p class="muted small">上次写到</p><b>${esc(top.title || '未命名作文')}</b><p class="muted small" style="margin:4px 0 10px">${top.year || '自主练习'} · ${top.section === 'A' ? '小作文' : '大作文'} · ${(top.updated_at || '').slice(0, 16)}</p><button class="btn primary" data-continue="${top.id}">继续写作 →</button></div>
+        <div class="action-strip-item"><p class="muted small">待批改</p><b>${pending} 篇</b><p class="muted small" style="margin:4px 0 10px">已完成、未批改的作文</p><button class="btn ghost" data-go="myessays">去处理 →</button></div>
+      </div>`;
+    const c = el.querySelector('[data-continue]'); if (c) c.onclick = () => openEssayDraft(top.id);
+    const g = el.querySelector('[data-go]'); if (g) g.onclick = () => navigate('myessays');
+  } else {
+    el.innerHTML = `<div class="card-head"><h3>今日行动</h3></div>
+      <div class="empty-state"><div class="e-icon">✍️</div><p style="margin:0 0 6px;font-weight:650">从一篇作文开始</p><p class="muted small" style="margin:0">还没有写作记录，从一道真题开始构思并写下第一篇。</p>
+      <div class="toolbar" style="justify-content:center;margin-top:12px"><button class="btn primary" data-go="questions">进入真题题库</button><button class="btn ghost" data-go="correction">直接批改作文</button></div></div>`;
+    el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => navigate(b.dataset.go));
+  }
+}
+
+function renderEssayStats(d) {
+  const el = $('essay-stats'); if (!el) return;
+  el.innerHTML = [
+    ['累计作文', d.essay_total || 0, '全部入口'],
+    ['未完成草稿', d.essay_writing || 0, '写作中'],
+    ['待批改', d.essay_pending || 0, '已完成未批改'],
+    ['已批改', d.essay_completed || 0, '完成 F3'],
+  ].map(([k, v, s]) => `<div class="stat"><b>${v}</b><span>${k} · ${esc(s)}</span></div>`).join('');
+}
+
+function renderContinueWriting(d) {
+  const el = $('continue-writing'); if (!el) return;
+  const writing = d.recent_writing || [];
+  if (!writing.length) {
+    el.innerHTML = `<div class="empty-state"><div class="e-icon">🌱</div><p style="margin:0 0 6px;font-weight:650">暂时没有未完成的草稿</p><p class="muted small" style="margin:0">从一道真题开始，记录你的下一篇作文。</p><button class="btn ghost" data-go="questions" style="margin-top:10px">去真题题库</button></div>`;
+    const b = el.querySelector('[data-go]'); if (b) b.onclick = () => navigate('questions');
     return;
   }
-  const main = weakTop ? `你最该改进「${esc(etypeZh(weakTop.error_type))}」` : `你最常犯「${esc(etypeZh(top.error_type))}」（${top.count} 次）`;
-  const why = weakTop ? esc(weakTop.advice_zh) : '';
-  const how = plan ? esc(plan) : '';
-  el.innerHTML = `<div class="insight-card">
-    <div class="insight-icon">${icon('target', 24)}</div>
-    <div class="insight-body">
-      <div class="insight-title">${main}</div>
-      ${why ? `<div class="muted small">${why}</div>` : ''}
-      ${how ? `<div class="insight-plan">本周行动：${how}</div>` : ''}
-      ${pendingSkills.length ? `<div class="insight-plan">待复练 ${pendingSkills.length} 项：${pendingSkills.slice(0, 3).map(s => esc(etypeZh(s.skill_id))).join('、')}</div>` : ''}
-    </div>
-    <button class="btn ghost small" data-nav="weakness">去复练 →</button>
-  </div>`;
-  const btn = el.querySelector('[data-nav]');
-  if (btn) btn.onclick = () => navigate('weakness');
+  el.innerHTML = writing.map(w => `<div class="list-item" data-continue="${w.id}" style="cursor:pointer">
+    <div class="title">${esc(w.title || '未命名作文')} <span class="badge warn">未完成</span></div>
+    <div class="meta">${w.year || '自主练习'} · ${w.section === 'A' ? '小作文' : '大作文'} · ${w.word_count} 词 · ${esc((w.updated_at || '').slice(0, 16))}</div>
+  </div>`).join('');
+  el.querySelectorAll('[data-continue]').forEach(b => b.onclick = () => openEssayDraft(b.dataset.continue));
+}
+
+function renderHomeWeak(d, weak) {
+  const el = $('home-weak'); if (!el) return;
+  const top = (d && d.top_errors && d.top_errors[0]) || null;
+  const weakTop = (weak && weak.summary && weak.summary.top_weaknesses && weak.summary.top_weaknesses[0]) || null;
+  if (!top && !weakTop) { el.innerHTML = '<div class="empty-state"><div class="e-icon">🌱</div>还没有批改记录，弱项会在批改后自动归纳。</div>'; return; }
+  const items = (weak && weak.frequency_ranking || []).slice(0, 4).map(r => ({label: etypeZh(r.error_type), value: r.count}));
+  el.innerHTML = (items.length ? hBars(items, {width: 260, labelW: 96, rowH: 28}) : '') +
+    (weakTop ? `<p class="muted small" style="margin-top:8px"><b>最该改进</b>：${esc(etypeZh(weakTop.error_type))} — ${esc(weakTop.advice_zh || '')}</p>` : '');
+}
+
+function renderHomePath() {
+  const el = $('home-path'); if (!el) return;
+  const steps = [
+    {n: 1, t: '真题选择与审题构思', s: '从 44 道真题开始，完成审题与构思', go: 'questions'},
+    {n: 2, t: '独立写作与表达积累', s: '写作工作台 + 模板库 + 高级表达', go: 'writing'},
+    {n: 3, t: '作文批改与范文对比', s: '三阶段批改，对照范文亮点', go: 'correction'},
+    {n: 4, t: '弱项归纳与针对性提升', s: '高频错误复练，闭环掌握', go: 'weakness'},
+  ];
+  el.innerHTML = steps.map(s => `<div class="list-item" data-go="${s.go}" style="cursor:pointer">
+    <div class="title"><span style="display:inline-grid;width:24px;height:24px;border-radius:50%;place-items:center;font-size:13px;background:var(--surface-2);margin-right:8px;font-weight:700">${s.n}</span>${esc(s.t)}</div>
+    <div class="meta">${esc(s.s)}</div></div>`).join('');
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => navigate(b.dataset.go));
 }
 
 // ---------- 真题 ----------
@@ -794,7 +760,6 @@ async function renderOutline(q, qid) {
       <input id="outline-topic" value="${esc(topicCore)}" style="width:100%">
       <div id="outline-paras"></div>
       <div class="toolbar" style="margin-top:14px">
-        <button class="btn primary" id="outline-write">进入写作 →</button>
         <button class="btn ghost" id="outline-save">保存构思</button>
         <button class="btn ghost" id="outline-check">体检</button>
         <button class="btn ghost" id="outline-copy">复制提纲</button>
@@ -815,7 +780,6 @@ async function renderOutline(q, qid) {
   $('outline-save').onclick = () => saveOutline(q, qid);
   $('outline-check').onclick = () => runOutlineCheck(q, qid);
   $('outline-copy').onclick = () => copyOutline();
-  $('outline-write').onclick = () => openWriting();
   $('outline-back').onclick = () => plannerSelectStep(2);
   try {
     const dd = await api('/api/planner/draft?question_id=' + encodeURIComponent(qid));
@@ -884,6 +848,7 @@ function plannerBack() {
 document.querySelectorAll('#planner-steps .step-item').forEach(b => b.addEventListener('click', () => plannerSelectStep(Number(b.dataset.plannerStep))));
 $('planner-back').onclick = plannerBack;
 $('planner-myessays').onclick = () => navigate('myessays');
+$('planner-write').onclick = () => openWriting();
 
 // ---------- 作文写作工作台 + 我的作文（阶段2）----------
 let writingDraftId = null;
@@ -2636,7 +2601,6 @@ initSplit('correction-split');
 initSplit('build-split');
 $('c-essay').oninput = cEssaySaveState;
 cEssayRestore();
-const cwg = $('console-weak-go'); if (cwg) cwg.onclick = () => navigate('weakness');
 $('cmp-mode-full').onclick = () => setCompareMode('full');
 $('cmp-mode-para').onclick = () => setCompareMode('para');
 $('cmp-mode-deconstruct').onclick = () => setCompareMode('deconstruct');

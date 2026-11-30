@@ -89,61 +89,52 @@
     <section class="page" id="page-overview">
       <div class="hero-card">
         <div class="hero-copy">
-          <span class="hero-kicker" id="hero-kicker">POSTGRADUATE ENGLISH I · WRITING LAB</span>
-          <h2 id="hero-title">把写作拆成可执行的每一步</h2>
-          <p id="hero-sub">从真题审题、三阶段批改、范文对比，到表达积累与翻译自测。每个功能都有独立指引，第一次使用也不会迷路。</p>
+          <span class="hero-kicker" id="hero-kicker">WRITING STUDIO · 雪境编辑室</span>
+          <h2 id="hero-title">持续写作，稳步升档</h2>
+          <p id="hero-sub">从真题审题、构思、写作到批改，把每一篇作文积累成可复用的提升路径。</p>
           <div class="hero-weather" id="hero-weather"></div>
           <div class="hero-actions">
-            <button class="btn primary" id="hero-guide">浏览使用指引</button>
-            <button class="btn soft" id="hero-questions">从真题开始</button>
+            <button class="btn primary" id="hero-questions">从真题开始</button>
+            <button class="btn soft" id="hero-myessays">我的作文</button>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="sheet sheet-1"></div><div class="sheet sheet-2"></div>
-          <div class="chip-float c1">审题</div><div class="chip-float c2">批改</div><div class="chip-float c3">升档</div>
+          <div class="chip-float c1">审题</div><div class="chip-float c2">写作</div><div class="chip-float c3">批改</div>
         </div>
       </div>
 
-      <div class="action-strip">
-        <div class="action-strip-item" id="goal-card"></div>
-        <div class="action-strip-item" id="console-insight"></div>
-      </div>
+      <div class="card" id="today-action"></div>
 
-      <div class="stats" id="stats"></div>
+      <div class="stats" id="essay-stats"></div>
+
+      <div class="card">
+        <div class="card-head"><h3>继续写作</h3><button class="btn ghost small" id="continue-all">查看全部 →</button></div>
+        <div id="continue-writing"><p class="muted">加载中…</p></div>
+      </div>
 
       <div class="grid-2">
         <div class="card">
-          <div class="card-head"><h3>学习仪表盘</h3><span class="muted small">由本地记录实时计算</span></div>
-          <div id="dashboard-body"><p class="muted">加载中…</p></div>
+          <div class="card-head"><h3>写作能力与弱项</h3><button class="btn ghost small" id="home-weak-go">去弱项归纳 →</button></div>
+          <div id="home-weak"><p class="muted">加载中…</p></div>
         </div>
+        <div class="card">
+          <div class="card-head"><h3>写作训练路径</h3><span class="muted small">按真实学习流程</span></div>
+          <div id="home-path"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
         <div class="card">
           <div class="card-head"><h3>四季主题</h3><span class="badge info" id="season-mode-badge">自动</span></div>
           <p class="muted small" style="margin-top:0">同一套布局，四套视觉氛围。装饰不影响输入与阅读，可随时切回自动。</p>
           <div id="season-console"></div>
         </div>
-      </div>
-
-      <div class="grid-2">
         <div class="card">
-          <div class="card-head"><h3>推荐训练</h3><span class="muted small">按你的弱项与进度动态生成</span></div>
-          <div id="console-recommend"><p class="muted">加载中…</p></div>
+          <div class="card-head"><h3>规格状态</h3><span class="badge ok">v2.16.0</span></div>
+          <p class="muted small">权威规格 PG1-WRITING-TOOL-SPEC。结构回归通过；DeepSeek 实时接入三阶段批改、弱项归纳、句子点评、标签生成与高分行文关键描述自测。</p>
+          <div class="notice">P1 结构验证已完成：A 拦截有效、C 只引用 B 的错误 ID。档次与人工判定差值 ≤1 仍属人工校准。</div>
         </div>
-        <div class="card">
-          <div class="card-head"><h3>当前弱项</h3><button class="btn ghost small" id="console-weak-go">去弱项归纳 →</button></div>
-          <div id="console-weak"><p class="muted">加载中…</p></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h3>功能导航 · 点击查看分步指引</h3><span class="badge">8 个功能</span></div>
-        <div class="guide-mini-grid" id="guide-cards"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><h3>规格状态</h3><span class="badge ok">v2.16.0</span></div>
-        <p class="muted">权威规格 PG1-WRITING-TOOL-SPEC。结构回归通过；DeepSeek 实时接入三阶段批改、弱项归纳、句子点评、标签生成与高分行文关键描述自测。</p>
-        <div class="notice">P1 结构验证已完成：A 拦截有效、C 只引用 B 的错误 ID。档次与人工判定差值 ≤1 仍属人工校准，请结合真实作文核对。</div>
-        <p class="muted small">真题与范文均附来源链接；来源页未标注官方档次，范文仅作对照参考。</p>
       </div>
     </section>
 
@@ -249,6 +240,7 @@
             <p class="muted small">尚未载入题目</p>
           </div>
           <button class="btn ghost" id="planner-myessays" style="margin-left:auto">我的作文</button>
+          <button class="btn primary" id="planner-write">进入写作</button>
         </div>
         <div class="planner-steps">
           <div class="step-nav" id="planner-steps" role="tablist" aria-label="构思步骤">

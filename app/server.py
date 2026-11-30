@@ -779,10 +779,21 @@ class Handler(BaseHTTPRequestHandler):
                     s["name"] = submission_title(s)
                 recent_att = db.rows_to_list(conn.execute(
                     "SELECT id,created_at,kind,user_text FROM practice_attempts ORDER BY id DESC LIMIT 5"))
+                # 统一作文数据（essay_drafts）统计：两条入口共用
+                essay_total = conn.execute("SELECT COUNT(*) FROM essay_drafts").fetchone()[0]
+                essay_writing = conn.execute("SELECT COUNT(*) FROM essay_drafts WHERE status='writing'").fetchone()[0]
+                essay_pending = conn.execute("SELECT COUNT(*) FROM essay_drafts WHERE status='pending'").fetchone()[0]
+                essay_completed = conn.execute("SELECT COUNT(*) FROM essay_drafts WHERE status='completed'").fetchone()[0]
+                recent_writing = db.rows_to_list(conn.execute(
+                    "SELECT id,title,year,section,status,word_count,updated_at,last_saved_at,question_id "
+                    "FROM essay_drafts WHERE status='writing' ORDER BY COALESCE(updated_at, created_at) DESC LIMIT 5"))
                 return self.send_json({
                     "trained": total, "completed": completed, "completion_rate": round(completed / max(1, total) * 100),
                     "drill_pending": pending, "drill_mastered": mastered,
                     "top_errors": top, "recent_submissions": recent_subs, "recent_activity": recent_att,
+                    "essay_total": essay_total, "essay_writing": essay_writing,
+                    "essay_pending": essay_pending, "essay_completed": essay_completed,
+                    "recent_writing": recent_writing,
                 })
             m = re.match(r"^/api/essays/([A-Za-z0-9_-]+)/deconstruct$", path)
             if m:
@@ -1218,8 +1229,21 @@ class Handler(BaseHTTPRequestHandler):
                 # R1 双写：同步写入学习数据模型新表（失败不阻断主流程）
                 write_r1_learning_records(conn, sid, result, task_type, essay,
                                           payload.get("question_id"), analysis.word_count(essay))
-                # 批改结果关联：只有完整批改成功（非 halted）才回写 draft 的 submission_id
+                # 统一作文保存 + 批改结果关联：只有完整批改成功（非 halted）才回写 submission_id
                 draft_id = payload.get("draft_id")
+                if not draft_id:
+                    # 直接批改入口：自动统一保存为 essay_draft（同一套作文数据管理）
+                    qyear = None
+                    if qid:
+                        yr = conn.execute("SELECT year FROM questions WHERE id=?", (qid,)).fetchone()
+                        if yr:
+                            qyear = yr["year"]
+                    cur = conn.execute(
+                        "INSERT INTO essay_drafts(title,question_id,section,year,task_type,content,status,word_count,created_at,updated_at,last_saved_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                        (title, qid, analysis.section_of(task_type), qyear, task_type, essay,
+                         "completed" if status == "completed" else "pending",
+                         analysis.word_count(essay), db.now(), db.now(), db.now()))
+                    draft_id = cur.lastrowid
                 if draft_id:
                     if status == "completed":
                         import hashlib
