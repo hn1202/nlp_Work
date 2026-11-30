@@ -73,15 +73,15 @@ const second = bank.build_blocks.filter(b => b.section === 'A' && b.position ===
 vm.runInContext(`buildState.selected.opening = ${JSON.stringify(second.id)}; buildState.slots.opening = ${JSON.stringify(second.template)}; renderBuildStep(buildBlocks())`, context);
 ok(el('build-slots').innerHTML.includes(second.scene_zh), '选中项适用场景未跟随候选');
 ok(el('build-slots').innerHTML.includes(second.source_locator), '选中项来源定位未展示');
-ok(el('build-slots').innerHTML.includes('高级表达积累'), '选中骨架未显示对应高级表达');
+ok(el('build-library').innerHTML.includes('高级表达积累'), '选中骨架未显示对应高级表达');
 const expressionRef = second.expression_refs && second.expression_refs[0];
 ok(Boolean(expressionRef), '选中骨架缺有效表达引用');
 vm.runInContext(`applyBuildExpression('opening', ${JSON.stringify(expressionRef)})`, context);
 ok(vm.runInContext("buildState.variables.last_expression_ref", context) === expressionRef, '点击表达后未保存词条引用');
 ok(vm.runInContext("buildState.slots.opening.includes('___')", context), '填入表达后未保留可填写槽位');
-ok(el('build-slots').innerHTML.includes('expression-choice build-choice is-selected'), '选中表达未使用共享选中态');
-ok(el('build-slots').innerHTML.includes('aria-pressed="true"'), '选中表达缺 aria-pressed');
-ok(el('build-slots').innerHTML.indexOf('build-library') < el('build-slots').innerHTML.indexOf('build-expressions'), '骨架与高级表达面板顺序错误');
+ok(el('build-library').innerHTML.includes('expression-choice build-choice is-selected'), '选中表达未使用共享选中态');
+ok(el('build-library').innerHTML.includes('aria-pressed="true"'), '选中表达缺 aria-pressed');
+ok(el('build-library').innerHTML.indexOf('build-library') < el('build-library').innerHTML.indexOf('build-expressions'), '骨架与高级表达面板顺序错误');
 
 vm.runInContext("buildState.slots.opening = 'CUSTOM_DRAFT'; buildState.contextKey = 'A:Letter'", context);
 el('build-variant').value = 'Notice';

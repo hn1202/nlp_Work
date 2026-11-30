@@ -113,7 +113,7 @@ def static_checks():
     ids = set(re.findall(r'id="([\w-]+)"', html))
     refs = set(re.findall(r"\$\('([\w-]+)'\)", js))
     dynamic = {"modal-tab-body", "modal-compare", "modal-compare-result", "modal-compare-run",
-               "modal-go-correct", "modal-sub-select", "q-to-correct", "to-compare", "expr-recite-toggle",
+               "modal-go-correct", "modal-sub-select", "q-to-correct", "q-to-planner", "to-compare", "expr-recite-toggle",
                "sp-more", "sp-reset-empty", "quiz-reset-empty"}
     missing = sorted(refs - ids - dynamic)
     check("前端 ID 引用完整", not missing, missing)
@@ -130,7 +130,7 @@ def static_checks():
           and 'id="sp-filter"' not in html)
     check("句型库收藏与复制交互", "wb_fav_sp" in js and "spToggle" not in js and "data-fav" in js
           and "navigator.clipboard.writeText" in js)
-    check("表达标签三区展示", "expr-scope" in js and "parts.mine" in js and "spDiffZh" in js)
+    check("表达标签三区展示", "g.scope === 'B'" in js and "g.scope === 'A'" in js and "spDiffZh" in js)
     check("错题本迁入弱项", 'id="errorbook-list"' in html and 'id="static-corr-list"' in html)
 
     sb_path = ROOT / "data" / "sentence_bank.json"
@@ -287,6 +287,7 @@ def shutil_which(name):
 
 
 def api_checks(llm_enabled):
+    snapshot = _snapshot_ids()
     try:
         meta = req("/api/meta", timeout=8)
     except Exception as e:
@@ -398,7 +399,7 @@ def api_checks(llm_enabled):
         check("LLM 三阶段批改", r.get("engine") == "llm" and not r.get("halted"), r.get("fallback_reason"))
         if r.get("halted") or "B" not in r.get("stages", {}):
             check("B/C 结构可用", False, "A 阶段 HALT 或未返回 B/C")
-            cleanup()
+            cleanup(created_tag_id, snapshot)
             return
         b, c = r["stages"]["B"], r["stages"]["C"]
         check("B/C 结构可用", len(b["error_list"]) >= 2 and isinstance(c.get("band"), int))
@@ -433,63 +434,44 @@ def api_checks(llm_enabled):
     else:
         check("LLM 链路", True, "--no-llm 已跳过")
 
-    cleanup(created_tag_id)
+    cleanup(created_tag_id, snapshot)
 
 
-def _test_file_essays():
-    """读取 test_file/ 下所有作文原文（strip），用于自检清理时豁免这些记录。
-
-    test_with_test_file.py 提交批改后，这些作文会留在 submissions 表里，
-    是用户在「范文对比 / 弱项归纳」里体验的资产，自检清理不得误删。
-    """
-    test_dir = ROOT / "test_file"
-    if not test_dir.is_dir():
-        return []
-    essays = []
-    for f in sorted(test_dir.glob("*.txt")):
-        try:
-            t = f.read_text(encoding="utf-8").strip()
-            if t:
-                essays.append(t)
-        except Exception:
-            continue
-    return essays
-
-
-def cleanup(created_tag_id=None):
+def _snapshot_ids():
+    """记录自检开始前各表的最大自增 id，供 cleanup 只回滚自检期间新增的数据。"""
     sys.path.insert(0, str(ROOT / "app"))
     import db
     conn = db.connect()
-    # 备份 test_file 的批改记录（按作文原文精确匹配），清理后再原样恢复
-    test_essays = _test_file_essays()
-    backup = []
-    if test_essays:
-        ph = ",".join("?" * len(test_essays))
-        rows = [{k: r[k] for k in r.keys()} for r in conn.execute(
-            "SELECT * FROM submissions WHERE essay_text IN (%s) ORDER BY id" % ph, list(test_essays))]
-        # 去重：同一 (question_id, essay_text) 只保留 id 最小的一条，
-        # 避免 self_test 的 2019 切题夹具（与 test_file 同文）造成重复记录。
-        seen = set()
-        for r in rows:
-            key = (r.get("question_id"), r.get("essay_text"))
-            if key not in seen:
-                seen.add(key)
-                backup.append(r)
-    for t in ("submissions", "practice_attempts", "content_store"):
-        conn.execute("DELETE FROM " + t)
-        conn.execute("DELETE FROM sqlite_sequence WHERE name=?", (t,))
+    tables = ("revision_tasks", "error_instances", "assessments", "essay_versions",
+              "writing_sessions", "submissions", "practice_attempts", "content_store",
+              "review_events")
+    snap = {}
+    try:
+        for t in tables:
+            snap[t] = conn.execute("SELECT COALESCE(MAX(id), 0) FROM " + t).fetchone()[0]
+    finally:
+        conn.close()
+    return snap
+
+
+def cleanup(created_tag_id=None, snapshot=None):
+    """只清理自检期间新增的数据（id > 快照），保留既有真实数据与 test_file 基线。
+
+    历史问题：旧实现「删除全部 submissions/practice_attempts/content_store，再
+    仅恢复 test_file 记录」，会误删用户真实数据。改为按自检开始时的 id 快照回滚：
+    自检新增的记录按外键依赖顺序删除，其余原样保留。
+    """
+    sys.path.insert(0, str(ROOT / "app"))
+    import db
+    conn = db.connect()
+    if snapshot:
+        # 先删子表（外键引用父表），再删父表，避免 FK 约束失败
+        for t in ("revision_tasks", "error_instances", "assessments", "essay_versions",
+                  "writing_sessions", "submissions", "practice_attempts", "content_store",
+                  "review_events"):
+            conn.execute("DELETE FROM %s WHERE id > ?" % t, (snapshot.get(t, 0),))
     if created_tag_id:
         conn.execute("DELETE FROM expression_tags WHERE id=?", (created_tag_id,))
-    # 恢复 test_file 记录，并同步自增序列，避免后续插入 id 冲突
-    if backup:
-        cols = list(backup[0].keys())
-        sql = "INSERT INTO submissions (%s) VALUES (%s)" % (",".join(cols), ",".join("?" * len(cols)))
-        for r in backup:
-            conn.execute(sql, [r[c] for c in cols])
-        max_id = max(r["id"] for r in backup if r["id"] is not None)
-        conn.execute("UPDATE sqlite_sequence SET seq=? WHERE name='submissions'", (max_id,))
-    # R1：清空并重建学习数据模型新表，保证与恢复后的 submissions 一致（避免孤儿数据）
-    db.rebuild_learning_records(conn)
     conn.commit()
     conn.close()
 

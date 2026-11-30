@@ -1,5 +1,5 @@
 {
-  "time": "2026-11-28 17:26:18",
+  "time": "2026-11-30 17:08:11",
   "llm_enabled": false,
   "checks": [
     {
@@ -205,12 +205,12 @@
     {
       "name": "便携单文件版",
       "ok": true,
-      "detail": "size=1155531 embed=True route=True external_assets=False"
+      "detail": "size=1162478 embed=True route=True external_assets=False"
     },
     {
       "name": "便携版版本与主应用一致",
       "ok": true,
-      "detail": "app=2.9.0 portable_meta=True dynamic_export=True"
+      "detail": "app=2.12.0 portable_meta=True dynamic_export=True"
     },
     {
       "name": "存档导入导出 UI",
@@ -225,12 +225,12 @@
     {
       "name": "服务健康",
       "ok": true,
-      "detail": "2.9.0"
+      "detail": "2.12.0"
     },
     {
       "name": "快捷状态可读",
       "ok": true,
-      "detail": "状态：运行中\n地址：http://127.0.0.1:8765\n进程：28644\n"
+      "detail": "状态：运行中\n地址：http://127.0.0.1:8765\n进程：10200\n"
     },
     {
       "name": "重复启动不多开",
@@ -335,7 +335,7 @@
     {
       "name": "高分行文关键描述抽题",
       "ok": true,
-      "detail": "('key_description', 'closing', 'KD-E2022-A-4')"
+      "detail": "('key_description', 'opening', 'KD-E2017-B-1')"
     },
     {
       "name": "练习历史接口",
@@ -365,7 +365,7 @@
     {
       "name": "模板保存接口",
       "ok": true,
-      "detail": "{'id': 'TPL-29b79405', 'name': '自检模板857957', 'new_version': False}"
+      "detail": "{'id': 'TPL-083ef965', 'name': '自检模板029667', 'new_version': False}"
     },
     {
       "name": "模板载入接口",

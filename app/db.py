@@ -368,10 +368,12 @@ def rows_to_list(rows):
 
 
 def rebuild_learning_records(conn):
-    """重建学习数据模型新表：清空 4 张核心表后按 submissions 回填（幂等）。
+    """重建学习数据模型新表：清空 5 张核心表后按 submissions 回填（幂等）。
 
-    供 R1 迁移脚本与 self_test 清理共用，保证「新旧一致」。revision_tasks /
-    skill_states / review_events 为 R2/R3 前向兼容表，当前不重建。
+    供 R1 迁移脚本与 self_test 清理共用，保证「新旧一致」。revision_tasks 的
+    session_id 外键引用 writing_sessions，必须随 writing_sessions 一并清空；
+    skill_states / review_events 无外键、由 sync_skill_states / record_review_event
+    另行维护，当前不在本函数重建。
     """
     et_path = ROOT / "data" / "error_types.json"
     alias, skill = {}, {}
@@ -382,7 +384,7 @@ def rebuild_learning_records(conn):
     except (OSError, ValueError):
         pass
 
-    for t in ("error_instances", "assessments", "essay_versions", "writing_sessions"):
+    for t in ("error_instances", "revision_tasks", "assessments", "essay_versions", "writing_sessions"):
         conn.execute("DELETE FROM " + t)
         conn.execute("DELETE FROM sqlite_sequence WHERE name=?", (t,))
 
@@ -423,12 +425,17 @@ def rebuild_learning_records(conn):
         for e in stage_b.get("error_list", []):
             raw = e.get("error_type") or ""
             can = alias.get(raw, raw or "unknown")
-            conn.execute(
+            cur = conn.execute(
                 "INSERT INTO error_instances(assessment_id,submission_id,canonical_type,raw_type,skill,span,severity,correction,reason_zh,paragraph_index,sentence_index) "
                 "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (assess_id, sid, can, raw, skill.get(can), e.get("span") or "",
                  e.get("severity") or "suggestion", e.get("correction"), e.get("reason_zh"),
                  e.get("paragraph_index"), e.get("sentence_index")))
+            # 与 write_r1_learning_records 一致：每条错误生成一条待办修改任务
+            action = "修改「%s」：%s" % (e.get("span") or "", e.get("correction") or "")
+            conn.execute(
+                "INSERT INTO revision_tasks(session_id,source_error_id,action_zh,status) VALUES (?,?,?,?)",
+                (session_id, cur.lastrowid, action[:200], "pending"))
     conn.commit()
 
 
