@@ -124,6 +124,7 @@ const TITLES = {
   builder: ['模版构建', '题型 → 骨架 → 表达 → 成稿体检'],
   knowledge: ['模版库', '常见高级表达 · 模板逻辑'],
   settings: ['设置', '接入 DeepSeek 或兼容 OpenAI 的模型 API'],
+  planner: ['写作构思', '从真题出发 · 审题定位 → 内容构思 → 提纲整理'],
 };
 Object.keys(TITLES).filter(k => k !== 'guide').forEach(k => { TITLES['guide-' + k] = ['使用指引 · ' + TITLES[k][0], '分步操作说明与注意边界']; });
 
@@ -133,7 +134,7 @@ function navigate(page) {
   if (!target) return;
   target.classList.remove('hidden');
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-  const navKey = page.startsWith('guide-') ? 'guide' : page;
+  const navKey = page.startsWith('guide-') ? 'guide' : (page === 'planner' ? 'questions' : page);
   const navBtn = document.querySelector(`.nav-item[data-page="${navKey}"]`);
   if (navBtn) navBtn.classList.add('active');
   const t = TITLES[page] || [page, ''];
@@ -151,6 +152,7 @@ function navigate(page) {
   if (page === 'builder') loadBuildPage();
   if (page === 'knowledge') loadKnowledge();
   if (page === 'settings') loadSettings();
+  if (page === 'planner') renderPlanner();
 }
 
 document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.page)));
@@ -465,7 +467,8 @@ async function showQuestion(id) {
       <div class="meta">${esc(e.essay_text.slice(0, 110))}…</div>
       <div class="toolbar" style="margin:8px 0 0"><button class="btn small primary" data-essay-view="${e.id}">查看并对比</button>
       <a class="btn small ghost" href="${esc(e.source_url)}" target="_blank" rel="noreferrer">来源 ↗</a></div></div>`).join('')}
-    <div class="toolbar"><button class="btn ghost" id="q-to-correct">用这道题批改我的作文</button></div>`;
+    <div class="toolbar"><button class="btn primary" id="q-to-planner">写作构思 / Writing Planner</button><button class="btn ghost" id="q-to-correct">用这道题批改我的作文</button></div>`;
+  $('q-to-planner').onclick = () => openPlanner(id);
   $('q-to-correct').onclick = async () => {
     navigate('correction');
     await loadQuestionOptions();
@@ -533,6 +536,83 @@ async function renderModalCompare(sid, eid, header) {
     });
   } catch (e) { $('modal-compare-result').innerHTML = '<div class="notice">对比失败：' + esc(e.message) + '</div>'; }
 }
+
+// ---------- 写作构思工作台（Writing Planner）----------
+const PLANNER_STATE_KEY = 'wb_planner_state';
+const PLANNER_STEP_META = {
+  1: { b: '审题定位', span: '主旨 / 任务点' },
+  2: { b: '内容构思', span: '方向 A / 框架 B' },
+  3: { b: '提纲整理', span: '体检 / 保存' },
+};
+const PLANNER_TYPE_ZH = {
+  Postgrad1A_Letter: 'A节 · 书信', Postgrad1A_Notice: 'A节 · 通知',
+  Postgrad1B_Cartoon: 'B节 · 图画作文', Postgrad1B_Chart: 'B节 · 图表作文',
+  Postgrad1B_TextPrompt: 'B节 · 文字观点',
+};
+let plannerQuestion = null;
+
+function plannerState() { try { return JSON.parse(localStorage.getItem(PLANNER_STATE_KEY) || '{}'); } catch (e) { return {}; } }
+function plannerSaveState(s) { try { localStorage.setItem(PLANNER_STATE_KEY, JSON.stringify(s)); } catch (e) {} }
+
+function openPlanner(questionId) {
+  const st = plannerState();
+  plannerSaveState(Object.assign({}, st, { questionId, step: st.step || 1 }));
+  navigate('planner');
+}
+
+async function renderPlanner() {
+  const st = plannerState();
+  const qid = st.questionId;
+  const step = st.step || 1;
+  document.querySelectorAll('#planner-steps .step-item').forEach(s => s.classList.toggle('active', s.dataset.plannerStep === String(step)));
+  if (!qid) {
+    $('planner-question').innerHTML = '<p class="muted small">尚未载入题目，请从真题题库选择一道真题后进入。</p>';
+    $('planner-body').innerHTML = '<div class="empty-state"><div class="e-icon">📝</div><p style="margin:0 0 6px;font-weight:650">写作构思工作台</p><p class="muted small" style="margin:0;max-width:460px;margin-inline:auto">从真题题库的题目详情点「写作构思」进入，这里按三步展开构思流程。</p></div>';
+    return;
+  }
+  try {
+    const d = await api('/api/questions/' + encodeURIComponent(qid));
+    plannerQuestion = d;
+    const q = d.question;
+    $('planner-question').innerHTML = `
+      <div class="tagrow"><span class="tag">${q.year}</span><span class="tag">${esc(PLANNER_TYPE_ZH[q.task_type] || q.task_type)}</span><span class="tag">${esc(q.id)}</span></div>
+      <h3>${esc(q.topic_zh || '（无中文主题摘要）')}</h3>
+      <p class="meta">已载入真实题目上下文 · ${d.essays.length} 篇范文 · 当前步骤 ${step} / 3</p>`;
+    $('planner-body').innerHTML = renderPlannerStep(step, q);
+  } catch (e) {
+    $('planner-body').innerHTML = '<div class="notice">载入题目失败：' + esc(e.message) + '</div>';
+  }
+}
+
+function renderPlannerStep(step, q) {
+  if (step === 1) {
+    return `
+      <div class="card">
+        <div class="card-head"><h3>① 审题定位</h3><span class="muted small">真实题目上下文已加载</span></div>
+        <div class="section-title">Directions 题目原文</div>
+        <div class="prompt-box">${esc(q.prompt_text || '（来源未给出完整原文）')}</div>
+        <p class="muted small" style="margin-top:12px">审题定位内容（主旨 / 画面或数据信息 / 偏题风险 / 任务点拆解）将在 Batch 2 实现。</p>
+      </div>`;
+  }
+  const m = PLANNER_STEP_META[step] || { b: '待实现' };
+  return `<div class="empty-state"><div class="e-icon">🔜</div><p style="margin:0 0 6px;font-weight:650">${step === 2 ? '②' : '③'} ${m.b}</p><p class="muted small" style="margin:0;max-width:460px;margin-inline:auto">该步骤（${m.b}）将在后续批次实现。</p></div>`;
+}
+
+function plannerSelectStep(step) {
+  const st = plannerState();
+  plannerSaveState(Object.assign({}, st, { step }));
+  renderPlanner();
+}
+
+function plannerBack() {
+  const qid = plannerState().questionId;
+  navigate('questions');
+  if (qid) { loadQuestions().then(() => showQuestion(qid)); }
+}
+
+document.querySelectorAll('#planner-steps .step-item').forEach(b => b.addEventListener('click', () => plannerSelectStep(Number(b.dataset.plannerStep))));
+$('planner-back').onclick = plannerBack;
+
 async function loadTrends() {
   const d = await api('/api/trends');
   const max = Math.max(1, ...d.clusters.map(c => c.count));

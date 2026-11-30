@@ -194,6 +194,31 @@
       <div id="qtab-trend" class="hidden"><div class="card"><div class="card-head"><h3>命题规律（2005—2026）</h3><span class="badge">题库聚类 + 对话沉淀</span></div><div id="trend-box"><p class="muted">加载中…</p></div></div></div>
     </section>
 
+    <section class="page hidden" id="page-planner">
+      <div class="planner-top">
+        <div class="planner-topbar">
+          <button class="btn ghost" id="planner-back">← 返回真题详情</button>
+          <div class="planner-question" id="planner-question">
+            <p class="muted small">尚未载入题目</p>
+          </div>
+        </div>
+        <div class="planner-steps">
+          <div class="step-nav" id="planner-steps" role="tablist" aria-label="构思步骤">
+            <button class="step-item active" data-planner-step="1" role="tab" aria-selected="true"><span class="s-num">1</span><div><b>审题定位</b><span>主旨 / 任务点</span></div></button>
+            <button class="step-item" data-planner-step="2" role="tab" aria-selected="false"><span class="s-num">2</span><div><b>内容构思</b><span>方向 A / 框架 B</span></div></button>
+            <button class="step-item" data-planner-step="3" role="tab" aria-selected="false"><span class="s-num">3</span><div><b>提纲整理</b><span>体检 / 保存</span></div></button>
+          </div>
+        </div>
+      </div>
+      <div class="planner-body" id="planner-body">
+        <div class="empty-state">
+          <div class="e-icon">📝</div>
+          <p style="margin:0 0 6px;font-weight:650">写作构思工作台</p>
+          <p class="muted small" style="margin:0;max-width:460px;margin-inline:auto">从真题题库的题目详情点「写作构思」进入，这里按「审题定位 → 内容构思 → 提纲整理」三步展开。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="page hidden" id="page-correction">
       <div class="motion-rail writing-rail" aria-label="写作闭环四步">
         <span class="rail-step done">① 审题</span><span class="rail-sep">→</span>
