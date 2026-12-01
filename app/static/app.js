@@ -2090,7 +2090,7 @@ $('drill-submit').onclick = async () => {
   } catch (e) { $('drill-result').innerHTML = '<div class="notice">提交失败：' + esc(e.message) + '</div>'; }
 };
 
-let sentenceBank = null, expressionNotes = null, buildCurrentId = null;
+let sentenceBank = null, expressionNotes = null, buildCurrentId = null, buildLoadedName = '';
 const BUILD_POS = {opening: '开头', body: '主体', closing: '结尾'};
 const BUILD_VARIANTS = {
   A: [['', '全部小作文'], ['Letter', '书信'], ['Notice', '通知/告示'], ['Minutes', '会议纪要']],
@@ -2114,6 +2114,7 @@ async function loadBuildPage() {
     await loadBuildList();
     renderBuild();
   }
+  updateBuildSaveLabel();
 }
 async function loadBuild() {
   if (!sentenceBank) sentenceBank = await api('/api/sentence-bank');
@@ -2311,14 +2312,40 @@ function resetExclusiveSlots() { initBuildSlots(false); renderBuild(); }
 async function saveBuildTemplate() {
   const name = $('build-name').value.trim();
   if (!name) { toast('请先填写模板名'); return; }
+  // 正在编辑已有模板且名称被修改 → 明确区分「更新原模板」还是「另存为新模板」
+  if (buildCurrentId && buildLoadedName && name !== buildLoadedName) {
+    openModal('模板名已改变', `
+      <p class="muted">当前正在编辑「${esc(buildLoadedName)}」，但模板名已改为「${esc(name)}」。</p>
+      <p class="muted small">请选择保存方式，避免误覆盖：</p>
+      <div class="toolbar" style="margin-top:10px">
+        <button class="btn primary" id="bt-update">更新「${esc(buildLoadedName)}」</button>
+        <button class="btn ghost" id="bt-saveas">另存为新模板「${esc(name)}」</button>
+        <button class="btn ghost small" id="bt-cancel">取消</button>
+      </div>`);
+    $('bt-update').onclick = () => { closeModal(); doSaveBuildTemplate(buildCurrentId, name); };
+    $('bt-saveas').onclick = () => { closeModal(); doSaveBuildTemplate(null, name); };
+    $('bt-cancel').onclick = closeModal;
+    return;
+  }
+  await doSaveBuildTemplate(buildCurrentId, name);
+}
+
+async function doSaveBuildTemplate(id, name) {
   const d = await post('/api/templates/custom', {
-    id: buildCurrentId, name, section: $('build-section').value, variant: $('build-variant').value,
+    id, name, section: $('build-section').value, variant: $('build-variant').value,
     slots: buildSlotsText(), variables: buildVariables(),
   });
   buildCurrentId = d.id;
-  toast('已保存模板 ' + d.name + (d.new_version ? '（生成新版本）' : ''));
+  buildLoadedName = d.name;
+  updateBuildSaveLabel();
+  toast((id ? '已更新模板 ' : '已保存新模板 ') + d.name + (d.new_version ? '（生成新版本）' : ''));
   await loadBuildList();
   $('build-versions').value = d.id;
+}
+
+function updateBuildSaveLabel() {
+  const btn = $('build-save');
+  if (btn) btn.textContent = buildCurrentId ? ('更新「' + (buildLoadedName || '当前模板') + '」') : '保存为新模板';
 }
 async function loadBuildTemplate() {
   const id = $('build-versions').value;
@@ -2326,6 +2353,8 @@ async function loadBuildTemplate() {
   if (!sentenceBank) sentenceBank = await api('/api/sentence-bank');
   const t = await api('/api/templates/custom/' + encodeURIComponent(id));
   buildCurrentId = t.id;
+  buildLoadedName = t.name || '';
+  updateBuildSaveLabel();
   $('build-name').value = t.name || '';
   $('build-section').value = t.section || 'B';
   buildVariantOptions();
@@ -2346,7 +2375,7 @@ $('build-variant').onchange = () => { if (sentenceBank) { cacheBuildDraft(); ini
 $('build-reset').onclick = () => { if (sentenceBank) { resetExclusiveSlots(); } };
 $('build-save').onclick = saveBuildTemplate;
 $('build-restore').onclick = loadBuildTemplate;
-$('build-new').onclick = () => { buildCurrentId = null; $('build-name').value = ''; if (sentenceBank) { initBuildSlots(false); renderBuild(); } };
+$('build-new').onclick = () => { buildCurrentId = null; buildLoadedName = ''; $('build-name').value = ''; updateBuildSaveLabel(); if (sentenceBank) { initBuildSlots(false); renderBuild(); } };
 $('build-copy').onclick = () => {
   const text = $('build-preview').textContent;
   if (!text || text.startsWith('（')) { toast('请先拼装出内容'); return; }

@@ -10,7 +10,7 @@ const indexHtml = fs.readFileSync(path.join(root, 'app/index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'app/static/style.css'), 'utf8');
 const bank = JSON.parse(fs.readFileSync(path.join(root, 'data/sentence_bank.json'), 'utf8'));
 const expressions = JSON.parse(fs.readFileSync(path.join(root, 'data/expression_notes.json'), 'utf8'));
-const start = app.indexOf('let sentenceBank = null, expressionNotes = null, buildCurrentId = null;');
+const start = app.indexOf('let sentenceBank = null, expressionNotes = null, buildCurrentId = null');
 const end = app.indexOf('// ---------- 模板逻辑库', start);
 if (start < 0 || end < 0) throw new Error('找不到构建器代码段');
 

@@ -117,6 +117,7 @@ def static_checks():
                "outline-write", "outline-myessays", "outline-save-lib",
                "ol-year", "ol-type", "ol-name", "ol-status", "ol-confirm",
                "oe-year", "oe-type", "oe-name", "oe-content", "oe-status", "oe-save", "oe-save-as",
+               "bt-update", "bt-saveas", "bt-cancel",
                "ref-year", "ref-section", "ref-kind", "ref-archive-result", "ref-outlines", "ref-notes", "ref-ol-search",
                "to-compare", "expr-recite-toggle", "sp-more", "sp-reset-empty", "quiz-reset-empty"}
     missing = sorted(refs - ids - dynamic)
