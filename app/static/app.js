@@ -397,7 +397,7 @@ function renderTodayAction(d) {
     const top = writing[0];
     el.innerHTML = `<div class="card-head"><h3>今日行动</h3><span class="muted small">基于你的真实进度</span></div>
       <div class="action-strip">
-        <div class="action-strip-item"><p class="muted small">上次写到</p><b>${esc(top.title || '未命名作文')}</b><p class="muted small" style="margin:4px 0 10px">${top.year || '自主练习'} · ${top.section === 'A' ? '小作文' : '大作文'} · ${(top.updated_at || '').slice(0, 16)}</p><button class="btn primary" data-continue="${top.id}">继续写作 →</button></div>
+        <div class="action-strip-item"><p class="muted small">上次写到</p><b>${esc(top.title || '未命名作文')}</b><p class="muted small" style="margin:4px 0 10px">${top.year || '自主练习'} · ${top.section === 'A' ? '小作文' : '大作文'}</p><button class="btn primary" data-continue="${top.id}">继续写作 →</button></div>
         <div class="action-strip-item"><p class="muted small">待批改</p><b>${pending} 篇</b><p class="muted small" style="margin:4px 0 10px">已完成、未批改的作文</p><button class="btn ghost" data-go="myessays">去处理 →</button></div>
       </div>`;
     const c = el.querySelector('[data-continue]'); if (c) c.onclick = () => openEssayDraft(top.id);
@@ -430,7 +430,7 @@ function renderContinueWriting(d) {
   }
   el.innerHTML = writing.map(w => `<div class="list-item" data-continue="${w.id}" style="cursor:pointer">
     <div class="title">${esc(w.title || '未命名作文')} <span class="badge warn">未完成</span></div>
-    <div class="meta">${w.year || '自主练习'} · ${w.section === 'A' ? '小作文' : '大作文'} · ${w.word_count} 词 · ${esc((w.updated_at || '').slice(0, 16))}</div>
+    <div class="meta">${w.year || '自主练习'} · ${w.section === 'A' ? '小作文' : '大作文'} · ${w.word_count} 词</div>
   </div>`).join('');
   el.querySelectorAll('[data-continue]').forEach(b => b.onclick = () => openEssayDraft(b.dataset.continue));
 }
@@ -848,7 +848,7 @@ async function renderOutline(q, qid) {
   $('outline-back').onclick = () => plannerSelectStep(2);
   try {
     const dd = await api('/api/planner/draft?question_id=' + encodeURIComponent(qid));
-    if (dd.draft && dd.draft.outline) { $('outline-status').textContent = '已加载历史草稿（' + (dd.draft.updated_at || '').slice(0, 16) + '）'; }
+    if (dd.draft && dd.draft.outline) { $('outline-status').textContent = '已加载历史草稿'; }
   } catch (e) {}
 }
 
@@ -871,7 +871,7 @@ async function saveOutline(q, qid) {
   const outline = collectOutline();
   try {
     await post('/api/planner/draft', { question_id: qid, planner_mode: plannerMode, topic: plannerTopic || {}, framework: plannerFramework ? plannerFramework.data : {}, outline });
-    $('outline-status').textContent = '已保存 ' + new Date().toLocaleTimeString();
+    $('outline-status').textContent = '已保存';
   } catch (e) { $('outline-status').textContent = '保存失败：' + e.message; }
 }
 
@@ -908,7 +908,7 @@ async function renderMyOutlines() {
   const rows = d.outlines || [];
   $('mo-list').innerHTML = rows.length ? rows.map(o => `<div class="list-item" data-mo="${o.id}">
     <div class="title">${esc(o.name || '未命名提纲')} <span class="tag">${o.year || '—'}</span> <span class="tag">${o.essay_type === 'A' ? '小作文' : '大作文'}</span></div>
-    <div class="meta">${esc((o.updated_at || '').slice(0, 16))}</div>
+    <div class="meta">${o.essay_type === 'A' ? '小作文' : '大作文'}</div>
     <div class="toolbar" style="margin:6px 0 0"><button class="btn small primary" data-mo-open="${o.id}">查看</button><button class="btn small ghost" data-mo-edit="${o.id}">编辑</button><button class="btn small ghost" data-mo-copy="${o.id}">复制</button><button class="btn small ghost" data-mo-del="${o.id}">删除</button></div></div>`).join('')
     : '<div class="empty-state"><div class="e-icon">📋</div><p style="margin:0 0 6px;font-weight:650">还没有保存过提纲</p><p class="muted small" style="margin:0">在写作构思第三步整理并保存第一份提纲。</p></div>';
   document.querySelectorAll('[data-mo-open]').forEach(b => b.onclick = () => openOutlineModal(b.dataset.moOpen));
@@ -1120,7 +1120,7 @@ function saveWriting(status) {
       if (writingDraftId) body.id = writingDraftId;
       const r = await post('/api/essay-drafts', body);
       if (!writingDraftId) writingDraftId = r.draft_id;
-      $('writing-status').textContent = '已保存 ' + new Date().toLocaleTimeString();
+      $('writing-status').textContent = '已保存';
       return r;
     } catch (e) { $('writing-status').textContent = '保存失败：' + e.message; }
   });
@@ -1169,7 +1169,7 @@ async function renderMyEssays() {
   if (status) rows = rows.filter(r => r.status === status);
   if (section) rows = rows.filter(r => r.section === section);
   const stZh = { writing: '<span class="badge warn">写作中</span>', pending: '<span class="badge info">待批改</span>', reviewing: '<span class="badge info">批改中</span>', completed: '<span class="badge ok">已完成批改</span>' };
-  $('me-list').innerHTML = rows.length ? rows.map(r => `<div class="list-item" data-me="${r.id}"><div class="title">${esc(r.title || '未命名')} ${stZh[r.status] || ''}</div><div class="meta">${r.year || '—'} · ${r.section === 'A' ? '小作文' : '大作文'} · ${r.word_count} 词 · ${(r.updated_at || '').slice(0, 16)}${r.has_review ? ' · 已批改' : ''}</div><div class="toolbar" style="margin:6px 0 0"><button class="btn small primary" data-me-open="${r.id}">继续编辑</button><button class="btn small ghost" data-me-del="${r.id}">删除</button></div></div>`).join('') : '<p class="muted">暂无作文记录。</p>';
+  $('me-list').innerHTML = rows.length ? rows.map(r => `<div class="list-item" data-me="${r.id}"><div class="title">${esc(r.title || '未命名')} ${stZh[r.status] || ''}</div><div class="meta">${r.year || '—'} · ${r.section === 'A' ? '小作文' : '大作文'} · ${r.word_count} 词${r.has_review ? ' · 已批改' : ''}</div><div class="toolbar" style="margin:6px 0 0"><button class="btn small primary" data-me-open="${r.id}">继续编辑</button><button class="btn small ghost" data-me-del="${r.id}">删除</button></div></div>`).join('') : '<p class="muted">暂无作文记录。</p>';
   document.querySelectorAll('[data-me-open]').forEach(b => b.onclick = () => openEssayDraft(b.dataset.meOpen));
   document.querySelectorAll('[data-me-del]').forEach(b => b.onclick = () => deleteEssayDraft(b.dataset.meDel));
 }
@@ -1775,7 +1775,7 @@ async function loadQuizHistory() {
     ...(st.history || []).map(h => ({...h, typeLabel: '真题关键描述'})),
   ].sort((a, b) => (a.id < b.id ? 1 : -1)).slice(0, 30);
   $('quiz-history').innerHTML = items.length ? items.map(h => `
-    <div class="list-item" style="cursor:default"><div class="meta">${esc(h.created_at.slice(0,16))} · ${esc(h.typeLabel)}</div>
+    <div class="list-item" style="cursor:default"><div class="meta">${esc(h.typeLabel)}</div>
       ${h.prompt_zh ? `<div class="title">${esc(h.prompt_zh)}</div>` : ''}
       <div>作答：${esc(h.user_text)}</div>
       <div class="reason">${h.feedback && h.feedback.suggestions_zh ? esc(h.feedback.suggestions_zh) : ''}${h.feedback && h.feedback.improved_en ? ' ｜ 建议：' + esc(h.feedback.improved_en) : ''}</div></div>`).join('')
@@ -2068,7 +2068,7 @@ async function loadDrill() {
 async function loadDrillHistory() {
   const d = await api('/api/drill/history');
   $('drill-history').innerHTML = d.history.length ? d.history.map(h => `
-    <div class="list-item" style="cursor:default"><div class="meta">${esc(h.created_at.slice(0,16))} · ${esc(h.topic_id || '')}</div>
+    <div class="list-item" style="cursor:default"><div class="meta">${esc(h.topic_id || '')}</div>
       <div>作答：${esc(h.user_text)}</div>
       <div class="reason">${esc(h.feedback.suggestions_zh || '')} ｜ <span class="badge ${h.feedback.mastery === '掌握' ? 'ok' : 'warn'}">${esc(h.feedback.mastery)}</span></div></div>`).join('')
     : '<p class="muted small">暂无记录。提交一次后会出现在这里。</p>';

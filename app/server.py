@@ -453,10 +453,8 @@ def submission_title(row):
 
 
 def record_label(row, created_at=None):
-    """记录在界面上的完整标识：19大作文 + 时间。"""
-    name = submission_title(row)
-    stamp = str(created_at or row["created_at"] or "")[:16].replace("T", " ")
-    return ("%s · %s" % (name, stamp)).strip(" ·")
+    """记录在界面上的可读标识（不再展示时间）。"""
+    return submission_title(row)
 
 
 def essay_review_of(row):
