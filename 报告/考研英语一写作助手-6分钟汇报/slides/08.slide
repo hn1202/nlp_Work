@@ -1,0 +1,39 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Inter, 思源黑体, sans-serif' }}>
+  <Box style={{ height: 88 }}>
+    <Text style={{ fontSize: 14, color: '#5A7CB7', fontWeight: 600, letterSpacing: 1 }}>07 / 学习闭环全景</Text>
+    <Text style={{ fontSize: 38, color: '#253649', fontWeight: 700, lineHeight: 1.25, marginTop: 8 }}>从真题到复练，数据自己流动</Text>
+  </Box>
+  <Box style={{ height: 440, marginTop: 24 }}>
+    <Box style={{ height: 300, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 14, color: '#5A7CB7', textAlign: 'center', letterSpacing: 1 }}>复练开启下一轮</Text>
+      <svg width={1160} height={64} viewBox='0 0 1160 64'>
+        <path d='M1108 60 L1108 20 L52 20 L52 52' fill='none' stroke='#A1C6EA' strokeWidth='2' strokeDasharray='7 7' />
+        <path d='M44 48 L52 60 L60 48' fill='none' stroke='#A1C6EA' strokeWidth='2' />
+      </svg>
+      <Box style={{ height: 152, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Box style={{ width: 104, alignItems: 'center', gap: 16 }}><Box style={{ width: 88, height: 88, borderRadius: 44, background: '#5A7CB7', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 600 }}>真题</Text></Box><Text style={{ fontSize: 14, color: '#87909B' }}>01 · 选题</Text></Box>
+        <FAIcon name='arrow-right' style={{ fill: '#A1C6EA', width: 24, height: 24 }} />
+        <Box style={{ width: 104, alignItems: 'center', gap: 16 }}><Box style={{ width: 88, height: 88, borderRadius: 44, background: '#E8ECEF', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>构思</Text></Box><Text style={{ fontSize: 14, color: '#87909B' }}>02 · 方向</Text></Box>
+        <FAIcon name='arrow-right' style={{ fill: '#A1C6EA', width: 24, height: 24 }} />
+        <Box style={{ width: 104, alignItems: 'center', gap: 16 }}><Box style={{ width: 88, height: 88, borderRadius: 44, background: '#E8ECEF', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>写作</Text></Box><Text style={{ fontSize: 14, color: '#87909B' }}>03 · 正文</Text></Box>
+        <FAIcon name='arrow-right' style={{ fill: '#A1C6EA', width: 24, height: 24 }} />
+        <Box style={{ width: 104, alignItems: 'center', gap: 16 }}><Box style={{ width: 88, height: 88, borderRadius: 44, background: '#E8ECEF', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>批改</Text></Box><Text style={{ fontSize: 14, color: '#87909B' }}>04 · 证据</Text></Box>
+        <FAIcon name='arrow-right' style={{ fill: '#A1C6EA', width: 24, height: 24 }} />
+        <Box style={{ width: 104, alignItems: 'center', gap: 16 }}><Box style={{ width: 88, height: 88, borderRadius: 44, background: '#E8ECEF', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>对比</Text></Box><Text style={{ fontSize: 14, color: '#87909B' }}>05 · 差距</Text></Box>
+        <FAIcon name='arrow-right' style={{ fill: '#A1C6EA', width: 24, height: 24 }} />
+        <Box style={{ width: 104, alignItems: 'center', gap: 16 }}><Box style={{ width: 88, height: 88, borderRadius: 44, background: '#E8ECEF', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>弱项</Text></Box><Text style={{ fontSize: 14, color: '#87909B' }}>06 · 归因</Text></Box>
+        <FAIcon name='arrow-right' style={{ fill: '#A1C6EA', width: 24, height: 24 }} />
+        <Box style={{ width: 104, alignItems: 'center', gap: 16 }}><Box style={{ width: 88, height: 88, borderRadius: 44, background: '#A1C6EA', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>复练</Text></Box><Text style={{ fontSize: 14, color: '#87909B' }}>07 · 强化</Text></Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 108, marginTop: 32, background: '#5A7CB7', borderRadius: 4, padding: 24, flexDirection: 'row', alignItems: 'center', gap: 32 }}>
+      <FAIcon name='share' style={{ fill: '#FFFFFF', width: 40, height: 40 }} />
+      <Box>
+        <Text style={{ fontSize: 28, color: '#FFFFFF', fontWeight: 700 }}>全程无需手动复制</Text>
+        <Text style={{ fontSize: 18, color: '#E8ECEF', marginTop: 8 }}>题目 / 构思 / 作文自动流转，学习不在工具之间断点</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontSize: 14, color: '#87909B' }}>考研英语一写作助手</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 670, fontSize: 14, color: '#87909B' }}>08 / 10</Text>
+</Slide>

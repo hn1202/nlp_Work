@@ -1,0 +1,51 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Inter, 思源黑体, sans-serif' }}>
+  <Box style={{ height: 88 }}>
+    <Text style={{ fontSize: 14, color: '#5A7CB7', fontWeight: 600, letterSpacing: 1 }}>08 / 质量与设计</Text>
+    <Text style={{ fontSize: 38, color: '#253649', fontWeight: 700, lineHeight: 1.25, marginTop: 8 }}>评分有标尺，学习有节奏</Text>
+  </Box>
+  <Box style={{ flexDirection: 'row', gap: 56, height: 440, marginTop: 24 }}>
+    <Box style={{ width: 400, height: 440, background: '#141E28', borderRadius: 4, padding: 40, justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 14, color: '#A1C6EA', letterSpacing: 2, fontWeight: 600 }}>CONTENT STANDARD</Text>
+      <Box>
+        <Text style={{ fontSize: 104, color: '#FFFFFF', fontWeight: 700, lineHeight: 1 }}>5</Text>
+        <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 600, marginTop: 8 }}>对标英语一五档</Text>
+        <Text style={{ fontSize: 18, color: '#B5C4DF', lineHeight: 1.5, marginTop: 16 }}>让每次批改<br />都有统一标尺</Text>
+      </Box>
+      <Box style={{ borderTop: '1px solid #425C86', paddingTop: 24 }}>
+        <Text style={{ fontSize: 48, color: '#A1C6EA', fontWeight: 700 }}>IELTS 7.5</Text>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', marginTop: 8 }}>论证深度延伸目标</Text>
+        <Text style={{ fontSize: 14, color: '#87909B', marginTop: 8 }}>非考研分数换算</Text>
+      </Box>
+    </Box>
+    <Box style={{ width: 704, height: 440, justifyContent: 'space-between' }}>
+      <Box style={{ height: 120, justifyContent: 'center', borderBottom: '1px solid #E0E3E6' }}>
+        <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>Apple 高级感</Text>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', marginTop: 16 }}>低饱和 · 大留白 · 图标 + 短句</Text>
+      </Box>
+      <Box style={{ height: 120, justifyContent: 'center', borderBottom: '1px solid #E0E3E6' }}>
+        <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>四季主题</Text>
+        <Box style={{ flexDirection: 'row', gap: 32, marginTop: 16, alignItems: 'center' }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Box style={{ width: 24, height: 24, borderRadius: 12, background: '#A8C4B5' }} /><Text style={{ fontSize: 18, color: '#3B4A5B' }}>春</Text></Box>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Box style={{ width: 24, height: 24, borderRadius: 12, background: '#A1C6EA' }} /><Text style={{ fontSize: 18, color: '#3B4A5B' }}>夏</Text></Box>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Box style={{ width: 24, height: 24, borderRadius: 12, background: '#C6A15B' }} /><Text style={{ fontSize: 18, color: '#3B4A5B' }}>秋</Text></Box>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Box style={{ width: 24, height: 24, borderRadius: 12, background: '#87909B' }} /><Text style={{ fontSize: 18, color: '#3B4A5B' }}>冬</Text></Box>
+        </Box>
+      </Box>
+      <Box style={{ height: 120, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>深浅色 + 克制动效</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24, marginTop: 16 }}>
+          <Box style={{ flexDirection: 'row', border: '1px solid #E0E3E6', borderRadius: 4, padding: 4 }}>
+            <Box style={{ background: '#FFFFFF', padding: '8px 16px' }}><Text style={{ fontSize: 14, color: '#253649' }}>浅色</Text></Box>
+            <Box style={{ background: '#141E28', borderRadius: 4, padding: '8px 16px' }}><Text style={{ fontSize: 14, color: '#FFFFFF' }}>深色</Text></Box>
+          </Box>
+          <svg width={280} height={32} viewBox='0 0 280 32'>
+            <path d='M8 24 C72 24 72 8 136 8 S208 24 272 8' fill='none' stroke='#A1C6EA' strokeWidth='2' />
+            <circle cx='136' cy='8' r='6' fill='#5A7CB7' />
+          </svg>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontSize: 14, color: '#87909B' }}>考研英语一写作助手</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 670, fontSize: 14, color: '#87909B' }}>09 / 10</Text>
+</Slide>

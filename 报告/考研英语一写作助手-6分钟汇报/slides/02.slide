@@ -1,0 +1,54 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Inter, 思源黑体, sans-serif' }}>
+  <Box style={{ height: 88 }}>
+    <Text style={{ fontSize: 14, color: '#5A7CB7', fontWeight: 600, letterSpacing: 1 }}>01 / 定位与痛点</Text>
+    <Text style={{ fontSize: 38, color: '#253649', fontWeight: 700, lineHeight: 1.25, marginTop: 8 }}>写作的问题，不只是「写不出来」</Text>
+  </Box>
+  <Box style={{ flexDirection: 'row', gap: 56, height: 440, marginTop: 24 }}>
+    <Box style={{ width: 640, height: 440, justifyContent: 'center', gap: 24 }}>
+      <Box style={{ flexDirection: 'row', gap: 24, alignItems: 'flex-start', paddingBottom: 24, borderBottom: '1px solid #E0E3E6' }}>
+        <FAIcon name='layer-group' style={{ fill: '#5A7CB7', width: 32, height: 32, marginTop: 4 }} />
+        <Box style={{ gap: 8 }}>
+          <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>写作缺系统梳理</Text>
+          <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.5 }}>题目、方法、表达散落在不同地方</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 24, alignItems: 'flex-start', paddingBottom: 24, borderBottom: '1px solid #E0E3E6' }}>
+        <FAIcon name='clock' style={{ fill: '#5A7CB7', width: 32, height: 32, marginTop: 4 }} />
+        <Box style={{ gap: 8 }}>
+          <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>批改不可回溯</Text>
+          <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.5 }}>知道分数，却找不到分数的证据</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 24, alignItems: 'flex-start' }}>
+        <FAIcon name='link' style={{ fill: '#5A7CB7', width: 32, height: 32, marginTop: 4 }} />
+        <Box style={{ gap: 8 }}>
+          <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>构思与写作脱节</Text>
+          <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.5 }}>想过的内容，无法自然进入正文</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ width: 464, height: 440, background: '#E8ECEF', borderRadius: 4, padding: 40, justifyContent: 'space-between' }}>
+      <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 14, color: '#425C86', letterSpacing: 2, fontWeight: 600 }}>POSITIONING</Text>
+        <FAIcon name='user' style={{ fill: '#5A7CB7', width: 28, height: 28 }} />
+      </Box>
+      <Box style={{ gap: 16 }}>
+        <Text style={{ fontSize: 64, color: '#253649', fontWeight: 700, lineHeight: 1.1 }}>单人</Text>
+        <Text style={{ fontSize: 24, color: '#425C86', fontWeight: 600 }}>本地优先 · 零依赖</Text>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.5 }}>数据留在本机，学习路径留在同一处</Text>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 16 }}>
+        <Box style={{ background: '#FFFFFF', padding: '16px 20px', borderRadius: 4 }}>
+          <Text style={{ fontSize: 24, color: '#5A7CB7', fontWeight: 700 }}>A 节</Text>
+          <Text style={{ fontSize: 14, color: '#3B4A5B', marginTop: 8 }}>小作文</Text>
+        </Box>
+        <Box style={{ background: '#FFFFFF', padding: '16px 20px', borderRadius: 4 }}>
+          <Text style={{ fontSize: 24, color: '#5A7CB7', fontWeight: 700 }}>B 节</Text>
+          <Text style={{ fontSize: 14, color: '#3B4A5B', marginTop: 8 }}>大作文</Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontSize: 14, color: '#87909B' }}>考研英语一写作助手</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 670, fontSize: 14, color: '#87909B' }}>02 / 10</Text>
+</Slide>

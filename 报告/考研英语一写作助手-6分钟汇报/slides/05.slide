@@ -1,0 +1,68 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#141E28', fontFamily: 'Inter, 思源黑体, sans-serif' }}>
+  <Box style={{ height: 88 }}>
+    <Text style={{ fontSize: 14, color: '#A1C6EA', fontWeight: 600, letterSpacing: 1 }}>04 / 三阶段批改 · 核心机制</Text>
+    <Text style={{ fontSize: 38, color: '#FFFFFF', fontWeight: 700, lineHeight: 1.25, marginTop: 8 }}>分数背后，是一条证据链</Text>
+  </Box>
+  <Box style={{ height: 420, marginTop: 24 }}>
+    <Box style={{ height: 280, flexDirection: 'row', alignItems: 'center' }}>
+      <Box style={{ width: 270, height: 280, border: '1px solid #425C86', borderRadius: 4, padding: 32, justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#A1C6EA', letterSpacing: 2 }}>STAGE A</Text>
+        <Text style={{ fontSize: 72, color: '#A1C6EA', fontWeight: 700, lineHeight: 1 }}>A</Text>
+        <Box>
+          <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 600 }}>合规校验</Text>
+          <Text style={{ fontSize: 18, color: '#B5C4DF', lineHeight: 1.5, marginTop: 8 }}>先判断是否可评<br />再进入逐句批改</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 64, height: 280, alignItems: 'center', justifyContent: 'center' }}>
+        <FAIcon name='arrow-right' style={{ fill: '#A1C6EA', width: 28, height: 28 }} />
+      </Box>
+      <Box style={{ width: 520, height: 280, background: '#FFFFFF', borderRadius: 4, padding: 32, justifyContent: 'space-between' }}>
+        <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={{ fontSize: 14, color: '#5A7CB7', letterSpacing: 2, fontWeight: 600 }}>STAGE B · 证据生成</Text>
+          <Text style={{ fontSize: 72, color: '#5A7CB7', fontWeight: 700, lineHeight: 1 }}>B</Text>
+        </Box>
+        <Box>
+          <Text style={{ fontSize: 28, color: '#253649', fontWeight: 700 }}>逐句多维批改</Text>
+          <Text style={{ fontSize: 18, color: '#3B4A5B', marginTop: 8 }}>每个问题都有句子位置与错误 ID</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 16, flexWrap: 'wrap' }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Box style={{ width: 10, height: 10, borderRadius: 5, background: '#C67B72' }} /><Text style={{ fontSize: 14, color: '#3B4A5B' }}>语法</Text></Box>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Box style={{ width: 10, height: 10, borderRadius: 5, background: '#C6A15B' }} /><Text style={{ fontSize: 14, color: '#3B4A5B' }}>词汇</Text></Box>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Box style={{ width: 10, height: 10, borderRadius: 5, background: '#9C8FB5' }} /><Text style={{ fontSize: 14, color: '#3B4A5B' }}>句法</Text></Box>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Box style={{ width: 10, height: 10, borderRadius: 5, background: '#7CA8C9' }} /><Text style={{ fontSize: 14, color: '#3B4A5B' }}>衔接</Text></Box>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><Box style={{ width: 10, height: 10, borderRadius: 5, background: '#6F9E97' }} /><Text style={{ fontSize: 14, color: '#3B4A5B' }}>内容</Text></Box>
+        </Box>
+      </Box>
+      <Box style={{ width: 64, height: 280, alignItems: 'center', justifyContent: 'center' }}>
+        <FAIcon name='arrow-right' style={{ fill: '#A1C6EA', width: 28, height: 28 }} />
+      </Box>
+      <Box style={{ width: 242, height: 280, border: '1px solid #425C86', borderRadius: 4, padding: 32, justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#A1C6EA', letterSpacing: 2 }}>STAGE C</Text>
+        <Text style={{ fontSize: 72, color: '#A1C6EA', fontWeight: 700, lineHeight: 1 }}>C</Text>
+        <Box>
+          <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 600 }}>档次判定</Text>
+          <Text style={{ fontSize: 18, color: '#B5C4DF', lineHeight: 1.5, marginTop: 8 }}>只引用 B 的<br />错误 ID</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 108, marginTop: 32, background: '#1D2B38', borderRadius: 4, padding: 24, flexDirection: 'row', alignItems: 'center', gap: 48 }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+        <FAIcon name='eye' style={{ fill: '#A1C6EA', width: 32, height: 32 }} />
+        <Box>
+          <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 600 }}>分数可回溯</Text>
+          <Text style={{ fontSize: 18, color: '#B5C4DF', marginTop: 8 }}>从档次回到具体句子</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 1, height: 56, background: '#425C86' }} />
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+        <FAIcon name='link' style={{ fill: '#A1C6EA', width: 32, height: 32 }} />
+        <Box>
+          <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 600 }}>证据不漂移</Text>
+          <Text style={{ fontSize: 18, color: '#B5C4DF', marginTop: 8 }}>C 不生成脱离 B 的新错误</Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontSize: 14, color: '#87909B' }}>考研英语一写作助手</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 670, fontSize: 14, color: '#87909B' }}>05 / 10</Text>
+</Slide>

@@ -1,0 +1,38 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '64px 72px', background: '#141E28', fontFamily: 'Inter, 思源黑体, sans-serif' }}>
+  <Box style={{ height: '100%', justifyContent: 'space-between' }}>
+    <Box>
+      <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 14, color: '#A1C6EA', fontWeight: 600, letterSpacing: 2 }}>09 / 总结</Text>
+        <Text style={{ fontSize: 14, color: '#87909B', letterSpacing: 2 }}>QUALITY EVIDENCE</Text>
+      </Box>
+      <Box style={{ height: 168, marginTop: 40, borderTop: '1px solid #425C86', borderBottom: '1px solid #425C86', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Box>
+          <Text style={{ fontSize: 56, color: '#FFFFFF', fontWeight: 700 }}>8/8</Text>
+          <Text style={{ fontSize: 18, color: '#B5C4DF', marginTop: 8 }}>结构回归</Text>
+        </Box>
+        <Box style={{ width: 1, height: 72, background: '#425C86' }} />
+        <Box>
+          <Text style={{ fontSize: 56, color: '#FFFFFF', fontWeight: 700 }}>78/78</Text>
+          <Text style={{ fontSize: 18, color: '#B5C4DF', marginTop: 8 }}>自检</Text>
+        </Box>
+        <Box style={{ width: 1, height: 72, background: '#425C86' }} />
+        <Box>
+          <Text style={{ fontSize: 56, color: '#FFFFFF', fontWeight: 700 }}>6/6</Text>
+          <Text style={{ fontSize: 18, color: '#B5C4DF', marginTop: 8 }}>UI 契约</Text>
+        </Box>
+        <Box style={{ width: 1, height: 72, background: '#425C86' }} />
+        <Box>
+          <Text style={{ fontSize: 48, color: '#A1C6EA', fontWeight: 700 }}>PASS</Text>
+          <Text style={{ fontSize: 18, color: '#B5C4DF', marginTop: 8 }}>三模块回归</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ gap: 32, paddingBottom: 24 }}>
+      <Text style={{ fontSize: 52, color: '#FFFFFF', fontWeight: 700, lineHeight: 1.35, fontFamily: '思源黑体, sans-serif' }}>把考研写作拆成可执行、<br />可回溯、可复练的每一步</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+        <Box style={{ width: 72, height: 2, background: '#A1C6EA' }} />
+        <Text style={{ fontSize: 14, color: '#A1C6EA', letterSpacing: 2, fontWeight: 600 }}>LOCAL-FIRST · TRACEABLE · REPEATABLE</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

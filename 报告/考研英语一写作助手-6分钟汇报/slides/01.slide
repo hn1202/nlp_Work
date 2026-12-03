@@ -1,0 +1,16 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '64px 72px', background: '#141E28', fontFamily: 'Inter, 思源黑体, sans-serif' }}>
+  <Box style={{ height: '100%', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+      <Text style={{ fontSize: 14, color: '#B5C4DF', letterSpacing: 2, fontWeight: 600 }}>WRITING SYSTEM / ENGLISH I</Text>
+      <Text style={{ fontSize: 14, color: '#87909B', letterSpacing: 2 }}>6 MIN · 10 PAGES</Text>
+    </Box>
+    <Box style={{ gap: 24, marginTop: 24 }}>
+      <Text style={{ fontSize: 96, lineHeight: 1.12, color: '#FFFFFF', fontWeight: 700, fontFamily: '思源黑体, sans-serif' }}>考研英语一<br />写作助手</Text>
+      <Text style={{ fontSize: 28, lineHeight: 1.4, color: '#B5C4DF', fontWeight: 400 }}>从一道真题，到一篇可追溯的作文</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+      <Box style={{ width: 72, height: 2, background: '#A1C6EA' }} />
+      <Text style={{ fontSize: 14, color: '#A1C6EA', letterSpacing: 2, fontWeight: 600 }}>LOCAL-FIRST · ZERO DEPENDENCY · OFFLINE READY</Text>
+    </Box>
+  </Box>
+</Slide>

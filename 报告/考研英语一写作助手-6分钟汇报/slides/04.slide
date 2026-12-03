@@ -1,0 +1,46 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Inter, 思源黑体, sans-serif' }}>
+  <Box style={{ height: 88 }}>
+    <Text style={{ fontSize: 14, color: '#5A7CB7', fontWeight: 600, letterSpacing: 1 }}>03 / 数据资产</Text>
+    <Text style={{ fontSize: 38, color: '#253649', fontWeight: 700, lineHeight: 1.25, marginTop: 8 }}>内容资产，已经就位</Text>
+  </Box>
+  <Box style={{ height: 470, marginTop: 24 }}>
+    <Box style={{ height: 230, flexDirection: 'row', alignItems: 'center', gap: 80 }}>
+      <Box style={{ width: 520 }}>
+        <Text style={{ fontSize: 104, color: '#5A7CB7', fontWeight: 700, lineHeight: 1 }}>44</Text>
+        <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600, marginTop: 8 }}>道真题 · 2005–2026</Text>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', marginTop: 8 }}>覆盖英语一 A / B 节</Text>
+      </Box>
+      <Box style={{ width: 1, height: 152, background: '#E0E3E6' }} />
+      <Box style={{ width: 480 }}>
+        <Text style={{ fontSize: 96, color: '#253649', fontWeight: 700, lineHeight: 1 }}>88</Text>
+        <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600, marginTop: 8 }}>篇参考范文</Text>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', marginTop: 8 }}>与真题对应，用于对比学习</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 146, marginTop: 32, flexDirection: 'row', gap: 32, borderTop: '1px solid #E0E3E6', paddingTop: 24 }}>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 48, color: '#425C86', fontWeight: 700 }}>44</Text>
+        <Text style={{ fontSize: 18, color: '#253649', fontWeight: 600, marginTop: 8 }}>份预生成构思</Text>
+        <Text style={{ fontSize: 14, color: '#87909B', marginTop: 8 }}>本地优先</Text>
+      </Box>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 48, color: '#425C86', fontWeight: 700 }}>176</Text>
+        <Text style={{ fontSize: 18, color: '#253649', fontWeight: 600, marginTop: 8 }}>高级表达</Text>
+        <Text style={{ fontSize: 14, color: '#87909B', marginTop: 8 }}>按主题积累</Text>
+      </Box>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 48, color: '#425C86', fontWeight: 700 }}>81</Text>
+        <Text style={{ fontSize: 18, color: '#253649', fontWeight: 600, marginTop: 8 }}>句型</Text>
+        <Text style={{ fontSize: 14, color: '#87909B', marginTop: 8 }}>分类可查</Text>
+      </Box>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 48, color: '#425C86', fontWeight: 700 }}>116</Text>
+        <Text style={{ fontSize: 18, color: '#253649', fontWeight: 600, marginTop: 8 }}>构建块</Text>
+        <Text style={{ fontSize: 14, color: '#87909B', marginTop: 8 }}>组合为所用</Text>
+      </Box>
+    </Box>
+    <Text style={{ fontSize: 20, color: '#253649', fontWeight: 600, marginTop: 32 }}>题目 → 构思 → 表达，全部围绕本地优先学习</Text>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontSize: 14, color: '#87909B' }}>考研英语一写作助手</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 670, fontSize: 14, color: '#87909B' }}>04 / 10</Text>
+</Slide>

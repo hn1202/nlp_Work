@@ -1,0 +1,69 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Inter, 思源黑体, sans-serif' }}>
+  <Box style={{ height: 88 }}>
+    <Text style={{ fontSize: 14, color: '#5A7CB7', fontWeight: 600, letterSpacing: 1 }}>02 / 技术架构</Text>
+    <Text style={{ fontSize: 38, color: '#253649', fontWeight: 700, lineHeight: 1.25, marginTop: 8 }}>零依赖，不等于能力受限</Text>
+  </Box>
+  <Box style={{ flexDirection: 'row', gap: 56, height: 440, marginTop: 24 }}>
+    <Box style={{ width: 320, height: 440, justifyContent: 'space-between', padding: '16px 0' }}>
+      <Box>
+        <Text style={{ fontSize: 104, color: '#5A7CB7', fontWeight: 700, lineHeight: 1 }}>0</Text>
+        <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600, marginTop: 8 }}>外部框架与构建依赖</Text>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.5, marginTop: 16 }}>Python 标准库 + SQLite<br />原生 HTML / CSS / JS</Text>
+      </Box>
+      <Box style={{ gap: 16 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+          <FAIcon name='lock' style={{ fill: '#5A7CB7', width: 28, height: 28 }} />
+          <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>127.0.0.1</Text>
+        </Box>
+        <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.5 }}>数据本地存储<br />支持导出与导入</Text>
+      </Box>
+    </Box>
+    <Box style={{ width: 784, height: 440, flexDirection: 'row', gap: 24 }}>
+      <Box style={{ width: 496, height: 440, justifyContent: 'center', gap: 16 }}>
+        <Box style={{ height: 112, background: '#E8ECEF', borderRadius: 4, padding: 24, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+          <FAIcon name='file-text' style={{ fill: '#5A7CB7', width: 32, height: 32 }} />
+          <Box>
+            <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>体验层</Text>
+            <Text style={{ fontSize: 18, color: '#3B4A5B', marginTop: 8 }}>原生 HTML / CSS / JS</Text>
+          </Box>
+        </Box>
+        <FAIcon name='arrow-down' style={{ fill: '#A1C6EA', width: 20, height: 20, marginLeft: 32 }} />
+        <Box style={{ height: 112, background: '#E8ECEF', borderRadius: 4, padding: 24, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+          <FAIcon name='cog' style={{ fill: '#5A7CB7', width: 32, height: 32 }} />
+          <Box>
+            <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>服务层</Text>
+            <Text style={{ fontSize: 18, color: '#3B4A5B', marginTop: 8 }}>Python 标准库 · 无框架</Text>
+          </Box>
+        </Box>
+        <FAIcon name='arrow-down' style={{ fill: '#A1C6EA', width: 20, height: 20, marginLeft: 32 }} />
+        <Box style={{ height: 112, background: '#E8ECEF', borderRadius: 4, padding: 24, flexDirection: 'row', alignItems: 'center', gap: 24 }}>
+          <FAIcon name='database' style={{ fill: '#5A7CB7', width: 32, height: 32 }} />
+          <Box>
+            <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>数据层</Text>
+            <Text style={{ fontSize: 18, color: '#3B4A5B', marginTop: 8 }}>SQLite · 本地持久化</Text>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ width: 264, height: 440, gap: 24 }}>
+        <Box style={{ height: 256, border: '1px solid #E0E3E6', borderRadius: 4, padding: 24, justifyContent: 'space-between' }}>
+          <FAIcon name='key' style={{ fill: '#5A7CB7', width: 32, height: 32 }} />
+          <Box>
+            <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>模型接入</Text>
+            <Text style={{ fontSize: 18, color: '#3B4A5B', lineHeight: 1.5, marginTop: 16 }}>DeepSeek<br />OpenAI 兼容</Text>
+          </Box>
+          <Text style={{ fontSize: 14, color: '#87909B' }}>按需配置</Text>
+        </Box>
+        <Box style={{ height: 160, background: '#5A7CB7', borderRadius: 4, padding: 24, justifyContent: 'space-between' }}>
+          <Text style={{ fontSize: 14, color: '#E8ECEF', letterSpacing: 1 }}>未配置模型时</Text>
+          <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 600 }}>回退本地规则</Text>
+          <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <FAIcon name='check-circle' style={{ fill: '#FFFFFF', width: 20, height: 20 }} />
+            <Text style={{ fontSize: 18, color: '#FFFFFF' }}>离线可用</Text>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontSize: 14, color: '#87909B' }}>考研英语一写作助手</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 670, fontSize: 14, color: '#87909B' }}>03 / 10</Text>
+</Slide>

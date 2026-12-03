@@ -1,0 +1,68 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Inter, 思源黑体, sans-serif' }}>
+  <Box style={{ height: 88 }}>
+    <Text style={{ fontSize: 14, color: '#5A7CB7', fontWeight: 600, letterSpacing: 1 }}>05 / 写作构思工作台</Text>
+    <Text style={{ fontSize: 38, color: '#253649', fontWeight: 700, lineHeight: 1.25, marginTop: 8 }}>先想清楚，再开始写</Text>
+  </Box>
+  <Box style={{ flexDirection: 'row', gap: 60, height: 440, marginTop: 24 }}>
+    <Box style={{ width: 680, height: 440, justifyContent: 'space-between' }}>
+      <Box style={{ height: 112, flexDirection: 'row', alignItems: 'center', gap: 32, borderBottom: '1px solid #E0E3E6' }}>
+        <Text style={{ fontSize: 48, color: '#A1C6EA', fontWeight: 700 }}>01</Text>
+        <Box>
+          <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>审题定位</Text>
+          <Text style={{ fontSize: 18, color: '#3B4A5B', marginTop: 8 }}>明确题型、主题与写作任务</Text>
+        </Box>
+      </Box>
+      <Box style={{ height: 136, flexDirection: 'row', alignItems: 'center', gap: 32, borderBottom: '1px solid #E0E3E6' }}>
+        <Text style={{ fontSize: 48, color: '#A1C6EA', fontWeight: 700 }}>02</Text>
+        <Box style={{ gap: 16 }}>
+          <Box>
+            <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>内容构思</Text>
+            <Text style={{ fontSize: 18, color: '#3B4A5B', marginTop: 8 }}>自己先想，或参考框架展开</Text>
+          </Box>
+          <Box style={{ flexDirection: 'row', gap: 16 }}>
+            <Box style={{ background: '#E8ECEF', borderRadius: 4, padding: '8px 16px' }}><Text style={{ fontSize: 18, color: '#425C86', fontWeight: 600 }}>自主 A</Text></Box>
+            <Box style={{ background: '#E8ECEF', borderRadius: 4, padding: '8px 16px' }}><Text style={{ fontSize: 18, color: '#425C86', fontWeight: 600 }}>框架 B</Text></Box>
+          </Box>
+        </Box>
+      </Box>
+      <Box style={{ height: 112, flexDirection: 'row', alignItems: 'center', gap: 32 }}>
+        <Text style={{ fontSize: 48, color: '#A1C6EA', fontWeight: 700 }}>03</Text>
+        <Box>
+          <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>提纲整理</Text>
+          <Text style={{ fontSize: 18, color: '#3B4A5B', marginTop: 8 }}>把构思沉淀为可进入写作的结构</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ width: 420, height: 440, background: '#E8ECEF', borderRadius: 4, padding: 32, justifyContent: 'space-between' }}>
+      <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 14, color: '#425C86', letterSpacing: 1, fontWeight: 600 }}>C / 右侧抽屉</Text>
+        <FAIcon name='file-text' style={{ fill: '#5A7CB7', width: 28, height: 28 }} />
+      </Box>
+      <Box style={{ gap: 24 }}>
+        <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>逐句英文参考</Text>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: 20, gap: 16 }}>
+          <Text style={{ fontSize: 14, color: '#5A7CB7', letterSpacing: 1 }}>SENTENCE 01</Text>
+          <Box style={{ width: 280, height: 8, background: '#B5C4DF', borderRadius: 4 }} />
+          <Box style={{ width: 224, height: 8, background: '#E0E3E6', borderRadius: 4 }} />
+        </Box>
+        <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: 20, gap: 16 }}>
+          <Text style={{ fontSize: 14, color: '#5A7CB7', letterSpacing: 1 }}>SENTENCE 02</Text>
+          <Box style={{ width: 280, height: 8, background: '#B5C4DF', borderRadius: 4 }} />
+          <Box style={{ width: 192, height: 8, background: '#E0E3E6', borderRadius: 4 }} />
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 16 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <FAIcon name='check-circle' style={{ fill: '#5A7CB7', width: 20, height: 20 }} />
+          <Text style={{ fontSize: 18, color: '#253649' }}>按需生成</Text>
+        </Box>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <FAIcon name='lock' style={{ fill: '#5A7CB7', width: 20, height: 20 }} />
+          <Text style={{ fontSize: 18, color: '#253649' }}>本地优先</Text>
+        </Box>
+      </Box>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontSize: 14, color: '#87909B' }}>考研英语一写作助手</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 670, fontSize: 14, color: '#87909B' }}>06 / 10</Text>
+</Slide>

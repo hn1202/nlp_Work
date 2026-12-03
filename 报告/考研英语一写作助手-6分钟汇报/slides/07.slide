@@ -1,0 +1,67 @@
+<Slide style={{ width: '1280px', height: '720px', padding: '60px', background: '#FFFFFF', fontFamily: 'Inter, 思源黑体, sans-serif' }}>
+  <Box style={{ height: 88 }}>
+    <Text style={{ fontSize: 14, color: '#5A7CB7', fontWeight: 600, letterSpacing: 1 }}>06 / 写作闭环与状态管理</Text>
+    <Text style={{ fontSize: 38, color: '#253649', fontWeight: 700, lineHeight: 1.25, marginTop: 8 }}>写作状态，始终接得上</Text>
+  </Box>
+  <Box style={{ height: 440, marginTop: 24 }}>
+    <Box style={{ height: 260, background: '#E8ECEF', borderRadius: 4, padding: 24 }}>
+      <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>写作工作台</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <FAIcon name='check-circle' style={{ fill: '#5A7CB7', width: 20, height: 20 }} />
+          <Text style={{ fontSize: 14, color: '#425C86' }}>自动保存 · 已保存</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 24, height: 164, marginTop: 16 }}>
+        <Box style={{ width: 680, background: '#FFFFFF', borderRadius: 4, padding: 24, gap: 16 }}>
+          <Text style={{ fontSize: 18, color: '#425C86', fontWeight: 600 }}>左 / 正文编辑</Text>
+          <Box style={{ width: 600, height: 8, background: '#B5C4DF', borderRadius: 4 }} />
+          <Box style={{ width: 552, height: 8, background: '#E0E3E6', borderRadius: 4 }} />
+          <Box style={{ width: 472, height: 8, background: '#E0E3E6', borderRadius: 4 }} />
+        </Box>
+        <Box style={{ width: 408, background: '#FFFFFF', borderRadius: 4, padding: 24, gap: 16 }}>
+          <Text style={{ fontSize: 18, color: '#425C86', fontWeight: 600 }}>右 / 参考中心</Text>
+          <Box style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+            <Box style={{ background: '#E8ECEF', borderRadius: 4, padding: '8px 16px' }}><Text style={{ fontSize: 14, color: '#3B4A5B' }}>真题</Text></Box>
+            <Box style={{ background: '#E8ECEF', borderRadius: 4, padding: '8px 16px' }}><Text style={{ fontSize: 14, color: '#3B4A5B' }}>构思</Text></Box>
+            <Box style={{ background: '#E8ECEF', borderRadius: 4, padding: '8px 16px' }}><Text style={{ fontSize: 14, color: '#3B4A5B' }}>提纲</Text></Box>
+          </Box>
+                      <Text style={{ fontSize: 14, color: '#87909B', lineHeight: 1.5 }}>写作时不离开当前页面</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 156, marginTop: 24, flexDirection: 'row', gap: 56 }}>
+      <Box style={{ width: 480, height: 156, justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>两库独立，可互调</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Box style={{ alignItems: 'center', gap: 8 }}>
+            <FAIcon name='folder' style={{ fill: '#5A7CB7', width: 40, height: 40 }} />
+            <Text style={{ fontSize: 18, color: '#253649' }}>作文库</Text>
+          </Box>
+          <Box style={{ alignItems: 'center', gap: 8 }}>
+            <FAIcon name='arrow-right' style={{ fill: '#A1C6EA', width: 24, height: 24 }} />
+            <FAIcon name='arrow-left' style={{ fill: '#A1C6EA', width: 24, height: 24 }} />
+          </Box>
+          <Box style={{ alignItems: 'center', gap: 8 }}>
+            <FAIcon name='folder' style={{ fill: '#5A7CB7', width: 40, height: 40 }} />
+            <Text style={{ fontSize: 18, color: '#253649' }}>提纲库</Text>
+          </Box>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#87909B' }}>独立管理 · 互相调用</Text>
+      </Box>
+      <Box style={{ width: 624, height: 156, background: '#E8ECEF', borderRadius: 4, padding: 24, justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 24, color: '#253649', fontWeight: 600 }}>业务状态机</Text>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '16px 24px' }}><Text style={{ fontSize: 18, color: '#253649', fontWeight: 600 }}>写作中</Text></Box>
+          <FAIcon name='arrow-right' style={{ fill: '#5A7CB7', width: 24, height: 24 }} />
+          <Box style={{ background: '#FFFFFF', borderRadius: 4, padding: '16px 24px' }}><Text style={{ fontSize: 18, color: '#253649', fontWeight: 600 }}>待批改</Text></Box>
+          <FAIcon name='arrow-right' style={{ fill: '#5A7CB7', width: 24, height: 24 }} />
+          <Box style={{ background: '#5A7CB7', borderRadius: 4, padding: '16px 24px' }}><Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 600 }}>已批改</Text></Box>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#87909B' }}>每次保存与批改，都有明确去向</Text>
+      </Box>
+    </Box>
+  </Box>
+  <Text style={{ position: 'absolute', left: 60, top: 670, fontSize: 14, color: '#87909B' }}>考研英语一写作助手</Text>
+  <Text style={{ position: 'absolute', right: 60, top: 670, fontSize: 14, color: '#87909B' }}>07 / 10</Text>
+</Slide>
